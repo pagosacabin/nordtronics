@@ -1,0 +1,74 @@
+report from task 0260 (8 record(s), 6701 B):
+
+
+########## PHOTOGRAPH ON THE 64-COLOUR BUILD ##########
+build      : Nov 28 2026 06:49:05
+mode       : 640x480 raster, 1 fb pixel = 1 DAC byte
+boot       : splash -> first card photo (0259: no placeholder image)
+splash     : 307200 B, sha256 d19ef73a8189d5fe1c39ff9eb0a8edcebea5bb73587d4a418c6528607d4e9f16, hold 6000 ms
+framebuffer: 0x3c170998, 307200 B in PSRAM (integrity ok)
+resolution : 640x480 native, 1 fb pixel = 1 DAC byte = 1 output pixel
+colour     : 8 bpp = 64 colours (RGB222 through the 6-bit DAC)
+timing     : pclk 25000000 Hz, h 96+48+640+16, v 2+33+480+10 -> 59.52 Hz configured
+data pins  : bit0=R_LSB/5 bit1=R_MSB/4 bit2=G_LSB/7 bit3=G_MSB/6 bit4=B_LSB/16 bit5=B_MSB/15; hsync 17, vsync 18, both active-low
+panel      : streaming (no_fb, 16-line bounce buffers, 10240 B each)
+splash     : held 6000 ms, holding the logo until the first card photo
+measured   : 60 vsync in 0.996 s -> 60.25 Hz refresh
+fills      : 1801 bounce fills -> 30.0 per frame (expected 30.0)
+sha256     : after 1.0 s streaming: unchanged (framebuffer not disturbed during scanout)
+held       : splash on screen; live loop takes over
+live       : esp-now ch 6, peer f0:16:1d:ae:2b:20
+live       : fold CMD0 R1=0x47
+live       : SD mounted, SD32G psn=0xc6bd0f92, 30436 MB
+live       : SD library holds 39 frames, next index 58 in /sdcard/LIVE
+swap       : photo requested at px 286720 (raster at line 448/480, vsync 463) -> applied at pos 0 of the next frame in 521 us (vsync 463), swap #1, mixed lines 0 (a bare pointer store would have mixed 32)
+live       : show 13 (shuffled 1/39)
+splash     : logo buffer released (first photo on the panel)
+swap       : photo requested at px 61440 (raster at line 96/480, vsync 1059) -> applied at pos 0 of the next frame in 11820 us (vsync 1059), swap #2, mixed lines 0 (a bare pointer store would have mixed 384)
+live       : show 37 (shuffled 2/39)
+swap       : photo requested at px 102400 (raster at line 160/480, vsync 1654) -> applied at pos 0 of the next frame in 9791 us (vsync 1654), swap #3, mixed lines 0 (a bare pointer store would have mixed 320)
+live       : show 51 (shuffled 3/39)
+live       : BUTTON pressed (60 ms), library 39 frames
+swap       : countdown requested at px 153600 (raster at line 240/480, vsync 1662) -> applied at pos 0 of the next frame in 7339 us (vsync 1662), swap #4, mixed lines 0 (a bare pointer store would have mixed 240)
+live       : countdown 3
+swap       : countdown requested at px 266240 (raster at line 416/480, vsync 1723) -> applied at pos 0 of the next frame in 1718 us (vsync 1723), swap #5, mixed lines 0 (a bare pointer store would have mixed 64)
+live       : countdown 2
+swap       : countdown requested at px 153600 (raster at line 240/480, vsync 1784) -> applied at pos 0 of the next frame in 7302 us (vsync 1784), swap #6, mixed lines 0 (a bare pointer store would have mixed 240)
+live       : countdown 1
+live       : SHOOT sent to f0:16:1d:ae:2b:20
+swap       : keep prompt requested at px 61440 (raster at line 96/480, vsync 2017) -> applied at pos 0 of the next frame in 12026 us (vsync 2017), swap #7, mixed lines 0 (a bare pointer store would have mixed 384)
+timing     : shoot->display 2902 ms, fs->display 1812 ms
+confirm    : library 39 frames before the answer
+confirm    : shown, waiting up to 30 s (press = keep, hold 2 s = discard)
+confirm    : KEEP (short press, 180 ms)
+swap       : kept photo requested at px 194560 (raster at line 304/480, vsync 2507) -> applied at pos 0 of the next frame in 5415 us (vsync 2507), swap #8, mixed lines 0 (a bare pointer store would have mixed 176)
+confirm    : keeping (answered), storing
+live       : frame ok, sent sha 11de2bc28d2e4d513c47619a38dac97832c0b4d8142b237e062b5405b2ca2717, stored sha 11de2bc28d2e4d513c47619a38dac97832c0b4d8142b237e062b5405b2ca2717, written /sdcard/LIVE/LIVE0058.BIN, library 40, store 1142 ms
+live       : photo received and on screen
+swap       : delete confirm requested at px 10240 (raster at line 16/480, vsync 2759) -> applied at pos 0 of the next frame in 14678 us (vsync 2759), swap #9, mixed lines 0 (a bare pointer store would have mixed 464)
+delete     : hold opened the confirm for /sdcard/LIVE/LIVE0058.BIN
+delete     : confirm shown, waiting up to 30 s (press = delete, hold 2 s = cancel)
+delete     : DELETE (short press, 180 ms)
+swap       : deleting requested at px 51200 (raster at line 80/480, vsync 2954) -> applied at pos 0 of the next frame in 12302 us (vsync 2954), swap #10, mixed lines 0 (a bare pointer store would have mixed 400)
+live       : notice on panel for 4 s (deleting)
+delete     : removed /sdcard/LIVE/LIVE0058.BIN, library 39 frames
+swap       : photo requested at px 133120 (raster at line 208/480, vsync 3110) -> applied at pos 0 of the next frame in 8216 us (vsync 3110), swap #11, mixed lines 0 (a bare pointer store would have mixed 272)
+live       : show 35 (shuffled 4/39)
+live       : BUTTON pressed (159 ms), library 39 frames
+swap       : countdown requested at px 204800 (raster at line 320/480, vsync 3263) -> applied at pos 0 of the next frame in 3603 us (vsync 3263), swap #12, mixed lines 0 (a bare pointer store would have mixed 160)
+live       : countdown 3
+swap       : countdown requested at px 10240 (raster at line 16/480, vsync 3325) -> applied at pos 0 of the next frame in 15501 us (vsync 3325), swap #13, mixed lines 0 (a bare pointer store would have mixed 464)
+live       : countdown 2
+swap       : countdown requested at px 296960 (raster at line 464/480, vsync 3386) -> applied at pos 0 of the next frame in 167 us (vsync 3386), swap #14, mixed lines 0 (a bare pointer store would have mixed 16)
+live       : countdown 1
+live       : SHOOT sent to f0:16:1d:ae:2b:20
+swap       : keep prompt requested at px 215040 (raster at line 336/480, vsync 3622) -> applied at pos 0 of the next frame in 4113 us (vsync 3622), swap #15, mixed lines 0 (a bare pointer store would have mixed 144)
+timing     : shoot->display 2954 ms, fs->display 1784 ms
+confirm    : library 39 frames before the answer
+confirm    : shown, waiting up to 30 s (press = keep, hold 2 s = discard)
+confirm    : KEEP (no answer in 30 s; timeout never discards)
+swap       : kept photo requested at px 10240 (raster at line 16/480, vsync 5411) -> applied at pos 0 of the next frame in 14661 us (vsync 5411), swap #16, mixed lines 0 (a bare pointer store would have mixed 464)
+confirm    : keeping (30 s timeout), storing
+live       : frame ok, sent sha 572e42ab604b29ef549dd0bf25941190bcc1f7c54db6b61ec43c3d0b53b2c057, stored sha 572e42ab604b29ef549dd0bf25941190bcc1f7c54db6b61ec43c3d0b53b2c057, written /sdcard/LIVE/LIVE0058.BIN, library 40, store 1107 ms
+live       : photo received and on screen
+

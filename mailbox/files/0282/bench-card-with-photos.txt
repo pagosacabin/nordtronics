@@ -1,0 +1,47 @@
+report from task 0260 (5 record(s), 4091 B):
+
+
+########## PHOTOGRAPH ON THE 64-COLOUR BUILD ##########
+build      : Nov 28 2026 06:49:05
+mode       : 640x480 raster, 1 fb pixel = 1 DAC byte
+boot       : splash -> first card photo (0259: no placeholder image)
+splash     : 307200 B, sha256 d19ef73a8189d5fe1c39ff9eb0a8edcebea5bb73587d4a418c6528607d4e9f16, hold 6000 ms
+framebuffer: 0x3c170998, 307200 B in PSRAM (integrity ok)
+resolution : 640x480 native, 1 fb pixel = 1 DAC byte = 1 output pixel
+colour     : 8 bpp = 64 colours (RGB222 through the 6-bit DAC)
+timing     : pclk 25000000 Hz, h 96+48+640+16, v 2+33+480+10 -> 59.52 Hz configured
+data pins  : bit0=R_LSB/5 bit1=R_MSB/4 bit2=G_LSB/7 bit3=G_MSB/6 bit4=B_LSB/16 bit5=B_MSB/15; hsync 17, vsync 18, both active-low
+panel      : streaming (no_fb, 16-line bounce buffers, 10240 B each)
+splash     : held 6000 ms, holding the logo until the first card photo
+measured   : 60 vsync in 0.996 s -> 60.25 Hz refresh
+fills      : 1801 bounce fills -> 30.0 per frame (expected 30.0)
+sha256     : after 1.0 s streaming: unchanged (framebuffer not disturbed during scanout)
+held       : splash on screen; live loop takes over
+live       : esp-now ch 6, peer f0:16:1d:ae:2b:20
+live       : fold CMD0 R1=0x3f
+live       : SD mounted, SD32G psn=0xc6bd0f92, 30436 MB
+live       : SD library holds 40 frames, next index 59 in /sdcard/LIVE
+swap       : photo requested at px 10240 (raster at line 16/480, vsync 464) -> applied at pos 0 of the next frame in 15776 us (vsync 464), swap #1, mixed lines 0 (a bare pointer store would have mixed 464)
+live       : show 39 (shuffled 1/40)
+splash     : logo buffer released (first photo on the panel)
+swap       : photo requested at px 81920 (raster at line 128/480, vsync 1059) -> applied at pos 0 of the next frame in 10778 us (vsync 1059), swap #2, mixed lines 0 (a bare pointer store would have mixed 352)
+live       : show 34 (shuffled 2/40)
+swap       : photo requested at px 204800 (raster at line 320/480, vsync 1655) -> applied at pos 0 of the next frame in 4674 us (vsync 1655), swap #3, mixed lines 0 (a bare pointer store would have mixed 160)
+live       : show 17 (shuffled 3/40)
+swap       : photo requested at px 286720 (raster at line 448/480, vsync 2250) -> applied at pos 0 of the next frame in 567 us (vsync 2250), swap #4, mixed lines 0 (a bare pointer store would have mixed 32)
+live       : show 27 (shuffled 4/40)
+swap       : photo requested at px 225280 (raster at line 352/480, vsync 2846) -> applied at pos 0 of the next frame in 3648 us (vsync 2846), swap #5, mixed lines 0 (a bare pointer store would have mixed 128)
+live       : show 58 (shuffled 5/40)
+swap       : photo requested at px 10240 (raster at line 16/480, vsync 3443) -> applied at pos 0 of the next frame in 14718 us (vsync 3443), swap #6, mixed lines 0 (a bare pointer store would have mixed 464)
+live       : show 5 (shuffled 6/40)
+swap       : photo requested at px 286720 (raster at line 448/480, vsync 4038) -> applied at pos 0 of the next frame in 563 us (vsync 4038), swap #7, mixed lines 0 (a bare pointer store would have mixed 32)
+live       : show 9 (shuffled 7/40)
+swap       : photo requested at px 286720 (raster at line 448/480, vsync 4634) -> applied at pos 0 of the next frame in 559 us (vsync 4634), swap #8, mixed lines 0 (a bare pointer store would have mixed 32)
+live       : show 38 (shuffled 8/40)
+swap       : photo requested at px 194560 (raster at line 304/480, vsync 5230) -> applied at pos 0 of the next frame in 5185 us (vsync 5230), swap #9, mixed lines 0 (a bare pointer store would have mixed 176)
+live       : show 19 (shuffled 9/40)
+swap       : photo requested at px 286720 (raster at line 448/480, vsync 5825) -> applied at pos 0 of the next frame in 570 us (vsync 5825), swap #10, mixed lines 0 (a bare pointer store would have mixed 32)
+live       : show 23 (shuffled 10/40)
+swap       : photo requested at px 266240 (raster at line 416/480, vsync 6421) -> applied at pos 0 of the next frame in 1580 us (vsync 6421), swap #11, mixed lines 0 (a bare pointer store would have mixed 64)
+live       : show 50 (shuffled 11/40)
+
