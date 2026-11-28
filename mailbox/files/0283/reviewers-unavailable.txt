@@ -1,0 +1,10 @@
+== reviewer routes, probed live 2026-11-28 07:33 MST
+$ agy -p "/usage"
+Gemini Models	Weekly Limit Remaining	0%	2026-12-04T15:02:05Z
+Claude and GPT models	Weekly Limit Remaining	0%	2026-12-04T20:13:28Z
+Claude and GPT models	Five Hour Limit Remaining	disabled	
+
+== Copilot pane t17 scrollback (hc read t17 | tail):
+✗ You have exceeded your monthly quota (Request ID: 00000-c928d8c3-4fce-4d5f-8036-13995e3ba537)
+
+=> both Newton pools and Copilot are exhausted; the substitute reviewer was NVIDIA nemotron-3-ultra-550b-a55b (the same fallback 0279 used).

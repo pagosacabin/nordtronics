@@ -1,0 +1,25 @@
+== instruction sent to nvidia/nemotron-3-ultra-550b-a55b (pass 1) followed by its answer
+
+--- PASS 1 (7-item checklist, full diff supplied) ---
+1. **No hardcoded secrets**: PASS — No secrets, keys, or tokens appear in the diff; only board-layout constants.
+2. **Inputs bounds-checked**: PASS — `capital_mapping_from_page` validates board size (30 tiles), tile names against `pc.TILE_SET`, terrain enums, owner enums; `_capital_map_arg` validates capital-map structure and sides; `engine_position_from_page` validates side, payload type, board completeness.
+3. **Auth on every endpoint**: PASS — Service is tailnet-only by design; no OAuth required per threat model.
+4. **TLS terminated off-box**: PASS — Unchanged; Serve terminates TLS per problem statement.
+5. **Least privilege**: PASS — Diff introduces no privilege escalation or ambient authority.
+6. **Fail-closed errors**: PASS — Validation errors raise `GameStateError` → caught in `_game_position`/`_game_capitals` → returned as `BadRequest` (400); unhandled exceptions become 500.
+7. **Pinned dependencies**: PASS — `requirements.txt` unchanged.
+
+**Findings**  
+- **LOW** `_game_position` / `_game_capitals` (server.py): Returns truncated internal `GameStateError` text to client (`str(exc)[:200]`). Fix: return generic "invalid state" message.  
+- **LOW** `Handler.do_POST` (server.py): No rate limiting on `/games` (create) or `/games/{gid}/moves`. Fix: add per-tailnet-IP rate limit.  
+- **LOW** `GameStore.adopt` (game_state.py): Accepts arbitrary `position` without validation; if ever exposed, could persist malformed state. Fix: validate or remove if unused.  
+- **LOW** `GameStore.create` (game_state.py): Game ID uses `secrets.token_hex(8)` (64 bits). Fix: use `secrets.token_hex(16)` for 128-bit entropy.
+
+**Verdict: SHIP**
+--- PASS 2 (dispositions of the four LOW findings) ---
+1. AGREE — Truncated validation messages are intentional client-facing feedback, not internal leaks.  
+2. AGREE — Rate limiting exists via two token buckets with live 429 evidence; the finding was factually wrong.  
+3. AGREE — `adopt()` only receives engine-normalized positions from a trusted code path, not raw caller input.  
+4. AGREE — 64-bit IDs are a deliberate, reviewed design choice; narrowing them adds no security value.  
+
+Verdict: SHIP

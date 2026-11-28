@@ -1,0 +1,23 @@
+== service status 2026-11-28T07:39:29-07:00
+● pocket-conquest-bridge.service - pocket-conquest-bridge — DeepSeek opponent endpoint for the Pocket Conquest page
+     Loaded: loaded (/home/astroboy/.config/systemd/user/pocket-conquest-bridge.service; enabled; preset: disabled)
+    Drop-In: /usr/lib/systemd/user/service.d
+             └─10-timeout-abort.conf
+     Active: active (running) since Sat 2026-11-28 07:34:56 MST; 4min 33s ago
+ Invocation: b9a25676619645ab919e4aa04e057898
+       Docs: file:///home/astroboy/.local/share/pocket-conquest-bridge/app/README.md
+   Main PID: 1591945 (python3)
+      Tasks: 1 (limit: 8595)
+     Memory: 14.5M (peak: 17M)
+        CPU: 236ms
+     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/pocket-conquest-bridge.service
+
+is-enabled: enabled
+is-active:  active
+Linger:     yes
+
+== deployed copy vs branch tip (892ce5a)
+game_state.py deployed=c0ff29e3c56e4d3528ba1f0e9f525eed4e59d90dc2be9706b44d79575065d51f branch=c0ff29e3c56e4d3528ba1f0e9f525eed4e59d90dc2be9706b44d79575065d51f MATCH
+server.py deployed=90182a2a09ac65fd57553e9eed2a70acfe2690d4c0ab308cf05b95ad4b4c112e branch=90182a2a09ac65fd57553e9eed2a70acfe2690d4c0ab308cf05b95ad4b4c112e MATCH
+proof_variable_board.py deployed=fb0e04e55d6c7c9c61cacc42e80fe529dad3daa683607cb216b43278a7ead6ec branch=fb0e04e55d6c7c9c61cacc42e80fe529dad3daa683607cb216b43278a7ead6ec MATCH
+README.md deployed=0a314d53a0543525e9e4da6c133918e85586310547fe3121a2020a710b66094a branch=0a314d53a0543525e9e4da6c133918e85586310547fe3121a2020a710b66094a MATCH
