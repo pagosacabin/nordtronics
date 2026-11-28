@@ -1,7 +1,7 @@
 ---
 task_id: "0283"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-11-27 on Stephen's word ('per new game we should have random start places and random towns'). Prerequisite for the page randomization: the bridge must accept a variable board before the page starts sending one, or Juno mode breaks. Juno randomizes the page only after this task is deployed."
 expect-reply-within: 24h
