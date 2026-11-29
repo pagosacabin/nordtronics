@@ -1,7 +1,7 @@
 ---
 task_id: "0284"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-11-28 on Stephen's word ('Build it now'). Combat rules changed the same day (Stephen's call, after a 50-vs-5 grind): assaults with margin-scaled losses. Juno is updating the page in parallel to the same rules; the bridge must match exactly or Juno mode disagrees with itself mid-game."
 expect-reply-within: 6h
