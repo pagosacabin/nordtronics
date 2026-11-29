@@ -1,0 +1,21 @@
+1. **HIGH** – `tools/make_strip.py:38` hard-codes the font path to `/usr/share/fonts/dejavu-sans-fonts/DejaVuSans-Bold.ttf`. The generator will fail on any machine (CI, contributor laptop) where DejaVu is installed elsewhere or not at all. The path should be configurable (env var, CLI arg, or `shutil.which`/`fontconfig` lookup) and the build docs must record the dependency.
+
+2. **HIGH** – `tools/make_strip.py:103` checks ink bounds against `MIN_MARGIN - 8` (8 px) while the header comment and `pick_size()` both promise a 16 px margin. `pick_size()` guarantees the *text bbox* fits inside 448 px (16 px each side), but the rendered ink check only enforces 8 px. Either tighten the check to 16 px or update the comment to explain the 8 px tolerance is a deliberate anti-aliasing slack.
+
+3. **LOW** – `living-frame/firmware/n16r8-live/src/live.c:1137` (`flavor_bench_sweep`) calls `next_flavor()` which already logs `"flavor     : %s prompt %d/%d …"`, then immediately logs `"bench      : %s prompt %d/%d …"` with the same data. Duplicate log lines for every strip shown on the bench.
+
+4. **LOW** – `tools/make_strip.py:174` builds `boxes` dict solely for the final `print` loop. Dead code if the print is removed; consider dropping the dict or making the print conditional on a `--verbose` flag.
+
+5. **LOW** – The generator is not hooked into the build system (no CMake/SCons/PlatformIO custom target). `flavor_strips.h` can drift from `make_strip.py`/`prompt_strip.h`/`delete_strip.h` without a compile-time error. At minimum add a `README` note or a `pre_build` script that verifies the header matches a re-run.
+
+6. **NIT** – `living-frame/firmware/n16r8-live/src/live.c:133`–`134` `s_flavor_kind_keep` / `s_flavor_kind_delete` are `static const char *const` pointing to string literals used only in two `next_flavor()` calls. Inline the literals (`"keep"`, `"delete"`) and drop the variables.
+
+7. **NIT** – `living-frame/firmware/n16r8-live/src/live.c:139` `next_flavor()` takes `const char *const *text` and `const char *kind` but uses them only for logging. The function could derive the log text from the global arrays using the returned index, simplifying the signature.
+
+8. **NIT** – `tools/make_strip.py:14` `GAMMA = 2.2` and `LEVELS` are module-level constants but `CODE_LEVELS` depends on them; fine, but a comment noting these match the panel’s RGB222 DAC curve would help future readers.
+
+9. **NIT** – `living-frame/firmware/n16r8-live/src/live.c:1163` `flavor_crc32()` re-implements CRC-32 (ISO 3309 polynomial) manually. Bench-only so acceptable, but ESP-IDF provides `esp_crc32_le()` in `esp_crc.h`; using the library function would be shorter and audited.
+
+10. **NIT** – `living-frame/firmware/n16r8-live/README.md:85` claims “ink top y=15 (the size measured back off the 0258 strips)” but `HEAD_TOP = 15` in the generator places the *ink top* at y=15. The font’s `getbbox()` returns `box[1]` (typically negative for ascent), so the draw y-coordinate is `HEAD_TOP - box[1]`. This is correct, but a one-line comment in `render_headline()` explaining the `HEAD_TOP - box[1]` arithmetic would prevent misreading.
+
+Verdict: FIX

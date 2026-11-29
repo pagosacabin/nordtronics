@@ -1,0 +1,53 @@
+0286 -- build, flash and board verification (transcript excerpts from this run)
+==============================================================================
+
+BUILD (shipped env), workspace /home/astroboy/wt/0286, branch hermes/0286-flavor-text:
+
+  $ pio run -e n16r8-photo
+  RAM:   [=         ]  13.0% (used 42600 bytes from 327680 bytes)
+  Flash: [======    ]  60.2% (used 1893937 bytes from 3145728 bytes)
+  ========================= [SUCCESS] Took 39.06 seconds =========================
+
+  (the app partition is 3 MiB; ten 38,400 B strips replace the two the prompts used
+   before -- 384,000 B in, 76,800 B out, so +307,200 B = +9.8% of the partition.  The
+   figure above is the first build, before the review-pass fixes; the final build is
+   the same size class.)
+
+UPLOAD (shipped env -> frame on /dev/ttyUSB1, FT232R):
+
+  Hash of data verified.
+  ========================= [SUCCESS] Took 30.25 seconds =========================
+
+  (the byte count line is quoted in the FLAVOR_SIM upload below rather than here; every
+   upload in this run ended on "Hash of data verified." and the read-back below is the
+   decisive check.  The bench-instrument upload printed:
+   Wrote 1895088 bytes (656121 compressed) at 0x00010000 in 19.0 seconds)
+
+READ-BACK of the deliverable image:
+
+  $ esptool.py --chip esp32s3 --port /dev/ttyUSB1 verify_flash 0x10000 .pio/build/n16r8-photo/firmware.bin
+  Verifying 0x1ce7c0 (1894336) bytes at 0x00010000 in flash against '.pio/build/n16r8-photo/firmware.bin'...
+  Verification successful (digest matched).
+  $ sha256sum .pio/build/n16r8-photo/firmware.bin
+  f38b853efd4f310ceb20ebc8425a3386a18b92ddcc0db1c7f63f90e332980721
+
+BOARD BOOT after the shipped image (report partition 0x310000, see shipped-boot.txt):
+
+  live       : esp-now ch 6, peer f0:16:1d:ae:2b:20
+  live       : fold CMD0 R1=0x3f
+  live       : SD mounted, SD32G psn=0xc6bd0f92, 30436 MB
+  live       : SD library holds 40 frames, next index 59 in /sdcard/LIVE
+
+  Same library state as before the change (40 frames, next index 59), so nothing on
+  the card moved.
+
+COLD-MOUNT NOTE: two of the boots I read after a flash showed the known intermittent
+first-mount failure (attempt 5 ESP_ERR_INVALID_CRC 265, attempt 6 ESP_ERR_INVALID_ARG
+258, "no-SD library holds 0 frames", 0277's SD notice on the panel); the next boot
+mounted first try with the same 40 frames. The mount/retry path is untouched by this
+diff -- the whole live.c delta is the two prompt call sites, the rotation helper and
+the FLAVOR_SIM block.
+
+NO CI: cabin-play carries no workflows -- `git ls-tree -r --name-only a4b216f |
+grep -c '^.github/'` -> 0, and there is no `.github` directory at all, so there is no
+run to cite and no ntfy topic for a firmware image that is not a published artifact.

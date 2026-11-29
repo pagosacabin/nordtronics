@@ -1,0 +1,28 @@
+live       : SD mounted, SD32G psn=0xc6bd0f92, 30436 MB
+live       : SD library holds 40 frames, next index 59 in /sdcard/LIVE
+bench      : keep prompt 1/5 "Keeper or kindling?" strip crc ad43791c, published yes
+bench      : keep prompt 2/5 "Wall-worthy, or bin it?" strip crc a3a4cf69, published yes
+bench      : keep prompt 3/5 "Frame it or forget it?" strip crc 454ddf71, published yes
+bench      : keep prompt 4/5 "Keep it, or it never happened?" strip crc fd1490fb, published yes
+bench      : keep prompt 5/5 "Worth the wall space?" strip crc eabcecd6, published yes
+bench      : delete prompt 1/5 "Shred it? No take-backs." strip crc b560bac9, published yes
+bench      : delete prompt 2/5 "Nuke it from orbit?" strip crc c56c4ff3, published yes
+bench      : delete prompt 3/5 "This one's getting the boot. Sure?" strip crc 8a002b83, published yes
+bench      : delete prompt 4/5 "This one's getting evicted." strip crc 6b40396d, published yes
+bench      : delete prompt 5/5 "Last showing for this photo." strip crc da9099fa, published yes
+bench      : rotation order, keep then delete
+flavor     : keep prompt 1/5 "Keeper or kindling?"
+flavor     : keep prompt 2/5 "Wall-worthy, or bin it?"
+flavor     : keep prompt 3/5 "Frame it or forget it?"
+flavor     : keep prompt 4/5 "Keep it, or it never happened?"
+flavor     : keep prompt 5/5 "Worth the wall space?"
+flavor     : keep prompt 1/5 "Keeper or kindling?"
+flavor     : keep prompt 2/5 "Wall-worthy, or bin it?"
+flavor     : delete prompt 1/5 "Shred it? No take-backs."
+flavor     : delete prompt 2/5 "Nuke it from orbit?"
+flavor     : delete prompt 3/5 "This one's getting the boot. Sure?"
+flavor     : delete prompt 4/5 "This one's getting evicted."
+flavor     : delete prompt 5/5 "Last showing for this photo."
+flavor     : delete prompt 1/5 "Shred it? No take-backs."
+flavor     : delete prompt 2/5 "Nuke it from orbit?"
+bench      : sweep done, counters back to 0, returning to the live loop

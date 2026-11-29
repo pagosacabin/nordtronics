@@ -1,0 +1,20 @@
+1. **CONFIRMED** – Fixed: `find_font()` now checks `FLAVOR_FONT` env var, then Debian/Fedora path, then `fc-match` fontconfig lookup before exiting.
+2. **CONFIRMED** – Fixed: `render_headline()` ink-bounds check now uses `MIN_MARGIN` (16 px) instead of `MIN_MARGIN - 8`.
+3. **CONFIRMED** – Fixed: `flavor_bench_sweep()` no longer calls `next_flavor()` in the main sweep loop; direct indexing avoids duplicate log lines.
+4. **CONFIRMED** – Not fixed, but valid: `boxes` dict feeds the summary print three lines later; not dead code.
+5. **CONFIRMED** – Partially addressed: README documents `./tools/make_strip.py --check` as drift guard, but not hooked into PlatformIO/CMake as a pre-build step.
+6. **CONFIRMED** – Fixed: `s_flavor_kind_keep`/`s_flavor_kind_delete` removed; `"keep"`/`"delete"` inlined at call sites.
+7. **REJECTED** – Author keeps `text`/`kind` params so `next_flavor()` remains the single source of the “flavor : …” log line; reasonable for a nit.
+8. **CONFIRMED** – Fixed: comment added explaining `GAMMA`/`LEVELS` match the panel’s 270/470/75 Ω ladder DAC curve.
+9. **REJECTED** – Author retains manual CRC-32 in bench-only code to avoid `esp_crc.h` version variance across IDF releases; documented in module comment.
+10. **CONFIRMED** – Fixed: `render_headline()` now has a comment explaining `HEAD_TOP - box[1]` places the *ink* top at y=15.
+
+**NEW findings:**
+
+11. **NIT** – `tools/make_strip.py:58` `find_font()` error message suggests only `FLAVOR_FONT`; should mention `fc-match`/fontconfig as alternative.
+12. **NIT** – `tools/make_strip.py:78` `load_header()` regex parsing assumes exact `0xHH` format; fragile if header style changes (e.g. line breaks, spaces).
+13. **NIT** – `tools/make_strip.py:103` `headline_ink()` renders to a 2×-width canvas (960 px) but compares ink width against 480-scale `W - 2*MIN_MARGIN`; works because glyph coords are identical, but a comment would clarify the 2× is only anti-clipping padding.
+14. **LOW** – `living-frame/firmware/n16r8-live/src/live.c:1155` `flavor_bench_sweep()` advances `s_flavor_keep_next`/`s_flavor_del_next` by `FLAVOR_COUNT+2` (7) steps, leaving them at index 2; if the live loop ran afterward the first real prompt would be #3/5. Benign because `FLAVOR_SIM` is bench-only and never shipped, but the comment “returning to the live loop” is slightly misleading.
+15. **NIT** – `tools/make_strip.py:112` `pick_size()` loops down to 10 (exclusive); magic number 9 should be a named constant (`MIN_FONT_SIZE = 10`).
+
+Verdict: SHIP
