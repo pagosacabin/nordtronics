@@ -1,0 +1,80 @@
+
+== [W0] GET /health over the Tailscale URL
+   200 {"ok": true}
+PASS /health returns {"ok": true}
+
+== [W1] gold cache: ember moves onto C2, +10 gold, the cache is gone
+   attempt 1: game b316439d0e27ae7f -> M C3 C2 3 | C2 ember/3, C3 ember/0
+   move M C3 C2 3 | ember gold 0 -> 19 | income collected at END 9 | C2 ember/3 treasure=None
+PASS gold rose by exactly +10 on top of the END income -- expected 19, got 19
+PASS the cache is gone from the tile
+PASS the tile is ember's with only the armies that moved
+PASS GET /games/{id} agrees (treasure gone, gold kept)
+
+== [W2] reinforcements: +3 armies joining the arriving stack
+   attempt 1: game 5b2ed954107839f5 -> M C3 C2 2 | C2 ember/5, C3 ember/0
+   move M C3 C2 2 | C2 5 armies (expected 2 + 3) | treasure=None
+PASS the arriving stack gained exactly +3 armies -- expected 5, got 5
+PASS the reinforcements are gone
+PASS gold did not move (this treasure pays armies, not gold)
+
+== [W3] relic: a defended relic tile is captured and the relic changes hands
+   attempt 1: game 0e7b804a6a31a69a -> M C3 C2 8 | C2 ember/8 treasure, C3 ember/0
+   move M C3 C2 8 | C2 ember/8 treasure={'kind': 'relic', 'bonus': 'defense'}
+PASS C2 now belongs to ember
+PASS the relic stayed on the tile, now owned by ember
+
+== [W4] the pre-existing endpoints still work
+   POST /pocket-conquest-move -> 200 {"move": "END"}
+PASS POST /pocket-conquest-move returns a legal move
+
+== [E1] gold: +10 once, then the tile is an ordinary owned plain
+   gold S 10 -> 20, B4 S/2 treasure=None
+PASS exactly +10 gold
+PASS treasure removed
+PASS tile is an owned plain
+PASS a second pass over the tile pays nothing
+
+== [E2] reinforcements: +3 to the arriving stack, once
+   C5 armies 5 (2 moved in + 3), treasure=None
+PASS 2 + 3 = 5 armies on the arriving stack
+PASS treasure removed
+PASS gold unchanged
+
+== [E3] attack relic: +2 in the round's totals, same armies, same rolls
+   without: 8 vs 8 -> defender (margin 0); with: 10 vs 8 -> attacker (margin 2)
+PASS the relic adds exactly 2 to the attacker's total
+PASS that +2 is what wins the round
+
+== [E4] defense relic: +2 on the defender's total
+   with a held defense relic: 8 vs 10 -> defender (margin 2)
+PASS the relic adds exactly 2 to the defender's total
+
+== [E5] a live combat: the same rolls capture the tile only with the relic
+   rolls [6, 6, 6, 6] | without: A4 R/2 | with: A4 S/2
+PASS without the relic the assault falls back (A4 stays ember's)
+PASS with the attack relic the same rolls take A4
+PASS the relic itself did not move off B4
+
+== [E6] the relic transfers with the tile and its +2 follows the new holder
+PASS captured
+PASS relic still on the tile
+PASS old holder's bonus is gone
+PASS new holder's +2 is live
+   R counter-attacks A4 on identical rolls: losses 1 without the relic, 2 with it
+PASS the next fight on that tile carries the new holder's +2
+
+== [E7] the prompt tells the model what is on the board
+   TREASURES: C2 gold cache (+10 gold on claim).
+PASS TREASURES line names the tile
+PASS TACTICS names the claim
+PASS rules text carries the relic bonus
+PASS prompt still inside the 4000-char budget -- 2304 chars
+
+== [D] discriminator: b44052e's engine ignores the same treasure
+   b44052e: gold 10, B4 treasure None | deployed: gold 20, B4 treasure None
+PASS the old engine pays nothing for the cache
+PASS the deployed engine pays +10
+PASS the old engine carries no treasure field at all
+
+FAILURES: 0

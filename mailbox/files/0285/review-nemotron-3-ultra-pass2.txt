@@ -1,0 +1,9 @@
+1. CONFIRMED — the change resolves it: `game_state._treasure` now delegates to `pocket_conquest._normalise_treasure`, making the engine the single validator; drift risk eliminated and verified by selftests.
+
+2. CONFIRMED — the change does not resolve it (by design): the shallow copy is intentional because the validator produces a flat `{kind, bonus}` dict with immutable str/None values, so no shared mutable state exists.
+
+3. CONFIRMED — the change does not resolve it (by design): `treasure_summary` intentionally exposes public treasure state to the model for strategy; no secrets or per-user data leak.
+
+4. REJECTED — factually incorrect: `treasure_line()` returns `""` when no treasure and the f-string concatenation adds nothing; measured output shows exactly one newline, no blank line.
+
+Verdict: SHIP

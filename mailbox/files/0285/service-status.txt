@@ -1,0 +1,41 @@
+● pocket-conquest-bridge.service - pocket-conquest-bridge — DeepSeek opponent endpoint for the Pocket Conquest page
+     Loaded: loaded (/home/astroboy/.config/systemd/user/pocket-conquest-bridge.service; enabled; preset: disabled)
+    Drop-In: /usr/lib/systemd/user/service.d
+             └─10-timeout-abort.conf
+     Active: active (running) since Sat 2026-11-28 19:54:23 MST; 34s ago
+ Invocation: 2ba2c5bd14fd4a58aa6f9fa711a9054e
+       Docs: file:///home/astroboy/.local/share/pocket-conquest-bridge/app/README.md
+   Main PID: 1678369 (python3)
+      Tasks: 1 (limit: 8595)
+     Memory: 14.9M (peak: 17.5M)
+        CPU: 191ms
+     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/pocket-conquest-bridge.service
+             └─1678369 python3 /home/astroboy/.local/share/pocket-conquest-bridge/app/server.py
+
+Nov 28 19:54:32 home run.sh[1678369]: pocket-conquest-move method=POST path=/pocket-conquest-move status=200 source=model elapsed_ms=707 moves_listed=0 legal=12 attempts=1 usage={"prompt_tokens": 729, "completion_tokens": 9, "total_tokens": 738, "prompt_tokens_details": {"cached_tokens": 512}, "prompt_cache_hit_tokens": 512, "prompt_cache_miss_tokens": 217}
+Nov 28 19:54:32 home run.sh[1678369]: pocket-conquest-move method=POST path=/games status=400 source=none elapsed_ms=41
+Nov 28 19:54:32 home run.sh[1678369]: pocket-conquest-move method=POST path=/games status=200 source=engine elapsed_ms=0 event=create game=7f9cf5008c4413b6
+Nov 28 19:54:32 home run.sh[1678369]: pocket-conquest-move method=POST path=/games status=200 source=engine elapsed_ms=0 event=create game=d47d2940094cfa78
+Nov 28 19:54:32 home run.sh[1678369]: pocket-conquest-move method=POST path=/games status=429 source=none elapsed_ms=41
+Nov 28 19:54:32 home run.sh[1678369]: pocket-conquest-move method=POST path=/games status=429 source=none elapsed_ms=0
+Nov 28 19:54:32 home run.sh[1678369]: pocket-conquest-move method=POST path=/games status=429 source=none elapsed_ms=0
+Nov 28 19:54:32 home run.sh[1678369]: pocket-conquest-move method=POST path=/games status=429 source=none elapsed_ms=0
+Nov 28 19:54:32 home run.sh[1678369]: pocket-conquest-move method=POST path=/games status=429 source=none elapsed_ms=0
+Nov 28 19:54:32 home run.sh[1678369]: pocket-conquest-move method=POST path=/games status=429 source=none elapsed_ms=0
+
+ActiveEnterTimestamp=Sat 2026-11-28 19:54:23 MST
+MainPID=1678369
+NRestarts=0
+
+a412c93da22216d8922d8c9788503977814d1c80d5464b808d0d1484e6f1ba81  /home/astroboy/.local/share/pocket-conquest-bridge/app/agent_core.py
+5d13aecc050e932a6cfa4347dba165068c5e270dc8c2fa00f2292aa9bd5147d9  /home/astroboy/.local/share/pocket-conquest-bridge/app/game_state.py
+152f8a888ef0acc9650fd77daa9bc9416a6ae8547048dd1163b737ed5ea6de02  /home/astroboy/.local/share/pocket-conquest-bridge/app/pocket_conquest.py
+5af9a746813fc05bce430cf49bcd52dce7f859d9bc732ee12930dfcd811efd36  /home/astroboy/.local/share/pocket-conquest-bridge/app/proof_games.py
+ab740510f0c49a136993731f4b184710115b87db30b9c90511255f1e5c80f9e0  /home/astroboy/.local/share/pocket-conquest-bridge/app/proof_treasures.py
+fb0e04e55d6c7c9c61cacc42e80fe529dad3daa683607cb216b43278a7ead6ec  /home/astroboy/.local/share/pocket-conquest-bridge/app/proof_variable_board.py
+90182a2a09ac65fd57553e9eed2a70acfe2690d4c0ab308cf05b95ad4b4c112e  /home/astroboy/.local/share/pocket-conquest-bridge/app/server.py
+
+branch tip: b6f141987c09d74f1a84cd2e39bcb66f3503180b
+pocket_conquest.py branch=152f8a888ef0acc9650fd77daa9bc9416a6ae8547048dd1163b737ed5ea6de02 deployed=152f8a888ef0acc9650fd77daa9bc9416a6ae8547048dd1163b737ed5ea6de02
+game_state.py branch=5d13aecc050e932a6cfa4347dba165068c5e270dc8c2fa00f2292aa9bd5147d9 deployed=5d13aecc050e932a6cfa4347dba165068c5e270dc8c2fa00f2292aa9bd5147d9
+agent_core.py branch=a412c93da22216d8922d8c9788503977814d1c80d5464b808d0d1484e6f1ba81 deployed=a412c93da22216d8922d8c9788503977814d1c80d5464b808d0d1484e6f1ba81

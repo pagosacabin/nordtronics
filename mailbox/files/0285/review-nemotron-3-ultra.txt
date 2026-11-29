@@ -1,0 +1,15 @@
+1. PASS — No secrets in codebase; constants are game rules (TREASURE_GOLD=10, etc.), DeepSeek client is out-of-process with pinned requirements.txt.
+2. PASS — Bodies ≤16 KiB, headers ≤8 KiB, chunked refused; treasure shape validated in `_treasure`/`_normalise_treasure` (kind/bonus enums, relic requires bonus, non-relic forbids bonus); per-IP rate limit, bounded concurrency, 500-game/6h TTL table.
+3. PASS — No application auth by design; access controlled by Tailscale tailnet membership (network-level authZ), service only reachable at https://home.tail2bff3f.ts.net/pocket-conquest.
+4. PASS — Service binds 127.0.0.1:8767 (HTTP); TLS terminated by Tailscale HTTPS proxy at tailnet edge.
+5. PASS — Systemd hardening: NoNewPrivileges, empty CapabilityBoundingSet, PrivateTmp/Devices, ProtectSystem=strict, ProtectHome=read-only, ProtectKernelTunables/Modules/ControlGroups=yes; runs as unprivileged user.
+6. PASS — `is_legal` returns False for bad moves, `apply_move` raises ValueError; model reply must match legal-move list (retried once, then 500 → page falls back to local engine); no random/illegal move fallback.
+7. PASS — Service is pure stdlib; out-of-process DeepSeek client pinned in requirements.txt.
+
+Findings:
+1. NIT — `pocket_conquest.py:149` and `game_state.py:108` duplicate treasure validation logic (`_normalise_treasure` vs `_treasure`); single source of truth would reduce drift risk.
+2. NIT — `game_state.py:307` shallow-copies treasure with `dict(tile["treasure"])`; harmless for current flat structure but fragile if schema nests.
+3. LOW — `pocket_conquest.py:820` `treasure_summary` emits all treasure locations/kinds/holders to model prompt; by design for strategy, but confirms no hidden state leakage.
+4. NIT — `agent_core.py:150` prompt emits blank line when no treasure (`treasure_line` returns `""`); cosmetic, no functional impact.
+
+Verdict: SHIP

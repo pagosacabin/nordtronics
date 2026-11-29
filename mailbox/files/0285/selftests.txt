@@ -1,0 +1,46 @@
+selftests run 2026-11-28T19:54:58-07:00 on b6f141987c09d74f1a84cd2e39bcb66f3503180b
+PASS: initial_legal_moves
+PASS: builds_validation
+PASS: moved_and_built_flags
+PASS: captured_town_build_restriction
+PASS: splitting_and_vacating
+PASS: resolve_attack
+PASS: combat_advance_and_pincer
+PASS: assault_margin_wipe_and_destruction
+PASS: income_and_turn_handoff
+PASS: diagram_cell_input
+PASS: treasure_shape_validation
+PASS: gold_claim_is_exactly_ten_once
+PASS: armies_claim_joins_the_stack
+PASS: relic_bonus_shifts_totals_and_margin
+PASS: attack_relic_changes_a_live_combat
+PASS: relic_transfers_with_the_tile
+PASS: treasure_summary_names_every_tile
+PASS: win_condition
+PASS: bounds_full_turns_and_normalise
+--- Running agent_core.selftest() ---
+Prompt length (initial position): 2188 chars
+PASS: prompt_contents_and_length
+PASS: treasure_prompt_and_hints
+PASS: bare_index_and_tactics
+PASS: good_answer
+PASS: illegal_well_formed_retried_and_rejected
+PASS: extra_prose_accepted
+PASS: empty_reply_rejected
+PASS: exception_then_recovery
+agent_core selftest total failures: 0
+pocket_conquest selftest total failures: 0
+pocket_conquest exit=0
+game_state selftest: 0 failures
+game_state exit=0
+Prompt length (initial position): 2188 chars
+PASS: prompt_contents_and_length
+PASS: treasure_prompt_and_hints
+PASS: bare_index_and_tactics
+PASS: good_answer
+PASS: illegal_well_formed_retried_and_rejected
+PASS: extra_prose_accepted
+PASS: empty_reply_rejected
+PASS: exception_then_recovery
+agent_core selftest total failures: 0
+agent_core exit=0
