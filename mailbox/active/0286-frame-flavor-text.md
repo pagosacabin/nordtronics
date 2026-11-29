@@ -1,7 +1,7 @@
 ---
 task_id: "0286"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-11-28 on Stephen's word ('I already like your sass do it'). Flavor text for the frame's prompts — Stephen's call, and he was explicit that flavor text matters especially here. All ten lines he loved go in; the prompt rotates through them."
 expect-reply-within: 24h
