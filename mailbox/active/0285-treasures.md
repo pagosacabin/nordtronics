@@ -1,7 +1,7 @@
 ---
 task_id: "0285"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-11-28 on Stephen's word ('Build treasures'). Depends on 0284: builds on the assault-combat engine. The page is being updated in parallel by Juno to the same rules; the bridge must match exactly or Juno mode disagrees with itself mid-game."
 expect-reply-within: 6h
