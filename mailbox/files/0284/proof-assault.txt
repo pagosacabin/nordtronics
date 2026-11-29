@@ -1,0 +1,83 @@
+== [1] margin-scaled losses: 1 + floor(margin/3), over every margin 1..12
+PASS margin 1 -> 1 losses
+PASS margin 2 -> 1 losses
+PASS margin 3 -> 2 losses
+PASS margin 4 -> 2 losses
+PASS margin 5 -> 2 losses
+PASS margin 6 -> 3 losses
+PASS margin 7 -> 3 losses
+PASS margin 8 -> 3 losses
+PASS margin 9 -> 4 losses
+PASS margin 10 -> 4 losses
+PASS margin 11 -> 4 losses
+PASS margin 12 -> 5 losses
+   m1->1 m2->1 m3->2 m4->2 m5->2 m6->3 m7->3 m8->3 m9->4 m10->4 m11->4 m12->5
+
+== [2] big stack wipes a small garrison in one round (no attacker losses)
+PASS B3 captured
+PASS garrison wiped
+PASS attacker moved in with the whole stack (no losses)
+PASS source emptied
+PASS assault used the stack's action
+
+== [3] near-parity assault falls back per the stop rule
+   round 1: 3+2=5 vs 2+2=4  margin 1 -> defender loses 1
+   round 2: 1+1=4 vs 1+6=7  margin 3 -> attacker loses 2
+PASS engine matches the simulated outcome (fell back)
+PASS attacker stays on the starting tile
+PASS defenders reduced by the rounds fought
+PASS tile not captured
+PASS stack marked moved
+PASS the same stack cannot assault again this turn
+
+== [4] pincer: support adds every round and stays put
+PASS captured
+PASS main stack advanced
+PASS support stayed put
+PASS support marked moved
+
+== [5] a doomed assault is destroyed and still marked moved
+PASS attacker destroyed
+PASS destroyed stack still marked moved
+PASS garrison untouched
+
+== [6] the spec's own examples, over all 36 roll pairs
+   50 vs 10: rounds min 1 max 1 mean 1.00 (one round)
+PASS 50 vs 10 wipes the stack in one round on every roll
+   20 vs 10: rounds min 2 max 4 mean 2.61 (2-3 rounds)
+PASS 20 vs 10 takes about 2-3 rounds (mean 2.61)
+   11 vs 10: rounds min 1 max 6 mean 3.19 (about 1 a round)
+PASS 11 vs 10 grinds at several rounds, not a wipe (mean 3.19)
+
+== [W0] GET /health over the Tailscale URL
+   200 {"ok": true}
+PASS /health returns ok
+
+== [W1] near-parity assault served by the deployed bridge (rounds + stop rule)
+   attempt 1: game bfcf4e213e73e562 -> M C3 C2 10 | C2 ember/10 armies, C3 0 armies
+   round 1: 10+6=16 vs 3+4=7  margin 9 -> defender loses 4
+PASS wire outcome is captured in 1 round(s)
+PASS C2 is ember's
+PASS defenders wiped; the state matches the replayed rounds -- wire 10, simulated 10
+PASS each attacker loss is 1 + floor(margin/3): margins [] -> losses []
+PASS armies that moved in = committed - losses (10 - 0)
+PASS C3 lost exactly the committed armies
+
+== [W2] poll: GET /games/{id}
+PASS the poll agrees with the move response
+
+== [W1b] a big stack wipes a small garrison in one move, over the same URL
+   attempt 1: game 8e82efef8595e10c -> M C3 C2 20 | C2 ember/20 armies, C3 0 armies
+   rounds: 1 (losses to the attacker: 0)
+PASS C2 is ember's: the garrison is gone in one move
+PASS one round, attacker losses 0 -- 1 round(s), 20 of 20 moved in
+PASS the source keeps the uncommitted armies
+
+== [D] discriminator: the 0283 engine resolves the same assault differently
+   board: ember 10 on C3 vs nord 3 on C2, move 'M C3 C2 10', same deterministic seed
+   0283 (one round, 2 losses max): C2 S/1 armies, C3 10 armies
+   deployed (rounds, 1+floor(margin/3)): captured in 1 round(s), C2 ember/10, C3 0
+PASS the old rule cannot take the tile where the deployed engine does
+PASS the old rule's losses disagree with the margin-scaled round -- 0283 leaves 1, deployed leaves 10
+
+FAILURES: 0

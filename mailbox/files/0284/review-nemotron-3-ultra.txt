@@ -1,0 +1,20 @@
+# Reviewer: nvidia/nemotron-3-ultra-550b-a55b (Copilot quota exhausted until 2026-11-30 17:00)
+# Prompt: 18125 chars, diff: 16622 chars
+
+1. PASS — No secrets, tokens, or credentials appear in the diff; only game logic and rules text.
+2. PASS — Army counts validated by `is_legal` (parent commit), tile names via grid lookup, body cap in server.py (parent), assault loop terminates on defender wipe, attacker destruction, or attacker ≤ defender (strictly decreasing armies each round).
+3. PASS — Deployment is tailnet-only HTTPS at `https://home.tail2bff3f.ts.net/pocket-conquest` with no auth by design (browser page cannot do OAuth); the diff does not change endpoints.
+4. PASS — TLS terminated by Tailscale at the tailnet edge (.ts.net); the service binds 127.0.0.1:8767 HTTP.
+5. FAIL — Process user, filesystem access, and network privileges not specified in the review context.
+6. PASS — `is_legal` gates `apply_move`; exceptions propagate to HTTP layer (parent commit) which returns errors, not legal moves; assault loop uses local variables and only commits on clean exit.
+7. PASS — requirements.txt pinned (parent commit).
+
+Findings:
+1. MEDIUM: Assault loop mutates `pos` in place at the end; an exception mid-loop (e.g., KeyError on grid access) would leave the position dict partially updated. Consider copy-on-write or try/finally.
+2. MEDIUM: Tactics hints use single-round thresholds (`attackers >= defenders + 6 + bonus` → “overwhelms”) but multi-round assaults can win with smaller advantages; heuristic may under-recommend viable grinds.
+3. LOW: Support-only capture leaves destination with 0 armies (commented as intentional); next turn any side can walk in unopposed — verify this matches design intent.
+4. LOW: `_tactics` groups by (src, dst) picking largest split; smallest viable split is not surfaced, which the comment claims is desirable but the code does the opposite.
+
+Verdict: SHIP
+
+# usage: {"prompt_tokens": 5250, "completion_tokens": 4343, "total_tokens": 9593, "prompt_tokens_details": {"cached_tokens": 4384}, "completion_tokens_details": {"reasoning_tokens": 3908}}

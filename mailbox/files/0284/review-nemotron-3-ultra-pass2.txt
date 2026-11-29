@@ -1,0 +1,16 @@
+# Pass 2 -- dispositions. Reviewer: nvidia/nemotron-3-ultra-550b-a55b
+ITEM 5 (least privilege): **Confirm**. The live unit hardening is comprehensive — empty capability bounding set, `NoNewPrivileges=yes`, strict filesystem isolation, loopback-only bind, no file writes, and zero third-party dependencies. The original FAIL was based on incorrect assumptions; the service meets least-privilege requirements.
+
+FINDING 1 (MEDIUM, partial state): **Confirm**. `apply_move()` mutates only a deep copy; the caller persists state only on successful return. A mid-loop exception yields a 500 with zero side effects on stored game state. No corruption vector exists.
+
+FINDING 2 (MEDIUM, single-round thresholds): **Confirm**. The design is deliberate: thresholds unchanged, hints advisory, model sees full legal moves and stop-rule text. The hint change (strongest commitment per target) eliminates the under-commitment grind. Live measurement (20 vs 2 → one-round wipe, zero attacker losses) validates the approach.
+
+FINDING 3 (LOW, support-only capture leaves 0 armies): **Confirm**. Intended and commented: pincer support "stays put"; moving it in would violate the pincer rule. The empty-tile outcome is correct per the rules.
+
+FINDING 4 (LOW, comment/code mismatch): **Confirm**. Fixed — comment now accurately states the loop keeps the largest commitment per target.
+
+**Round-loop termination**: **Provably terminating**. The assault precondition requires `attackers ≥ defenders + 2 + hill` (hill ∈ {0,1}), so margin ≥ 2. Margin-scaled losses guarantee the defender loses ≥1 army each round. Defender armies start ≤ `MAX_ARMIES` and strictly decrease; the loop cannot exceed `MAX_ARMIES` iterations for any bounds-checked input (1..`MAX_ARMIES` per side).
+
+Verdict: SHIP
+
+# usage: {"prompt_tokens": 778, "completion_tokens": 1376, "total_tokens": 2154, "prompt_tokens_details": {"cached_tokens": 0}, "completion_tokens_details": {"reasoning_tokens": 980}}

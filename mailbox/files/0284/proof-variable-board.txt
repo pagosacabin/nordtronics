@@ -1,0 +1,102 @@
+== board under test: capitals A1(S)/F5(R), towns C3=Mossford, E4=Pinewatch
+   default capitals ('B5', 'E1') are: ['plains', 'plains']
+   default towns ('D1', 'B3', 'E5') are:    ['plains', 'plains', 'plains']
+== POST /games (randomised board, as junoStart does)
+   status: 200
+   access-control-allow-origin: *
+   access-control-allow-methods: GET, POST, OPTIONS
+   content-type: application/json
+   content-length: 3628
+   body: {"id": "e3f2ce8d924595cc", "state": {"turn": "nord", "ply": 1, "winner": null, "gold": {"nord": 10, "ember": 10}, "tiles": 30}}
+   engine: 9 legal nord moves on the randomised board, e.g. 'B A1 1'
+== POST /games/{id}/move (player's turn + Juno's reply)
+   status: 200
+   access-control-allow-origin: https://nordtronics.io
+   access-control-allow-methods: GET, POST, OPTIONS
+   content-type: application/json
+   content-length: 3625
+   body: {"id": "e3f2ce8d924595cc", "state": {"turn": "nord", "ply": 3, "winner": null, "gold": {"nord": 10, "ember": 17}, "tiles": 30}, "move": "M F5 F4 2"}
+   engine replay: 'M F5 F4 2' -> turn=S ply=2
+== GET /games/{id} (the 4 s poll)
+   status: 200
+   access-control-allow-origin: https://nordtronics.io
+   access-control-allow-methods: GET, POST, OPTIONS
+   content-type: application/json
+   content-length: 3631
+   body: {"id": "e3f2ce8d924595cc", "state": {"turn": "nord", "ply": 3, "winner": null, "gold": {"nord": 10, "ember": 17}, "tiles": 30}}
+   polled board equals the engine replay: True
+== engine-direct capture check: capital field at F5 = 'R', owner = 'S', winner = 'S'
+   page_state_from_engine winner: 'nord'
+== POST /games (control game, capital still ember's)
+   status: 200
+   access-control-allow-origin: *
+   access-control-allow-methods: GET, POST, OPTIONS
+   content-type: application/json
+   content-length: 3631
+   body: {"id": "de70e092c1b4904a", "state": {"turn": "nord", "ply": 1, "winner": null, "gold": {"nord": 10, "ember": 10}, "tiles": 30}}
+== POST /games/{id}/move (control: capital still ember's)
+   status: 200
+   access-control-allow-origin: https://nordtronics.io
+   access-control-allow-methods: GET, POST, OPTIONS
+   content-type: application/json
+   content-length: 3623
+   body: {"id": "de70e092c1b4904a", "state": {"turn": "nord", "ply": 3, "winner": null, "gold": {"nord": 10, "ember": 21}, "tiles": 30}, "move": "M D4 E4 3"}
+   control winner: None (expected None)
+== POST /games (capture game, same board)
+   status: 200
+   access-control-allow-origin: *
+   access-control-allow-methods: GET, POST, OPTIONS
+   content-type: application/json
+   content-length: 3631
+   body: {"id": "123f14f132cb8bf2", "state": {"turn": "nord", "ply": 1, "winner": null, "gold": {"nord": 10, "ember": 10}, "tiles": 30}}
+== POST /games/{id}/move (nord holds ember's capital)
+   status: 400
+   access-control-allow-origin: https://nordtronics.io
+   access-control-allow-methods: GET, POST, OPTIONS
+   content-type: application/json
+   content-length: 44
+   body: {"error": "the position has no legal moves"}
+   status 400 (expected 400: a won position has no legal move, so the bridge must refuse rather than reply)
+== GET /health -> 200 {"ok": true}
+== POST /pocket-conquest-move (0275's endpoint, unchanged) -> 200 {"move": "M E1 D1 3"}
+
+== re-running 0279's fixed-board proof (proof_games.py) unchanged
+   == prompt bound: 6881 legal moves -> 240 offered, END kept=True
+   == POST /games (create, as junoStart does)
+      status: 200
+      access-control-allow-origin: *
+      access-control-allow-methods: GET, POST, OPTIONS
+      content-type: application/json
+      content-length: 3638
+      body: {"id": "9c3427d42ba00784", "state": {"turn": "nord", "ply": 1, "winner": null, "gold": {"nord": 10, "ember": 10}, "tiles": 30}}
+   == POST /games/{id}/move (the player's End turn)
+      status: 200
+      access-control-allow-origin: https://nordtronics.io
+      access-control-allow-methods: GET, POST, OPTIONS
+      content-type: application/json
+      content-length: 3630
+      body: {"id": "9c3427d42ba00784", "state": {"turn": "nord", "ply": 3, "winner": null, "gold": {"nord": 10, "ember": 19}, "tiles": 30}, "move": "M E1 D1 3"}
+      engine replay: 'M E1 D1 3' -> turn=S ply=2 ember_armies=3
+   == GET /games/{id} (the 4 s poll)
+      status: 200
+      access-control-allow-origin: https://nordtronics.io
+      access-control-allow-methods: GET, POST, OPTIONS
+      content-type: application/json
+      content-length: 3636
+      body: {"id": "9c3427d42ba00784", "state": {"turn": "nord", "ply": 3, "winner": null, "gold": {"nord": 10, "ember": 19}, "tiles": 30}}
+      adoptState fields present on every tile: True
+      polled board equals the engine replay: True
+   == POST /games/{id}/move replaying ply 2 against a ply-3 game -> 400 (expected 400)
+   == OPTIONS /games (browser preflight, Origin https://nordtronics.io)
+      status: 204
+      access-control-allow-origin: https://nordtronics.io
+      access-control-allow-methods: GET, POST, OPTIONS
+      access-control-allow-headers: content-type
+   == GET /health -> 200 {"ok": true}
+   == POST /pocket-conquest-move (0275's endpoint, unchanged) -> 200 {"move": "M E1 D1 3"}
+   == POST /games with a 29-tile board -> 400 (expected 400)
+   == POST /games x8 (create bucket 20/min burst 5) -> [200, 200, 200, 200, 429, 429, 429, 429]
+   
+   FAILURES: 0
+
+FAILURES: 0

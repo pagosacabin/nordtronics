@@ -1,0 +1,6 @@
+== selftests (deployed code) ==
+PASS: empty_reply_rejected
+PASS: exception_then_recovery
+agent_core selftest total failures: 0
+pocket_conquest selftest total failures: 0
+game_state selftest: 0 failures

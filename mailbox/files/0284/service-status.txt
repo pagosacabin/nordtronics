@@ -1,0 +1,38 @@
+== systemctl --user status pocket-conquest-bridge ==
+● pocket-conquest-bridge.service - pocket-conquest-bridge — DeepSeek opponent endpoint for the Pocket Conquest page
+     Loaded: loaded (/home/astroboy/.config/systemd/user/pocket-conquest-bridge.service; enabled; preset: disabled)
+    Drop-In: /usr/lib/systemd/user/service.d
+             └─10-timeout-abort.conf
+     Active: active (running) since Sat 2026-11-28 19:39:35 MST; 52s ago
+ Invocation: 9f1b77930b0142ff810824743cdde36e
+       Docs: file:///home/astroboy/.local/share/pocket-conquest-bridge/app/README.md
+   Main PID: 1675043 (python3)
+      Tasks: 1 (limit: 8595)
+     Memory: 15.3M (peak: 16.9M)
+        CPU: 226ms
+     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/pocket-conquest-bridge.service
+
+== enabled / linger (reboot survival mechanism) ==
+enabled
+Linger=yes
+ActiveEnterTimestamp=
+
+== deployed hashes vs branch tip b44052e ==
+13dd915a4547ba0c94dc6b8ec0efd46cc1310cab96fc1eee9abfe558e85d20cb  pocket-conquest-bridge/pocket_conquest.py
+28556aebba3a07a2fbaa91a2fcc53edf7372f516bc946f99d28e3f77a631ee45  pocket-conquest-bridge/agent_core.py
+13dd915a4547ba0c94dc6b8ec0efd46cc1310cab96fc1eee9abfe558e85d20cb  /home/astroboy/.local/share/pocket-conquest-bridge/app/pocket_conquest.py
+28556aebba3a07a2fbaa91a2fcc53edf7372f516bc946f99d28e3f77a631ee45  /home/astroboy/.local/share/pocket-conquest-bridge/app/agent_core.py
+
+== per-move DeepSeek usage from the journal (since the deploy) ==
+usage={"prompt_tokens": 617, "completion_tokens": 9, "total_tokens": 626, "prompt_tokens_details": {"cached_tokens": 384}
+usage={"prompt_tokens": 617, "completion_tokens": 1, "total_tokens": 618, "prompt_tokens_details": {"cached_tokens": 384}
+usage={"prompt_tokens": 617, "completion_tokens": 9, "total_tokens": 626, "prompt_tokens_details": {"cached_tokens": 384}
+usage={"prompt_tokens": 917, "completion_tokens": 9, "total_tokens": 926, "prompt_tokens_details": {"cached_tokens": 768}
+usage={"prompt_tokens": 1317, "completion_tokens": 9, "total_tokens": 1326, "prompt_tokens_details": {"cached_tokens": 1152}
+usage={"prompt_tokens": 617, "completion_tokens": 9, "total_tokens": 626, "prompt_tokens_details": {"cached_tokens": 384}
+usage={"prompt_tokens": 617, "completion_tokens": 9, "total_tokens": 626, "prompt_tokens_details": {"cached_tokens": 384}
+usage={"prompt_tokens": 562, "completion_tokens": 7, "total_tokens": 569, "prompt_tokens_details": {"cached_tokens": 384}
+usage={"prompt_tokens": 706, "completion_tokens": 9, "total_tokens": 715, "prompt_tokens_details": {"cached_tokens": 512}
+usage={"prompt_tokens": 617, "completion_tokens": 9, "total_tokens": 626, "prompt_tokens_details": {"cached_tokens": 384}
+usage={"prompt_tokens": 617, "completion_tokens": 1, "total_tokens": 618, "prompt_tokens_details": {"cached_tokens": 384}
+usage={"prompt_tokens": 617, "completion_tokens": 9, "total_tokens": 626, "prompt_tokens_details": {"cached_tokens": 384}
