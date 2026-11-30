@@ -1,10 +1,13 @@
 ---
 task_id: "0294"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: ""
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-11-30T23:07:27+00:00"
+lease_until: "2026-12-01T00:37:27+00:00"
 ---
 
 # 0294 — Investigate: why does the kanban swarm dispatcher refuse with blocker_auth?
