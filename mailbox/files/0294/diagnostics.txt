@@ -1,0 +1,7 @@
+kanban.dispatch_profiles: any
+1 active diagnostic(s) across 1 task(s):
+
+  t_3c3bc243  ready     @cronrunner          gate probe
+    !!! [critical] stranded_in_ready: Ready for 172.4h with no worker
+       data: ready_since=1795459354 | age_seconds=620721 | assignee=cronrunner | threshold_seconds=1800
+

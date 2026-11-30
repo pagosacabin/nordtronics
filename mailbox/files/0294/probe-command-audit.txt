@@ -1,0 +1,30 @@
+# 0294 evidence — the commands that produced the card
+
+Recovered from the profile's own session log (/home/astroboy/.hermes/profiles/cronrunner/state.db,
+messages id 34804/34806/34808 — the 2026-11-23 11:42 mailbox-worker tick that was investigating
+goal-mode pickup for task 0246). Verbatim, with the scratch home path unchanged:
+
+{"command": "cd /home/astroboy/.hermes/hermes-agent && KH=$HOME/.hermes/profiles/cronrunner/cache/scratch/0246/kh && rm -rf \"$KH\" && mkdir -p \"$KH\" && HERMES_HOME=\"$KH\" timeout 60 ./venv/bin/hermes kanban init 2>&1 | tail -3 && HERMES_HOME=\"$KH\" timeout 60 ./venv/bin/hermes kanban create \"gate probe\" --body \"contract gate probe\" --assignee cronrunner --completion-contract pagosacabin/nordtronics --json 2>&1 | tail -5"}
+
+{"command": "cd /home/astroboy/.hermes/hermes-agent && KH=$HOME/.hermes/profiles/cronrunner/cache/scratch/0246/kh && HERMES_HOME=\"$KH\" timeout 90 ./venv/bin/hermes kanban ls --json 2>&1 | grep -o '\"id\":\"[^\"]*\"' | head -3; echo \"--- complete attempt ---\"; TID=$(HERMES_HOME=\"$KH\" ./venv/bin/hermes kanban ls --json 2>/dev/null | /usr/bin/python3 -c 'import json,sys;print(json.load(sys.stdin)[0][\"id\"])'); echo \"task=$TID\"; HERMES_HOME=\"$KH\" timeout 120 ./venv/bin/hermes kanban complete \"$TID\" --summary \"probe: attempting completion with an unmet CI contract\" 2>&1 | tail -6; echo \"--- state ---\"; HERMES_HOME=\"$KH\" ./venv/bin/hermes kanban show \"$TID\" 2>&1 | grep -iE \"status|acceptance|failure\" | head -8"}
+
+{"command": "cd /home/astroboy/.hermes/hermes-agent && KH=$HOME/.hermes/profiles/cronrunner/cache/scratch/0246/kh && HERMES_HOME=\"$KH\" ./venv/bin/hermes kanban create \"local-only probe\" --body \"no contract gate\" --assignee cronrunner --completion-contract local-only --json 2>/dev/null | /usr/bin/python3 -c 'import json,sys;d=json.load(sys.stdin);print(d[\"id\"], d[\"completion_contract\"])'; TID=$(HERMES_HOME=\"$KH\" ./venv/bin/hermes kanban ls --json 2>/dev/null | /usr/bin/python3 -c 'import json,sys;print([t[\"id\"] for t in json.load(sys.stdin) if t[\"title\"]==\"local-only probe\"][0])'); HERMES_HOME=\"$KH\" timeout 60 ./venv/bin/hermes kanban complete \"$TID\" --summary \"probe: local-only contract, no gate\" 2>&1 | tail -3; HERMES_HOME=\"$KH\" ./venv/bin/hermes kanban show \"$TID\" 2>&1 | grep -E \"^  status|pr_acceptance\" | head -3"}
+
+WHAT THEY DID
+1. `hermes kanban init` + `hermes kanban create "gate probe" --completion-contract pagosacabin/nordtronics`
+   under HERMES_HOME=$KH — a throwaway home under the worker's scratch dir.
+2. `hermes kanban complete` on the same card, again under HERMES_HOME=$KH.
+   That completion is what ran the PR-acceptance gate and wrote the 'auth' receipt.
+3. A second card, `local-only probe`, created and completed the same way — it went to `done`
+   because `prepare_acceptance` returns None early for a local-only contract and never resolves
+   a profile at all. That contrast is the same one this report rests on: the only card that hit
+   the gate is the only card that failed.
+
+WHY THE CARD LANDED ON THE REAL BOARD ANYWAY
+kanban_home() (hermes_cli/kanban_db.py:391) is get_default_hermes_root() — shared across profiles
+by design — so `HERMES_HOME=$KH hermes kanban create` wrote into /home/astroboy/.hermes/kanban.db,
+the board the gateway dispatcher reads. The isolated home isolated nothing except profile
+resolution, which is exactly the piece the acceptance gate needed.
+
+STATE AFTERWARDS: the worker's scratch dir (cache/scratch/0246/kh) has since been pruned, so the
+probe home no longer exists. The card, its receipt and its 8,911 respawn_guarded events do.

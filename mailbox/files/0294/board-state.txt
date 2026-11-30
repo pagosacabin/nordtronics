@@ -1,0 +1,34 @@
+# 0294 evidence — board state for t_3c3bc243 ("gate probe")
+# captured 2026-11-30T16:08:05-07:00 on home
+
+$ hermes kanban ls
+▶ t_3c3bc243  ready     cronrunner            gate probe
+✓ t_4e6ccf0f  done      cronrunner            local-only probe
+✓ t_4b8e59ff  done      cronrunner            [0248] Fix the scratch unittest suite (goal-mode live proof)
+
+$ hermes kanban show t_3c3bc243   (first 14 lines; full output is 8913 events long)
+Task t_3c3bc243: gate probe
+  status:    ready
+  assignee:  cronrunner
+  workspace: scratch
+  max-retries: 2 (default)
+  created:   2026-11-23 11:42 by user
+
+  Diagnostics (1):
+    !!! [critical] Ready for 172.4h with no worker
+       data: ready_since=1795459354 | age_seconds=620731 | assignee=cronrunner | threshold_seconds=1800
+
+Body:
+contract gate probe
+
+
+## DB facts (read-only sqlite, mode=ro)
+task_runs rows for this card: 0          <-- it never ran a worker, not once
+task_events rows by kind: {'respawn_guarded': 8911, 'pr_acceptance': 1, 'created': 1}
+first respawn_guarded event : 2026-11-23T11:42:44-07:00
+status=ready  assignee=cronrunner  created_by=user  completion_contract='pagosacabin/nordtronics'
+consecutive_failures=0  block_kind=None  claim_lock=None  worker_pid=None
+
+## the persisted error the guard reads (verbatim)
+last_failure_error =
+PR acceptance auth: GitHub refused the acceptance read (assignee profile 'cronrunner' cannot be resolved) as assignee profile 'cronrunner''s gh login; fix that profile's GitHub credentials/access to the repository, then retry completion. Fix required failures, rerun infrastructure checks or wait, then retry completion. Use kanban_block if human input is needed; receipts remain on the task event log.

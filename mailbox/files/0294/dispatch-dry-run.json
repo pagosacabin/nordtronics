@@ -1,0 +1,23 @@
+{
+  "reclaimed": 0,
+  "crashed": [],
+  "timed_out": [],
+  "stale": [],
+  "auto_blocked": [],
+  "promoted": 0,
+  "reaped_terminal_workers": [],
+  "spawned": [],
+  "skipped_unassigned": [],
+  "skipped_nonspawnable": [],
+  "skipped_per_profile_capped": [],
+  "auto_assigned_default": [],
+  "respawn_guarded": [
+    {
+      "task_id": "t_3c3bc243",
+      "reason": "blocker_auth"
+    }
+  ],
+  "rate_limited": [],
+  "skipped_locked": false,
+  "memory_pressure": null
+}

@@ -1,0 +1,64 @@
+# 0294 evidence — root cause, reproduced
+# captured 2026-11-30T16:08:21-07:00
+
+## 1. The code chain (file:line, current tree)
+hermes_cli/kanban_db_dispatch.py:62   _RESPAWN_BLOCKER_RE  = quota|rate.?limit|429|403|auth|authenticat*|authoriz*|unauthorized|forbidden|billing|subscription|access_denied|permission_denied|invalid_api_key
+hermes_cli/kanban_db_dispatch.py:1622 err = tasks.last_failure_error; if _RESPAWN_BLOCKER_RE.search(err): return 'blocker_auth'
+   -> blocker_auth is a REGEX over a persisted string. It performs no network call, reads no token,
+      and never asks GitHub anything. There is no credential for it to check.
+hermes_cli/kanban_db.py:391   kanban_home() = HERMES_KANBAN_HOME else get_default_hermes_root()
+   -> the board DB is <root>/kanban.db and is SHARED ACROSS PROFILES BY DESIGN ('resolving through the
+      active profile's HERMES_HOME would fork the board per profile'). It ignores HERMES_HOME.
+hermes_cli/kanban_pr_acceptance.py:145 _assignee_profile_home(assignee) -> resolve_profile_env(name)
+hermes_cli/profiles.py:2336  root = profile_root_for_env_home(os.environ['HERMES_HOME'], default)
+hermes_cli/profiles.py:2322  root = env_path.parent.parent if env_path.parent.name == 'profiles' else env_path
+   -> profile resolution DOES follow the ambient HERMES_HOME. That mismatch is the defect.
+hermes_cli/kanban_pr_acceptance.py:135  raises _GateAuthError('assignee profile %r cannot be resolved')
+hermes_cli/kanban_pr_acceptance_store.py:44-47  records classification + writes tasks.last_failure_error
+
+## 2. Reproduced: same call, three ambient HERMES_HOME values
+
+--- A: HERMES_HOME=/home/astroboy/.hermes/profiles/cronrunner (this tick's own env)
+  os.environ HERMES_HOME = '/home/astroboy/.hermes/profiles/cronrunner'
+  profile_root_for_env_home -> /home/astroboy/.hermes
+  resolve_profile_env('cronrunner') -> /home/astroboy/.hermes/profiles/cronrunner
+  collect_acceptance classification = missing
+  collect_acceptance detail =
+    Supply metadata.published_pr matching the persisted completion contract.
+
+--- B: HERMES_HOME=<scratch>/kh  (reconstruction of the 0246 probe's home: parent dir is 'cache', not 'profiles')
+  os.environ HERMES_HOME = '/home/astroboy/.hermes/profiles/cronrunner/cache/scratch/0294/kh'
+  profile_root_for_env_home -> /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/0294/kh
+  resolve_profile_env('cronrunner') RAISED FileNotFoundError: Profile 'cronrunner' does not exist. Create it with: hermes profile create cronrunner
+  collect_acceptance classification = auth
+  collect_acceptance detail =
+    GitHub refused the acceptance read (assignee profile 'cronrunner' cannot be resolved) as assignee profile 'cronrunner''s gh login; fix that profile's GitHub credentials/access to the repository, then retry completion.
+
+--- C: HERMES_HOME=/home/astroboy/.hermes  (the gateway's env)
+  os.environ HERMES_HOME = '/home/astroboy/.hermes'
+  profile_root_for_env_home -> /home/astroboy/.hermes
+  resolve_profile_env('cronrunner') -> /home/astroboy/.hermes/profiles/cronrunner
+  collect_acceptance classification = missing
+  collect_acceptance detail =
+    Supply metadata.published_pr matching the persisted completion contract.
+
+## 3. The two receipts are byte-identical to the one recorded on the card
+  recorded  : GitHub refused the acceptance read (assignee profile 'cronrunner' cannot be resolved) as assignee profile 'cronrunner''s gh login; fix that profile's GitHub credentials/access to the repository, then retry completion.
+  probe B   : GitHub refused the acceptance read (assignee profile 'cronrunner' cannot be resolved) as assignee profile 'cronrunner''s gh login; fix that profile's GitHub credentials/access to the repository, then retry completion.
+  equal     : True
+
+## 4. What this proves and what it does not
+PROVEN: at completion time the process that ran the acceptance gate had an ambient HERMES_HOME whose
+root held no live profiles/cronrunner (probe B reproduces the recorded receipt byte for byte; probe C,
+the gateway's own env, and probe A, this worker's env, both resolve and do NOT reproduce it).
+NOT claimed: that any credential was invalid. No credential check is reachable from this path at all —
+the message 'fix that profile's GitHub credentials/access' is text the gate emits for ANY identity
+failure, and it was generated on a host-local string, offline.
+
+## 5. Secondary defect the same probe exposes
+With a resolvable profile the same contract still cannot pass: contract 'pagosacabin/nordtronics' is
+OWNER/REPO with no published PR, so collect_acceptance returns classification 'missing'
+('Supply metadata.published_pr matching the persisted completion contract') — see probe A/C.
+validate_contract() (kanban_pr_acceptance.py:23) accepts OWNER/REPO, but collect_acceptance can only
+resolve a PR URL. A repo-form contract is therefore unattainable unless metadata.published_pr is also
+supplied at completion.
