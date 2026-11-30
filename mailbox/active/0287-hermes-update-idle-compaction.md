@@ -10,6 +10,10 @@ claimed_at: "2026-11-30T16:27:52+00:00"
 lease_until: "2026-11-30T17:57:52+00:00"
 proof: []
 notes: |
+  0290 RECEIVED (see "0290 (Stephen's decision)" at the end of these notes): the
+  authorised gateway restart is blocked by the agent harness itself, so criterion 4
+  is still unproven and the task stays parked. No proof block, nothing staged.
+
   BLOCKED — the update and the config change are DONE and verified, but the idle-compaction
   criterion is unattainable from inside this run: the chat surface that would have to show it
   is served by the PRE-UPDATE gateway process, whose loaded config predates the setting
@@ -70,6 +74,59 @@ notes: |
   in-run, because performing it kills the run (same reason the updater was told not to restart);
   (iii) two scratch HERMES_HOME gateways were started for observation and stopped -- no messaging
   platform was connected in either and Stephen's gateway was never touched.
+
+  0290 (Stephen's decision) RECEIVED AND ACTED ON, BUT THE RESTART IT AUTHORISES
+  CANNOT BE ISSUED BY ANY TICK -- the agent harness refuses gateway-lifecycle
+  commands from inside the gateway process. New blocker, different from the one
+  above; still no proof block, nothing staged.
+
+  Verbatim, from `hermes gateway restart --help` issued through the shell tool
+  (the refusal comes before execution, so --help was refused too):
+    Blocked: cannot restart or stop the gateway from inside the gateway process.
+    The gateway would kill this script before it could complete (SIGTERM
+    propagates to child processes). Matched `hermes gateway restart` in the
+    script. Run the lifecycle command from a shell outside the gateway. ...
+
+  This is by design, not a permissions gap: cron/lifecycle_guard.py documents why
+  (a restart from inside is a SIGTERM-respawn loop) and its pattern also covers
+  `systemctl ... restart ... hermes-gateway`, so the systemd spelling is not an
+  alternative. Routing the same restart through a detached transient unit is the
+  "laundered restart" shape that module names as forbidden, so it was NOT
+  attempted. Mechanically: every tick is a child of the gateway (this tick's bash
+  had ppid 152866, the gateway MainPID), so the restart would kill the run that
+  has to report it.
+
+  Correction to these notes: the earlier "the live gateway restart is armed ... a
+  detached systemd-run --on-active=240 unit" cannot be confirmed on the host --
+  no transient unit ever started (`journalctl --user | grep 'Started run-'` is
+  empty since 08:00) and the gateway's ExecMainStartTimestamp is still
+  2026-11-19 15:03:35 MST (MainPID 152866, NRestarts=1). It never fired; nothing
+  is pending.
+
+  Criteria 1-3 re-verified this tick: `hermes --version` = v0.23.5 (2026.9.24),
+  stable, local a428f5344f77; `hermes gateway status` still prints the
+  mixed-modules warning and "Gateway is running ... PID 152866"; both configs read
+  idle_compact_after_seconds: 3600. Evidence bundle:
+  mailbox/files/0287/restart-guard-block.txt (verbatim refusal, guard source,
+  gateway state, and the replay recipe).
+
+  DECISION OWED (one command, then the proof follows on the next two ticks):
+   (a) Stephen runs `hermes gateway restart` in a terminal outside the agent
+       (~30-60 s; bridges reconnect, cron resumes on its schedule), then pushes
+       anything to main or files a nudge so a tick wakes -- with this task parked
+       DECISION OWED and 0290 superseded, the wake gate is deliberately silent.
+       The next tick then runs turn 1 on the existing 225K session
+       (local-3be73c2...), waits out the >=3600 s idle window and stages with the
+       gateway's own compaction log line;
+   (b) or accept the mechanism evidence (idle-compaction-diagnosis.txt) as
+       sufficient for now and archive with the setting left in place;
+   (c) or authorise a proof in an isolated HERMES_HOME instance instead of the live
+       gateway -- real v0.23.5 code and a real 3600 s idle, but not Stephen's
+       process, so it proves the feature rather than the live service.
+
+  Host changes this tick: none -- no restart, no config edit, no pane touched, no
+  Newton/Copilot. Repo changes: this note, 0290's front-matter, and
+  mailbox/files/0287/restart-guard-block.txt.
 ---
 
 # 0287 — Hermes v0.23.5 + idle compaction

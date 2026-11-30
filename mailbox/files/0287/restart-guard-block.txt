@@ -1,0 +1,118 @@
+0287 / 0290 — the gateway restart Stephen authorised is blocked by the agent
+harness, not by permissions. Verbatim evidence, captured 2026-11-30 11:50 MST
+by the cronrunner tick that picked up nudge 0290.
+
+
+1. The command, issued through the agent's own shell tool
+   (the same call also refused `--help`, so the CLI's help text cannot even be
+   read from inside the gateway):
+
+   $ hermes gateway restart --help
+   Blocked: cannot restart or stop the gateway from inside the gateway process.
+   The gateway would kill this script before it could complete (SIGTERM
+   propagates to child processes). Matched `hermes gateway restart` in the
+   script. Run the lifecycle command from a shell outside the gateway. If the
+   script only prints or writes that text as documentation, write it as
+   straight-line top-level code ... ; it is then treated as inert data.
+
+   Nothing ran. The command never reached systemd.
+
+
+2. The refusal is a deliberate control, not an accident of permissions.
+   Source: ~/.hermes/hermes-agent/cron/lifecycle_guard.py (module docstring):
+
+     "A cron job that restarts/stops the gateway from inside the gateway
+      (`hermes gateway restart`, `launchctl kickstart ai.hermes.gateway`,
+      `systemctl restart hermes-gateway`) kills the process, the supervisor
+      revives it, auto-resume re-runs the turn: a SIGTERM-respawn loop.
+      cron.jobs.create_job rejects such specs on every creation path."
+
+   Its pattern (branch C) is `systemctl (-x )* (restart|stop|start) ... hermes-gateway`,
+   i.e. the systemd spelling is covered as well as the CLI spelling, and
+   tools/code_execution_lifecycle.py applies the guard to the tool surface.
+   Routing the same restart through a detached transient unit is the
+   "laundered restart" shape the guard documents as forbidden (the same module
+   names `launchctl submit`/`bootstrap` laundering explicitly), so this tick
+   did not attempt it.
+
+
+3. Why no cron tick can ever do it: the tick runs INSIDE the gateway.
+   $ ps -o pid,ppid,cmd -p <this tick's bash>
+     PID     PPID   CMD
+     1970320 152866 /usr/sbin/bash -c source ~/.hermes/cache/scratch/hermes-snap-...
+   and the code kernel + agent process are its siblings under the same parent.
+   A restart therefore kills the very run that has to report it — which is
+   exactly what the guard says.
+
+
+4. Gateway state: unchanged since 2026-11-19. The previous run's note ("the
+   live gateway restart is armed ... a detached `systemd-run --user
+   --on-active=240` unit") cannot be confirmed by the host: no such unit ever
+   started and the gateway has not restarted.
+
+   $ systemctl --user show hermes-gateway -p MainPID -p ActiveEnterTimestamp \
+         -p ExecMainStartTimestamp -p NRestarts
+   MainPID=152866
+   ActiveEnterTimestamp=Thu 2026-11-19 15:03:35 MST
+   ExecMainStartTimestamp=Thu 2026-11-19 15:03:35 MST
+   NRestarts=1
+
+   $ journalctl --user --since '2026-11-30 08:00' | grep -iE 'Started run-'
+   (no output — no transient systemd-run unit started, so none fired)
+
+
+5. What IS in place, verified this tick (criteria 1-3 of 0287):
+
+   $ hermes --version
+   Hermes Agent v0.23.5 (2026.9.24) · stable · local a428f5344f77
+   Install directory: /home/astroboy/.hermes/hermes-agent
+   Install method: git
+   Python: 3.14.9
+
+   $ hermes gateway status
+   ⚠ A previous `hermes update` pulled new code but did not restart running gateways.
+     Gateways may still be serving pre-update modules (mixed sys.modules).
+     Run `hermes update` or `hermes gateway restart`.
+   ✓ Gateway is running via the default-profile multiplexer
+     Other profiles: ✓ default — PID 152866
+
+   $ grep -n idle_compact_after ~/.hermes/config.yaml ~/.hermes/profiles/cronrunner/config.yaml
+   /home/astroboy/.hermes/config.yaml:62:  idle_compact_after_seconds: 3600
+   /home/astroboy/.hermes/profiles/cronrunner/config.yaml:74:  idle_compact_after_seconds: 3600
+
+
+6. The one command that closes this (Stephen, in a terminal outside the agent):
+
+   $ hermes gateway restart
+
+   ~30-60 s; the messaging bridges reconnect and cron resumes on its schedule.
+   The new process loads v0.23.5 and `compression.idle_compact_after_seconds: 3600`
+   from the default-profile config. `-y/--interrupt` is only needed to abandon an
+   in-flight turn rather than wait for it.
+
+   Then push anything to main (or file a nudge) so a worker tick wakes — with
+   0287 parked DECISION OWED and 0290 marked superseded, the wake gate is
+   deliberately quiet and no tick will fire on its own.
+
+
+7. Recipe for the tick that runs after the restart (one idle window, no code
+   changes, ~65 minutes across two ticks):
+
+   subject session (already exists, ~225K tokens, above the 100K floor):
+     local-3be73c2ba07db23f2c2556a62d3c969801525e9a7f6f7d7aceaa31c376bfd88e
+
+   turn 1 (starts the idle clock; goes through the gateway as platform=local):
+     hermes -p cronrunner chat --resume local-3be73c2... -q "Idle-compaction proof: turn 1." \
+       --oneshot -Q
+
+   wait >= 3600 s (the gateway's housekeeping tick runs every 300 s and fires
+   `Background idle compaction: session=... idle_after=3600s result=...` in
+   ~/.hermes/profiles/cronrunner/logs/agent.log; if the chat was evicted first,
+   the next turn's own preflight logs
+   `Idle compaction: <n>s idle >= 3600s, ~<tokens> tokens > <floor> floor (session <id>)`)
+
+   turn 2 (the "next pickup"): resume the same session, ask for a one-word reply,
+   and show the transcript now opening with a compressed summary and a much
+   smaller context than 225K.
+
+   Log paths: ~/.hermes/profiles/cronrunner/logs/agent.log (and gateway.log).
