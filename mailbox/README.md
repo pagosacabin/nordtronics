@@ -1,6 +1,6 @@
 # Mailbox protocol — global rules
 
-protocol_version: 1.4.0
+protocol_version: 1.5.0
 
 ## Protocol versioning
 
@@ -29,6 +29,10 @@ in the previous format, carrying the exact skill-patch text to apply verbatim.
   worker execute the task as a goal and lets it stage only when the card completes and
   every gate exits 0 (see "Goal mode"). Tasks without the field behave exactly as before.
   Approved by Stephen 2026-11-23 11:54 MST (task 0247).
+- 1.5.0 — 2026-11-30: roles. Who does what — Juno consultant/manager, Hermes hands,
+  Newton software, Copilot GitHub/PR review — and the parallelization rule: Hermes
+  splits work across Herdr sub-agent panes when a task is too big (see "Who does
+  what").
 
 The mailbox is a state machine. Task files move through directories; every
 transition is a `git mv` + commit + push. Never copy a task file — move it.
@@ -344,6 +348,14 @@ Documented in 1.3.0, **not enabled**. The current wiring starts exactly one work
 1. Iteration cap: 5. `iteration` increments only on pickup (`inbox` → `active`). If a task reaches `iteration: 5` without being verified, move it to `staged` with `status: failed` and a failure summary in `notes`. Hard stop — no further automatic retries.
 2. Proof bar: `staged` requires `proof` pointers, not pasted output. Pasted terminal text is a claim; Juno verifies the pointers independently (branch SHAs, CI run state, artifacts). A fabricated or placeholder pointer fails the task.
 3. Replies live in the task file. There is no separate outbox — moving the file to `staged/` with `status: staged` IS the reply. The one exception is a **blocked** task: its reply is the body of its `active/` file (see "Blocked"), which carries no `proof` block and keeps `status: in_progress`. A blocked reply is never `staged` and never `failed` — those mean work was done, or that the retry budget ran out.
+
+## Who does what (roles) (added 2026-11-30, Stephen's call)
+
+- **Juno — consultant and manager.** Talks ideas through with Stephen, vets them, writes the specs, verifies independently, coordinates the crew, deploys. Does not do heavy building.
+- **Hermes — the hands on the laptop.** Picks up mailbox tasks, builds (bench firmware himself), drives the crew through Herdr, stages replies with proof.
+- **Newton — software.** Code, scripts, research, drafting, through Hermes via Herdr. Never polls the mailbox. Coding reserve for pure software; bench firmware is Hermes's by default (see Model pool routing).
+- **Copilot — the GitHub side.** Peer review on anything GitHub-bound, PRs included. Reviewer, never the proof; driven by Hermes via Herdr. See Peer review + security for the lanes.
+- **Parallelizing.** When a task is too big for one agent, Hermes splits the work across Herdr sub-agent panes and runs them in parallel — do not split the task itself or work it sequentially when parallel sub-agents are available. This is distinct from the mailbox Parallel lane above (multiple workers on different tasks, not enabled). The exact sub-agent mechanics are being confirmed in task 0293; update this line with the proven mechanism when it lands.
 
 ## Task spec format (how Juno writes tasks)
 
