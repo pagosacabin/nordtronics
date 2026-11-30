@@ -1,0 +1,110 @@
+### 0288 laptop Gemini-caller sweep, 2026-11-30 11:39:28 MST
+
+## A. Any Google/Gemini credential on the host (names only, no values)
+.hermes/.env: []
+.hermes/profiles/cronrunner/.env: []
+.hermes/profiles/jobsearch/.env: []
+.hermes/profiles/tim/.env: []
+config.yaml gemini refs (default+cronrunner+jobsearch+tim):
+(end: above lines are the complete set; empty means none)
+
+## B. Google genai client libraries installed for system python
+google.genai: False
+google.generativeai: False
+
+## C. Schedules that could call out
+-- crontab -l (grep gemini/google/genai):
+(no crontab line mentions them)
+-- systemd user timers:
+NEXT                            LEFT LAST                                   PASSED UNIT                           ACTIVATES
+Mon 2026-11-30 13:09:16 MST 1h 29min Sun 2026-11-29 13:09:16 MST           22h ago systemd-tmpfiles-clean.timer   systemd-tmpfiles-clean.service
+Mon 2026-12-07 00:00:00 MST   6 days Mon 2026-11-30 00:00:03 MST           11h ago drkonqi-coredump-cleanup.timer drkonqi-coredump-cleanup.service
+-                                  - -                                           - drkonqi-sentry-postman.timer   drkonqi-sentry-postman.service
+-                                  - Wed 2026-11-18 13:39:32 MST 1 week 3 days ago grub-boot-success.timer        grub-boot-success.service
+
+-- scripts dir grep:
+(nothing in ~/.hermes/scripts)
+
+## D. Antigravity CLI session logs per day (cli-YYYYMMDD_*.log)
+      1 20261116
+      4 20261117
+      6 20261118
+      4 20261119
+      5 20261120
+      4 20261123
+     30 20261127
+      4 20261128
+
+## E. Antigravity daemon traffic: what it calls, and its only Nov 25/26 activity
+2426
+I1130 11:33:24.439340 1455764 http_helpers.go:709] URL: https://daily-cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels Trace: 0x22ff29efa25663c
+I1130 11:33:24.459135 1455765 http_helpers.go:709] URL: https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist Trace: 0xa1bc81115527efa7
+I1130 11:39:24.174899 1456143 http_helpers.go:709] URL: https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist Trace: 0xd8cb8cc9d94e90f1
+I1130 11:39:24.234294 1456142 http_helpers.go:709] URL: https://daily-cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels Trace: 0x3b56149e3f328417
+-- every line the daemon wrote on Nov 25 and Nov 26 (grep 'I1125|I1126'):
+1125 07:10:38.681639 token refreshed, new expiry=2026-11-25
+1125 07:10:44.498173 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels Trace: 0x8eb60e44f45a386a
+1125 07:10:44.537348 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist Trace: 0x60f4e2397fc9c694
+1125 07:16:44.737105 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist Trace: 0x9c86e13d47c4074e
+1125 07:16:44.737108 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels Trace: 0x61cb25755db5f2b5
+1125 07:22:44.675564 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels Trace: 0x13f5df9e4d7c9a51
+1125 07:22:44.782311 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist Trace: 0x4e27904574977d09
+1125 07:28:44.503692 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist Trace: 0xead26e88e3ee390a
+1125 07:28:44.503696 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels Trace: 0x36b3081f1b42e802
+1125 07:34:44.645307 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels Trace: 0xc16c34e90b733b5c
+1125 07:34:44.751900 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist Trace: 0x2034a76d394985cf
+1125 07:40:44.684560 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels Trace: 0xfa533c4cb7a7b2f3
+1125 07:40:44.781469 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist Trace: 0x259f15664f2360b7
+1125 07:46:44.621008 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels Trace: 0xfb4e79ac906b41dd
+1125 07:46:44.927555 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist Trace: 0xeda03c9c41b9a72e
+1125 07:52:44.557447 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels Trace: 0x402c1d6ac670fddb
+1125 07:52:44.578937 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist Trace: 0x2f7190af77b5d30d
+1125 07:58:44.699850 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels Trace: 0x89d2e3a342314a0
+1125 07:58:44.812920 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist Trace: 0x77fcceaf409e87e5
+1125 08:04:44.739100 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist Trace: 0x9b3f07e32bef7f8
+1125 08:04:44.739100 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels Trace: 0xcb5480e434e0c364
+1125 08:10:44.264082 token refreshed, new expiry=2026-11-25
+1125 08:10:44.982655 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels Trace: 0x8211a68356901648
+1125 08:10:45.085920 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist Trace: 0x903d811afe50abcc
+1125 08:16:44.815926 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels Trace: 0xe8f56493bbf4ff8b
+1125 08:16:44.817920 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist Trace: 0x616dacb70d9dad10
+1125 08:22:44.651409 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist Trace: 0x2da649c307d448c3
+1125 08:22:44.753345 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels Trace: 0x8387ca188191d4f3
+1125 08:28:44.588117 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels Trace: 0xddded47dc1bc8889
+1125 08:28:44.793421 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist Trace: 0x35a58466dae6e403
+1125 08:34:44.626637 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels Trace: 0x3cdd21d3f79657df
+1125 08:34:44.626797 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist Trace: 0x1c2ceaff7b70996
+1125 08:40:44.564126 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels Trace: 0xb0644de96dc86618
+1125 08:40:44.579603 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist Trace: 0x56c4500bc1d0c6fd
+1125 08:46:44.705974 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels Trace: 0xd51eebca01807910
+1125 08:46:44.706078 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist Trace: 0x58b34e5ecc9270ee
+1125 08:52:44.437230 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels Trace: 0xc4938102470b080f
+1125 08:52:44.648033 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist Trace: 0xbc4b9299c9346448
+1125 08:58:44.681872 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels Trace: 0x8c117552b19efc9d
+1125 08:58:44.744347 URL: https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist Trace: 0xf62f8473298c9e5
+-- count of model-generation calls on Nov 25/26:
+0
+
+## F. Browser history: AI Studio / Gemini visits (Chrome, copy of History DB)
+last visits (newest first):
+   2026-11-30 10:47:31 https://aistudio.google.com/logs?project=gen-lang-client-0493963804
+   2026-11-30 10:32:36 https://aistudio.google.com/logs
+   2026-11-30 10:32:06 https://aistudio.google.com/usage?timeRange=last-7-days&project=gen-lang-client-0493963804
+   2026-11-30 10:32:06 https://aistudio.google.com/usage?timeRange=last-7-days
+   2026-11-30 10:32:06 https://aistudio.google.com/usage
+   2026-11-30 10:30:52 https://aistudio.google.com/prompts/1oCR9njs-mEo6fJBCcq0JztUW4MIvgvam
+   2026-11-30 10:30:50 https://aistudio.google.com/library
+   2026-11-30 10:30:47 https://aistudio.google.com/prompts/new_chat
+
+## G. Other Gemini-keyed clients found in the home tree (path-only sweep)
+./.hermes/sessions/request_dump_cron_2148c3e14463_20260922_124536_20260922_124932_885582.json
+./.hermes/cache/plugin-catalog.json
+./.hermes/profiles/tim/.env
+./.hermes/profiles/tim/cache/plugin-catalog.json
+./.hermes/profiles/cronrunner/cache/scratch/0287/gw2/.env
+./.hermes/profiles/cronrunner/cache/scratch/0287/gw2/cache/plugin-catalog.json
+./.hermes/profiles/cronrunner/cache/scratch/cache/plugin-catalog.json
+./.hermes/profiles/cronrunner/cache/plugin-catalog.json
+./.hermes/profiles/cronrunner/.env
+./.hermes/profiles/cronrunner/.env.bak-0289-20261130111554
+(above: files outside vendored extensions/Hermes source; empty = none)
