@@ -1,0 +1,43 @@
+PASS  new game has 49 tiles  [49]
+PASS  DOM renders 49 tile buttons  [49]
+PASS  colheads A-G  [ABCDEFG]
+PASS  version line visible  [v1.1 — 7×7 field · four towns with militia growth · 3–4 treasures]
+PASS  subtitle says 7x7  [Nordhold vs the Ember Court on a 7×7 field. Take Emberhold to win — lose Nordhold and it's over.]
+PASS  seven fixed hills  [['A5', 'B1', 'C2', 'D4', 'D6', 'F1', 'G3']]
+PASS  four towns, correct names  [['Crossroads', 'Millbrook', 'Northford', 'Southmere']]
+PASS  town starting militia 1,2,1,1  [[1, 1, 1, 2]]
+PASS  towns are never on hills
+PASS  exactly two capitals  [['D2', 'E7']]
+PASS  one capital in rows 1-2, one in rows 6-7  [[2, 7]]
+PASS  capitals Manhattan >= 5  [D2-E7 = 6]
+PASS  capitals not on hills
+PASS  capitals are one per side  [['ember', 'nord']]
+PASS  3 or 4 treasures  [4]
+PASS  treasures >= 2 from any capital/town  [['A7', 'C3', 'G5', 'G7']]
+PASS  board lays out 7 columns x 7 rows  [{'cssCols': 7, 'distinctCols': 7, 'distinctRows': 7, 'tileW': 75, 'tileH': 77, 'boardOverflow': 0, 'docOverflow': 0, 'verlineVisible': True, 'lastColheadRight': 767, 'boardRight': 769, 'boardBottom': 809, 'viewportH': 1500}]
+PASS  no horizontal overflow  [{'cssCols': 7, 'distinctCols': 7, 'distinctRows': 7, 'tileW': 75, 'tileH': 77, 'boardOverflow': 0, 'docOverflow': 0, 'verlineVisible': True, 'lastColheadRight': 767, 'boardRight': 769, 'boardBottom': 809, 'viewportH': 1500}]
+PASS  tiles stay tappable (>=44px)  [75x77]
+PASS  colheads align to the board (within the 2px margin)  [767 vs 769]
+PASS  fixed board capitals B2/F6  [{'B2': {'terrain': 'capital', 'name': 'Nordhold', 'owner': 'nord', 'armies': 3, 'militia': 0, 'capitalSide': 'nord', 'treasure': None}, 'F6': {'terrain': 'capital', 'name': 'Emberhold', 'owner': 'ember', 'armies': 3, 'militia': 0, 'capitalSide': 'ember', 'treasure': None}}]
+PASS  fixed board towns D1/G5/C5/E3  [{'D1': ('Northford', 1), 'E3': ('Millbrook', 1), 'C5': ('Southmere', 1), 'G5': ('Crossroads', 2)}]
+PASS  growth is due at ply 3/6/9  [['3', '6', '9']]
+PASS  ply 3 adds exactly +1 militia to every town  [{'C5': 2, 'D1': 2, 'E3': 2, 'G5': 3}]
+PASS  ply 6 adds another +1 (cap 4 reached by Crossroads)  [{'C5': 3, 'D1': 3, 'E3': 3, 'G5': 4}]
+PASS  militia never exceeds 4  [{'C5': 4, 'D1': 4, 'E3': 4, 'G5': 4}]
+PASS  growth is logged  [['Town growth — every third turn: Northford 4, Millbrook 4, Southmere 4 militia.', 'Town growth — every third turn: Northford 3, Millbrook 3, Southmere 3, Crossroads 4 militia.', 'Town growth — every ]
+PASS  neutral garrison follows the militia  [[['C5', 4, 4], ['D1', 4, 4], ['E3', 4, 4], ['G5', 4, 4]]]
+PASS  no overlapping tile furniture  [[]]
+PASS  old page emits a 30-tile PC1 code  [PC1.eyJ2Ijoy… tiles=30]
+PASS  legacy code loads 30 tiles  [30]
+PASS  legacy code renders 6 colheads  [ABCDEF]
+PASS  legacy DOM has 30 tiles  [30]
+PASS  legacy board keeps its capitals  [['B5', 'E1']]
+PASS  legacy board has three towns
+PASS  legacy game does not grow towns
+PASS  legacy status line reports the load  [Loaded. Ember Court to move — that's you on this phone.]
+PASS  PC3 round-trip keeps 49 tiles  [PC3.eyJ2Ijoz… n=49]
+PASS  PC3 round-trip keeps grown militia  [[['D1', 2], ['E3', 2], ['C5', 2], ['G5', 3]]]
+PASS  no page errors
+
+SHOTS: ['01-7x7-new-game.png', '02-7x7-fixed-board.png', '03-town-growth-ply3.png', '04-legacy-6x5-loaded.png']
+RESULT: ALL PASS
