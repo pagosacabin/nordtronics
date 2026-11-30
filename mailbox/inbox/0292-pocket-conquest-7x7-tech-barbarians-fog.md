@@ -74,6 +74,10 @@ Implement five features. Each is independently verifiable; build and prove them 
 - At the start of each turn divisible by 3 (turns 3, 6, 9, …), each town gains +1 militia, up to a maximum of 4.
 - Growth is visible: the page shows the militia number on the town (paper: a die sitting on the town showing its militia).
 
+### Rules completeness for the AI
+
+The bridge prompt is the AI's copy of the rules — whatever AI plays (Ember today, any future opponent) can only play the game the prompt describes. The prompt must carry the complete v1.1 rules: board, income, build, move, combat, treasures, tech, barbarians, fog, town growth. Not just the new features — the whole game. `rules.md` (landing at `pocket-conquest-bridge/rules.md`) is the canonical source; the prompt's rules section must match it. If a rule is in `rules.md` but not in the prompt, the AI plays a different game — that is a fail.
+
 ## Success criteria
 
 Each criterion is falsifiable — the staged reply lists each one with its evidence pointer.
@@ -85,6 +89,7 @@ Each criterion is falsifiable — the staged reply lists each one with its evide
 - Town growth: militia rises by 1 on turns 3, 6, 9, capped at 4.
 - Paper rule: every new rule above has a paper-playable wording (dice, tokens, simple arithmetic). The updated `rules.md` (current rules + the v1.1 additions + the version line) lands in cabin-play at `pocket-conquest-bridge/rules.md` on the v1.1 branch — Hermes places it via his push — and include the same file in `mailbox/files/0292/` as evidence. Juno's workspace copy stays the working copy until the merge.
 - No existing rule changes except as stated above (combat, income, treasures, win condition untouched).
+- AI rules completeness: the bridge prompt contains the full v1.1 rules, checked against `rules.md`; the proof game shows the bridge agent using each new system (researches a tech, reveals a fog tile by moving adjacent, responds to a revealed barbarian camp).
 - Version: the page displays v1.1; the bridge `/health` response reports version 1.1.
 - Proof runs through the live bridge (Tailscale URL) with a scripted game, and the page renders 7×7 with fog and the tech UI (screenshot or DOM evidence in `mailbox/files/0292/`).
 
