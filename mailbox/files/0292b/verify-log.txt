@@ -1,0 +1,25 @@
+PASS  no page errors on load
+PASS  49 tiles  [49]
+PASS  tech bar shows both sides  [Nordhold techs | none | Ember Court techs | none | Research Nordhold | Smithing10g | Fortification10g | Logistics15g | Banking15g | first action of the turn]
+PASS  version line names the tech tree  [v1.1 — 7×7 field · four towns with militia growth · 3–4 treasures · a 4-tech tree]
+PASS  four research buttons  [['smithing', 'fortification', 'logistics', 'banking']]
+PASS  research deducts the cost  [{'nord': 30, 'ember': 10}]
+PASS  researched tech recorded  [{'nord': ['smithing'], 'ember': []}]
+PASS  only one tech per turn: all buttons disabled  [[{'tech': 'smithing', 'disabled': True, 'text': '✓ Smithing10g'}, {'tech': 'fortification', 'disabled': True, 'text': 'Fortification10g'}, {'tech': 'logistics', 'disabled': True, 'text': 'Logistics15g'}, {'tech': 'banking', 'disabled': True, 'text': 'Banking15g'}]]
+PASS  tech chip shown for Nordhold  [Nordhold techs Smithing]
+PASS  research blocked after a move  [{'act': True, 'can': False}]
+PASS  banking adds +1 per owned town  [11 -> 12]
+  plain: ['Nordhold breaks off the assault on B1 — 5 defenders still hold it.', 'Nordhold assaults B1 (Ember Court, 5) from A1 — round 1: 5 + 🎲4 = 9 vs 5 + 🎲4 = 9. Held — attacker loses 1 army.']
+  tech : ['Nordhold takes B1 with 5 armies!', 'Nordhold assaults B1 (Ember Court, 1) from A1 — round 4: 5 + 🎲4 + 1 tech = 10 vs 1 + 🎲4 = 5. Won by 5 — Ember Court loses 1 and is wiped out!']
+PASS  smithing flips a tied assault to a win  [plain held=True, with smithing captured=True]
+PASS  logistics opens a distance-2 destination  [{'farId': 'E1', 'moved': True, 'movedTileReady': 0, 'dist': 2, 'farCount': 3}]
+PASS  two-tile move lands on the tile  [{'farId': 'E1', 'moved': True, 'movedTileReady': 0, 'dist': 2, 'farCount': 3}]
+PASS  two-tile mover cannot attack (no ready armies on it)  [{'farId': 'E1', 'moved': True, 'movedTileReady': 0, 'dist': 2, 'farCount': 3}]
+PASS  page shows each side's researched techs  [Nordhold techs Smithing Banking Ember Court techs Fortification Research Nordhold ✓ Smithing10g Fortification10g Logistics15g ✓ Banking15g research comes first, before moving or building]
+  fort plain: ['Nordhold takes F1 with 5 armies!', 'Nordhold assaults F1 (Ember Court, 1) from G1 — round 4: 5 + 🎲5 = 10 vs 1 + 🎲4 = 5. Won by 5 — Ember Court loses 1 and is wiped out!', 'Nordhold assaults F1 (Ember Court, 3) from G1 — round 3: 5 + 🎲5 = 10 vs 3 + 🎲4 = 7. Won by 3 — Ember Court loses 2 but holds F1 with 1 left.', 'Nordhold assaults F1 (Ember Court, 4) from G1 — round 2: 5 + 🎲5 = 10 vs 4 + 🎲4 = 8. Won by 2 — Ember Court loses 1 but holds F1 with 3 left.', 'Nordhold assaults F1 (Ember Court, 5) from G1 — round 1: 5 + 🎲5 = 10 vs 5 + 🎲4 = 9. Won by 1 — Ember Court loses 1 but holds F1 with 4 left.']
+  fort with tech: ['Nordhold breaks off the assault on F1 — 5 defenders still hold it.', 'Nordhold assaults F1 (Ember Court, 5) from G1 — round 1: 5 + 🎲5 = 10 vs 5 + 🎲4 + 1 tech = 10. Held — attacker loses 1 army.']
+PASS  a two-tile move cannot land on an enemy stack  [E1]
+PASS  fortification applies on a defender-owned tile (review finding 3 refuted)  [plain captured=True, with fort held=True]
+PASS  no page errors across the run
+
+0 failure(s)
