@@ -1,10 +1,13 @@
 ---
 task_id: "0287"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-11-30 on Stephen's word ('Ok let's do it') to the Nov 30 Hermes daily learning. Update Hermes from parked v0.23.2 to v0.23.5, enable idle compaction at 3600 s, prove it on one idle session."
 expect-reply-within: 24h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-11-30T16:27:52+00:00"
+lease_until: "2026-11-30T17:57:52+00:00"
 ---
 
 # 0287 — Update Hermes to v0.23.5 and prove idle compaction
