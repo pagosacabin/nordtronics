@@ -1,0 +1,44 @@
+=== the idle check reads _last_activity_ts (agent/turn_context_compaction.py) ===
+    restart) starts with it set to construction time — so the measured gap was always ~0. The
+    transcript's own timestamps survive all three. Returns ``None`` when no prior row carries a
+    usable timestamp, so the caller can fall back to the in-memory clock.
+    """
+    end = current_turn_user_idx if isinstance(current_turn_user_idx, int) and current_turn_user_idx >= 0 else len(messages)
+    newest: Optional[float] = None
+    for msg in messages[:end]:
+        if not isinstance(msg, dict):
+
+=== the gateway resets that same clock at turn entry (gateway/run.py) ===
+    def _init_cached_agent_for_turn(agent: Any, interrupt_depth: int) -> None:
+        """Reset per-turn state on a cached agent before a new turn starts.
+        The activity ts/desc/provenance triple resets together and only at depth 0 — else a session idle
+        29 min trips the watchdog before the first call; interrupt-recursive turns keep it so stuck-turn
+        idle time accumulates to the 30-min timeout.
+
+        ``_last_activity_ts``, ``_last_activity_desc``, and ``_last_activity_provenance`` are only reset for
+        fresh external turns (depth 0); they are a semantic triple - description and provenance describe the
+        activity *at* ts, so updating one without the others would make get_activity_summary() misleading.
+        See #15654, #9051.
+        """
+        if interrupt_depth == 0:
+            agent._last_activity_ts = time.time()
+            agent._last_activity_desc = "starting new turn (cached)"
+            agent._last_activity_provenance = ActivityProvenance.UNKNOWN
+            # Reset the SessionDB flush cursor so the new turn's messages are fully persisted — a stale
+            # value from the previous turn makes `_flush_messages_to_session_db` skip new rows.
+            # See #44327.
+            if hasattr(agent, "_last_flushed_db_idx"):
+
+=== and it does so before build_turn_context runs (gateway/session_execution.py) ===
+                if hasattr(cache, "move_to_end"):
+                    with suppress(KeyError):
+                        cache.move_to_end(ctx.session_key)
+                self._runner._init_cached_agent_for_turn(out.agent, ctx._interrupt_depth)
+                # Cached agent may have been created with old config.
+                out.agent.max_iterations = max_iterations
+                logger.debug("Reusing cached agent for session %s", ctx.session_key)
+                out.reused = True
+
+=== so the predicate only ever sees gap ~= 0 ===
+gap 3780s, 224915 tokens, floor 100000 -> True
+gap 0s, same size/floor            -> False

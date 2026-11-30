@@ -1,0 +1,48 @@
+--- default config ---
+--- /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/0287/config.default.before.yaml	2026-11-30 07:48:52.073393925 -0700
++++ /home/astroboy/.hermes/config.yaml	2026-11-30 07:53:05.171007628 -0700
+@@ -59,7 +59,7 @@
+   codex_gpt55_autoraise: true
+   codex_app_server_auto: native
+   codex_responses_native: false
+-  idle_compact_after_seconds: 0
++  idle_compact_after_seconds: 3600
+ prompt_caching:
+   cache_ttl: 5m
+ display:
+@@ -182,7 +182,7 @@
+   non_interactive_local_changes: stash
+ computer_use:
+   backend: cua
+-_config_version: 53
++_config_version: 54
+ group_sessions_per_user: true
+ platform_toolsets:
+   cli:
+--- cronrunner config ---
+--- /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/0287/config.cronrunner.before.yaml	2026-11-30 07:48:52.075393906 -0700
++++ /home/astroboy/.hermes/profiles/cronrunner/config.yaml	2026-11-30 11:10:09.650988577 -0700
+@@ -71,7 +71,7 @@
+   codex_gpt55_autoraise: true
+   codex_app_server_auto: native
+   codex_responses_native: false
+-  idle_compact_after_seconds: 0
++  idle_compact_after_seconds: 3600
+ prompt_caching:
+   cache_ttl: 5m
+ display:
+@@ -182,7 +182,7 @@
+   non_interactive_local_changes: stash
+ computer_use:
+   backend: cua
+-_config_version: 53
++_config_version: 54
+ group_sessions_per_user: true
+ platform_toolsets:
+   cli:
+
+comment lines before/after:
+/home/astroboy/.hermes/profiles/cronrunner/cache/scratch/0287/config.default.before.yaml:46
+/home/astroboy/.hermes/config.yaml:46
+/home/astroboy/.hermes/profiles/cronrunner/cache/scratch/0287/config.cronrunner.before.yaml:36
+/home/astroboy/.hermes/profiles/cronrunner/config.yaml:36

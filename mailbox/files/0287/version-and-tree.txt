@@ -1,0 +1,13 @@
+$ hermes --version
+Hermes Agent v0.23.5 (2026.9.24) · stable · local a428f5344f77
+Install directory: /home/astroboy/.hermes/hermes-agent
+Install method: git
+Python: 3.14.9
+OpenAI SDK: 2.54.0
+Up to date
+
+$ git -C ~/.hermes/hermes-agent log --oneline -1
+a428f5344f7 fix(cli): decode raw arrows at the read, keep every other key as it was
+
+$ git -C ~/.hermes/hermes-agent status --short
+ M tools/tts_tool.py

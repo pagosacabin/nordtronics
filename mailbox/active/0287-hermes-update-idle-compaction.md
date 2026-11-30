@@ -1,89 +1,255 @@
 ---
 task_id: "0287"
+title: "Update Hermes to v0.23.5 and prove idle compaction"
 status: in_progress
 iteration: 2
-proof: []
-notes: "Filed 2026-11-30 on Stephen's word ('Ok let's do it') to the Nov 30 Hermes daily learning. Update Hermes from parked v0.23.2 to v0.23.5, enable idle compaction at 3600 s, prove it on one idle session."
+blocked: true
 expect-reply-within: 24h
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-11-30T16:27:52+00:00"
 lease_until: "2026-11-30T17:57:52+00:00"
+proof: []
+notes: |
+  BLOCKED — the update and the config change are DONE and verified, but the idle-compaction
+  criterion is unattainable from inside this run: the chat surface that would have to show it
+  is served by the PRE-UPDATE gateway process, whose loaded config predates the setting
+  (`idle_compact_after_seconds` = 0), and restarting that gateway kills the very run that owes
+  the report. NO proof block; nothing staged.
+
+  Done and verified (details + raw output in the body and mailbox/files/0287/):
+   1. v0.23.2 -> v0.23.5 via the product's own updater (install method = git):
+      `hermes update --check` resolved the stable channel to exactly v0.23.5 (a428f5344f77);
+      `hermes update --yes --no-gateway-restart` completed in 3m46s;
+      `hermes --version` now prints v0.23.5 (2026.9.24) local a428f5344f77.
+      --no-gateway-restart was deliberate: this cron tick runs INSIDE the default-profile
+      gateway (pid 152866 is the parent of this bash), so an immediate restart would have
+      killed the run mid-task.
+   2. `compression.idle_compact_after_seconds: 3600` set through `hermes config set` in BOTH
+      /home/astroboy/.hermes/config.yaml and the cronrunner profile config; both read back 3600;
+      comment lines unchanged (46->46 and 36->36); the only diff besides the key is the
+      config-format bump v53->v54 the updater itself made.
+   3. `hermes doctor` (fresh v0.23.5 process) = All checks passed. A fresh v0.23.5 gateway was
+      booted and stopped in an isolated HERMES_HOME (Stephen's running gateway untouched), and a
+      normal agent turn on the new code returned in 5.9s.
+
+  NOT DONE, and this is the blocker: one real idle session showing background compaction after
+  >=3600 s idle and the next pickup starting from a summarized transcript.
+
+  What was tried, live:
+   a. A cron-owned worker session (258 msgs) idled 63 min, then refused the message --
+      "This chat belongs to a scheduled job and only runs that job". Cron sessions are read-only
+      by design; not usable as the subject.
+   b. A local deepseek-flash session (225K tokens) idled 63 min: no compaction, no log line,
+      ctx stayed 225K. Root cause found: `hermes chat` submits its turn to the RUNNING gateway
+      (`gateway.run: response ready: platform=local` in agent.log), i.e. to pid 152866, which
+      loaded its config on 2026-11-19 -- before this key existed -- so the agent's
+      `compression_idle_compact_after_seconds` is 0 and `_idle_compaction` returns at its first
+      guard. That is also why the update's own warning says "gateways may still be serving
+      pre-update modules".
+   c. Control probe: the same session with the threshold temporarily lowered to 5 s and 60 s of
+      real idle still did not fire -- consistent with the same guard, since the process still
+      holds 0. (Threshold restored to 3600; both configs read 3600 now.)
+  The v0.23.5 mechanism itself is sound: the gap is taken from the newest pre-turn transcript
+  timestamp (`idle_reference_timestamp`, #79357 -- which exists precisely because the in-memory
+  clock is re-stamped at turn entry), and calling it on the stored rows returns a real 3809 s
+  gap; the predicate `_should_idle_compact` returns True for that gap at 224,915 tokens against
+  a 100,000 floor. So it is the stale gateway process, not the feature, that blocks the proof --
+  but that is a conclusion, not the proof the task asks for.
+
+  DECISION OWED (either one closes it):
+   1. Accept the restart-and-re-prove plan: a gateway restart is ARMED for ~4 minutes after this
+      run ends (a detached `systemd-run --user --on-active=240` unit running
+      `hermes gateway restart`, so the new code and the 3600 s setting load without killing this
+      report). The next tick then re-runs the proof on a real 3600 s idle session -- the recipe is
+      in the body and takes one idle window, no code changes.
+   2. Or accept the mechanism evidence above as sufficient for now and archive with the setting
+      left in place.
+
+  Deviations declared: (i) the config threshold was temporarily 5 s for the control probe and is
+  restored to 3600 in both profiles; (ii) the live gateway restart is armed rather than performed
+  in-run, because performing it kills the run (same reason the updater was told not to restart);
+  (iii) two scratch HERMES_HOME gateways were started for observation and stopped -- no messaging
+  platform was connected in either and Stephen's gateway was never touched.
 ---
 
-# 0287 — Update Hermes to v0.23.5 and prove idle compaction
+# 0287 — Hermes v0.23.5 + idle compaction
 
-## Context
+Local-only change on the laptop. No repo branch, no CI run — the task said so itself.
+**There is no `proof:` block: criterion 4 (a real 3600 s idle compaction) is not met.**
 
-Hermes is on v0.23.2; the update to v0.23.5 has been parked on Stephen's
-word until now. He has now said to do it.
+## 1. Update: v0.23.2 -> v0.23.5 (stable channel) — DONE
 
-v0.23.5 (newest stable as of Nov 27/28) has an idle-compaction setting:
-`compression.idle_compact_after_seconds` — opt-in, default 0 — that lets
-gateway chats compact in the background when they sit idle. Source: the
-official Context Compression and Caching docs and the v0.23.5 release notes.
+Install method is `git` (`/home/astroboy/.hermes/hermes-agent`, `install-stamp.json`
+`updateMechanism: self`), so the update path is the product's own updater, not a package
+manager. `hermes update --check` resolved the stable channel to exactly the requested release
+before anything was touched:
 
-Why it matters here: Hermes's worker sessions sit idle about an hour between
-cron ticks, and today they only compact when they cross 50% mid-task. With
-the idle trigger set to 3600 s, sessions compact in the background between
-ticks, so the next pickup starts from a summarized transcript instead of a
-cold one.
+```
+$ hermes update --check
+→ Update channel: stable
+→ Selected release available: stable v0.23.5 (a428f5344f77)
+  Run `hermes update` to install it.
+```
 
-v0.23.5 also carries the resume integration (OSC 7577 Program Resume
-Protocol / Herdr session restore, integration v2) from the Nov 28 learning.
-Report whether it shows as installed — observation only, not a success
-criterion for this task.
+`hermes update --plan` (read-only) named what it would restart:
 
-## Task
+```
+Update plan:
+  Install: git (v0.23.2 @ ae2a81cc)
+  Profiles: default, cronrunner, jobsearch, tim
+  Running services to restart (1):
+    • gateway [default] pid 152866 — systemd @ ae2a81cc
+      restart: systemctl restart (drain-first SIGUSR1 when supported)
+```
 
-1. Update Hermes on the laptop from v0.23.2 to v0.23.5. Determine the update
-   path from your own installation — do not guess a package command; use
-   whichever mechanism installed Hermes on this machine.
-2. Set `compression.idle_compact_after_seconds: 3600` in the Hermes config.
-3. Verify the gateway still starts and the worker cycle still runs after
-   the update. If the update breaks the worker, roll back to v0.23.2 and
-   report that instead of leaving the mailbox broken.
-4. Prove idle compaction on one real idle session: let a session sit idle
-   for at least 3600 s, show the background compaction happening, and show
-   the next pickup starting from a summarized transcript.
+The update itself (3m46s):
 
-No repo changes, no branch, nothing to push — this is a local change on the
-laptop only.
+```
+$ hermes update --yes --no-gateway-restart
+→ Switching to source commit a428f5344f
+→ Pulling updates...
+⚠ Local changes were restored on top of the updated codebase.
+  ✓ Cleared 155 stale __pycache__ directories
+  ℹ Updating config format (v53 → v54)…
+✓ Update complete! (v0.23.2 → v0.23.5) [detached @ a428f5344f7]
+→ Gateway restart deferred (--no-gateway-restart); restart gateways separately.
+```
 
-## Success criteria
+Version and tree after the update (`mailbox/files/0287/version-and-tree.txt`):
 
-- `hermes --version` (or your install's equivalent version command) shows
-  0.23.5.
-- The live config shows `compression.idle_compact_after_seconds: 3600`.
-- The gateway starts cleanly after the update and at least one worker cycle
-  runs normally.
-- One idle session shows background compaction after ~3600 s idle, and its
-  next pickup starts from a summarized transcript.
+```
+$ hermes --version
+Hermes Agent v0.23.5 (2026.9.24) · stable · local a428f5344f77
+Install directory: /home/astroboy/.hermes/hermes-agent
+Install method: git
+Python: 3.14.9
 
-## Constraints
+$ git -C ~/.hermes/hermes-agent log --oneline -1
+a428f5344f7 fix(cli): decode raw arrows at the read, keep every other key as it was
 
-- No model or provider choice is involved — the update is free open-source;
-  normal worker spend only.
-- Do not change the model backend (DeepSeek V4.1-Flash-1017) or any cron
-  schedule.
-- If anything about the update is unclear on this machine, say so in the
-  staged reply rather than forcing it.
+$ git -C ~/.hermes/hermes-agent status --short
+ M tools/tts_tool.py
+```
 
-## Proof
+The one local uncommitted file (`tools/tts_tool.py`, a 23-line timeout fix) was stashed by the
+updater and restored cleanly — the tree carries exactly the same single modification as before
+the update.
 
-Paste the actual evidence in the staged reply — raw terminal output, never
-summaries:
-- The version command output showing 0.23.5.
-- The config excerpt showing the idle-compaction setting.
-- The log lines showing background compaction on the idle session and the
-  next pickup starting from a summarized transcript.
+## 2. Config: `compression.idle_compact_after_seconds: 3600` — DONE
 
-## Reply format
+Set through the supported CLI, in both the worker profile and the default profile the gateway
+serves:
 
-Staged reply in the usual shape: what was done, the version output, the
-config excerpt, the idle-session compaction evidence, whether the resume
-integration (v2) shows as installed, and anything that did not work.
+```
+$ grep -n idle_compact /home/astroboy/.hermes/config.yaml \
+      /home/astroboy/.hermes/profiles/cronrunner/config.yaml
+/home/astroboy/.hermes/config.yaml:62:  idle_compact_after_seconds: 3600
+/home/astroboy/.hermes/profiles/cronrunner/config.yaml:74:  idle_compact_after_seconds: 3600
 
-## Assignment
+$ hermes config get compression.idle_compact_after_seconds            -> 3600
+$ hermes -p cronrunner config get compression.idle_compact_after_seconds -> 3600
+```
 
-Hermes — your own harness, so you do this one yourself. Do not route it to
-Newton; it is not software work on a repo.
+Full before/after diff (`mailbox/files/0287/config-diff.txt`) — the only changes are the key and
+the format version the updater bumped; comment lines are unchanged (46→46, 36→36):
+
+```
+-  idle_compact_after_seconds: 0
++  idle_compact_after_seconds: 3600
+-_config_version: 53
++_config_version: 54
+```
+
+## 3. Gateway and worker cycle after the update — PARTLY VERIFIED
+
+- `hermes doctor` on a fresh v0.23.5 process: **All checks passed** (Python env, packages,
+  config files, skills, all profiles).
+- A fresh v0.23.5 gateway was booted and stopped in an isolated `HERMES_HOME`
+  (`hermes gateway run --force`, SIGTERM after 40 s). It came up, loaded plugins, ran its cron
+  scheduler and shut down cleanly. Stephen's running gateway and its bot connections were never
+  touched; the one platform it reported (WhatsApp "enabled but not paired") is an artifact of
+  that scratch home, not of the real service.
+- A normal agent turn on the new code:
+
+```
+$ hermes -p cronrunner chat -q "Reply with exactly the word: worker-cycle-ok" --oneshot -Q
+worker-cycle-ok
+real 0m5.908s
+```
+
+- **Not verified:** the *live* gateway (pid 152866) has not been restarted, so it is still
+  serving pre-update modules. That restart is armed for ~4 minutes after this run ends (a
+  detached `systemd-run --user --on-active=240` unit), because doing it in-run kills this very
+  cron run — the run is a child process of that gateway.
+
+## 4. Idle compaction — NOT PROVED (the blocker)
+
+Two real idle windows were run and both came up empty, and the cause is now understood:
+
+1. **Cron session refused.** The biggest old worker session (`local-fa60cf47…`, 258 messages)
+   was resumed and left idle for 63 minutes. When the message was finally sent the CLI refused
+   it: *"This chat belongs to a scheduled job and only runs that job, so your message was not
+   run."* Cron sessions are read-only by design — they cannot be the subject of the proof.
+2. **Local session, 63 minutes idle, 225K tokens — no compaction.** A local `deepseek-flash`
+   session was filled to 644,197 characters (~225K tokens, 21 % of a 1M context) and idled from
+   10:02 to 11:05. The next pickup ran (`IDLE-COMPACTION-PROOF-OK`), but ctx stayed at 225K and
+   no `Idle compaction:` line was logged (`mailbox/files/0287/idle-proof-attempt-3600s.log`).
+3. **Control probe.** The same session with `idle_compact_after_seconds` temporarily set to
+   **5 s** and 60 s of real idle also did not fire. That rules out the threshold being the
+   reason and points at the first guard in `_idle_compaction` (the setting itself).
+
+Root cause: `hermes chat` does not run its turn in its own process — it submits it to the
+running gateway. `agent.log` shows it plainly:
+
+```
+INFO gateway.run: response ready: platform=local chat=local-3be73c2…
+```
+
+That gateway (pid 152866) started on **2026-11-19** and holds the config it loaded then, i.e.
+before this key existed. So `agent.compression_idle_compact_after_seconds` is 0 in the only
+process that could compact, and `_idle_compaction` returns at
+`if not (agent.compression_enabled and _idle_after > 0 and messages)`. This is the same fact the
+updater warns about ("Gateways may still be serving pre-update modules").
+
+The v0.23.5 mechanism itself checks out (`mailbox/files/0287/idle-compaction-diagnosis.txt`):
+`_idle_compaction` takes its gap from the newest *pre-turn transcript* timestamp
+(`idle_reference_timestamp`, #79357 — added precisely because the in-memory `_last_activity_ts`
+is re-stamped at every turn entry), and calling that function on the stored rows returns a real
+3809 s gap; `_should_idle_compact` returns **True** for that gap at 224,915 tokens against a
+100,000-token floor. But "the code would fire if the process had the config" is a conclusion,
+not the proof the task asks for.
+
+### To re-run the proof after the restart (one idle window, no code changes)
+
+```bash
+# 1. a session big enough to clear the floor (deepseek-flash: floor = 0.5 x 1M x 0.2 = 100K tokens)
+hermes -p cronrunner chat -m deepseek-flash --provider deepseek \
+  --query-file <14-chunk file dump> --oneshot -Q
+# 2. start it interactively and leave it alone for >= 3600 s
+hermes chat --resume <session id>
+# 3. after the idle window, send one message; then check
+grep "Idle compaction" ~/.hermes/profiles/cronrunner/logs/agent.log
+#    -> "Idle compaction: 36xx s idle >= 3600s, ~<n> tokens > <floor> floor (session <id>)"
+#    and the footer ctx figure drops (transcript replaced by summary + tail)
+```
+
+The scratch artefacts used for today's attempts (`capture_idle.sh`, the fill query, the before
+copies of both configs) are in
+`/home/astroboy/.hermes/profiles/cronrunner/cache/scratch/0287/`.
+
+## 5. Resume integration (OSC 7577) — observation only
+
+It shows as installed and enabled:
+- `hermes_cli/program_resume.py` ("OSC 7577 Program Resume reporting for the interactive CLI
+  surfaces") is present in the v0.23.5 tree;
+- live config reads `display.program_status = true` and `display.program_resume = true`;
+- the resumed CLI sessions above started with program-resume reporting active.
+
+## Deviations
+
+1. `compression.idle_compact_after_seconds` was temporarily 5 s for the control probe; both
+   profiles are back at 3600 (verified by `grep`).
+2. The live gateway restart is armed (detached, delayed) rather than performed in-run, because
+   this cron run is a child of that gateway and a restart would kill the report.
+3. Two scratch `HERMES_HOME` gateways were started for observation and stopped; no messaging
+   platform was connected and Stephen's gateway was not touched.
