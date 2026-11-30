@@ -1,10 +1,13 @@
 ---
 task_id: "0292"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: ""
 expect-reply-within: 24h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-11-30T21:30:25+00:00"
+lease_until: "2026-11-30T23:00:25+00:00"
 ---
 
 # 0292 — Pocket Conquest: 7×7 board, tech tree, barbarians, fog of war, town growth
