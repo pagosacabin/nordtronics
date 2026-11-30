@@ -1,0 +1,24 @@
+0289/0251 key install and probe, 2026-11-30 11:15-11:40 MST
+
+staged file: /home/astroboy/.hermes/openrouter-api-key.txt
+  mode 0644 (as Stephen staged it), 74 bytes, file sha256 prefix 680d5f17e6ab
+  key string length 73, sha256 prefix d00fe396af63   [new key; the provisioning key was 73eb8c5e]
+
+GET https://openrouter.ai/api/v1/key -> HTTP 200, 0.23 s
+  data.is_management_key: False
+  data.is_provisioning_key: False
+  data.limit: 10   data.usage: 0
+
+POST /api/v1/chat/completions  model=nvidia/nemotron-3-ultra-550b-a55b:free
+  HTTP 200, 1.35 s
+  response.model: nvidia/nemotron-3-ultra-550b-a55b:free   response.provider: Nvidia
+  (max_tokens 16, so finish_reason=length and content=null with reasoning text -- the truncation, not an error)
+
+Installed into both env files (backup .env.bak-0289-20261130111554 written first):
+  /home/astroboy/.hermes/.env                       OPENROUTER_API_KEY=<key>  mode 600, sha12 d00fe396af63
+  /home/astroboy/.hermes/profiles/cronrunner/.env   OPENROUTER_API_KEY=<key>  mode 600, sha12 d00fe396af63
+
+hermes -p cronrunner fallback check (static)
+  1 openrouter / deepseek/deepseek-v4.1-flash  config ok  auth ok
+  2 nous / deepseek/deepseek-v4.1-flash        config ok  auth ok
+  3 openrouter / nvidia/nemotron-3-ultra-550b-a55b:free  config ok  auth ok
