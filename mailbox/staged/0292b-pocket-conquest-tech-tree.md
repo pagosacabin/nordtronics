@@ -109,6 +109,11 @@ notes: |
 
   NOT DONE, by design: no merge (Stephen's word), no deploy (Juno), the live bridge on
   8767 untouched, and nothing here changes fog/barbarians.
+
+  NO NTFY RECEIPT, and why: the receipt format is for the companion builds published to
+  nordtronics-build-ed05a663. This task produces no compiled artifact and no CI run --
+  cabin-play has no .github/workflows at all -- so there is no build to announce. The
+  branch tip SHA above is the equivalent pointer.
 cost:
   model: deepseek-flash
   api_calls: unknown
