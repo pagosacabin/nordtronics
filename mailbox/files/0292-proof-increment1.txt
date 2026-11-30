@@ -1,0 +1,8 @@
+PASS board_shape -- 49 tiles, capitals ['B2', 'F6'] (manhattan 8), 7 hills, 4 towns ['Crossroads', 'Millbrook', 'Northford', 'Southmere']
+PASS adapter_roundtrip_7x7 -- page payload 49 tiles -> engine position 49 tiles, capitals B2/F6 preserved
+PASS legacy_6x5_still_loads -- 30 tiles, capitals B5/E1, F5 neighbours ['F4', 'E5'], legal moves 12
+PASS ragged_board_refused -- 48-tile board refused: Grid must be a full 7x7 or 6x5 board, got 48 tiles
+PASS growth_on_turn_three -- turn 3: {'D1': 1, 'E3': 1, 'C5': 1, 'G5': 2} -> {'D1': 2, 'E3': 2, 'C5': 2, 'G5': 3}
+PASS growth_caps_and_repeats -- militia by turn 10 (growth on 3, 6, 9): {'D1': 4, 'E3': 4, 'C5': 4, 'G5': 4}
+PASS prompt_names_the_new_board -- prompt says 7x7 (A-G,1-7) for a v1.1 board and 6x5 (A-F,1-5) for a v1.0 one
+proof_v11_board total failures: 0

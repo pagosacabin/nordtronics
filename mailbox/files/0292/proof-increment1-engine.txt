@@ -1,0 +1,57 @@
+PASS board_shape -- 49 tiles, capitals ['B2', 'F6'] (manhattan 8), 7 hills, 4 towns ['Crossroads', 'Millbrook', 'Northford', 'Southmere']
+PASS adapter_roundtrip_7x7 -- page payload 49 tiles -> engine position 49 tiles, capitals B2/F6 preserved
+PASS legacy_6x5_still_loads -- 30 tiles, capitals B5/E1, F5 neighbours ['F4', 'E5'], legal moves 12
+PASS ragged_board_refused -- 48-tile board refused: Grid must be a full 7x7 or 6x5 board, got 48 tiles
+PASS growth_on_turn_three -- turn 3: {'D1': 1, 'E3': 1, 'C5': 1, 'G5': 2} -> {'D1': 2, 'E3': 2, 'C5': 2, 'G5': 3}
+PASS growth_caps_and_repeats -- militia by turn 10 (growth on 3, 6, 9): {'D1': 4, 'E3': 4, 'C5': 4, 'G5': 4}
+PASS prompt_names_the_new_board -- prompt says 7x7 (A-G,1-7) for a v1.1 board and 6x5 (A-F,1-5) for a v1.0 one
+proof_v11_board total failures: 0
+--- selftests ---
+== pocket_conquest
+PASS: initial_legal_moves
+PASS: builds_validation
+PASS: moved_and_built_flags
+PASS: captured_town_build_restriction
+PASS: splitting_and_vacating
+PASS: resolve_attack
+PASS: combat_advance_and_pincer
+PASS: assault_margin_wipe_and_destruction
+PASS: income_and_turn_handoff
+PASS: diagram_cell_input
+PASS: treasure_shape_validation
+PASS: gold_claim_is_exactly_ten_once
+PASS: armies_claim_joins_the_stack
+PASS: relic_bonus_shifts_totals_and_margin
+PASS: attack_relic_changes_a_live_combat
+PASS: relic_transfers_with_the_tile
+PASS: treasure_summary_names_every_tile
+PASS: win_condition
+PASS: bounds_full_turns_and_normalise
+--- Running agent_core.selftest() ---
+Prompt length (initial position): 2188 chars
+PASS: prompt_contents_and_length
+PASS: treasure_prompt_and_hints
+PASS: bare_index_and_tactics
+PASS: good_answer
+PASS: illegal_well_formed_retried_and_rejected
+PASS: extra_prose_accepted
+PASS: empty_reply_rejected
+PASS: exception_then_recovery
+agent_core selftest total failures: 0
+pocket_conquest selftest total failures: 0
+exit=0
+== agent_core
+Prompt length (initial position): 2188 chars
+PASS: prompt_contents_and_length
+PASS: treasure_prompt_and_hints
+PASS: bare_index_and_tactics
+PASS: good_answer
+PASS: illegal_well_formed_retried_and_rejected
+PASS: extra_prose_accepted
+PASS: empty_reply_rejected
+PASS: exception_then_recovery
+agent_core selftest total failures: 0
+exit=0
+== game_state
+game_state selftest: 0 failures
+exit=0

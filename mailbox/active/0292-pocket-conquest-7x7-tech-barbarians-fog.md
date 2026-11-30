@@ -2,15 +2,108 @@
 task_id: "0292"
 status: in_progress
 iteration: 2
+blocked: true
 proof: []
-notes: ""
+notes: |
+  SCOPE SPLIT — v1.1 does not fit one task; increment 1 (engine: 7x7 board + town
+  growth) is delivered and verified on a branch. Nothing is staged and there is no
+  proof block, because the task's own success criteria are not all met. No file
+  outside this one was changed on main and no live service was touched or deployed.
+
+  WHY THE SPLIT. The spec bundles five rule systems, the page is a second full
+  implementation of the same rules (78,413-byte self-contained HTML/JS engine), and
+  the proof bar adds a scripted game through the live Tailscale bridge plus a Copilot
+  review. Precedent: 0283/0284/0285 each shipped ONE feature in one task. Both builder
+  routes named in the Assignment were unavailable, verified live rather than assumed:
+    - Newton (agy) both pools at 0%: "Gemini Models Weekly Limit Remaining 0%"
+      (reset 2026-12-04T15:02:05Z) and "Claude and GPT models Weekly Limit Remaining
+      0%" (reset 2026-12-04T20:13:28Z), per `agy -p '/usage'`.
+    - Copilot pane t17 is `status: error` (monthly quota exceeded, the same refusal
+      0283 recorded). So the build fell to Hermes on DeepSeek, declared here exactly
+      as 0283 declared it.
+
+  DELIVERED (increment 1, engine side). Branch hermes/0292-v11-board-growth in
+  pagosacabin/cabin-play, based on the bridge tip b6f1419 (hermes/0285-treasures):
+    sha 8a96d7e7c4e3e1ef2b55817e846a23024bd0e771 (git ls-remote matches origin)
+    files: pocket-conquest-bridge/{pocket_conquest.py, agent_core.py, game_state.py,
+           proof_v11_board.py}
+    - 7x7 board: 49 tiles, hills B1,C2,D4,F1,A5,D6,G3; towns Northford 1 / Crossroads 2
+      / Southmere 1 / Millbrook 1; capitals B2 (S) and F6 (R), one in rows 1-2 and one
+      in rows 6-7, Manhattan 8, both on plains. Neighbour and legal-move generation is
+      now board-relative (board_names/_neighbors_in) instead of pinned to 6x5.
+    - Old 6x5 games still load: a v1.0 layout is kept and normalise/adapter accept
+      either shape, validated as a full rectangle (49 or 30 tiles); a ragged board is
+      refused. 0283's fail-closed rule is preserved: a randomised board without its
+      capital map is still rejected.
+    - Town growth: +1 militia to every town at the start of each turn divisible by 3,
+      capped at 4 (TOWN_GROWTH_TURNS/TOWN_GROWTH_MAX).
+    - Prompt: the RULES line now derives its board shape from the position, so a v1.1
+      game is told "7x7 grid (A-G,1-7)" and a v1.0 game keeps "6x5 grid (A-F,1-5)";
+      the reply grammar widened to [A-G][1-7].
+    EVIDENCE: mailbox/files/0292/proof-increment1-engine.txt — proof_v11_board.py 7/7
+    PASS (42 PASS lines including selftests) and selftests at 0 failures for
+    pocket_conquest, agent_core and game_state. No server, no network in that proof.
+
+  NOT DONE (the rest of the spec, unshrunk). Page: the 7x7 board render, fog reveal
+  UI, tech UI, town militia display, and its own copy of every new rule. Tech tree
+  (research action, legal-move grammar, prompt text, per-side state). Barbarians
+  (camps, post-turn movement, town occupation). Fog of war (hidden contents, reveal,
+  per-side served state). rules.md (canonical v1.1 text) and its mailbox copy. v1.1
+  version line on the page and /health. Scripted live proof through the Tailscale
+  bridge. Copilot review (locked lane for the bridge).
+
+  DECISION OWED — the split, as the spec asks for it. Proposed continuation tasks:
+    0292a  page: 7x7 board + town growth in the page engine (base = live page, add
+           pocket-conquest-page/index.html), plus the v1.1 version line.
+    0292b  tech tree: engine + bridge prompt + page UI + rules.md section.
+    0292c  fog of war + barbarians (they go together: camps are hidden by fog),
+           then the full rules.md, /health version, scripted live proof through the
+           Tailscale URL, and the Copilot locked-lane review.
+    Also owed: whether this branch is the base for those tasks (it is the only
+    7x7-capable code; it is NOT deployed — the live bridge still runs b6f1419 from
+    ~/cabin-play, untouched).
+
+  DEVIATIONS. (1) Built by Hermes rather than Newton, because both pools are empty.
+  (2) The v1.0 layouts were kept in the engine and the existing selftests were
+  re-pointed at initial_position("v1.0") so they keep testing the older rules they
+  were written for; new v1.1 cases were added rather than rewriting them.
+  (3) I did not commit a copy of the live page: the page half is not started, and a
+  byte-identical copy under pocket-conquest-page/ would read as work done.
 expect-reply-within: 24h
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-11-30T21:30:25+00:00"
 lease_until: "2026-11-30T23:00:25+00:00"
+split_proposed: ["0292a page 7x7 + growth", "0292b tech tree", "0292c fog + barbarians + rules.md + live proof + review"]
 ---
 
-# 0292 — Pocket Conquest: 7×7 board, tech tree, barbarians, fog of war, town growth
+---
+
+## Status 2026-11-30 (cronrunner) — SPLIT REQUIRED, increment 1 delivered
+
+This card is too big for one task, and the spec allows saying so. **Increment 1 — the
+7×7 board and town growth in the engine — is implemented, tested and pushed** on
+`hermes/0292-v11-board-growth` @ `8a96d7e` (cabin-play), based on the bridge tip
+`b6f1419`. The rest (page, tech tree, barbarians, fog, rules.md, live proof, review)
+is not done, so there is no `proof:` block and the file stays parked in `active/`.
+
+Both named builder routes were checked live and are empty: Newton's Gemini and
+Claude/GPT weekly pools are at **0%** (reset 2026-12-04T15:02Z and 20:13Z) and the
+Copilot pane is in a quota error — so Hermes wrote the code on DeepSeek, the same
+declared deviation 0283 recorded.
+
+Engine evidence (`mailbox/files/0292/proof-increment1-engine.txt`): `proof_v11_board.py`
+7/7 PASS, and `pocket_conquest`, `agent_core`, `game_state` selftests all at
+0 failures. A v1.1 game now generates a 49-tile board with the seven fixed hills, four
+towns (1/2/1/1 militia), and capitals B2/F6 (rows 1–2 and 6–7, Manhattan 8); old 6×5
+positions still load unchanged, and a ragged board is refused.
+
+Proposed split (see `notes`): **0292a** page 7×7 + growth + v1.1 line · **0292b** tech
+tree · **0292c** fog + barbarians, complete `rules.md`, `/health` version, scripted live
+proof through Tailscale, Copilot locked-lane review.
+
+Nothing was deployed or merged; the live bridge still runs `b6f1419` from
+`~/cabin-play` and was not touched.
+
 
 ## Assignment
 
