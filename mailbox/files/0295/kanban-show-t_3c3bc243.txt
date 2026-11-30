@@ -1,0 +1,32 @@
+# 0295 evidence — hermes kanban show t_3c3bc243 (event tail), 2026-11-30T16:46:22-07:00
+
+Task t_3c3bc243: gate probe
+  status:    archived
+  assignee:  cronrunner
+  workspace: scratch
+  max-retries: 2 (default)
+  created:   2026-11-23 11:42 by user
+
+Body:
+contract gate probe
+
+Events (8938):
+  [2026-11-30 16:13] respawn_guarded {'reason': 'blocker_auth'}
+  [2026-11-30 16:14] respawn_guarded {'reason': 'blocker_auth'}
+  [2026-11-30 16:15] respawn_guarded {'reason': 'blocker_auth'}
+  [2026-11-30 16:16] respawn_guarded {'reason': 'blocker_auth'}
+  [2026-11-30 16:17] respawn_guarded {'reason': 'blocker_auth'}
+  [2026-11-30 16:18] respawn_guarded {'reason': 'blocker_auth'}
+  [2026-11-30 16:19] respawn_guarded {'reason': 'blocker_auth'}
+  [2026-11-30 16:20] respawn_guarded {'reason': 'blocker_auth'}
+  [2026-11-30 16:21] respawn_guarded {'reason': 'blocker_auth'}
+
+# ... event tail:
+  [2026-11-30 16:25] respawn_guarded {'reason': 'blocker_auth'}
+  [2026-11-30 16:26] respawn_guarded {'reason': 'blocker_auth'}
+  [2026-11-30 16:27] respawn_guarded {'reason': 'blocker_auth'}
+  [2026-11-30 16:28] respawn_guarded {'reason': 'blocker_auth'}
+  [2026-11-30 16:29] respawn_guarded {'reason': 'blocker_auth'}
+  [2026-11-30 16:30] respawn_guarded {'reason': 'blocker_auth'}
+  [2026-11-30 16:31] respawn_guarded {'reason': 'blocker_auth'}
+  [2026-11-30 16:32] archived

@@ -1,0 +1,16 @@
+# 0295 evidence — hermes kanban ls (ready/active view), 2026-11-30T16:46:14-07:00
+# cmd: hermes kanban ls
+
+✓ t_4e6ccf0f  done      cronrunner            local-only probe
+✓ t_4b8e59ff  done      cronrunner            [0248] Fix the scratch unittest suite (goal-mode live proof)
+
+# cmd: hermes kanban ls --archived
+— t_3c3bc243  archived  cronrunner            gate probe
+✓ t_4e6ccf0f  done      cronrunner            local-only probe
+✓ t_4b8e59ff  done      cronrunner            [0248] Fix the scratch unittest suite (goal-mode live proof)
+
+# cmd: hermes kanban boards
+    SLUG                      NAME                          COUNTS
+●   default                   Default                       archived=1, done=2
+
+Current board: default

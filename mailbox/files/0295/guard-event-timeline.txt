@@ -1,0 +1,13 @@
+# 0295 evidence — respawn_guarded event timeline for t_3c3bc243 (read-only SQLite, mode=ro)
+# db: /home/astroboy/.hermes/kanban.db; times rendered in local MT
+
+total respawn_guarded events on the board : 8935
+first                                     : 2026-11-23 11:42:44 MST
+last                                      : 2026-11-30 16:31:31 MST
+archived event on t_3c3bc243              : 2026-11-30 16:32:31 MST
+respawn_guarded events AFTER the archive   : 0
+events in the 60 min before the archive    : 59  (cadence ~1/min)
+
+# The guard fired every minute for seven days and stopped at the archive event: no
+# respawn_guarded row exists after it. That is the stop, observed in the event stream
+# itself, not inferred from a dry-run that had nothing to chew on.

@@ -1,0 +1,4 @@
+# 0295 evidence — hermes kanban diagnostics, 2026-11-30T16:46:30-07:00
+# cmd: hermes kanban diagnostics
+kanban.dispatch_profiles: any
+No active diagnostics on this board.

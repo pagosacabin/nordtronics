@@ -1,0 +1,27 @@
+# 0295 evidence — non-vacuity: the respawn guard is live, and the archived card is excluded by STATUS, not by a dead guard
+# probe run: 2026-11-30T16:52 MST, against a consistent read-only COPY of ~/.hermes/kanban.db
+# (sqlite backup API -> scratch/kanban-copy.db; the live DB was opened mode=ro and never written)
+# interpreter: ~/.hermes/hermes-agent/venv/bin/python
+#
+# Calls the dispatcher's own guard function directly. kanban_db_dispatch._dispatch_lane_task
+# calls check_respawn_guard ONLY per ready/review row (kanban_db_dispatch.py:2095), so an
+# archived row is never a candidate -- which is why dispatch reports no respawn_guarded entry.
+
+
+import sys, sqlite3
+sys.path.insert(0, "/home/astroboy/.hermes/hermes-agent")
+from hermes_cli import kanban_db_dispatch as kd
+conn = sqlite3.connect(sys.argv[1])
+conn.row_factory = sqlite3.Row
+for tid in ("t_3c3bc243","t_4e6ccf0f","t_4b8e59ff"):
+    print(tid, "-> check_respawn_guard:", kd.check_respawn_guard(conn, tid, lane="ready"))
+
+# ---- actual output ----
+t_3c3bc243 -> check_respawn_guard: blocker_auth
+t_4e6ccf0f -> check_respawn_guard: None
+t_4b8e59ff -> check_respawn_guard: None
+
+# Reading: the guard still classifies t_3c3bc243 as blocker_auth. Dispatch is clear because the
+# card is ARCHIVED (status terminal => never offered to the guard), not because the guard stopped
+# matching. Consequence worth knowing: the stale last_failure_error text is still on the row, so
+# un-archiving/reopening that card would re-park dispatch on blocker_auth immediately.

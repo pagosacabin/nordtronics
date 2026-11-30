@@ -1,0 +1,20 @@
+# 0295 evidence — hermes kanban dispatch --dry-run --json, 2026-11-30T16:46:27-07:00
+# cmd: hermes kanban dispatch --dry-run --json
+{
+  "reclaimed": 0,
+  "crashed": [],
+  "timed_out": [],
+  "stale": [],
+  "auto_blocked": [],
+  "promoted": 0,
+  "reaped_terminal_workers": [],
+  "spawned": [],
+  "skipped_unassigned": [],
+  "skipped_nonspawnable": [],
+  "skipped_per_profile_capped": [],
+  "auto_assigned_default": [],
+  "respawn_guarded": [],
+  "rate_limited": [],
+  "skipped_locked": false,
+  "memory_pressure": null
+}

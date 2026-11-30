@@ -1,0 +1,34 @@
+# 0295 evidence — dispatcher source: which rows reach the respawn guard
+# file: ~/.hermes/hermes-agent/hermes_cli/kanban_db_dispatch.py (read-only read of the installed tree)
+
+## check_respawn_guard signature + docstring, lines 1558-1569:
+1558| def check_respawn_guard(
+1559|     conn: sqlite3.Connection, task_id: str, *, lane: str = "ready",
+1560| ) -> Optional[str]:
+1561|     """Return a guard reason if ``task_id`` should NOT be re-spawned, else None.
+1562| 
+1563|     Called per ready/review row before any claim attempt. Priority order:
+1564|     ``"infrastructure_cooldown"`` (latest run is a ``spawn_failed`` the host
+1565|     refused — no restart-safe scope — within the cooldown; never counted),
+1566|     ``"rate_limit_cooldown"`` (latest run ``rate_limited`` within the cooldown;
+1567|     checked BEFORE ``blocker_auth`` because the requeue stamps a quota-flavored
+1568|     ``last_failure_error`` that would otherwise park the task forever — that
+1569|     path never increments ``consecutive_failures``), ``"blocker_auth"``
+
+## _dispatch_lane_task: the only call site, lines 2093-2108:
+2093|         return False
+2094|     # Per-profile cap: one profile's local model / API quota / browser pool
+2095|     # must not be overwhelmed by a fan-out even with global headroom.
+2096|     if per_profile_cap is not None:
+2097|         current = per_profile_running.get(assignee, 0)
+2098|         if current >= per_profile_cap:
+2099|             result.skipped_per_profile_capped.append((task_id, assignee, current))
+2100|             return False
+2101|     guard_reason = check_respawn_guard(conn, task_id, lane=lane)
+2102|     if guard_reason is not None:
+2103|         result.respawn_guarded.append((task_id, guard_reason))
+2104|         # Event so ``hermes kanban tail`` shows why the task looks stuck.
+2105|         # Honour kanban.default_assignee: when the dispatcher hits an unassigned ready task and an
+2106|         # operator-configured fallback exists, persist the assignment and proceed. This removes the
+2107|         # dashboard footgun where a task created without an assignee parks in 'ready' forever even though
+2108|         # the operator's intent ("default") was perfectly clear (#27145). Mutating the row (not just the
