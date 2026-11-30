@@ -13,7 +13,7 @@ expect-reply-within: 24h
 
 - Hermes picks up, routes the software build to Newton via Herdr, runs the Copilot peer-review step, and stages the reply with proof. Newton never polls the mailbox.
 - Newton implements: engine (`pocket_conquest.py`), bridge (`server.py`, `game_state.py`, `agent_core.py` prompt), and page (static HTML file in the repo — see below).
-- Juno verifies independently, applies the rules-doc update, and deploys the page to the VPS. No merge without Stephen's word.
+- Juno verifies independently and deploys the page to the VPS. No merge without Stephen's word.
 
 ## Context
 
@@ -83,7 +83,7 @@ Each criterion is falsifiable — the staged reply lists each one with its evide
 - Barbarians: camps stay hidden until a stack moves adjacent; a revealed camp shows its 2-army stack; after a player's turn, barbarian stacks move toward the nearest target; clearing a camp leaves a plain; barbarians occupying a town stop its income until retaken.
 - Fog: hidden tiles conceal camps, treasures, and towns until adjacent; capital-adjacent tiles are revealed at setup; revealed tiles stay revealed; the served state never leaks hidden contents to the other side.
 - Town growth: militia rises by 1 on turns 3, 6, 9, capped at 4.
-- Paper rule: every new rule above has a paper-playable wording (dice, tokens, simple arithmetic). Include a rules-diff file in `mailbox/files/0292/` with the exact text to add to `rules.md`; Juno applies it. Do not edit `rules.md` from the laptop — it lives in Juno's workspace.
+- Paper rule: every new rule above has a paper-playable wording (dice, tokens, simple arithmetic). The updated `rules.md` (current rules + the v1.1 additions + the version line) lands in cabin-play at `pocket-conquest-bridge/rules.md` on the v1.1 branch — Hermes places it via his push — and include the same file in `mailbox/files/0292/` as evidence. Juno's workspace copy stays the working copy until the merge.
 - No existing rule changes except as stated above (combat, income, treasures, win condition untouched).
 - Version: the page displays v1.1; the bridge `/health` response reports version 1.1.
 - Proof runs through the live bridge (Tailscale URL) with a scripted game, and the page renders 7×7 with fog and the tech UI (screenshot or DOM evidence in `mailbox/files/0292/`).
