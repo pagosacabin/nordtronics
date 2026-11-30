@@ -1,10 +1,13 @@
 ---
 task_id: "0295"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: ""
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-11-30T23:45:28+00:00"
+lease_until: "2026-12-01T01:15:28+00:00"
 ---
 
 # 0295 — Verify: kanban archive of t_3c3bc243 cleared swarm dispatch
