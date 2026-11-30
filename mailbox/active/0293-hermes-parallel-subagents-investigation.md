@@ -1,10 +1,13 @@
 ---
 task_id: "0293"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: ""
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-11-30T22:29:39+00:00"
+lease_until: "2026-11-30T23:59:39+00:00"
 ---
 
 # 0293 — Investigate: why wasn't 0292 parallelized across Hermes sub-agents?
