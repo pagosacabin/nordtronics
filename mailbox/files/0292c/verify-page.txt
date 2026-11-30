@@ -1,0 +1,24 @@
+PASS  no page errors on load
+PASS  49 tiles  [49]
+PASS  version line names fog and barbarians  [v1.1 — 7×7 field · four towns with militia growth · 3–4 treasures · a 4-tech tree · fog of war and barbarian camps]
+PASS  both sides have a reveal set  [{'nord': 7, 'ember': 7}]
+PASS  some tiles render face-down  [42]
+PASS  a hidden town's name is not drawn on the board  [Crossroads hidden at B4]
+PASS  that tile renders face-down  [B4]
+PASS  camps are hidden at setup  [[]]
+PASS  moving reveals tiles (face-down count falls)  [41 -> 39]
+PASS  the moved-to tile and all its neighbours are revealed  [['A7', 'B4', 'B6', 'B7', 'C7', 'E1', 'F1', 'F2', 'G1', 'G2']]
+PASS  three camps placed  [['C1', 'A3', 'C5']]
+PASS  a revealed camp renders b2 camp  [['C1:b2 camp', 'A3:b2 camp', 'C5:b2 camp']]
+PASS  camp badge text is b2  [['C1:b2 camp', 'A3:b2 camp', 'C5:b2 camp']]
+PASS  a revealed barbarian stack leaves its tile  [{'campId': 'C1', 'before': {'C1': 2, 'A3': 2, 'C5': 2}, 'after': {'D1': 2, 'A3': 2, 'C5': 2}, 'srcEmpty': True, 'neighbours': ['D1', 'B1', 'C2']}]
+PASS  it arrives on exactly one adjacent tile with 2 armies  [{'campId': 'C1', 'before': {'C1': 2, 'A3': 2, 'C5': 2}, 'after': {'D1': 2, 'A3': 2, 'C5': 2}, 'srcEmpty': True, 'neighbours': ['D1', 'B1', 'C2']}]
+PASS  the unrevealed camps do not move  [{'D1': 2, 'A3': 2, 'C5': 2}]
+PASS  an occupied town has no owner and no militia  [{'townId': 'B4', 'ownerBefore': 'neutral', 'income': 12, 'owner': None, 'militia': 0, 'barbarians': 2}]
+PASS  an occupied town pays nobody income  [{'townId': 'B4', 'ownerBefore': 'neutral', 'income': 12, 'owner': None, 'militia': 0, 'barbarians': 2}]
+PASS  share code is a PC3 code  [PC3.]
+PASS  share code round-trips the reveal sets  [{'code': 'PC3.', 'len': 2202, 'fogMatch': True, 'barbs': 4}]
+PASS  share code round-trips barbarian stacks  [4]
+PASS  still no page errors
+
+failures: 0

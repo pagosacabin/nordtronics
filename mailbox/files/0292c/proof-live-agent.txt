@@ -1,0 +1,41 @@
+# 0292c — the real DeepSeek agent plays the new systems
+
+One live model call through a local instance of THIS BRANCH's bridge
+(`127.0.0.1:8796`, the service's own `DEEPSEEK_API_KEY`, model `deepseek-flash`,
+thinking disabled as the service configures it). Not a stub: the reply below is
+the agent's own choice, validated by the engine.
+
+## Position served to the agent (fog on, one camp revealed)
+
+A camp was revealed at A4 because a 6-army S stack stands at A3; B4 holds 1 army.
+The board the model sees (hidden tiles print as `?`):
+
+```
+   A     B     C     D     E     F     G
+ 1 ?     ?     ?     ?     ?     ?     ?
+ 2 ?     ?     ?     ?     ?     ?     ?
+ 3 S6    ?     ?     ?     ?     ?     ?
+ 4 b2c   S1    .     ?     ?     ?     ?     ?
+ 5 ?     ?     ?     ?     ?     ?     ?
+ 6 ?     ?     ?     ?     ?     ?     ?
+ 7 ?     ?     ?     ?     ?     ?     ?
+```
+
+The prompt carried `FOG:` and `BARBARIANS:` rules and the `TACTICS` hint for the
+camp (a 7-vs-2 attacker/defender advantage).
+
+## What the agent played
+
+```
+POST /pocket-conquest-move -> 200  {"move": "M A3 A4 6 + B4 1"}
+engine is_legal -> True
+usage: prompt_tokens 1652, completion_tokens 12, total 1664
+```
+
+It attacked the revealed camp with a pincer (6 from A3 + 1 from B4). Applying the
+move in the engine: A4 becomes S-owned with 6 armies, `barbarians` 0, `camp`
+false — the camp is cleared and the tile is an ordinary owned plain, exactly the
+barbarians rule. The same move also reveals the tiles around A4 for S (fog).
+
+Evidence: this file plus `proof-bridge.txt` (the HTTP surface, stub model) and
+`proof-fog.txt` (engine-level rules).
