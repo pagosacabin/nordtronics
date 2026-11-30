@@ -1,0 +1,55 @@
+# 0287 idle-compaction proof — live gateway after Stephen re-started it himself
+
+collected 2026-11-30 13:33:20 MST by cron tick c0be50a686c6
+
+== gateway process (new pid, up since 13:24:19 MST) ==
+ActiveEnterTimestamp=Mon 2026-11-30 13:24:19 MST
+MainPID=1986725
+NRestarts=2
+    PID                  STARTED CMD
+1986725 Mon Nov 30 13:24:18 2026 /home/astroboy/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3 -I -c import os, re, sys import contextlib, hashlib, 
+
+== old pid 152866 (pre-update, up since 2026-11-19) ==
+    PID                  STARTED CMD
+gone — no such process
+
+== version of the tree the gateway launches ==
+Hermes Agent v0.23.5 (2026.9.24) · stable · local a428f5344f77
+Install directory: /home/astroboy/.hermes/hermes-agent
+Install method: git
+Python: 3.14.9
+a428f5344f777ccafe389c79d5b09384abef1437
+
+== config read-back (CLI, both profiles) ==
+3600
+3600
+.hermes/config.yaml:62:  idle_compact_after_seconds: 3600
+.hermes/profiles/cronrunner/config.yaml:74:  idle_compact_after_seconds: 3600
+
+== LIVE-PROCESS read-back: the gateway's own gate line (it printed the value it loaded) ==
+2026-11-30 13:31:57,892 INFO [local-3be73c2ba07db23f2c2556a62d3c969801525e9a7f6f7d7aceaa31c376bfd88e] agent.turn_context: Idle compaction: 8561s idle >= 3600s, ~225,008 tokens > 104,857 floor (last compaction produced ~n/a) (session local-3be73c2ba07db23f2c2556a62d3c969801525e9a7f6f7d7aceaa31c376bfd88e)
+
+== the compaction run itself ==
+2026-11-30 13:31:57,894 INFO agent.conversation_compression: context compression started: session=local-3be73c2ba07db23f2c2556a62d3c969801525e9a7f6f7d7aceaa31c376bfd88e messages=37 tokens=~225,008 model=deepseek-flash focus=None
+2026-11-30 13:32:15,463 INFO agent.conversation_compression: context compression done: session=local-3be73c2ba07db23f2c2556a62d3c969801525e9a7f6f7d7aceaa31c376bfd88e messages=37->17 rough_tokens=~54,838 awaiting_real_usage=true
+
+== turn-by-turn: pre-compaction 225K, post-compaction 67K, no re-fire on second pickup ==
+2026-11-30 10:01:47,767 INFO [local-3be73c2ba07db23f2c2556a62d3c969801525e9a7f6f7d7aceaa31c376bfd88e] agent.conversation_loop: API call #15: model=deepseek-flash provider=deepseek in=224888 out=8 total=224896 latency=1.6s cache=209920/224888 (93%) id=4c8d962a-640f-4cf2-9557-36410507fea7
+2026-11-30 11:05:13,063 INFO [local-3be73c2ba07db23f2c2556a62d3c969801525e9a7f6f7d7aceaa31c376bfd88e] agent.turn_context: conversation turn: session=local-3be73c2ba07db23f2c2556a62d3c969801525e9a7f6f7d7aceaa31c376bfd88e model=deepseek-flash provider=deepseek platform=cli history=30 msg='Reply with exactly: IDLE-COMPACTION-PROOF-OK'
+2026-11-30 11:05:14,786 INFO [local-3be73c2ba07db23f2c2556a62d3c969801525e9a7f6f7d7aceaa31c376bfd88e] agent.conversation_loop: API call #1: model=deepseek-flash provider=deepseek in=224915 out=11 total=224926 latency=1.7s cache=224640/224915 (100%) id=821b1b99-61bf-45e8-a50b-b8b96dbb9d70
+2026-11-30 11:06:05,568 INFO [local-3be73c2ba07db23f2c2556a62d3c969801525e9a7f6f7d7aceaa31c376bfd88e] agent.turn_context: conversation turn: session=local-3be73c2ba07db23f2c2556a62d3c969801525e9a7f6f7d7aceaa31c376bfd88e model=deepseek-flash provider=deepseek platform=cli history=32 msg='Reply with exactly: IDLE-5S-TEST-OK'
+2026-11-30 11:06:08,217 INFO [local-3be73c2ba07db23f2c2556a62d3c969801525e9a7f6f7d7aceaa31c376bfd88e] agent.conversation_loop: API call #2: model=deepseek-flash provider=deepseek in=224944 out=10 total=224954 latency=2.6s cache=224768/224944 (100%) id=a1a109a2-5534-49c7-b16a-f856ded9f02a
+2026-11-30 11:09:16,667 INFO [local-3be73c2ba07db23f2c2556a62d3c969801525e9a7f6f7d7aceaa31c376bfd88e] agent.turn_context: conversation turn: session=local-3be73c2ba07db23f2c2556a62d3c969801525e9a7f6f7d7aceaa31c376bfd88e model=deepseek-flash provider=deepseek platform=cli history=34 msg='Reply with exactly: PROBE5-OK'
+2026-11-30 11:09:19,120 INFO [local-3be73c2ba07db23f2c2556a62d3c969801525e9a7f6f7d7aceaa31c376bfd88e] agent.conversation_loop: API call #3: model=deepseek-flash provider=deepseek in=224968 out=6 total=224974 latency=2.4s cache=224768/224968 (100%) id=8ab2865e-fc30-4246-8390-7f5f0e2b9ed4
+2026-11-30 13:31:57,882 INFO [local-3be73c2ba07db23f2c2556a62d3c969801525e9a7f6f7d7aceaa31c376bfd88e] agent.turn_context: conversation turn: session=local-3be73c2ba07db23f2c2556a62d3c969801525e9a7f6f7d7aceaa31c376bfd88e model=deepseek-flash provider=deepseek platform=cli history=36 msg='Reply with exactly: IDLE-COMPACTION-PROOF-OK'
+2026-11-30 13:31:57,892 INFO [local-3be73c2ba07db23f2c2556a62d3c969801525e9a7f6f7d7aceaa31c376bfd88e] agent.turn_context: Idle compaction: 8561s idle >= 3600s, ~225,008 tokens > 104,857 floor (last compaction produced ~n/a) (session local-3be73c2ba07db23f2c2556a62d3c969801525e9a7f6f7d7aceaa31c376bfd88e)
+2026-11-30 13:32:18,123 INFO [local-3be73c2ba07db23f2c2556a62d3c969801525e9a7f6f7d7aceaa31c376bfd88e] agent.conversation_loop: API call #1: model=deepseek-flash provider=deepseek in=67240 out=11 total=67251 latency=2.6s cache=3584/67240 (5%) id=118d83d2-9507-4d67-b7e3-69e93cfd7387
+2026-11-30 13:32:54,166 INFO [local-3be73c2ba07db23f2c2556a62d3c969801525e9a7f6f7d7aceaa31c376bfd88e] agent.turn_context: conversation turn: session=local-3be73c2ba07db23f2c2556a62d3c969801525e9a7f6f7d7aceaa31c376bfd88e model=deepseek-flash provider=deepseek platform=cli history=18 msg='Reply with exactly: SECOND-PICKUP-OK'
+2026-11-30 13:32:55,325 INFO [local-3be73c2ba07db23f2c2556a62d3c969801525e9a7f6f7d7aceaa31c376bfd88e] agent.conversation_loop: API call #1: model=deepseek-flash provider=deepseek in=67266 out=8 total=67274 latency=1.1s cache=67072/67266 (100%) id=055c4794-73fc-4243-854a-80181d6b5a67
+
+== gateway status ==
+✓ Gateway is running via the default-profile multiplexer
+  Manage it from the default profile: hermes gateway status
+
+Other profiles:
+  ✓ default          — PID 1986725
