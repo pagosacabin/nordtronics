@@ -27,6 +27,7 @@ Pocket Conquest is Nordhold vs the Ember Court on a 6×5 board (30 tiles). Curre
 - The bridge (cabin-play `pocket-conquest-bridge/`, tip branch `hermes/0285-treasures` @ b6f1419) serves the game over Tailscale Serve at `https://home.tail2bff3f.ts.net/pocket-conquest` (127.0.0.1:8767). It freezes the capital map at game creation (0283) and the bridge prompt carries full rules + board state + legal moves + strategy every move — if rules change, the prompt text must change with them.
 - The live page is the base for page changes: fetch `https://nordtronics.io/pocket-conquest/` and apply changes on top of it. Do not rewrite the page from scratch. Page source goes in the repo as `pocket-conquest-page/index.html` in cabin-play (new directory); Juno deploys it to `/var/www/nordtronics/pocket-conquest/index.html` after verification.
 - Design principle (Stephen, 2026-11-30, in `rules.md`): the game must stay playable as a physical board game — drawable on paper, playable with friends in person. Every rule must work with dice, tokens, and simple arithmetic. No hidden state, no app-only tracking.
+- Version: the current game is v1.0. This update ships as v1.1. The page must display v1.1 visibly, and the bridge health response should report version 1.1.
 
 ## Task
 
@@ -84,6 +85,7 @@ Each criterion is falsifiable — the staged reply lists each one with its evide
 - Town growth: militia rises by 1 on turns 3, 6, 9, capped at 4.
 - Paper rule: every new rule above has a paper-playable wording (dice, tokens, simple arithmetic). Include a rules-diff file in `mailbox/files/0292/` with the exact text to add to `rules.md`; Juno applies it. Do not edit `rules.md` from the laptop — it lives in Juno's workspace.
 - No existing rule changes except as stated above (combat, income, treasures, win condition untouched).
+- Version: the page displays v1.1; the bridge `/health` response reports version 1.1.
 - Proof runs through the live bridge (Tailscale URL) with a scripted game, and the page renders 7×7 with fog and the tech UI (screenshot or DOM evidence in `mailbox/files/0292/`).
 
 ## Constraints
