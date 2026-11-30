@@ -15,6 +15,9 @@ proof:
     (branches: android-toolchain-setup), android-companion-v0.yml (listed hermes/* branches,
     paths android/companion-v0/**), backend.yml (paths backend/**), detection-sim.yml
     (paths python/detection-sim/**), platformio.yml (paths firmware/* , python/detection-sim).
+    That site build did run, once per push, and is green at both tips — run 46539827215 @
+    1619527 (evidence commit) and run 46539838271 @ 25edb0b (staging commit), conclusion
+    success with matching headSha. Neither run executes any part of this verification.
   files: []
   files_reason: >-
     No repository file under test changed; no card, config, service or DB row was written
