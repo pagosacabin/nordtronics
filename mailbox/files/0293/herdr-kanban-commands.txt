@@ -1,0 +1,42 @@
+$ hc ls
+{"hidden_finished":8,"terminals":[{"address":"t3","agent":"zsh","cwd":"/home/astroboy","state":"live","turn":0,"where":"crew / Hermes"},{"address":"t17","agent":"copilot","cwd":"/home/astroboy","name":"copilot-main","parent":"t3","state":"live","status":"error","turn":342,"where":"crew / Copilot"},{"address":"t19","agent":"antigravity","cwd":"/home/astroboy","name":"agy-main","parent":"t3","state":"live","status":"done","turn":17,"where":"crew / Hermes"},{"address":"t1c","agent":"zsh","cwd":"/home/astroboy","state":"live","turn":0,"where":"crew / Hermes 2"},{"address":"t1d","agent":"zsh","cwd":"/home/astroboy","state":"live","turn":0,"where":"crew / Hermes"},{"address":"t1f","agent":"zsh","cwd":"/home/astroboy","state":"live","turn":0,"where":"crew / Hermes 2"},{"address":"t1n","agent":"antigravity","cwd":"/home/astroboy","state":"live","status":"done","turn":3,"where":"crew / Antigravity"},{"address":"t3m","agent":"zsh","cwd":"/home/astroboy/nordtronics","state":"live","turn":0,"where":"nordtronics / 1"},{"address":"t3n","agent":"zsh","cwd":"/home/astroboy/cabin-play","state":"live","turn":0,"where":"cabin-play / 1"}]}
+
+$ hc templates
+{"templates":[{"command":"copilot --model auto","description":"Read-only peer review of a branch or diff; ends with SHIP or NO SHIP.","name":"copilot-review"},{"command":"agy --model gemini-3.8-flash-high","description":"Answer from the crew vault only, citing file and line. Read-only.","name":"vault-answer"}]}
+
+$ hermes kanban swarm --help
+usage: hermes kanban swarm [-h] [--worker PROFILE:TITLE[:SKILL,SKILL]]
+                           --verifier VERIFIER --synthesizer SYNTHESIZER
+                           [--tenant TENANT] [--priority PRIORITY]
+                           [--created-by CREATED_BY]
+                           [--idempotency-key IDEMPOTENCY_KEY] [--json]
+                           goal
+
+positional arguments:
+  goal                  Swarm goal / final outcome
+
+options:
+  -h, --help            show this help message and exit
+  --worker PROFILE:TITLE[:SKILL,SKILL]
+                        Parallel worker card (repeatable)
+  --verifier VERIFIER   Verifier profile
+  --synthesizer SYNTHESIZER
+                        Synthesizer/writer profile
+  --tenant TENANT       Tenant namespace
+  --priority PRIORITY   Priority tiebreaker
+  --created-by CREATED_BY
+                        Creator/anchor profile
+  --idempotency-key IDEMPOTENCY_KEY
+                        Dedup key for the root card
+  --json                Emit JSON output
+
+$ hermes kanban boards
+    SLUG                      NAME                          COUNTS
+●   default                   Default                       done=2, ready=1
+
+Current board: default
+
+$ hermes kanban ls
+▶ t_3c3bc243  ready     cronrunner            gate probe
+✓ t_4e6ccf0f  done      cronrunner            local-only probe
+✓ t_4b8e59ff  done      cronrunner            [0248] Fix the scratch unittest suite (goal-mode live proof)
