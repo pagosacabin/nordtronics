@@ -1,0 +1,293 @@
+diff --git a/pocket-conquest-bridge/agent_core.py b/pocket-conquest-bridge/agent_core.py
+index 87d8c22..20644d8 100644
+--- a/pocket-conquest-bridge/agent_core.py
++++ b/pocket-conquest-bridge/agent_core.py
+@@ -22,9 +22,9 @@ _RULES_CONDENSED = (
+     "stack, and either is then gone. A relic stays on its tile and belongs to the tile's owner: an "
+     "attack relic adds +2 when its holder attacks from that tile, a defense relic adds +2 when its "
+     "holder defends it, and capturing the tile hands the relic to the taker. "
+-    "TECH: 4 flat techs, no prerequisites; at most ONE per turn and only as your first action, "
+-    "before any stack moves or any army is built, paying its cost at once (both sides may "
+-    "research). smithing 10g: your stacks +1 in assault rounds. fortification 10g: your stacks "
++    "TECH: 4 flat techs, no prerequisites; at most ONE per turn, any time in your turn "
++    "before you end it (after a move or build), paying its cost at once (both sides "
++    "may research). smithing 10g: your stacks +1 in assault rounds. fortification 10g: your stacks "
+     "+1 when defending. logistics 15g: your stacks may move 2 tiles, and a stack that moves 2 "
+     "tiles cannot attack that turn. banking 15g: each town you own pays +1 gold at income. Tech "
+     "bonuses add to relic bonuses. Research is the move 'T <tech>'. "
+diff --git a/pocket-conquest-bridge/pocket_conquest.py b/pocket-conquest-bridge/pocket_conquest.py
+index c2dd4bf..7a6539c 100644
+--- a/pocket-conquest-bridge/pocket_conquest.py
++++ b/pocket-conquest-bridge/pocket_conquest.py
+@@ -78,10 +78,11 @@ INCOME_LAND = 2
+ # on its tile, belongs to the tile's owner, and adds +2 to that holder's combat
+ # total on the tile (attack relic when it attacks from the tile, defense relic
+ # when it defends the tile).
+-# Tech tree (v1.1, task 0292b). Flat, no prerequisites, four techs. At the
+-# start of your turn -- before moving or building -- you may research at most
+-# one, paying its gold cost immediately. Both sides can research. Every effect
+-# is paper-playable: a token on a small chart, plus arithmetic.
++# Tech tree (v1.1, task 0292b; ordering relaxed by task 0297). Flat, no
++# prerequisites, four techs. At any point in your own turn, before you end it,
++# you may research at most one, paying its gold cost immediately. Both sides can
++# research. Every effect is paper-playable: a token on a small chart, plus
++# arithmetic.
+ TECHS = {
+     "smithing": {"cost": 10, "name": "Smithing"},
+     "fortification": {"cost": 10, "name": "Fortification"},
+@@ -690,23 +691,16 @@ def has_tech(position: dict, side: str, tech: str) -> bool:
+     return tech in position.get("techs", {}).get(side, [])
+ 
+ 
+-def _acted_this_turn(position: dict, side: str) -> bool:
+-    """Return True if side has already moved or built this turn.
++def can_research(position: dict, side: str, tech: str) -> tuple[bool, str]:
++    """Return (ok, reason) for researching tech at any point in side's own turn.
+ 
+-    Research is a start-of-turn action: it must come before any stack moves and
+-    before any army is raised. Only the side to move can have these flags set
+-    (END clears both), so a board-wide scan is exact.
++    0297 relaxed the ordering: research used to be the turn's first action, so
++    that a stack move or a build locked it out. It is now allowed anywhere in
++    your turn before you end it; the one-per-turn cap, the own-turn rule and the
++    immediate gold cost are unchanged.
+     """
+-    for tile in position["grid"].values():
+-        if tile["owner"] != side:
+-            continue
+-        if tile.get("moved") or tile.get("built_armies", 0) > 0:
+-            return True
+-    return False
+-
+-
+-def can_research(position: dict, side: str, tech: str) -> tuple[bool, str]:
+-    """Return (ok, reason) for researching tech as side's first action this turn."""
++    if winner(position) is not None:
++        return False, "game over"
+     if position.get("side") != side:
+         return False, "not your turn"
+     if tech not in TECHS:
+@@ -715,8 +709,6 @@ def can_research(position: dict, side: str, tech: str) -> tuple[bool, str]:
+         return False, "already researched"
+     if position.get("researched_this_turn"):
+         return False, "one tech per turn"
+-    if _acted_this_turn(position, side):
+-        return False, "research must come before moving or building"
+     if position["gold"][side] < TECH_COST[tech]:
+         return False, "not enough gold"
+     return True, ""
+@@ -797,7 +789,8 @@ def legal_moves(position: dict) -> list[str]:
+     captured = set(position["captured_this_turn"])
+     moves: list[str] = []
+ 
+-    # Research comes first in the list: it is the one start-of-turn action.
++    # Research is listed first for readability only; since 0297 it is legal at
++    # any point in the turn, so this ordering is not a rule.
+     for tech in TECH_NAMES:
+         ok, _reason = can_research(position, side, tech)
+         if ok:
+@@ -2021,21 +2014,26 @@ def selftest() -> int:
+         assert "T smithing" in legal_moves(nxt)
+         assert "T banking" not in legal_moves(nxt)
+ 
+-    def test_research_before_moving_or_building() -> None:
++    def test_research_any_time_in_turn() -> None:
++        # 0297: research is legal after a build and after a move, still once per
++        # turn, still paid at once, still only on your own turn.
+         pos = initial_position("v1.1")
+         pos["gold"]["S"] = 40
+         built = apply_move(pos, "B B2 1")
+-        try:
+-            apply_move(built, "T smithing")
+-            raise AssertionError("research after a build was accepted")
+-        except ValueError:
+-            pass
++        after_build = apply_move(built, "T smithing")
++        assert after_build["techs"]["S"] == ["smithing"]
++        assert after_build["gold"]["S"] == 40 - BUILD_COST - TECH_COST["smithing"]
+         moved = apply_move(pos, "M B2 B3 1")
++        after_move = apply_move(moved, "T banking")
++        assert after_move["techs"]["S"] == ["banking"]
++        # A second research in the same turn is still refused.
+         try:
+-            apply_move(moved, "T smithing")
+-            raise AssertionError("research after a move was accepted")
++            apply_move(after_move, "T smithing")
++            raise AssertionError("a second tech in one turn was accepted")
+         except ValueError:
+             pass
++        # The other side cannot research on our turn.
++        assert can_research(pos, "R", "smithing")[0] is False
+ 
+     def test_smithing_flips_a_tie_to_a_round_win() -> None:
+         # 5 + 4 vs 5 + 4 is a tie: the defender holds. Smithing's +1 wins it.
+@@ -2088,7 +2086,7 @@ def selftest() -> int:
+     check("town_growth_on_turn_three", test_town_growth_on_turn_three)
+     check("town_growth_caps_at_four", test_town_growth_caps_at_four)
+     check("research_cost_and_one_per_turn", test_research_cost_and_one_per_turn)
+-    check("research_before_moving_or_building", test_research_before_moving_or_building)
++    check("research_any_time_in_turn", test_research_any_time_in_turn)
+     check("smithing_flips_a_tie_to_a_round_win", test_smithing_flips_a_tie_to_a_round_win)
+     check("fortification_flips_a_tie_to_a_hold", test_fortification_flips_a_tie_to_a_hold)
+     check("tech_and_relic_bonuses_stack", test_tech_and_relic_bonuses_stack)
+diff --git a/pocket-conquest-bridge/proof_techs.py b/pocket-conquest-bridge/proof_techs.py
+index cb537c2..84f6654 100644
+--- a/pocket-conquest-bridge/proof_techs.py
++++ b/pocket-conquest-bridge/proof_techs.py
+@@ -132,14 +132,23 @@ def test_one_per_turn_and_gold():
+     return "40 gold -> 25 after Banking; no second research offered; reopens after END"
+ 
+ 
+-def test_research_is_first():
++def test_research_any_time_in_turn():
++    """0297: research is allowed anywhere in your turn; one per turn still holds."""
+     pos = rich_position()
+     built = pc.apply_move(pos, "B B2 1")
+     moved = pc.apply_move(pos, "M B2 B3 1")
+-    assert not pc.is_legal(built, "T smithing"), "research allowed after a build"
+-    assert not pc.is_legal(moved, "T smithing"), "research allowed after a move"
+-    assert pc.can_research(pos, "S", "smithing")[0] is True
+-    return "refused after B B2 1 and after M B2 B3 1; allowed as the first action"
++    assert pc.is_legal(built, "T smithing"), "research refused after a build"
++    assert pc.is_legal(moved, "T banking"), "research refused after a move"
++    after = pc.apply_move(moved, "T banking")
++    assert after["techs"]["S"] == ["banking"] and after["gold"]["S"] == 40 - 15, after
++    assert pc.can_research(after, "S", "smithing") == (False, "one tech per turn")
++    # Still only on your own turn, and still refused once the game is over.
++    other = pc.initial_position()
++    assert pc.can_research(other, "R", "smithing")[0] is False
++    over = pc.initial_position()
++    over["winner"] = "S"
++    assert pc.can_research(over, "S", "smithing")[0] is False
++    return "allowed after B B2 1 and after M B2 B3 1; second refused; other side and game over refused"
+ 
+ 
+ def test_prompt_carries_the_rules():
+@@ -250,7 +259,7 @@ def main():
+     check("logistics_two_tile_move_blocks_the_attack", test_logistics)
+     check("banking_raises_town_income", test_banking)
+     check("one_tech_per_turn_and_gold", test_one_per_turn_and_gold)
+-    check("research_is_the_first_action", test_research_is_first)
++    check("research_is_allowed_any_time_in_turn", test_research_any_time_in_turn)
+     check("prompt_carries_the_rules", test_prompt_carries_the_rules)
+     check("bridge_agent_researches_in_a_probe_game", test_bridge_research)
+     print(f"\n{len([1 for _ in range(0)])} " if False else "")
+diff --git a/pocket-conquest-bridge/rules.md b/pocket-conquest-bridge/rules.md
+index 246240e..2505e8c 100644
+--- a/pocket-conquest-bridge/rules.md
++++ b/pocket-conquest-bridge/rules.md
+@@ -87,9 +87,9 @@ town, and only one kind of hidden content per tile.
+ 
+ ## Tech tree
+ 
+-Four flat techs, no prerequisites. At most one research per turn, and only as
+-your first action — before any stack moves or any army is built. Its cost is
+-paid at once, and both sides may research.
++Four flat techs, no prerequisites. At most one research per turn, at any point
++during your own turn before you end it — after moving or building is fine. Its
++cost is paid at once, and both sides may research.
+ 
+ | Tech | Cost | Effect |
+ |---|---|---|
+@@ -153,8 +153,8 @@ other ending.
+ 
+ ## Turn order
+ 
+-1. Research (optional, your first action only).
+-2. Build at your capital or an owned town.
+-3. Move stacks and fight assaults, in any order you like.
+-4. End your turn: collect income, then revealed barbarian stacks move (fog and
++1. Do your turn's actions in any order: research (optional, at most one, any
++   time before you end the turn), build at your capital or an owned town, and
++   move stacks and fight assaults.
++2. End your turn: collect income, then revealed barbarian stacks move (fog and
+    barbarians rules above), then the other side begins.
+diff --git a/pocket-conquest-page/index.html b/pocket-conquest-page/index.html
+index fe1c6f1..7e7d47a 100644
+--- a/pocket-conquest-page/index.html
++++ b/pocket-conquest-page/index.html
+@@ -371,7 +371,7 @@
+             <li><b>Combined assault:</b> friendly stacks next to the target can join the assault — their armies are summed with the main stack's every round. They stay put; only the main stack advances when the tile falls. Every stack that fights is spent for the turn.</li>
+             <li><b>Treasures:</b> 3 or 4 plains tiles per board hold a treasure (2 or 3 in a v1.0 6×5 game), placed at least 2 spaces away from any capital or town and marked with a dashed gold border so you can fight over them. Move onto a treasure tile to claim it. A <b>gold cache</b> pays +10 gold and a <b>reinforcements</b> cache adds 3 armies to the claiming stack — both are gone once claimed. A <b>relic</b> stays on its tile and is randomly an attack or defense relic: +2 while you hold the tile. An attack relic adds +2 to your assault rolls when attacking from that tile; a defense relic adds +2 to your rolls when defending that tile. Lose the tile, lose the bonus — the tile's new owner holds the relic.</li>
+             <li><b>Town growth:</b> at the start of every third turn (turns 3, 6, 9 …) every town on the board adds 1 militia, up to 4. Paper-playable: put one more token on each town. A town's militia fights before the owner's stack, so a grown town is a real obstacle — and a town you take keeps growing its militia back.</li>
+-            <li><b>Tech tree (4 techs, flat — no prerequisites):</b> at the start of your turn, before any stack moves or any army is built, you may research <b>one</b> tech and pay its cost at once. Both sides can research. <b>Smithing</b> (10g) +1 to your assault rolls; <b>Fortification</b> (10g) +1 to your defense rolls; <b>Logistics</b> (15g) your stacks may move 2 tiles — a stack that moves 2 tiles cannot attack that turn; <b>Banking</b> (15g) each town you own pays +1 gold. A tech bonus adds to a relic bonus: a held attack relic and Smithing is +3 on that tile. Paper-playable: a small chart with a token on each tech you own.</li>
++            <li><b>Tech tree (4 techs, flat — no prerequisites):</b> at any point in your own turn, before you end it, you may research <b>one</b> tech and pay its cost at once — after moving or building is fine. Both sides can research. <b>Smithing</b> (10g) +1 to your assault rolls; <b>Fortification</b> (10g) +1 to your defense rolls; <b>Logistics</b> (15g) your stacks may move 2 tiles — a stack that moves 2 tiles cannot attack that turn; <b>Banking</b> (15g) each town you own pays +1 gold. A tech bonus adds to a relic bonus: a held attack relic and Smithing is +3 on that tile. Paper-playable: a small chart with a token on each tech you own.</li>
+             <li><b>Income</b> lands at the end of your turn: capital 5, each town 4, every other tile you hold 2 — including tiles you've left empty. Held territory pays until someone takes it from you.</li>
+           </ul>
+         </details>
+@@ -499,10 +499,11 @@ function randomLayout(shape) {
+ }
+ var SIDE_NAME = { nord: "Nordhold", ember: "Ember Court", neutral: "Neutral" };
+ var ARMY_COST = 5;
+-// v1.1 tech tree (task 0292b): flat, no prerequisites, four techs. At most one
+-// research per turn, and only as your first action -- before any stack moves or
+-// any army is built. Cost is paid at once and the effect is immediate. Every
+-// effect is paper-playable: a token on a small chart plus arithmetic.
++// v1.1 tech tree (task 0292b; ordering relaxed by 0297): flat, no prerequisites,
++// four techs. At most one research per turn, at any point in your own turn before
++// you end it -- after moving or building is fine. Cost is paid at once and the
++// effect is immediate. Every effect is paper-playable: a token on a small chart
++// plus arithmetic.
+ var TECHS = {
+   smithing:      { cost: 10, name: "Smithing",      blurb: "+1 attack in assaults" },
+   fortification: { cost: 10, name: "Fortification", blurb: "+1 defense when defending" },
+@@ -832,28 +833,19 @@ function hasTech(side, tech) { return !!(S.techs && S.techs[side] && S.techs[sid
+ function techsOf(side) {
+   return (S.techs && S.techs[side]) ? S.techs[side].slice() : [];
+ }
+-// Research is the first action of a turn: nothing has moved and nothing has
+-// been built yet. `immobile` marks both (a built army, or a stack that has
+-// acted), and it is cleared for the incoming side at end of turn.
+-function actedThisTurn(side) {
+-  for (var id in S.tiles) {
+-    var t = S.tiles[id];
+-    if (t.owner === side && t.immobile > 0) return true;
+-  }
+-  return false;
+-}
++// Research (0297): allowed at any point in your own turn, before you end it --
++// moving or building first no longer locks it out. Still at most one per turn,
++// still paid at once, still only on your own turn and never after the game ends.
+ function canResearch(side, tech) {
+   if (!S || S.winner || S.turn !== side) return false;
+   if (!TECHS[tech] || hasTech(side, tech)) return false;
+   if (S.researchedPly[side] === S.ply) return false;
+-  if (actedThisTurn(side)) return false;
+   return S.gold[side] >= TECHS[tech].cost;
+ }
+ function researchBlockedReason(side) {
+   if (!S || S.winner) return "game over";
+   if (S.turn !== side) return "not your turn";
+   if (S.researchedPly[side] === S.ply) return "one tech per turn";
+-  if (actedThisTurn(side)) return "research comes first, before moving or building";
+   return "";
+ }
+ function doResearch(side, tech) {
+@@ -1345,7 +1337,7 @@ function renderTech() {
+       SIDE_NAME[side] + '</span>' +
+       (btns || '<span class="why">all ' + TECH_ORDER.length + ' techs researched</span>') +
+       (why ? '<span class="why">' + why + '</span>'
+-        : (open.length ? '<span class="why">first action of the turn</span>' : '')) + '</div>';
++        : (open.length ? '<span class="why">any time in your turn</span>' : '')) + '</div>';
+   }
+   el.innerHTML = html;
+   Array.prototype.forEach.call(el.querySelectorAll("button.techbtn"), function (b) {
+@@ -1676,7 +1668,8 @@ function sleep(ms) { return new Promise(function (res) { setTimeout(res, ms); })
+ 
+ function aiTakeTurn() {
+   var side = "ember", foe = "nord";
+-  // Research first (it must be the first action): prefer the tech that pays.
++  // Research first (still one per turn, now legal any time in the turn): prefer
++  // the tech that pays.
+   ["banking", "logistics", "smithing", "fortification"].forEach(function (tech) {
+     if (!S.winner && canResearch(side, tech) && S.tiles) doResearch(side, tech);
+   });
+@@ -1772,7 +1765,7 @@ function statePayload(side) {
+     fog: S.fog ? { nord: S.fog.nord.slice(), ember: S.fog.ember.slice() } : null,
+     board: tiles,
+     legal: legalSummary(side),
+-    rules: "Army costs 5 gold, built at your capital or a town you own. Stacks move 1 tile orthogonally per turn (2 with the Logistics tech; a stack that moves 2 tiles cannot attack). Combat is an assault fought in rounds: attacker rolls combined armies + 1d6 (+1 with the Smithing tech) vs defender armies + 1d6 (+1 defender on hills, +1 with the Fortification tech); higher total wins the round, ties to the defender; the loser loses 1 army plus 1 more per 3 points of margin, the winner loses none; rounds repeat until the defenders hit 0 or the attacker breaks off (an assault from a plan presses on while it outnumbers the defenders, then breaks off); a support stack joins the assault and is spent for the turn; a tile falls only at 0 defenders. Tech tree (flat, no prerequisites, at most one research per turn and only as your first action before moving or building, cost paid at once): smithing 10g (+1 your assault rounds), fortification 10g (+1 your defense rounds), logistics 15g (move 2 tiles), banking 15g (+1 gold per town you own at income). Tech bonuses add to relic bonuses. Treasures: 2-3 plains tiles at least 2 spaces from any capital or town carry a treasure field {kind: gold|armies|relic, bonus: attack|defense|null}; moving onto one claims it — gold pays +10 gold, armies adds 3 armies to the claiming stack, and both then clear the field; a relic keeps its field, its owner is the holder, and it gives +2 — an attack relic to assault rolls launched from that tile, a defense relic to rolls defending that tile. Income at end of your turn: capital 5, town 4, other tile 2; with Banking each town you own pays 5 instead of 4. Fog of war (v1.1): towns, treasures and barbarian camps start face-down and capitals, hills and plains are visible; a tile flips and stays revealed when a stack of yours stands on it or moves adjacent to it, and both capitals' neighbours start revealed. The board you are given shows '?' on tiles you have not revealed, and you must not plan on their contents. Barbarians (v1.1): three hidden camps hold 2 barbarian armies each; after each player's turn every revealed barbarian stack steps 1 tile toward the nearest player stack or town (ties to the lower tile name) and attacks it as the attacker under the assault rules if it lands there; barbarians never enter a capital; a camp whose stack is destroyed becomes an ordinary plain; barbarians that beat a town's militia occupy it and it pays no income until a stack destroys them. Win by occupying the enemy capital (" + capitalOf(other(side)) + "). Reply with JSON: {research:[tech], builds:[{tile,count}], moves:[{from,to,count,support?}]}."
++    rules: "Army costs 5 gold, built at your capital or a town you own. Stacks move 1 tile orthogonally per turn (2 with the Logistics tech; a stack that moves 2 tiles cannot attack). Combat is an assault fought in rounds: attacker rolls combined armies + 1d6 (+1 with the Smithing tech) vs defender armies + 1d6 (+1 defender on hills, +1 with the Fortification tech); higher total wins the round, ties to the defender; the loser loses 1 army plus 1 more per 3 points of margin, the winner loses none; rounds repeat until the defenders hit 0 or the attacker breaks off (an assault from a plan presses on while it outnumbers the defenders, then breaks off); a support stack joins the assault and is spent for the turn; a tile falls only at 0 defenders. Tech tree (flat, no prerequisites, at most one research per turn at any point in your turn before you end it — after moving or building is fine — cost paid at once): smithing 10g (+1 your assault rounds), fortification 10g (+1 your defense rounds), logistics 15g (move 2 tiles), banking 15g (+1 gold per town you own at income). Tech bonuses add to relic bonuses. Treasures: 2-3 plains tiles at least 2 spaces from any capital or town carry a treasure field {kind: gold|armies|relic, bonus: attack|defense|null}; moving onto one claims it — gold pays +10 gold, armies adds 3 armies to the claiming stack, and both then clear the field; a relic keeps its field, its owner is the holder, and it gives +2 — an attack relic to assault rolls launched from that tile, a defense relic to rolls defending that tile. Income at end of your turn: capital 5, town 4, other tile 2; with Banking each town you own pays 5 instead of 4. Fog of war (v1.1): towns, treasures and barbarian camps start face-down and capitals, hills and plains are visible; a tile flips and stays revealed when a stack of yours stands on it or moves adjacent to it, and both capitals' neighbours start revealed. The board you are given shows '?' on tiles you have not revealed, and you must not plan on their contents. Barbarians (v1.1): three hidden camps hold 2 barbarian armies each; after each player's turn every revealed barbarian stack steps 1 tile toward the nearest player stack or town (ties to the lower tile name) and attacks it as the attacker under the assault rules if it lands there; barbarians never enter a capital; a camp whose stack is destroyed becomes an ordinary plain; barbarians that beat a town's militia occupy it and it pays no income until a stack destroys them. Win by occupying the enemy capital (" + capitalOf(other(side)) + "). Reply with JSON: {research:[tech], builds:[{tile,count}], moves:[{from,to,count,support?}]}."
+   };
+ }
+ function applyPlan(side, plan) {

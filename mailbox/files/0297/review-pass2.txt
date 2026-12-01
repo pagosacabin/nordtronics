@@ -1,0 +1,37 @@
+**Answer 1:**  
+None. The `actedThisTurn` gate and its branch are fully removed from both engine and client. In `pocket_conquest.py`, the old `_acted_this_turn` function and its call `if _acted_this_turn(position, side): return False, "research must come before moving or building"` are gone from `can_research` (replaced by checks for `winner`, `not your turn`, `already researched`, `one tech per turn`, `not enough gold`). In `index.html`, `canResearch` loses `if (actedThisTurn(side)) return false;` and `researchBlockedReason` loses `if (actedThisTurn(side)) return "research comes first, before moving or building";`. In `agent_core.py`, `_RULES_CONDENSED` is rewritten from `"at most ONE per turn and only as your first action, before any stack moves or any army is built"` to `"at most ONE per turn, any time in your turn before you end it (after a move or build)"`. No remaining code path enforces the old ordering.
+
+**Answer 2:**  
+Consistent. The engine’s `can_research` now returns `(False, "game over")` when `winner(position) is not None`, positioned before the `not your turn` check; the page’s `canResearch` checks `S.winner || S.turn !== side`. Both short‑circuit on game‑over state, and the removed `actedThisTurn` gate no longer influences legality. Callers like `legal_moves` in `pocket_conquest.py` now unconditionally include research as a legal move subject to the remaining `can_research` checks (one‑per‑turn, gold), which is the intended relaxation. The selftest `test_research_any_time_in_turn` and bridge parser `aiTakeTurn` are updated to the new rule; no caller should depend on the deleted `actedThisTurn` behavior since it is gone from both engine and client.
+
+**Answer 3:**  
+No. Every player‑facing and AI‑facing reference has been updated per the diff:  
+- `rules.md` tech description and turn order changed from “at the start of your turn / only as your first action” to “at any point during your own turn before you end it — after moving or building is fine.”  
+- `index.html` tech‑tree list item: `"at the start of your turn, before any stack moves or any army is built"` → `"at any point in your own turn, before you end it, you may research one tech and pay its cost at once — after moving or building is fine."`  
+- `index.html` `canResearch`: `actedThisTurn(side)` removed.  
+- `index.html` `researchBlockedReason`: old “research comes first, before moving or building” branch removed.  
+- `index.html` button `why` text: `"first action of the turn"` → `"any time in your turn"`.  
+- `agent_core.py` `_RULES_CONDENSED` and `aiTakeTurn` comment updated accordingly.  
+- The `statePayload` rules string is rewritten to match. No “first action” or “start of turn” compulsion remains in the changed files.
+
+**Answer 4:**  
+The new tests are designed to validate the relaxed rule, so most assertions would fail under the old rule. For example:  
+- `pocket_conquest.py` `test_research_any_time_in_turn` asserts `apply_move(built, "T smithing")` succeeds; under the old rule this would be blocked by `actedThisTurn`, so the test would fail.  
+- `proof_techs.py` `test_research_any_time_in_turn` asserts `pc.is_legal(built, "T smithing")` and `pc.is_legal(moved, "T banking")` succeed; under the old rule both would be illegal.  
+However, certain ordering‑agnostic assertions within these tests would pass under both old and new rules: `pc.can_research(other, "R", "smithing")[0] is False` (other side blocked), `pc.can_research(over, "S", "smithing")[0] is False` (game over blocked), and `pc.can_research(after, "S", "smithing") == (False, "one tech per turn")` (one‑per‑turn cap via `researched_this_turn`). The second‑research‑blocked assertions also hold under both rules once a tech has been researched that turn. These ordering‑agnostic checks are the only parts that “pass either way”; they are consistent invariants, not evidence for the timing change.
+
+**Answer 5:**  
+No. A thorough scan of the diff shows every change is exclusively about relaxing the research ordering rule and updating the associated wording, comments, and tests:  
+- Removal of `actedThisTurn`/`_acted_this_turn` checks and their reason strings from engine and page.  
+- Rewording of all rule descriptions, UI hints, AI prompts, and documentation from “at the start of your turn / only as your first action” to “at any point during your turn before you end it — after moving or building is fine.”  
+- Test renames and assertion updates (`test_research_before_moving_or_building` → `test_research_any_time_in_turn`, etc.) to validate the new rule.  
+- Costs (smithing 10g, fortification 10g, logistics 15g, banking 15g), board layout, combat rules, army costs, relic rules, treasure rules, income rules, fog of war, barbarian rules, and win conditions are entirely unchanged.  
+- The only substantive rule change is the relaxation of research timing; all other mechanics remain as in v1.1, satisfying the constraint “Rule change only, plus the wording it forces. No other rule, cost, engine, or board changes.”
+
+**New findings:**  
+1. [NIT] `researchBlockedReason` in `index.html` still returns `""` (empty string) for non‑ordering block reasons (“unknown tech”, “already researched”, “not enough gold”). This was noted by the first reviewer as pre‑existing and unaddressed by the spec; `canResearch` gates these cases before the button is enabled, so no functional impact, but it remains a minor inconsistency in error reporting.  
+2. [NIT] The `legal_moves` comment in `pocket_conquest.py` is updated purely for readability: “Research is listed first for readability only; since 0297 it is legal at any point in the turn, so this ordering is not a rule.” No behavioural effect.  
+3. [MINOR] The bridge AI `aiTakeTurn` comment in `index.html` is rewritten from “Research first (it must be the first action): prefer the tech that pays.” to “Research first (still one per turn, now legal any time in the turn): prefer the tech that pays.” The AI’s actual research selection order is unchanged; this is a documentation alignment minor issue.  
+4. [NIT] In `proof_techs.py`, the new `test_research_any_time_in_turn` contains assertions (other‑side blocked, game‑over blocked, one‑per‑turn cap after research) that would pass under both the old and new rules. These ordering‑agnostic checks are included for invariants but do not serve as evidence for the timing relaxation.
+
+**Verdict: SHIP**

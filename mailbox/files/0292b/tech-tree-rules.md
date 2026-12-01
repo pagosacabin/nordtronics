@@ -6,12 +6,13 @@ this file is the section it contributes, written from the spec text in 0292 and
 
 ## Tech tree
 
-Four techs, flat: no prerequisites, no tree depth. At the **start of your turn,
-before any stack moves or any army is built**, you may research **one** tech and
-pay its cost at once. The effect is immediate. Both sides can research, including
-Ember through the bridge. You may not research twice in a turn, and you may not
-research after you have moved or built — the research is the first action of the
-turn or not at all.
+Four techs, flat: no prerequisites, no tree depth. At **any point in your own
+turn, before you end it** — after moving or building is fine — you may research
+**one** tech and pay its cost at once. The effect is immediate. Both sides can
+research, including Ember through the bridge. You may not research twice in a
+turn, and you may not research on the other side's turn or after the game ends.
+
+*Wording updated by task 0297, which relaxed the original start-of-turn rule.*
 
 | Tech | Cost | Effect |
 |---|---|---|

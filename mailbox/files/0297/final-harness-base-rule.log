@@ -1,0 +1,15 @@
+== 0297 harness 2026-12-01T04:39:54.325Z :: http://127.0.0.1:8982/index.html
+page: Pocket Conquest v1.1
+A: {"gold":10,"techs":[],"ply":1,"turn":"nord","why":"first action of the turn","label":"✦Research Nordhold","buttons":[{"tech":"smithing","disabled":false,"cost":"10g"},{"tech":"fortification","disabled":false,"cost":"10g"},{"tech":"logistics","disabled":true,"cost":"15g"},{"tech":"banking","disabled":true,"cost":"15g"}],"owned":["none","none"],"logCount":1}
+PASS A: fresh game, Nordhold to move, 10 gold, no techs
+PASS A: four research buttons, the two 10g ones enabled
+PASS A: costs shown on every button
+NOTE A: base page still says first action
+shot A1-turn-start-techbar.png
+B move: {"from":"G2","to":"F2"}
+PASS B: a ready stack with a legal move exists
+B snapshot: {"gold":10,"techs":[],"ply":1,"turn":"nord","why":"research comes first, before moving or building","label":"✦Research Nordhold","buttons":[{"tech":"smithing","disabled":true,"cost":"10g"},{"tech":"fortification","disabled":true,"cost":"10g"},{"tech":"logistics","disabled":true,"cost":"15g"},{"tech":"banking","disabled":true,"cost":"15g"}],"owned":["none","none"],"logCount":2}
+B immobile-flag on a nord tile after the move: true
+PASS B: the move really happened (a Nordhold tile is now immobile/second move refused)
+FAIL B: the enabled set is identical before and after the move —  (the relaxed rule; only the 15g pair is off, for gold)
+HARNESS ERROR: assertion failed: B: the enabled set is identical before and after the move —  (the relaxed rule; only the 15g pair is off, for gold)

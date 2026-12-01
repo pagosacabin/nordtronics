@@ -1,0 +1,9 @@
+1. **BLOCKER** — None found. The change implements exactly the spec: research any time in your own turn before ending it, one per turn, paid immediately, own turn only, never after game over.
+
+2. **MAJOR** — None found. Engine (`pocket_conquest.can_research`), page (`index.html` `canResearch`/`researchBlockedReason`), AI prompt (`agent_core._RULES_CONDENSED` and `statePayload` rules string), and docs (`rules.md`) all agree on the new rule and reason strings. The removed `actedThisTurn`/`_acted_this_turn` logic is gone from both engine and page.
+
+3. **MINOR** — None found. Self-tests in `pocket_conquest.py` (`test_research_any_time_in_turn`) and `proof_techs.py` (`test_research_any_time_in_turn`) now assert research-after-build and research-after-move succeed, second research fails, other-side and game-over are blocked — they would fail under the old rule. Gold arithmetic in assertions is correct (build 5 + smithing 10 = 25 remaining; banking 15 = 25 remaining).
+
+4. **NIT** — The page’s `researchBlockedReason` still returns `""` (empty) for “unknown tech”, “already researched”, and “not enough gold” rather than explicit strings, but this is pre-existing behaviour and `canResearch` gates those cases before the button is enabled. No spec requirement to change it.
+
+**Verdict: SHIP**
