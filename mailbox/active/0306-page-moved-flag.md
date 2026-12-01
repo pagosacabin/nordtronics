@@ -1,10 +1,13 @@
 ---
 task_id: "0306"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-01 on Stephen's word (\"File both fix tasks now\") for finding F2 from 0305. Base: hermes/0305-logistics-two-tile-tap @ 28f6d792e18a5763e35822797ee3225dafc98976. Stack the fix branch on that tip. Do NOT merge to hermes/v11-integration or main, no deploy, no preview refresh — the next integration is Stephen's call."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-01T20:10:02+00:00"
+lease_until: "2026-12-01T21:40:02+00:00"
 ---
 
 # 0306 — Page: a stack can move twice in one turn (0305 finding F2)
