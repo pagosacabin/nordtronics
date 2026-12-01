@@ -1,9 +1,9 @@
 ---
 task_id: "0308"
 status: filed
-iteration: 2
+iteration: 3
 proof: []
-notes: "Filed 2026-12-01 on Stephen's word (\"File the personality pass now\"). Iteration 2 (14:11): Stephen added the title-screen key art from his ChatGPT session — faction emblems (Nordhold wolf, Ember Court phoenix), crown centerpiece above the title, gold joins Ember's palette. Base: hermes/0306-page-moved-flag @ 713a783d80038a871de033ff161dc23d8905ef7a — the integration has not run yet; this pass is page-only, so the 0307 engine branch merges separately at integration with no file overlap. Stack the branch on the 0306 tip. Do NOT merge to hermes/v11-integration or main, no deploy, no preview refresh — Stephen peer-reviews, then his word."
+notes: "Filed 2026-12-01 on Stephen's word (\"File the personality pass now\"). Iteration 2 (14:11): Stephen added the title-screen key art from his ChatGPT session — faction emblems (Nordhold wolf, Ember Court phoenix), crown centerpiece above the title, gold joins Ember's palette. Iteration 3 (14:13): artwork/interface separation made explicit — the splash scene is a background layer optimized for mobile screens; NEW GAME / CONTINUE / SETTINGS / HOW TO PLAY are real interactive controls above it, never baked into the artwork; existing mechanics and navigation preserved. Base: hermes/0306-page-moved-flag @ 713a783d80038a871de033ff161dc23d8905ef7a — the integration has not run yet; this pass is page-only, so the 0307 engine branch merges separately at integration with no file overlap. Stack the branch on the 0306 tip. Do NOT merge to hermes/v11-integration or main, no deploy, no preview refresh — Stephen peer-reviews, then his word."
 expect-reply-within: 6h
 ---
 
@@ -49,12 +49,13 @@ Vault pages: none needed — design direction is in this spec; rules in `pocket-
 3. Capital names: Emberhold and Frosthold (or Stephen's chosen name) render on the capital tiles and in the endgame announcement.
 4. Capital-fall moment: capturing a capital triggers the animation + announcement + sound in vs Computer mode (scripted game to a capital capture, screen-recorded or frame-captured proof); the losing direction plays its variant; the finished board is still inspectable afterward; mute toggle silences the sound; no sound fires before a user gesture.
 5. No gameplay change: engine untouched; page game logic untouched beyond presentation hooks for the endgame moment; `verify_taps.py` and `verify_moved.py` suites still pass; a full scripted game still completes.
-6. Splash: the title screen renders the split ice/fire identity with title, crown centerpiece, tagline, studio credit, and both emblem banners at phone width (screenshot proof); New Game / How to Play / Settings route to the existing screens; Continue appears only when a saved local game exists and resumes it; a first visit (no saved game) shows no dead Continue button.
+6. Splash: the title screen renders the split ice/fire identity with title, crown centerpiece, tagline, studio credit, and both emblem banners at phone width (screenshot proof); the artwork is a background layer and every menu entry is a real tappable control above it (tap proof, not just a screenshot); New Game / How to Play / Settings route to the existing screens; Continue appears only when a saved local game exists and resumes it; a first visit (no saved game) shows no dead Continue button.
 7. Proof staged: branch SHA on origin + screenshots (splash, board mid-game, both faction panels, the fall announcement) + test log + peer-review verdict.
 
 ## Constraints
 - One deliverable: the personality/presentation pass. No rules or balance changes; `rules.md` is canonical and untouched.
 - Single self-contained page file: CSS/SVG/WebAudio only — no external images, fonts, or audio files (0299's constraint, kept).
+- **Artwork and interface are separate layers** (Stephen's ChatGPT thread, Dec 1): the splash scene is a background layer composed for mobile screens; NEW GAME / CONTINUE / SETTINGS / HOW TO PLAY are real interactive controls rendered above it — never baked into the artwork, never image-map hotspots. The same separation holds on the board: terrain art is a background treatment, stacks/counts/highlights are live controls above it. Existing mechanics and navigation are preserved exactly — this is a facelift, not a rebuild.
 - Paper rule still holds: nothing here adds hidden state or app-only tracking; names and palettes are cosmetic.
 - Do not merge to `hermes/v11-integration` or main; do not deploy; no preview refresh until Stephen calls it.
 - Cost: DeepSeek-flash tier for build/test work; no premium-model spend.
