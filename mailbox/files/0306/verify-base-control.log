@@ -1,0 +1,66 @@
+== spent-flag tap test on BASE 28f6d79 (negative control): http://127.0.0.1:8978/index.html
+== 1. F2 probe, range 1: a moved stack cannot move again
+PASS  the first move happened (2 -> 1 left at A1, 1 at A2)  [A1={'owner': 'nord', 'armies': 1, 'terrain': 'plains', 'militia': 0, 'barbarians': 0}, A2={'owner': 'nord', 'armies': 1, 'terrain': 'plains', 'militia': 0, 'barbarians': 0}]
+FAIL  A1 is marked spent  [False]
+FAIL  A1 reports 0 armies ready  [1]
+FAIL  selecting the spent A1 highlights nothing  [['A2', 'B1']]
+FAIL  a second tap-move from A1 is refused (the F2 bug)  [A1={'owner': 'nord', 'armies': 0, 'terrain': 'plains', 'militia': 0, 'barbarians': 0}, B1={'owner': 'nord', 'armies': 1, 'terrain': 'plains', 'militia': 0, 'barbarians': 0}]
+FAIL  exactly one move line was logged  [2]
+== 2. F2 probe, range 2 (Logistics)
+PASS  the two-tile move happened (1 left at A1, 1 at A3)  [A1={'owner': 'nord', 'armies': 1, 'terrain': 'plains', 'militia': 0, 'barbarians': 0}, A3={'owner': 'nord', 'armies': 1, 'terrain': 'plains', 'militia': 0, 'barbarians': 0}]
+FAIL  A1 is marked spent after the two-tile move  [False]
+FAIL  A3 is marked spent too  [False]
+PASS  a second two-tile move from A1 is refused  [A1={'owner': 'nord', 'armies': 1, 'terrain': 'plains', 'militia': 0, 'barbarians': 0}, A4={'owner': None, 'armies': 0, 'terrain': 'plains', 'militia': 0, 'barbarians': 0}]
+PASS  no highlights on the spent stack at range 2 either  [[]]
+== 3. A fight spends the attacker and the support that joined
+PASS  the enemy tap opened the attack panel  [{'from': 'A1', 'to': 'A2', 'count': 8, 'supports': ['B2']}]
+PASS  the assault resolved (A2 is nord or its garrison is gone)  [A2={'owner': 'nord', 'armies': 8, 'terrain': 'plains', 'militia': 0, 'barbarians': 0}]
+FAIL  the attacking stack at A1 is spent  [False]
+FAIL  the support stack at B2 is spent  [False]
+PASS  both report 0 ready  [A1=0, B2=0]
+PASS  the spent support cannot move afterwards  [[]]
+== 4. Turn rollover clears the marker; a built army is still immobile
+FAIL  A2 is spent before rollover
+PASS  after a full round the stack is fresh again (turn back to nord)  [nord]
+PASS  the spent marker was cleared for the incoming side  [False]
+PASS  its armies are ready to move again  [2]
+PASS  the build added one army  [2 -> 3]
+PASS  the newly built army adds no ready armies  [2 -> 2]
+== 5. Share code round trip keeps a spent stack spent
+PASS  the code decoded  [{'a1moved': False, 'a1ready': 1, 'a1armies': 1, 'a2moved': False}]
+FAIL  the spent stack is still spent after decoding  [{'a1moved': False, 'a1ready': 1, 'a1armies': 1, 'a2moved': False}]
+FAIL  and it still reports 0 ready  [{'a1moved': False, 'a1ready': 1, 'a1armies': 1, 'a2moved': False}]
+FAIL  the tile it moved to is still spent  [{'a1moved': False, 'a1ready': 1, 'a1armies': 1, 'a2moved': False}]
+PASS  control: the same code without the `spent` map decodes fresh (the field is what carries it)  [{'a1moved': False, 'a1ready': 1}]
+== 6. Juno mode: the page's state reaches the engine as moved:True
+PASS  the bridge accepted the page state (49 tiles)  [49]
+FAIL  the spent source converts to engine moved:True  [False]
+PASS  the stack that arrived converts to engine moved:True  [True]
+FAIL  the page sends 0 ready for the spent source and 1 army left there  [{'terrain': 'capital', 'name': '', 'owner': 'nord', 'armies': 2, 'militia': 0, 'defenders': 2, 'ready': 2, 'treasure': None, 'camp': False, 'barbarians': 0}]
+FAIL  the local stack was spent before the bridge answered  [{'spentBefore': False, 'a1moved': False, 'a1ready': 2, 'a1armies': 2, 'turn': 'nord'}]
+PASS  adopting the handed-back turn clears the page's spent marker  [{'spentBefore': False, 'a1moved': False, 'a1ready': 2, 'a1armies': 2, 'turn': 'nord'}]
+== 7. Built-in computer: every AI stack is spent; a full game completes
+PASS  no AI stack moved twice in one turn  [{'dup': [], 'sources': ['C4', 'A1']}]
+PASS  the AI did move (at least one move line)  [2]
+PASS  the scripted AI-vs-AI game ran to a winner or the ply cap without a JS error  [{'plies': 24, 'winner': 'ember', 'moves': 11, 'dup': [], 'armiesOnBoard': 75}]
+PASS  no stack on either side moved twice in one ply over the whole game  [[]]
+PASS  the scripted mover actually moved stacks  [11]
+PASS  no JS page errors  [[]]
+
+RESULT: 16 FAIL(S)
+  - A1 is marked spent
+  - A1 reports 0 armies ready
+  - selecting the spent A1 highlights nothing
+  - a second tap-move from A1 is refused (the F2 bug)
+  - exactly one move line was logged
+  - A1 is marked spent after the two-tile move
+  - A3 is marked spent too
+  - the attacking stack at A1 is spent
+  - the support stack at B2 is spent
+  - A2 is spent before rollover
+  - the spent stack is still spent after decoding
+  - and it still reports 0 ready
+  - the tile it moved to is still spent
+  - the spent source converts to engine moved:True
+  - the page sends 0 ready for the spent source and 1 army left there
+  - the local stack was spent before the bridge answered

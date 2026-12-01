@@ -1,0 +1,75 @@
+Second review pass. You reviewed this branch and returned "Verdict: FIX" with five findings.
+The author checked each one against the branch-tip source and the tests. Re-check them and give
+a final verdict.
+
+Your pass-1 findings:
+# reviewer: nvidia/nemotron-3.5-lightning-30b-a3b (NVIDIA hosted API, enable_thinking=false)
+# usage: {"prompt_tokens": 3283, "completion_tokens": 718, "total_tokens": 4001, "prompt_tokens_details": {"cached_tokens": 2112}, "completion_tokens_details": {"reasoning_tokens": 0}}
+
+1. [MAJOR] `doMove` at line 1508 does not set `from.moved = true` when the move is a merge/support move that does not capture the destination (the `else` branch starting at line 1516). When a stack moves into a friendly tile or a tile with insufficient defenders to trigger combat, the `from` tile's `moved` flag is left `false`, allowing a second move from that source within the same turn. The fix requires adding `from.moved = true;` in that branch before `emptyTileOwnership(from)`.
+
+2. [MINOR] `finishAssault` at line 1439 sets `to.moved = true` for the destination tile and iterates `a.parts` to mark attacker stacks as spent, but the loop at line 1453 only marks `p.id` tiles as spent if `p.left > 0`. If an attacker part is fully destroyed (p.left === 0), its tile never receives the `moved` marker. While the tile may be cleared, the semantic contract that "every stack that fought is spent" is broken for fully eliminated stacks, potentially allowing a desync if the engine tracks per-stack spent state.
+
+3. [NIT] `adoptState` at line 2518 sets `S.turn` and then clears `moved` for tiles owned by the new turn (lines 2538-2540). However, the loop iterates `S.tiles` after `S.turn` has been reassigned. If the bridge sends a turn state where the incoming side's tiles already have `moved: true` from a previous turn on the sender, the local clear correctly resets them. But the logic does not account for the case where `remote.turn` is the *same* side that just moved (e.g., a misordered network packet); the unconditional clear could erroneously reset a spent tile that should remain blocked until the actual turn rollover.
+
+4. [MAJOR] The `moved` flag is not included in the legacy v2 encode path at line 2525. The `slim.tiles[id]` array for legacy format only carries `[owner, armies, acquiredPly]` — `moved` is omitted. When a mid-turn position is encoded with a spent stack and decoded using the v2 legacy codec, the `moved` state is lost because `decodeState` only restores properties present in the tile array. This creates a desync where the bridge accepts a "fresh" page state after a share-code round-trip, allowing a double-move that the engine would reject.
+
+5. [MINOR] `endPly` at line 1546 clears `moved` only for tiles where `t.owner === S.turn`. Tiles owned by the *opposing* side that have `moved: true` from a previous turn are left untouched. If the game rules dictate that the spent state should also clear for the non-turning side at rollover (or at least not persist as a stale block), this is an omission. Currently, opposing-side spent stacks persist indefinitely until their next turn begins, which may or may not match the engine's `endTurn` semantics depending on whether `moved` is side-agnostic.
+
+Verdict: FIX
+
+
+Source on the branch tip 713a783, verbatim:
+     doMove(), plain-move branch (lines 1509-1516):
+       from.armies -= count;
+       from.immobile = Math.min(from.immobile, from.armies);
+       from.moved = true; // whatever army is left at the source is spent
+       emptyTileOwnership(from);
+       var took = to.owner !== side;
+       to.owner = side; to.armies += count; to.immobile += count;
+       to.moved = true; // the arriving stack is spent (merged troops too)
+
+     finishAssault(), capture branch (1440-1445) and held branch (1459-1463):
+       a.parts.forEach(function (p) {
+         if (p.left > 0) { S.tiles[p.id].immobile += p.left; p.left = 0; }
+         S.tiles[p.id].moved = true; // every stack that fought is spent
+       });
+       to.owner = a.side; to.armies = adv; to.immobile = adv; to.moved = true;
+       ...
+       a.parts.forEach(function (p) {
+         if (p.left > 0) { S.tiles[p.id].immobile += p.left; p.left = 0; }
+         var t = S.tiles[p.id];
+         t.moved = true;
+
+
+Test evidence on the same tip:
+  verify_moved.py  42 PASS / 0 FAIL   (the same file on base 28f6d79: 16 FAIL -- the negative control)
+  verify_taps.py   42 PASS / 0 FAIL   (0305's suite, unchanged, run on this branch)
+  game_state.py selftest: 0 failures
+
+Responses:
+1. [MAJOR] "doMove does not set from.moved for the plain (non-capture) move." -- It does; see the
+   snippet. Test case 1 moves ONE army from A1 (2 armies) to A2, then taps A1 -> B1: A1 keeps 1
+   army, B1 stays empty, and the log holds one move line. The same sequence on base moves again
+   (A1 0, B1 1, two move lines) -- the F2 defect itself.
+
+2. [MINOR] "the finishAssault loop marks a tile spent only when p.left > 0." -- The marker is set
+   outside that guard in both branches (see the snippet), and a fully destroyed part has 0 armies
+   (movable 0) regardless. Test case 3 fights an assault with a support and both the attacker's
+   tile and the support's tile report moved=true and 0 ready.
+
+3. [NIT] adoptState clearing `moved` when remote.turn is the side that just moved -- the page only
+   calls adoptState from tryApplyJunoReply(), which returns early unless the reply's turn is nord,
+   so a reply still carrying the mover's own turn is never applied. The clear mirrors endPly().
+
+4. [MAJOR] "the legacy v2/PC1 encode path omits moved, so a share-code round trip loses it." -- The
+   spent marker is not in the tile array: it is a separate `slim.spent` map written for BOTH formats,
+   and decodeState applies it for both. A test was added for this: a v1.0 6x5 game encodes as PC1.
+   and decodes with A1 still spent (moved=true, ready 0, 2 armies). PASS.
+
+5. [MINOR] endPly clearing only the incoming side -- deliberate, matching the engine: `moved` is
+   per-stack per-turn and clears when that side's turn begins. A stale marker on the other side
+   cannot block anything, because only the side to move can move.
+
+Drop any finding the source or a test answers. Keep only real defects.
+End with a line "Verdict: SHIP" or "Verdict: FIX".
