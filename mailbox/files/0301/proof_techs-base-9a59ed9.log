@@ -1,0 +1,11 @@
+PASS smithing_flips_a_tie_to_a_win -- tie 9 v 9 -> defender holds; with Smithing 10 v 9 -> attacker wins by 1, defender loses 1
+PASS fortification_flips_a_tie_to_a_hold -- attacker 10 v 9 wins without it; with Fortification 10 v 10 is a tie -> defender holds (plain tie margin 0), attacker loses 1
+PASS tech_and_relic_stack -- attack relic +2 and Smithing +1 = +3 on one tile (total 10)
+PASS logistics_two_tile_move_blocks_the_attack -- M B2 B4 1 illegal without Logistics, legal with it; the mover is spent; defended landings refused
+PASS banking_raises_town_income -- 2 owned towns: 13 -> 15 gold, and END pays 15
+PASS one_tech_per_turn_and_gold -- 40 gold -> 25 after Banking; no second research offered; reopens after END
+PASS research_is_allowed_any_time_in_turn -- allowed after B B2 1 and after M B2 B3 1; second refused; other side and game over refused
+FAIL prompt_carries_the_rules -- 4096
+PASS bridge_agent_researches_in_a_probe_game -- local bridge on :8799 with a loopback stub -> move 'T banking' (prompt carried TECH: rules and offered T banking); engine applies it: techs ['banking'], gold 25
+
+proof_techs total failures: 1

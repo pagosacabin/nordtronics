@@ -1,0 +1,10 @@
+Prompt length (initial position): 3886 chars
+PASS: prompt_contents_and_length
+PASS: treasure_prompt_and_hints
+PASS: bare_index_and_tactics
+PASS: good_answer
+PASS: illegal_well_formed_retried_and_rejected
+PASS: extra_prose_accepted
+PASS: empty_reply_rejected
+PASS: exception_then_recovery
+agent_core selftest total failures: 0

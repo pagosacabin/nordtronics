@@ -1,0 +1,216 @@
+You are reviewing one small DOCS-ONLY change to a board-game repo (Pocket Conquest, branch hermes/0301-treasure-banking-docs off hermes/v11-integration @ 9a59ed9).
+
+Task the change had to satisfy (from the work card):
+1. Read the treasure placement and establish the one true count/range; that is ground truth.
+2. Align EVERY statement of the treasure count to it: v1.1 rules.md, the page rules text, the AI prompt rules string (page and agent_core.py), and the bridge README. Same for the Banking wording: pick ONE phrasing and use it everywhere (rules.md, page rules text, tech blurb, AI prompt).
+3. Docs only — no behaviour change. If the count in the docs disagreed with the code, align the docs and say so; do not change placement.
+
+MEASURED GROUND TRUTH (executed, 400 games per shape, page's own newState())
+  v1.1 7x7 (400 games): treasure counts {3:191, 4:209} — never 2, never 5
+  v1.0 6x5 (400 games): treasure counts {2:213, 3:187}
+
+
+THE DIFF
+diff --git a/pocket-conquest-bridge/README.md b/pocket-conquest-bridge/README.md
+index 033f979..96c9dc9 100644
+--- a/pocket-conquest-bridge/README.md
++++ b/pocket-conquest-bridge/README.md
+@@ -71,10 +71,10 @@ never written to a file, logged, or echoed.
+   - `built_armies`: how many armies here were raised this turn — only those are
+     immobile. `built` is accepted as a legacy flag and means `built_armies = armies`.
+   - `treasure`: `null`, or `{"kind": "gold" | "armies" | "relic", "bonus":
+-    "attack" | "defense" | null}` (0285). Placement is the page's: 2-3 plains
+-    tiles, a relic at least 2 spaces (Manhattan) from any capital or town. The
+-    bridge only bounds-checks the shape it acts on — it never second-guesses a
+-    placement with a 400.
++    "attack" | "defense" | null}` (0285). Placement is the page's:
++    3-4 plain tiles carry a treasure (2-3 in a v1.0 6x5 game), each at least 2
++    spaces (Manhattan) from any capital or town. The bridge only bounds-checks
++    the shape it acts on — it never second-guesses a placement with a 400.
+ - `captured_this_turn`: tiles captured by the side that just moved (no building
+   there until next turn).
+ - `winner` (optional): `"S"` or `"R"` once a capital has been taken.
+diff --git a/pocket-conquest-bridge/agent_core.py b/pocket-conquest-bridge/agent_core.py
+index 20644d8..abd8951 100644
+--- a/pocket-conquest-bridge/agent_core.py
++++ b/pocket-conquest-bridge/agent_core.py
+@@ -17,7 +17,8 @@ _RULES_CONDENSED = (
+     "armies are strictly greater than the defenders' -- otherwise the assault ends, your stack "
+     "stays put (marked moved) with its losses. Pincer (+): an adjacent stack adds its armies "
+     "every round, stays put, and takes losses after the main stack. END collects gold (cap 5, "
+-    "town 4, plain/hill 2). Win by occupying enemy capital. TREASURE: 2-3 tiles hold one; moving a "
++    "town 4, plain/hill 2). Win by occupying enemy capital. TREASURE: 3-4 plain tiles carry a "
++    "treasure (2-3 in a v1.0 6x5 game); moving a "
+     "stack onto it claims it -- a gold cache pays +10 gold, reinforcements add +3 armies to that "
+     "stack, and either is then gone. A relic stays on its tile and belongs to the tile's owner: an "
+     "attack relic adds +2 when its holder attacks from that tile, a defense relic adds +2 when its "
+@@ -26,7 +27,7 @@ _RULES_CONDENSED = (
+     "before you end it (after a move or build), paying its cost at once (both sides "
+     "may research). smithing 10g: your stacks +1 in assault rounds. fortification 10g: your stacks "
+     "+1 when defending. logistics 15g: your stacks may move 2 tiles, and a stack that moves 2 "
+-    "tiles cannot attack that turn. banking 15g: each town you own pays +1 gold at income. Tech "
++    "tiles cannot attack that turn. banking 15g: each town you own pays 5 instead of 4 at income. Tech "
+     "bonuses add to relic bonuses. Research is the move 'T <tech>'. "
+     "FOG: towns, treasures and barbarian camps start face-down; capitals, hills and plains are "
+     "visible. A tile flips (and stays revealed) when your stack is on it or moves adjacent to it, "
+diff --git a/pocket-conquest-bridge/game_state.py b/pocket-conquest-bridge/game_state.py
+index 972ea5e..df49a40 100644
+--- a/pocket-conquest-bridge/game_state.py
++++ b/pocket-conquest-bridge/game_state.py
+@@ -129,8 +129,9 @@ def _capital_map_arg(capitals):
+ def _treasure(value, name):
+     """Validate a page tile's `treasure`: {kind, bonus} or None (0285).
+ 
+-    The page decides placement (2-3 plains tiles, relics at least 2 spaces from
+-    any capital or town); this only bounds-checks the shape the bridge acts on.
++    The page decides placement (3-4 plain tiles carry a treasure, 2-3 in a v1.0
++    6x5 game, each at least 2 spaces from any capital or town); this only
++    bounds-checks the shape the bridge acts on.
+     The engine owns the validation so the two shapes cannot drift: this wrapper
+     only turns its ValueError into the 400 the adapter raises.
+     """
+diff --git a/pocket-conquest-bridge/pocket_conquest.py b/pocket-conquest-bridge/pocket_conquest.py
+index 7a6539c..a3707d0 100644
+--- a/pocket-conquest-bridge/pocket_conquest.py
++++ b/pocket-conquest-bridge/pocket_conquest.py
+@@ -351,9 +351,10 @@ def view_for(position: dict, side: str) -> dict:
+ def _normalise_treasure(name: str, raw: object) -> dict | None:
+     """Validate one tile's `treasure` field: {kind, bonus} or None.
+ 
+-    The page owns placement (2-3 plains tiles, a relic at least 2 spaces from
+-    every capital and town); the bridge validates only the shape it must act on,
+-    so a placement the page decides is never second-guessed with a 400.
++    The page owns placement (3-4 plain tiles carry a treasure, 2-3 in a v1.0
++    6x5 game, each at least 2 spaces from every capital and town); the bridge
++    validates only the shape it must act on, so a placement the page decides is
++    never second-guessed with a 400.
+     """
+     if raw is None:
+         return None
+diff --git a/pocket-conquest-bridge/rules.md b/pocket-conquest-bridge/rules.md
+index 2505e8c..ab6bf6e 100644
+--- a/pocket-conquest-bridge/rules.md
++++ b/pocket-conquest-bridge/rules.md
+@@ -74,8 +74,8 @@ owning the town with 0 militia, and it regrows under town growth.
+ 
+ ## Treasures
+ 
+-2–4 plain tiles carry a treasure, at least two tiles from every capital and
+-town, and only one kind of hidden content per tile.
++3-4 plain tiles carry a treasure (2-3 in a v1.0 6x5 game), at least two tiles
++from every capital and town, and only one kind of hidden content per tile.
+ 
+ - **Gold cache** — the first stack to move onto the tile gains 10 gold; the
+   cache is then gone and the tile is an ordinary owned plain.
+diff --git a/pocket-conquest-page/index.html b/pocket-conquest-page/index.html
+index 7e7d47a..65d1af8 100644
+--- a/pocket-conquest-page/index.html
++++ b/pocket-conquest-page/index.html
+@@ -259,7 +259,7 @@
+     <div class="wrap">
+       <h1>Pocket Conquest</h1>
+       <p class="sub">Nordhold vs the Ember Court on a 7×7 field. Take Emberhold to win — lose Nordhold and it's over.</p>
+-      <p class="verline" id="verLine"><b>v1.1</b> — 7×7 field · four towns with militia growth · 3–4 treasures · a 4-tech tree · fog of war and barbarian camps</p>
++      <p class="verline" id="verLine"><b>v1.1</b> — 7×7 field · four towns with militia growth · 3-4 plain tiles carry a treasure · a 4-tech tree · fog of war and barbarian camps</p>
+ 
+       <div class="score" id="scoreboard"></div>
+       <div class="techbar" id="techBar"></div>
+@@ -369,9 +369,9 @@
+             <li><b>Build:</b> 5 gold per army, at your capital or a town you own — select the stronghold to build there. A town captured this turn can't build until next turn.</li>
+             <li><b>Combat — assaults:</b> attacking an enemy tile starts an assault fought in rounds. Each round the attacker rolls their armies + 1d6; the defender rolls armies + 1d6, +1 on hills. Higher total wins the round, ties hold for the defender. The loser loses 1 army plus 1 more for every 3 points of margin — the winner loses nothing, so a big stack routs a small one fast. After each round, if defenders remain, you can press on with fresh rolls or break off. The tile falls only when its defenders hit 0, and the assault is the stack's one action for the turn either way.</li>
+             <li><b>Combined assault:</b> friendly stacks next to the target can join the assault — their armies are summed with the main stack's every round. They stay put; only the main stack advances when the tile falls. Every stack that fights is spent for the turn.</li>
+-            <li><b>Treasures:</b> 3 or 4 plains tiles per board hold a treasure (2 or 3 in a v1.0 6×5 game), placed at least 2 spaces away from any capital or town and marked with a dashed gold border so you can fight over them. Move onto a treasure tile to claim it. A <b>gold cache</b> pays +10 gold and a <b>reinforcements</b> cache adds 3 armies to the claiming stack — both are gone once claimed. A <b>relic</b> stays on its tile and is randomly an attack or defense relic: +2 while you hold the tile. An attack relic adds +2 to your assault rolls when attacking from that tile; a defense relic adds +2 to your rolls when defending that tile. Lose the tile, lose the bonus — the tile's new owner holds the relic.</li>
++            <li><b>Treasures:</b> 3-4 plain tiles carry a treasure (2-3 in a v1.0 6x5 game), placed at least 2 spaces away from any capital or town and marked with a dashed gold border so you can fight over them. Move onto a treasure tile to claim it. A <b>gold cache</b> pays +10 gold and a <b>reinforcements</b> cache adds 3 armies to the claiming stack — both are gone once claimed. A <b>relic</b> stays on its tile and is randomly an attack or defense relic: +2 while you hold the tile. An attack relic adds +2 to your assault rolls when attacking from that tile; a defense relic adds +2 to your rolls when defending that tile. Lose the tile, lose the bonus — the tile's new owner holds the relic.</li>
+             <li><b>Town growth:</b> at the start of every third turn (turns 3, 6, 9 …) every town on the board adds 1 militia, up to 4. Paper-playable: put one more token on each town. A town's militia fights before the owner's stack, so a grown town is a real obstacle — and a town you take keeps growing its militia back.</li>
+-            <li><b>Tech tree (4 techs, flat — no prerequisites):</b> at any point in your own turn, before you end it, you may research <b>one</b> tech and pay its cost at once — after moving or building is fine. Both sides can research. <b>Smithing</b> (10g) +1 to your assault rolls; <b>Fortification</b> (10g) +1 to your defense rolls; <b>Logistics</b> (15g) your stacks may move 2 tiles — a stack that moves 2 tiles cannot attack that turn; <b>Banking</b> (15g) each town you own pays +1 gold. A tech bonus adds to a relic bonus: a held attack relic and Smithing is +3 on that tile. Paper-playable: a small chart with a token on each tech you own.</li>
++            <li><b>Tech tree (4 techs, flat — no prerequisites):</b> at any point in your own turn, before you end it, you may research <b>one</b> tech and pay its cost at once — after moving or building is fine. Both sides can research. <b>Smithing</b> (10g) +1 to your assault rolls; <b>Fortification</b> (10g) +1 to your defense rolls; <b>Logistics</b> (15g) your stacks may move 2 tiles — a stack that moves 2 tiles cannot attack that turn; <b>Banking</b> (15g) each town you own pays 5 instead of 4. A tech bonus adds to a relic bonus: a held attack relic and Smithing is +3 on that tile. Paper-playable: a small chart with a token on each tech you own.</li>
+             <li><b>Income</b> lands at the end of your turn: capital 5, each town 4, every other tile you hold 2 — including tiles you've left empty. Held territory pays until someone takes it from you.</li>
+           </ul>
+         </details>
+@@ -508,7 +508,7 @@ var TECHS = {
+   smithing:      { cost: 10, name: "Smithing",      blurb: "+1 attack in assaults" },
+   fortification: { cost: 10, name: "Fortification", blurb: "+1 defense when defending" },
+   logistics:     { cost: 15, name: "Logistics",     blurb: "move 2 tiles (no attack after)" },
+-  banking:       { cost: 15, name: "Banking",       blurb: "+1 gold per owned town" }
++  banking:       { cost: 15, name: "Banking",       blurb: "each town you own pays 5 instead of 4" }
+ };
+ var TECH_ORDER = ["smithing", "fortification", "logistics", "banking"];
+ 
+@@ -568,7 +568,7 @@ function moveDestinations(id, side) {
+ function d6() { return 1 + Math.floor(Math.random() * 6); }
+ 
+ /* ============ Treasures ============ */
+-// 2 or 3 treasure tiles per board, on random plains tiles at least 2
++// 3-4 plain tiles carry a treasure (2-3 in a v1.0 6x5 game), at least 2
+ // spaces (Manhattan) from any capital or town. Each is randomly a gold
+ // cache, reinforcements, or a relic; a relic is randomly attack or
+ // defense and gives +2 while its tile is held.
+@@ -1765,7 +1765,7 @@ function statePayload(side) {
+     fog: S.fog ? { nord: S.fog.nord.slice(), ember: S.fog.ember.slice() } : null,
+     board: tiles,
+     legal: legalSummary(side),
+-    rules: "Army costs 5 gold, built at your capital or a town you own. Stacks move 1 tile orthogonally per turn (2 with the Logistics tech; a stack that moves 2 tiles cannot attack). Combat is an assault fought in rounds: attacker rolls combined armies + 1d6 (+1 with the Smithing tech) vs defender armies + 1d6 (+1 defender on hills, +1 with the Fortification tech); higher total wins the round, ties to the defender; the loser loses 1 army plus 1 more per 3 points of margin, the winner loses none; rounds repeat until the defenders hit 0 or the attacker breaks off (an assault from a plan presses on while it outnumbers the defenders, then breaks off); a support stack joins the assault and is spent for the turn; a tile falls only at 0 defenders. Tech tree (flat, no prerequisites, at most one research per turn at any point in your turn before you end it — after moving or building is fine — cost paid at once): smithing 10g (+1 your assault rounds), fortification 10g (+1 your defense rounds), logistics 15g (move 2 tiles), banking 15g (+1 gold per town you own at income). Tech bonuses add to relic bonuses. Treasures: 2-3 plains tiles at least 2 spaces from any capital or town carry a treasure field {kind: gold|armies|relic, bonus: attack|defense|null}; moving onto one claims it — gold pays +10 gold, armies adds 3 armies to the claiming stack, and both then clear the field; a relic keeps its field, its owner is the holder, and it gives +2 — an attack relic to assault rolls launched from that tile, a defense relic to rolls defending that tile. Income at end of your turn: capital 5, town 4, other tile 2; with Banking each town you own pays 5 instead of 4. Fog of war (v1.1): towns, treasures and barbarian camps start face-down and capitals, hills and plains are visible; a tile flips and stays revealed when a stack of yours stands on it or moves adjacent to it, and both capitals' neighbours start revealed. The board you are given shows '?' on tiles you have not revealed, and you must not plan on their contents. Barbarians (v1.1): three hidden camps hold 2 barbarian armies each; after each player's turn every revealed barbarian stack steps 1 tile toward the nearest player stack or town (ties to the lower tile name) and attacks it as the attacker under the assault rules if it lands there; barbarians never enter a capital; a camp whose stack is destroyed becomes an ordinary plain; barbarians that beat a town's militia occupy it and it pays no income until a stack destroys them. Win by occupying the enemy capital (" + capitalOf(other(side)) + "). Reply with JSON: {research:[tech], builds:[{tile,count}], moves:[{from,to,count,support?}]}."
++    rules: "Army costs 5 gold, built at your capital or a town you own. Stacks move 1 tile orthogonally per turn (2 with the Logistics tech; a stack that moves 2 tiles cannot attack). Combat is an assault fought in rounds: attacker rolls combined armies + 1d6 (+1 with the Smithing tech) vs defender armies + 1d6 (+1 defender on hills, +1 with the Fortification tech); higher total wins the round, ties to the defender; the loser loses 1 army plus 1 more per 3 points of margin, the winner loses none; rounds repeat until the defenders hit 0 or the attacker breaks off (an assault from a plan presses on while it outnumbers the defenders, then breaks off); a support stack joins the assault and is spent for the turn; a tile falls only at 0 defenders. Tech tree (flat, no prerequisites, at most one research per turn at any point in your turn before you end it — after moving or building is fine — cost paid at once): smithing 10g (+1 your assault rounds), fortification 10g (+1 your defense rounds), logistics 15g (move 2 tiles), banking 15g (each town you own pays 5 instead of 4). Tech bonuses add to relic bonuses. Treasures: 3-4 plain tiles carry a treasure (2-3 in a v1.0 6x5 game), at least 2 spaces from any capital or town, as a field {kind: gold|armies|relic, bonus: attack|defense|null}; moving onto one claims it — gold pays +10 gold, armies adds 3 armies to the claiming stack, and both then clear the field; a relic keeps its field, its owner is the holder, and it gives +2 — an attack relic to assault rolls launched from that tile, a defense relic to rolls defending that tile. Income at end of your turn: capital 5, town 4, other tile 2; with Banking each town you own pays 5 instead of 4. Fog of war (v1.1): towns, treasures and barbarian camps start face-down and capitals, hills and plains are visible; a tile flips and stays revealed when a stack of yours stands on it or moves adjacent to it, and both capitals' neighbours start revealed. The board you are given shows '?' on tiles you have not revealed, and you must not plan on their contents. Barbarians (v1.1): three hidden camps hold 2 barbarian armies each; after each player's turn every revealed barbarian stack steps 1 tile toward the nearest player stack or town (ties to the lower tile name) and attacks it as the attacker under the assault rules if it lands there; barbarians never enter a capital; a camp whose stack is destroyed becomes an ordinary plain; barbarians that beat a town's militia occupy it and it pays no income until a stack destroys them. Win by occupying the enemy capital (" + capitalOf(other(side)) + "). Reply with JSON: {research:[tech], builds:[{tile,count}], moves:[{from,to,count,support?}]}."
+   };
+ }
+ function applyPlan(side, plan) {
+
+
+RESULTING FILES (the branch tip, not the diff's minus lines)
+
+pocket-conquest-page/index.html:262
+  <p class="verline" id="verLine"><b>v1.1</b> — 7×7 field · four towns with militia growth · 3-4 plain tiles carry a treasure · a 4-tech tree · fog of war and barbarian camps</p>
+
+index.html:372 (page rules text, Treasures bullet)
+  <b>Treasures:</b> 3-4 plain tiles carry a treasure (2-3 in a v1.0 6x5 game), placed at least 2 spaces away from any capital or town and marked with a dashed gold border ... (rest unchanged)
+
+index.html:374 (Tech bullet)
+  ... <b>Logistics</b> (15g) your stacks may move 2 tiles — a stack that moves 2 tiles cannot attack that turn; <b>Banking</b> (15g) each town you own pays 5 instead of 4. A tech bonus adds to a relic bonus ...
+
+index.html:511 (tech blurb used by the tech bar)
+  banking:       { cost: 15, name: "Banking",       blurb: "each town you own pays 5 instead of 4" }
+
+index.html:571 (JS comment above placeTreasures)
+  // 3-4 plain tiles carry a treasure (2-3 in a v1.0 6x5 game), at least 2
+  // spaces (Manhattan) from any capital or town. ...
+
+index.html:575-593 (placeTreasures — UNCHANGED code; this is ground truth)
+  var base = (layout && layout.shape && layout.shape.cols === 7) ? 3 : 2;
+  var count = Math.min(eligible.length, base + (Math.random() < 0.5 ? 1 : 0));
+
+index.html:1768 (the AI prompt rules string the page sends to the bridge)
+  ... logistics 15g (move 2 tiles), banking 15g (each town you own pays 5 instead of 4). Tech bonuses add to relic bonuses. Treasures: 3-4 plain tiles carry a treasure (2-3 in a v1.0 6x5 game), at least 2 spaces from any capital or town, as a field {kind: gold|armies|relic, bonus: attack|defense|null}; moving onto one claims it ... Income at end of your turn: capital 5, town 4, other tile 2; with Banking each town you own pays 5 instead of 4. ...
+
+pocket-conquest-bridge/rules.md:77
+  3-4 plain tiles carry a treasure (2-3 in a v1.0 6x5 game), at least two tiles
+  from every capital and town, and only one kind of hidden content per tile.
+
+rules.md:99 (tech table)
+  | Banking | 15 gold | each town you own pays 5 instead of 4 |
+
+pocket-conquest-bridge/agent_core.py:20-21 (the bridge's AI prompt string)
+  "town 4, plain/hill 2). Win by occupying enemy capital. TREASURE: 3-4 plain tiles carry a "
+  "treasure (2-3 in a v1.0 6x5 game); moving a "
+  "stack onto it claims it -- a gold cache pays +10 gold, ..."
+
+agent_core.py:30
+  "tiles cannot attack that turn. banking 15g: each town you own pays 5 instead of 4 at income. Tech "
+
+pocket-conquest-bridge/README.md:73-78
+  - `treasure`: `null`, or `{"kind": "gold" | "armies" | "relic", "bonus":
+    "attack" | "defense" | null}` (0285). Placement is the page's:
+    3-4 plain tiles carry a treasure (2-3 in a v1.0 6x5 game), each at least 2
+    spaces (Manhattan) from any capital or town. The bridge only bounds-checks
+    the shape it acts on — it never second-guesses a placement with a 400.
+
+pocket-conquest-bridge/pocket_conquest.py:353-357 and game_state.py:131-134 (docstrings)
+  The page owns placement (3-4 plain tiles carry a treasure, 2-3 in a v1.0
+  6x5 game, each at least 2 spaces from every capital and town); the bridge
+  validates only the shape it must act on ...
+
+ENGINE CONSTANTS (unchanged, they are the authority for the Banking wording)
+  INCOME_TOWN = 4          pocket_conquest.py:72
+  TECH_BANKING_BONUS = 1   pocket_conquest.py:96
+
+
+Report numbered findings. For each: severity (BLOCKER / MAJOR / MINOR / NIT), the file and the exact text you are objecting to, and the concrete fix. Pay particular attention to: any remaining statement of a treasure count or a Banking phrasing that contradicts the canonical ones; whether the canonical claim actually matches the placement code and the engine constants; and whether any change could alter behaviour. End with a single line: Verdict: SHIP or Verdict: FIX.

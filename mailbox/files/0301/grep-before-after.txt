@@ -1,0 +1,31 @@
+== 0301 treasure count + Banking wording: BEFORE (base 9a59ed9) ==
+rules.md:2–4 plain tiles carry a treasure, at least two tiles from every capital and
+rules.md:| Banking | 15 gold | each town you own pays 5 instead of 4 |
+agent_core.py:    "town 4, plain/hill 2). Win by occupying enemy capital. TREASURE: 2-3 tiles hold one; moving a "
+agent_core.py:    "tiles cannot attack that turn. banking 15g: each town you own pays +1 gold at income. Tech "
+index.html:      <p class="verline" id="verLine"><b>v1.1</b> — 7×7 field · four towns with militia growth · 3–4 treasures · a 4-tech tree · fog of war and barbarian camps</p>
+index.html:  banking:       { cost: 15, name: "Banking",       blurb: "+1 gold per owned town" }
+index.html:// 2 or 3 treasure tiles per board, on random plains tiles at least 2
+(page rules text 372 said: '3 or 4 plains tiles per board hold a treasure (2 or 3 in a v1.0 6x5 game)')
+(page AI prompt 1768 said: 'banking 15g (+1 gold per town you own at income)' and 'Treasures: 2-3 plains tiles ... carry a treasure')
+(README said: 'Placement is the page's: 2-3 plains tiles, a relic at least 2 spaces')
+(game_state.py:132 / pocket_conquest.py:354 said: '2-3 plains tiles')
+
+== AFTER (branch tip 56d69e8) ==
+pocket-conquest-bridge/game_state.py:132:    The page decides placement (3-4 plain tiles carry a treasure, 2-3 in a v1.0
+pocket-conquest-bridge/pocket_conquest.py:354:    The page owns placement (3-4 plain tiles carry a treasure, 2-3 in a v1.0
+pocket-conquest-bridge/README.md:75:    3-4 plain tiles carry a treasure (2-3 in a v1.0 6x5 game), each at least 2
+pocket-conquest-bridge/rules.md:77:3-4 plain tiles carry a treasure (2-3 in a v1.0 6x5 game), at least two tiles
+pocket-conquest-page/index.html:262:      <p class="verline" id="verLine"><b>v1.1</b> — 7×7 field · four towns with militia growth · 3-4 plain tiles c
+pocket-conquest-page/index.html:372:            <li><b>Treasures:</b> 3-4 plain tiles carry a treasure (2-3 in a v1.0 6x5 game), placed at least 2 spa
+pocket-conquest-page/index.html:571:// 3-4 plain tiles carry a treasure (2-3 in a v1.0 6x5 game), at least 2
+pocket-conquest-page/index.html:1768:    rules: "Army costs 5 gold, built at your capital or a town you own. Stacks move 1 tile orthogonally per turn 
+
+pocket-conquest-bridge/agent_core.py:30:    "tiles cannot attack that turn. banking 15g: each town you own pays 5 instead of 4 at income. Tech "
+pocket-conquest-bridge/rules.md:99:| Banking | 15 gold | each town you own pays 5 instead of 4 |
+pocket-conquest-page/index.html:374:            <li><b>Tech tree (4 techs, flat — no prerequisites):</b> at any point in your own turn, before you end
+pocket-conquest-page/index.html:511:  banking:       { cost: 15, name: "Banking",       blurb: "each town you own pays 5 instead of 4" }
+pocket-conquest-page/index.html:1768:    rules: "Army costs 5 gold, built at your capital or a town you own. Stacks move 1 tile orthogonally per turn 
+
+-- residual stale forms (expect none) --
+grep rc=1 (1 = no matches)
