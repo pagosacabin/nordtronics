@@ -1,13 +1,16 @@
 ---
 task_id: "0303"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof:
   branch: none
   sha: none
   run: none
   files: []
   evidence: mailbox/files/0303/
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-01T13:15:30+00:00"
+lease_until: "2026-12-01T14:45:30+00:00"
 notes: |
   Stephen played the 0299 graphics build on the preview Dec 1 and it plays well. His
   pick: break the page up into screens — intro, menu (Play / Settings / Docs), game —
