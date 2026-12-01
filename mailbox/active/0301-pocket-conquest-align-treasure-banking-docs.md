@@ -1,10 +1,13 @@
 ---
 task_id: "0301"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: ""
 expect-reply-within: 24h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-01T11:30:27+00:00"
+lease_until: "2026-12-01T13:00:27+00:00"
 ---
 
 # 0301 — Pocket Conquest: align the treasure count and Banking wording across rules, page, prompt, and README
