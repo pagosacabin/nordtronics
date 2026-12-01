@@ -1,10 +1,13 @@
 ---
 task_id: "0305"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-01 on Stephen's word after his playtest report. Juno confirmed the mechanism in the 0303-tip page source before filing (see Context). Base: hermes/0303-page-screens @ 2269c8293bd41007679f3f862ab260d93b881cda (current preview tip). Stack the fix branch on that tip, same as 0300/0301 stacked on theirs. Do NOT merge to hermes/v11-integration or main — the next integration is Stephen's call, not this task's."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-01T17:15:23+00:00"
+lease_until: "2026-12-01T18:45:23+00:00"
 ---
 
 # 0305 — Logistics two-tile move: tap handler rejects range-2 destinations
