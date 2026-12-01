@@ -1,10 +1,13 @@
 ---
 task_id: "0304"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-01 on Stephen's word, from the Dec 1 daily learning (LSP semantic diagnostics)."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-01T15:00:27+00:00"
+lease_until: "2026-12-01T16:30:27+00:00"
 ---
 
 # 0304 — LSP diagnostics: trusted workspaces for the crew repos
