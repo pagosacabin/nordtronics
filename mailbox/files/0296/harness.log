@@ -1,0 +1,48 @@
+== harness start 2026-12-01T04:08:34.241Z :: http://127.0.0.1:8971/index.html
+page title: Pocket Conquest v1.1
+A snapshot: {"gold":10,"emberGold":10,"techs":[],"ply":1,"turn":"nord","logCount":1,"researchLabel":"✦Research Nordhold","why":"first action of the turn","buttons":[{"tech":"smithing","text":"Smithing10g","cost":"10g","disabled":false,"cursor":"pointer","borderBottom":"3px","bg":"rgb(226, 229, 218)","borderStyle":"solid","radius":"9px","boxShadow":"rgba(0, 0, 0, 0.12) 0px 1px 2px 0px","h":36},{"tech":"fortification","text":"Fortification10g","cost":"10g","disabled":false,"cursor":"pointer","borderBottom":"3px","bg":"rgb(226, 229, 218)","borderStyle":"solid","radius":"9px","boxShadow":"rgba(0, 0, 0, 0.12) 0px 1px 2px 0px","h":36},{"tech":"logistics","text":"Logistics15g— short","cost":"15g","disabled":true,"cursor":"not-allowed","borderBottom":"1px","bg":"rgb(226, 229, 218)","borderStyle":"solid","radius":"9px","boxShadow":"none","h":36},{"tech":"banking","text":"Banking15g— short","cost":"15g","disabled":true,"cursor":"not-allowed","borderBottom":"1px","bg":"rgb(226, 229, 218)","borderStyle":"solid","radius":"9px","boxShadow":"none","h":36}],"owned":[{"tag":"SPAN","text":"none","cursor":"default","pointerEvents":"none","tabIndex":-1,"role":null,"title":"","borderStyle":"none","radius":"3px","textTransform":"none","letterSpacing":"normal","hasTick":false},{"tag":"SPAN","text":"none","cursor":"default","pointerEvents":"none","tabIndex":-1,"role":null,"title":"","borderStyle":"none","radius":"3px","textTransform":"none","letterSpacing":"normal","hasTick":false}],"techBarBg":"rgba(0, 0, 0, 0)"}
+PASS A: research row labelled "Research Nordhold" (✦Research Nordhold)
+PASS A: four research buttons offered at turn start (got 4)
+PASS A: every research button shows its gold cost (smithing=10g, fortification=10g, logistics=15g, banking=15g)
+PASS A: the 10g techs are clickable with 10 gold, the 15g ones disabled (smithing,fortification)
+PASS A: enabled buttons show the pointer cursor
+PASS A: research buttons are solid, rounded 9px buttons: smithing solid/9px/36px, fortification solid/9px/36px, logistics solid/9px/36px, banking solid/9px/36px
+PASS A: raised shadow on the actionable buttons only (disabled ones lie flat)
+PASS A: both sides start with the "none" marker, no owned techs (none/none)
+PASS A: fresh game, Nordhold to move, 10 gold
+shot A1-turn-start-full.png {"x":0,"y":0,"width":412,"height":3436,"scale":1}
+shot A2-turn-start-techbar.png {"x":0,"y":250,"width":412,"height":156,"scale":3}
+B snapshot: {"gold":0,"emberGold":10,"techs":["smithing"],"ply":1,"turn":"nord","logCount":2,"researchLabel":"✦Research Nordhold","why":"one tech per turn","buttons":[{"tech":"fortification","text":"Fortification10g","cost":"10g","disabled":true,"cursor":"not-allowed","borderBottom":"1px","bg":"rgb(226, 229, 218)","borderStyle":"solid","radius":"9px","boxShadow":"none","h":36},{"tech":"logistics","text":"Logistics15g","cost":"15g","disabled":true,"cursor":"not-allowed","borderBottom":"1px","bg":"rgb(226, 229, 218)","borderStyle":"solid","radius":"9px","boxShadow":"none","h":36},{"tech":"banking","text":"Banking15g","cost":"15g","disabled":true,"cursor":"not-allowed","borderBottom":"1px","bg":"rgb(226, 229, 218)","borderStyle":"solid","radius":"9px","boxShadow":"none","h":36}],"owned":[{"tag":"SPAN","text":"✓Smithing","cursor":"default","pointerEvents":"none","tabIndex":-1,"role":null,"title":"","borderStyle":"dashed","radius":"3px","textTransform":"uppercase","letterSpacing":"0.7104px","hasTick":true},{"tag":"SPAN","text":"none","cursor":"default","pointerEvents":"none","tabIndex":-1,"role":null,"title":"","borderStyle":"none","radius":"3px","textTransform":"none","letterSpacing":"normal","hasTick":false}],"techBarBg":"rgba(0, 0, 0, 0)"}
+PASS B: tapping Smithing researched it (-10 gold, tech owned)
+PASS B: the researched tech is no longer offered as a button
+PASS B: owned tech renders in the owned list with a tick (✓Smithing)
+PASS B: owned tech renders in the small-caps marker register, not button text
+PASS B: owned tech is a SPAN, not a button
+PASS B: owned tech cursor is default (not pointer)
+PASS B: owned tech ignores pointer events
+PASS B: owned tech is not focusable as a button
+PASS B: owned tech is squared (3px radius), not the old 999px pill that matched the buttons
+B shape contrast: owned 3px dashed vs button 9px solid (btn height 36px)
+PASS B: owned tech uses the dashed marker styling, not the button/pill look
+PASS B: reason text visible after researching (one tech per turn)
+PASS B: with 0 gold and one tech already taken, every remaining button is disabled
+PASS B: costs stay shown on the disabled buttons
+shot B1-after-research-full.png {"x":0,"y":0,"width":412,"height":3477,"scale":1}
+shot B2-after-research-techbar.png {"x":0,"y":250,"width":412,"height":132,"scale":3}
+PASS B: touch-tapping the owned tech changed nothing (tap at 150,272)
+C move chosen: {"from":"C1","to":"D1"}
+PASS C: found a ready Nordhold stack with a legal move
+C selected after first tap: C1
+PASS C: first tap selected the stack C1
+C reachable tiles marked: ["B1","D1","C2"]
+PASS C: destination D1 is marked reachable
+C snapshot: {"gold":10,"emberGold":10,"techs":[],"ply":1,"turn":"nord","logCount":2,"researchLabel":"✦Research Nordhold","why":"research comes first, before moving or building","buttons":[{"tech":"smithing","text":"Smithing10g","cost":"10g","disabled":true,"cursor":"not-allowed","borderBottom":"1px","bg":"rgb(226, 229, 218)","borderStyle":"solid","radius":"9px","boxShadow":"none","h":36},{"tech":"fortification","text":"Fortification10g","cost":"10g","disabled":true,"cursor":"not-allowed","borderBottom":"1px","bg":"rgb(226, 229, 218)","borderStyle":"solid","radius":"9px","boxShadow":"none","h":36},{"tech":"logistics","text":"Logistics15g","cost":"15g","disabled":true,"cursor":"not-allowed","borderBottom":"1px","bg":"rgb(226, 229, 218)","borderStyle":"solid","radius":"9px","boxShadow":"none","h":36},{"tech":"banking","text":"Banking15g","cost":"15g","disabled":true,"cursor":"not-allowed","borderBottom":"1px","bg":"rgb(226, 229, 218)","borderStyle":"solid","radius":"9px","boxShadow":"none","h":36}],"owned":[{"tag":"SPAN","text":"none","cursor":"default","pointerEvents":"none","tabIndex":-1,"role":null,"title":"","borderStyle":"none","radius":"3px","textTransform":"none","letterSpacing":"normal","hasTick":false},{"tag":"SPAN","text":"none","cursor":"default","pointerEvents":"none","tabIndex":-1,"role":null,"title":"","borderStyle":"none","radius":"3px","textTransform":"none","letterSpacing":"normal","hasTick":false}],"techBarBg":"rgba(0, 0, 0, 0)"}
+C actedThisTurn(nord) = true, ui.sel = "D1"
+PASS C: the move counted as this turn's action
+PASS C: every research button is disabled after moving
+PASS C: the reason text is visible (research comes first, before moving or building)
+shot C1-after-move-full.png {"x":0,"y":0,"width":412,"height":3443,"scale":1}
+shot C2-after-move-techbar.png {"x":0,"y":250,"width":412,"height":156,"scale":3}
+shot D1-dark-techbar-after-move.png {"x":0,"y":250,"width":412,"height":156,"scale":3}
+D: dark-theme techbar captured (recomputed styles follow the media query without a reload)
+== ALL ASSERTIONS PASSED

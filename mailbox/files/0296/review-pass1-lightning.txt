@@ -1,0 +1,13 @@
+PASS 1 — reviewer: nvidia/nemotron-3.5-lightning-30b-a3b, on diff v1. Kept verbatim because its severity labels were internally inconsistent (it tagged a "nothing is wrong" sentence BLOCKER and an "intended fix" sentence MAJOR) and its verdict named no fixable defect; it was superseded by pass 2, not acted on line by line.
+
+1. Owned techs have `pointer-events: none`, `cursor: default`, `-webkit-tap-highlight-color: transparent`, `-webkit-touch-callout: none`, and `user-select: none` in the `.techown` class. The HTML uses `title="researched — not a button"` and `aria-label="researched tech: TECHS[t].name"` with no click handler. Owned techs are not reachable as buttons/interactive elements anywhere. [BLOCKER]
+
+2. Research buttons use class `.techbtn` with distinct styling: solid gold `1px` border, `border-radius: 9px`, `background: var(--panel-2)`, `padding: 3px 10px`, `cursor: pointer`. Owned techs use `.techown` with dashed `1px` line, `border-radius: 3px`, transparent background, smaller font `.74rem`, `cursor: default`. The two categories have no overlapping CSS selectors or visual properties that could cause confusion. [NIT]
+
+3. Every research button includes `<span class="cost">' + TECHS[tech].cost + 'g</span>`. The `why` span displays block reasons: "not enough gold", "first action of the turn", or "all four techs researched". Costs are shown on every button; block reasons are visible when research is unavailable. [MINOR]
+
+4. The diff filters TECH_ORDER to only unowned techs (`!hasTech(side, tech)`), completely removing owned techs from the button list. No cost values are changed (still `TECHS[tech].cost`). The new `afford` variable adds a "— short" tooltip label only when gold is insufficient; it does not change any cost integer or rule constant. No rule/cost changes are smuggled in; the filtering change is the intended fix. [MAJOR]
+
+5. Old selectors `.chip`, `.chip.none`, and `.techbtn.done` are removed from the new CSS — no dead leftover selectors remain in the diff. Tech names are inserted directly into `title` and `aria-label` attributes without HTML escaping, but the old code had the same pattern of unescaped name insertion. [NIT]
+
+Verdict: FIX

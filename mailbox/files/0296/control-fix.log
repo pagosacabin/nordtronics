@@ -1,0 +1,23 @@
+== CONTROL fix :: http://127.0.0.1:8971/index.html
+{
+ "page": "Pocket Conquest v1.1",
+ "researchedViaButton": "smithing",
+ "gold": 0,
+ "techs": [
+  "smithing"
+ ],
+ "markers": [
+  {
+   "tag": "SPAN",
+   "cls": "techown",
+   "text": "✓Smithing",
+   "cursor": "default",
+   "pointerEvents": "none",
+   "radius": "3px",
+   "borderStyle": "dashed",
+   "textTransform": "uppercase",
+   "tick": true
+  }
+ ]
+}
+CONTROL fix: defect absent — owned marker is not a button, not pointer-cursored, not a 999px pill, and pointer-events:none

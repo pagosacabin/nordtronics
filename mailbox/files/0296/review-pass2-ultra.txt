@@ -1,0 +1,25 @@
+PASS 2 — reviewer: nvidia/nemotron-3-ultra-550b-a55b:free (substitute peer reviewer), on diff v1 (6f759c2..aa39931^, before the follow-up fixes). Verbatim output:
+
+Reviewing the hunks shown: CSS block (owned-tech styling + research-row styling) and the renderTech() rewrite.
+
+1. [NIT] Owned techs are no longer interactive anywhere the diff shows. The spans carry no data-tech, are not <button>, and `.techown` sets `pointer-events: none`. Note the side effect: `pointer-events: none` also kills the `title="researched — not a button"` tooltip, so that attribute is dead code. Harmless, but the copy ("not a button") is odd to surface to a screen reader via aria-label anyway.
+
+2. [NIT] Confusability is resolved: owned = `.74rem` uppercase, 1px dashed, `border-radius: 3px`, transparent, no shadow, no pointer state; research = gold border, 3px bottom border, shadow, hover/active states, `.82rem` bold. The gold left-rule on `.tresearch` adds a section break. Visually distinct. Good.
+
+3. [MINOR] Costs: every rendered research button still carries `<span class="cost">…g</span>`, and only un-owned (open) techs are rendered as buttons, so no cost is lost. The "— short" marker is driven solely by `S.gold[side] >= TECHS[tech].cost`, independent of `canResearch`. Consequence: a button disabled for a *non-gold* reason (e.g. already acted this turn) will still show "— short" if the player also happens to be short on gold, mis-attributing the block. Cosmetic, but the label can lie.
+
+4. [MINOR] Block reason still shows, but the new branch couples to the return type of `researchBlockedReason`. It is now tested with `why === ""` (added) and then `why ? … : …` (kept from original). If that function can return `null`/`undefined` instead of `""`, the new "not enough gold" augmentation is silently skipped and the row falls through to "first action of the turn" even when the player can't afford anything. Cannot tell from diff whether the sentinel is `""`, `null`, or `undefined` — verify against the existing function.
+
+5. [MINOR] "all four techs researched" is hardcoded prose that assumes TECH_ORDER.length === 4. The actual count is `open.length`. If TECH_ORDER ever grows/shrinks, the string is wrong. (Costs are correctly read from `TECHS[tech].cost`, so no cost data is duplicated — that part is clean.)
+
+6. [MINOR] Dead-selector risk is one-directional and needs a global check: `.chip` and `.techbtn.done` are removed from both CSS and generation, which is consistent *within this diff*. But I can only see two hunks — cannot tell from diff whether `.chip` or `.done` is referenced by any other rule, renderer, or query in the file. If so, it is now unstyled/never-matched. Grep the whole file.
+
+7. [MINOR] Rule/cost behaviour: no cost literals introduced (all via `TECHS[...].cost`); `TECH_ORDER` still iterated; `hasTech`/`canResearch` still used; `doResearch` still invoked from the same guarded handler (`ui.busy || ui.locked || !isHumanTurn() || ui.assault`). Friend mode is untouched — `humanSide()` still selects which side's buttons render, and the owned display loop runs for both sides. No smuggled rule change is visible. One behavioural delta: owned techs previously appeared *twice* (pill in the display row AND as a disabled `✓` button in the research row); now once. That dedup is the intent, but if any test/selector queries `button.techbtn[data-tech="<owned>"]`, it will now miss — cannot tell from diff.
+
+8. [NIT] XSS/escaping: all interpolated values (`TECHS[t].name`, `SIDE_NAME[side]`, `researchBlockedReason` output) are concatenated into HTML with no escaping, same as before the fix. These are static game constants, so risk is low — but note the new `title="Research … for … gold"` and `aria-label="researched tech: NAME"` place names inside quoted attributes; a name containing `"` would break the attribute. No user-controlled input path is shown, so NIT, not a finding.
+
+9. [NIT] Redundant micro-style: `.techbtn:disabled` sets `border-bottom-width: 1px`, and `.techbtn:active:not(:disabled)` also sets 1px — fine, just noting the two paths. Also `'...">' + ' \u2014 short</span>'` is an unnecessary string concat split. No impact.
+
+Nothing here changes a rule or a cost, no owned tech remains clickable, and the two rows are now unambiguously different. The open items are verify-against-file concerns (researchBlockedReason sentinel, global `.chip`/`.done` usage, hardcoded "four") rather than defects the diff itself proves.
+
+Verdict: SHIP

@@ -1,0 +1,23 @@
+== CONTROL base :: http://127.0.0.1:8972/index.html
+{
+ "page": "Pocket Conquest v1.1",
+ "researchedViaButton": "smithing",
+ "gold": 0,
+ "techs": [
+  "smithing"
+ ],
+ "markers": [
+  {
+   "tag": "SPAN",
+   "cls": "chip",
+   "text": "Smithing",
+   "cursor": "pointer",
+   "pointerEvents": "auto",
+   "radius": "999px",
+   "borderStyle": "solid",
+   "textTransform": "none",
+   "tick": false
+  }
+ ]
+}
+CONTROL base: DEFECT PRESENT — 1 owned marker(s) are/behave like a clickable pill: [{"tag":"SPAN","cls":"chip","text":"Smithing","cursor":"pointer","pointerEvents":"auto","radius":"999px","borderStyle":"solid","textTransform":"none","tick":false}]
