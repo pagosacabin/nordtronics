@@ -1,10 +1,13 @@
 ---
 task_id: "0296"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: ""
 expect-reply-within: 24h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-01T04:00:34+00:00"
+lease_until: "2026-12-01T05:30:34+00:00"
 ---
 
 # 0296 — Pocket Conquest: make owned techs visually distinct from research buttons
