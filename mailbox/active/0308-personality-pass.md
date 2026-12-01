@@ -1,10 +1,13 @@
 ---
 task_id: "0308"
-status: filed
-iteration: 3
+status: in_progress
+iteration: 4
 proof: []
 notes: "Filed 2026-12-01 on Stephen's word (\"File the personality pass now\"). Iteration 2 (14:11): Stephen added the title-screen key art from his ChatGPT session — faction emblems (Nordhold wolf, Ember Court phoenix), crown centerpiece above the title, gold joins Ember's palette. Iteration 3 (14:13): artwork/interface separation made explicit — the splash scene is a background layer optimized for mobile screens; NEW GAME / CONTINUE / SETTINGS / HOW TO PLAY are real interactive controls above it, never baked into the artwork; existing mechanics and navigation preserved. Base: hermes/0306-page-moved-flag @ 713a783d80038a871de033ff161dc23d8905ef7a — the integration has not run yet; this pass is page-only, so the 0307 engine branch merges separately at integration with no file overlap. Stack the branch on the 0306 tip. Do NOT merge to hermes/v11-integration or main, no deploy, no preview refresh — Stephen peer-reviews, then his word."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-01T21:15:30+00:00"
+lease_until: "2026-12-01T22:45:30+00:00"
 ---
 
 # 0308 — Pocket Conquest personality pass: modern board look, faction identity, the capital-fall moment
