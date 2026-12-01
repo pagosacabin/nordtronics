@@ -1,0 +1,40 @@
+== 0297 harness 2026-12-01T11:10:11.303Z :: http://127.0.0.1:8975/index.html
+page: Pocket Conquest v1.1
+A: {"gold":10,"techs":[],"ply":1,"turn":"nord","why":"any time in your turn","label":"✦Research Nordhold","buttons":[{"tech":"smithing","disabled":false,"cost":"10g"},{"tech":"fortification","disabled":false,"cost":"10g"},{"tech":"logistics","disabled":true,"cost":"15g"},{"tech":"banking","disabled":true,"cost":"15g"}],"owned":["none","none"],"logCount":1}
+PASS A: fresh game, Nordhold to move, 10 gold, no techs
+PASS A: four research buttons, the two 10g ones enabled
+PASS A: costs shown on every button
+PASS A: the old "first action of the turn" wording is gone from the page
+shot A1-turn-start-techbar.png
+B move: {"from":"B6","to":"C6"}
+PASS B: a ready stack with a legal move exists
+B snapshot: {"gold":10,"techs":[],"ply":1,"turn":"nord","why":"any time in your turn","label":"✦Research Nordhold","buttons":[{"tech":"smithing","disabled":false,"cost":"10g"},{"tech":"fortification","disabled":false,"cost":"10g"},{"tech":"logistics","disabled":true,"cost":"15g"},{"tech":"banking","disabled":true,"cost":"15g"}],"owned":["none","none"],"logCount":2}
+B immobile-flag on a nord tile after the move: true
+PASS B: the move really happened (a Nordhold tile is now immobile/second move refused)
+PASS B: the enabled set is identical before and after the move — fortification,smithing (the relaxed rule; only the 15g pair is off, for gold)
+PASS B: the old "research comes first" reason is gone (any time in your turn)
+shot B1-after-move-techbar.png
+shot B2-after-move-full.png
+C snapshot: {"gold":0,"techs":["smithing"],"ply":1,"turn":"nord","why":"one tech per turn","label":"✦Research Nordhold","buttons":[{"tech":"fortification","disabled":true,"cost":"10g"},{"tech":"logistics","disabled":true,"cost":"15g"},{"tech":"banking","disabled":true,"cost":"15g"}],"owned":["✓Smithing","none"],"logCount":3}
+PASS C: Smithing researched AFTER moving in the same turn
+PASS C: 10 gold deducted (10 -> 0)
+PASS C: the tech shows in the owned list (✓Smithing|none)
+PASS C: the war log recorded the research
+shot C1-after-research-techbar.png
+PASS D: every remaining button is disabled after the turn's one research
+PASS D: the reason is "one tech per turn" (one tech per turn)
+PASS D: gold and techs unchanged after tapping a disabled research button (0, smithing)
+shot D1-second-research-blocked.png
+E edges: {"otherSideOnOurTurn":false,"reasonOther":"not your turn","afterGameOver":false,"reasonOver":"game over","secondWithGold":false}
+PASS E: research on the other side's turn is refused
+PASS E: research after the game ends is refused
+PASS E: a second research is refused even with gold to spare
+F snapshot: {"gold":7,"techs":["smithing"],"ply":3,"turn":"nord","why":"not enough gold","label":"✦Research Nordhold","buttons":[{"tech":"fortification","disabled":true,"cost":"10g"},{"tech":"logistics","disabled":true,"cost":"15g"},{"tech":"banking","disabled":true,"cost":"15g"}],"owned":["✓Smithing","✓Smithing"],"logCount":8}
+PASS F: the turn came back to Nordhold at a new ply
+PASS F: the research cap expired at end of turn — the three open techs are offered again
+PASS F: the "one tech per turn" reason is gone on the new turn (not enough gold)
+PASS F: the tech researched last turn is still owned
+F Ember techs after its turn: ["smithing"]
+PASS F: Ember played its turn under the same rule (engine-level AI test covers the choice)
+shot F1-next-turn-techbar.png
+== ALL ASSERTIONS PASSED

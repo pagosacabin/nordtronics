@@ -1,0 +1,13 @@
+PASS  scenario board is valid before the assault
+FAIL  assault on a militia+barbarian town leaves a valid state  [Tile C5 carries barbarians and cannot have an owner]
+FAIL  the town is not owned while barbarians still hold it  [owner=S barbs=2 militia=0]
+PASS  the militia is fought first, then the barbarians (militia 0 afterwards)  [militia=0 barbs=2]
+PASS  a hopeless assault on an occupied town leaves a valid state
+PASS  the town stays ownerless with its barbarians  [owner=None barbs=4]
+FAIL  an occupied town does not grow militia  [0 -> 1]
+PASS  a free town still grows militia  [1 -> 2]
+PASS  the grown board validates
+   first invalid: seed 0: Tile C5 has armies without an owner
+FAIL  a barbarian attack on a neutral militia town never leaves armies on it  [56/60 invalid]
+
+proof_wedge failures: 4

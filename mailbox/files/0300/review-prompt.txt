@@ -1,0 +1,14 @@
+Read-only peer review. Do not edit files. Be brief.
+
+Diff (356 insertions) fixing a board-game engine bug: /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/0300/0300.diff
+Engine: /home/astroboy/wt/0300/pocket-conquest-bridge/pocket_conquest.py (function apply_move, around the "if _is_attack_target" block; also _grow_towns and _barbarians_attack).
+
+Three defects being fixed:
+(a) assault on a town holding militia AND a barbarian stack treated it as militia-only, so capture set owner while barbarians remained -> normalise_position rejects "carries barbarians and cannot have an owner". Fix: fight militia first, then barbarians; capture only when all groups cleared.
+(b) _grow_towns grew militia on barbarian-occupied towns. Fix: skip tiles with barbarians.
+(c) _barbarians_attack wrote the surviving militia into tile["armies"] on an ownerless town -> "armies without an owner". Fix: militia stays in town["militia"] only.
+Plus: on capture, dst["built_armies"] = 0 (a stale built counter could exceed the incoming stack and fail validation).
+
+Check: (1) does the group loop keep the original stop rule and loss accounting correct in every case (all groups cleared / a later group holds / attacker wiped out)? (2) is any game rule or balance changed beyond the three fixes (militia fights before the stack, one tech per turn, etc. unchanged)? (3) does rules.md match the new behaviour? (4) any case where an invalid state can still be produced?
+
+Output numbered findings with severity MAJOR/MINOR/NIT (or "No findings"), then a final line exactly `Verdict: SHIP` or `Verdict: FIX`.

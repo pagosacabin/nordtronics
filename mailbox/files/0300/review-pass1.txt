@@ -1,0 +1,18 @@
+1. **MINOR** — `dst["built_armies"]` is not clamped when a non-capturing assault reduces defending `armies` ([pocket_conquest.py](file:///home/astroboy/wt/0300/pocket-conquest-bridge/pocket_conquest.py#L1167-L1185)).  
+   In normal play `END` resets `built_armies` to `0` for both sides, so this cannot arise mid-game. However, `normalise_position` accepts a crafted payload where the non-active side holds `built_armies > 0`; if an assault reduces `dst["armies"]` below `dst["built_armies"]` and breaks off (`captured == False`), `normalise_position` will reject the output (`built_armies > armies`). Clamping `dst["built_armies"] = min(dst.get("built_armies", 0), dst["armies"])` in the `"armies" in remaining` branch closes this asymmetry with `src`, `sup`, and `captured == True`.
+
+2. **MINOR** — `scenario_assault_on_occupied_town` does not exercise the partial-clear branch ([proof_wedge.py](file:///home/astroboy/wt/0300/pocket-conquest-bridge/proof_wedge.py#L334-L369)).  
+   With 6 attackers vs. `militia=3, barbs=2`, the attacker clears both groups (`owner=S, barbs=0, militia=0`), so `not (dst["owner"] is not None and dst["barbarians"] > 0)` passes vacuously without hitting the specific regression case where `militia` falls to `0` and `barbs` still holds (`barbs > 0, owner is None`).
+
+3. **NIT** — Group-loop stop-rule entry condition on a two-group assault ([pocket_conquest.py](file:///home/astroboy/wt/0300/pocket-conquest-bridge/pocket_conquest.py#L1117-L1148)).  
+   If an attacker clears `militia` with `atk_armies + sup_armies <= barbs` (guaranteed `> 0` since the final militia round was won by the attacker), the `while True` loop still fights one round against `barbs` before evaluating `atk_armies + sup_armies <= def_armies`. This matches single-group assault behavior (which always fights at least one round before breaking off), and only applies to pre-existing/crafted `militia > 0` + `barbs > 0` tiles.
+
+4. **NIT** — Unused/redundant lines in [proof_roundtrip.py](file:///home/astroboy/wt/0300/pocket-conquest-bridge/proof_roundtrip.py#L253-L273): `probe = pos.copy()` before `copy.deepcopy(pos)` and unused `total_plies += 0`.
+
+### Summary of checks
+- **(1) Group loop, stop rule, loss accounting:** Verified correct across all-groups-cleared (`captured=True`), later-group-holds (`captured=False`), and attacker-wiped-out cases (`src`/`sup` losses accumulated once; `dst` updates per `remaining`; `dst["built_armies"] = 0` on capture).
+- **(2) Game rules & balance:** Unchanged beyond the three fixes (`militia` still defends before `armies`; tech/relic/hill bonuses, one-tech-per-turn, town growth cap, and barbarian movement/targeting untouched).
+- **(3) `rules.md` alignment:** [rules.md](file:///home/astroboy/wt/0300/pocket-conquest-bridge/rules.md#L131-L155) matches the code (`0` militia on occupied towns, no stack on occupied towns, no growth while barbarians occupy, capture only after destroying barbarians).
+- **(4) Validation / test runs:** `pocket_conquest.py --selftest` (0 failures), `proof_wedge.py` (0 failures), and `proof_roundtrip.py` (120 games × 400 plies, `0` wedges) all passed.
+
+Verdict: SHIP

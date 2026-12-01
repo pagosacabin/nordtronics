@@ -1,0 +1,13 @@
+games=120 max_plies=400 seed0=1
+games_with_a_wedge=46 rate=38.3%
+  WEDGE seed 3 ply 225 after barbarian_turn: Tile E3 has armies without an owner
+  WEDGE seed 6 ply 315 after barbarian_turn: Tile D1 has armies without an owner
+  WEDGE seed 9 ply 24 after barbarian_turn: Tile C5 has armies without an owner
+  WEDGE seed 17 ply 21 after barbarian_turn: Tile C5 has armies without an owner
+  WEDGE seed 18 ply 187 after barbarian_turn: Tile E3 has armies without an owner
+  WEDGE seed 19 ply 136 after barbarian_turn: Tile C5 has armies without an owner
+  WEDGE seed 23 ply 19 after barbarian_turn: Tile C5 has armies without an owner
+  WEDGE seed 24 ply 27 after barbarian_turn: Tile C5 has armies without an owner
+  WEDGE seed 25 ply 109 after M G4 G5 1: Tile G5 built_armies must be an int between 0 and armies
+  WEDGE seed 27 ply 28 after barbarian_turn: Tile C5 has armies without an owner
+RESULT: 46 wedge(s)

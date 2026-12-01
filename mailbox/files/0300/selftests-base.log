@@ -1,0 +1,36 @@
+=== proof.py
+    pc.apply_move(pc.apply_move(pc.apply_move(pc.initial_position(), "B B5 2"),
+                                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/astroboy/.hermes/profiles/cronrunner/cache/scratch/0300/basetree/pocket-conquest-bridge/pocket_conquest.py", line 1018, in apply_move
+    raise ValueError(f"Illegal move: {move!r}")
+ValueError: Illegal move: 'B B5 2'
+=== proof_techs.py
+PASS research_is_allowed_any_time_in_turn -- allowed after B B2 1 and after M B2 B3 1; second refused; other side and game over refused
+FAIL prompt_carries_the_rules -- 4096
+PASS bridge_agent_researches_in_a_probe_game -- local bridge on :8799 with a loopback stub -> move 'T banking' (prompt carried TECH: rules and offered T banking); engine applies it: techs ['banking'], gold 25
+
+proof_techs total failures: 1
+=== proof_treasures.py
+PASS the old engine pays nothing for the cache
+PASS the deployed engine pays +10
+PASS the old engine carries no treasure field at all
+
+FAILURES: 0
+=== proof_assault.py
+PASS the old rule cannot take the tile where the deployed engine does
+PASS the old rule's losses disagree with the margin-scaled round -- 0283 leaves 1, deployed leaves 10
+
+FAILURES: 1
+  - Juno answered on the big-stack board
+=== proof_v11_board.py
+PASS ragged_board_refused -- 48-tile board refused: Grid must be a full 7x7 or 6x5 board, got 48 tiles
+PASS growth_on_turn_three -- turn 3: {'D1': 1, 'E3': 1, 'C5': 1, 'G5': 2} -> {'D1': 2, 'E3': 2, 'C5': 2, 'G5': 3}
+PASS growth_caps_and_repeats -- militia by turn 10 (growth on 3, 6, 9): {'D1': 4, 'E3': 4, 'C5': 4, 'G5': 4}
+PASS prompt_names_the_new_board -- prompt says 7x7 (A-G,1-7) for a v1.1 board and 6x5 (A-F,1-5) for a v1.0 one
+proof_v11_board total failures: 0
+=== proof_v11_fog.py
+PASS: the AI prompt hides contents and carries both rules
+PASS: v1.0 games are unchanged
+      rules.md 7364 bytes, prompt 3819 bytes: both carry all rule systems
+PASS: rules.md and the AI prompt carry every rule system
+proof total failures: 0

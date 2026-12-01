@@ -1,0 +1,11 @@
+Read-only, brief review of a 30-line follow-up fix. Do not edit files.
+
+Delta: /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/0300/pass1-delta.diff
+It answers your two findings on the previous diff:
+1. clamp dst["built_armies"] = min(built_armies, armies) after a non-capturing assault;
+2. a new proof_wedge scenario that sweeps 40 seeds and requires (a) every produced state to validate and (b) at least one seed to reach the militia-cleared / barbarians-holding state. Result: 0/40 invalid, 36/40 reached the partial state.
+Plus removal of two dead lines in proof_roundtrip.py.
+
+Question: does the clamp close the asymmetry you flagged without changing any rule, and is the new scenario genuinely non-vacuous? Any new problem introduced?
+
+Output numbered findings with severity MAJOR/MINOR/NIT (or "No findings"), then a final line exactly `Verdict: SHIP` or `Verdict: FIX`.

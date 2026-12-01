@@ -1,0 +1,537 @@
+diff --git a/pocket-conquest-bridge/pocket_conquest.py b/pocket-conquest-bridge/pocket_conquest.py
+index 7a6539c..660cc00 100644
+--- a/pocket-conquest-bridge/pocket_conquest.py
++++ b/pocket-conquest-bridge/pocket_conquest.py
+@@ -950,7 +950,14 @@ def _grow_towns(position: dict) -> None:
+         return
+     for tile in position["grid"].values():
+         town = tile.get("town")
+-        if town is not None and town["militia"] < TOWN_GROWTH_MAX:
++        if town is None:
++            continue
++        # 0300: an occupied town does not grow (rules.md: it comes back with 0
++        # militia and regrows only once a player stack has cleared the
++        # barbarians). Growing it was how a town reached militia 3 while held.
++        if tile.get("barbarians", 0) > 0:
++            continue
++        if town["militia"] < TOWN_GROWTH_MAX:
+             town["militia"] += 1
+ 
+ 
+@@ -1065,14 +1072,25 @@ def apply_move(position: dict, move: str, rng: random.Random | None = None) -> d
+ 
+     if _is_attack_target(dst, side):
+         roller = rng if rng is not None else _deterministic_rng({"p": pos, "m": move})
+-        is_militia = dst["town"] is not None and dst["town"]["militia"] > 0
+-        is_barbs = not is_militia and dst.get("barbarians", 0) > 0
+-        if is_militia:
+-            def_armies = dst["town"]["militia"]
+-        elif is_barbs:
+-            def_armies = dst["barbarians"]
+-        else:
+-            def_armies = dst["armies"]
++        # 0300: a town can be held by militia AND a barbarian stack at once.
++        # The defenders are fought as an ordered list -- militia first, then the
++        # barbarians -- and the tile changes hands only when every group is
++        # cleared (rules.md: an occupied town yields no income until a player
++        # stack defeats the barbarians). Treating the pair as a single
++        # militia-only fight left an owned tile still carrying barbarians,
++        # which normalise_position rejects.
++        militia = dst["town"]["militia"] if dst["town"] is not None else 0
++        barbs = dst.get("barbarians", 0)
++        groups: list[tuple[str, int]] = []
++        if militia > 0:
++            # A town with militia is defended by its militia, as it always was;
++            # the stack standing on it is not a second defender.
++            groups.append(("militia", militia))
++        elif barbs == 0:
++            groups.append(("armies", dst["armies"]))
++        if barbs > 0:
++            groups.append(("barbs", barbs))
++        remaining = {kind: n for kind, n in groups}
+         on_hill = dst["terrain"] == "hill"
+ 
+         # An assault is fought in rounds: after each round the attacker keeps
+@@ -1095,34 +1113,39 @@ def apply_move(position: dict, move: str, rng: random.Random | None = None) -> d
+             if has_tech(pos, _other_side(side), "fortification")
+             else 0
+         )
+-        captured = False
+-        while True:
+-            result = resolve_attack(
+-                atk_armies,
+-                def_armies,
+-                on_hill,
+-                roller.randint(1, 6),
+-                roller.randint(1, 6),
+-                support_armies=sup_armies,
+-                attacker_relic_bonus=atk_relic,
+-                defender_relic_bonus=def_relic,
+-                attacker_tech_bonus=atk_tech,
+-                defender_tech_bonus=def_tech,
+-            )
+-            if result["winner"] == "attacker":
+-                def_armies = max(0, def_armies - result["defender_losses"])
+-                if def_armies == 0:
+-                    captured = True
+-                    break
+-            else:
+-                losses = result["attacker_losses"]
+-                main_loss = min(atk_armies, losses)
+-                atk_armies -= main_loss
+-                sup_armies = max(0, sup_armies - (losses - main_loss))
+-                if atk_armies == 0 and sup_armies == 0:
+-                    break
+-            if atk_armies + sup_armies <= def_armies:
+-                break  # stop rule: break off instead of grinding to the last army
++        captured = True
++        for kind in list(remaining):
++            def_armies = remaining[kind]
++            while True:
++                result = resolve_attack(
++                    atk_armies,
++                    def_armies,
++                    on_hill,
++                    roller.randint(1, 6),
++                    roller.randint(1, 6),
++                    support_armies=sup_armies,
++                    attacker_relic_bonus=atk_relic,
++                    defender_relic_bonus=def_relic,
++                    attacker_tech_bonus=atk_tech,
++                    defender_tech_bonus=def_tech,
++                )
++                if result["winner"] == "attacker":
++                    def_armies = max(0, def_armies - result["defender_losses"])
++                    if def_armies == 0:
++                        break
++                else:
++                    losses = result["attacker_losses"]
++                    main_loss = min(atk_armies, losses)
++                    atk_armies -= main_loss
++                    sup_armies = max(0, sup_armies - (losses - main_loss))
++                    if atk_armies == 0 and sup_armies == 0:
++                        break
++                if atk_armies + sup_armies <= def_armies:
++                    break  # stop rule: break off instead of grinding to the last army
++            remaining[kind] = def_armies
++            if def_armies:
++                captured = False
++                break  # this group held the tile: the assault is over
+ 
+         # Apply the losers' losses to the starting tiles first.
+         src["armies"] -= count - atk_armies
+@@ -1132,14 +1155,25 @@ def apply_move(position: dict, move: str, rng: random.Random | None = None) -> d
+             sup["armies"] -= sup_count - sup_armies
+             sup["built_armies"] = min(sup.get("built_armies", 0), sup["armies"])
+ 
++        # What survived on the defending tile, group by group. A cleared camp
++        # becomes an ordinary plain; a militia town whose militia fell but whose
++        # barbarians still hold it stays ownerless with 0 militia.
++        if "militia" in remaining:
++            dst["town"]["militia"] = remaining["militia"]
++        if "barbs" in remaining:
++            dst["barbarians"] = remaining["barbs"]
++            if remaining["barbs"] == 0:
++                dst["camp"] = False  # a cleared camp becomes an ordinary plain
++        if "armies" in remaining:
++            dst["armies"] = remaining["armies"]
++        # A surviving built counter must not exceed the stack it belongs to:
++        # an assault that reduces the defenders without taking the tile would
++        # otherwise leave built_armies > armies, which normalisation rejects.
++        dst["built_armies"] = min(dst.get("built_armies", 0), dst["armies"])
++
+         if captured:
+             src["armies"] -= atk_armies
+             src["built_armies"] = min(src.get("built_armies", 0), src["armies"])
+-            if is_militia:
+-                dst["town"]["militia"] = 0
+-            if is_barbs:
+-                dst["barbarians"] = 0
+-                dst["camp"] = False  # a cleared camp becomes an ordinary plain
+             if dst["terrain"] in ("town", "capital") and dst["owner"] != side:
+                 if dst_name not in pos["captured_this_turn"]:
+                     pos["captured_this_turn"].append(dst_name)
+@@ -1149,19 +1183,16 @@ def apply_move(position: dict, move: str, rng: random.Random | None = None) -> d
+             dst["armies"] = atk_armies
+             dst["moved"] = True
+             dst["built"] = False
++            # Nothing on a captured tile was built by its new owner this turn,
++            # so the counter must not carry the old owner's `built_armies`
++            # (which could exceed the incoming stack and fail normalisation).
++            dst["built_armies"] = 0
+             # Moving onto the tile is what claims its treasure, and an assault
+             # that takes it is a move onto it (a failed assault claims nothing).
+             _claim_treasure(pos, side, dst)
+             win = winner(pos)
+             if win is not None:
+                 pos["winner"] = win
+-        else:
+-            if is_militia:
+-                dst["town"]["militia"] = def_armies
+-            elif is_barbs:
+-                dst["barbarians"] = def_armies
+-            else:
+-                dst["armies"] = def_armies
+ 
+         # The assault is the stack's one action for the turn: moved whether it
+         # wins and moves in, falls back, or is destroyed.
+@@ -1308,9 +1339,10 @@ def _barbarians_attack(position: dict, src: str, dst: str, roller) -> None:
+     if atk == 0:
+         atk_tile["camp"] = False  # a wiped camp's stack is gone for good
+     if is_militia:
++        # 0300: the surviving militia lives in town["militia"] only. Writing it
++        # into `armies` as well put armies on an ownerless tile, which
++        # normalise_position rejects ("Neutral militia town ... cannot have armies").
+         def_tile["town"]["militia"] = defenders
+-        if def_tile["owner"] == "neutral" or def_tile["owner"] is None:
+-            def_tile["armies"] = defenders
+     else:
+         def_tile["armies"] = defenders
+ 
+diff --git a/pocket-conquest-bridge/proof_roundtrip.py b/pocket-conquest-bridge/proof_roundtrip.py
+new file mode 100644
+index 0000000..41853e9
+--- /dev/null
++++ b/pocket-conquest-bridge/proof_roundtrip.py
+@@ -0,0 +1,92 @@
++#!/usr/bin/env python3
++"""0300 round-trip regression: every state the engine produces must validate again.
++
++The wedge this task fixes was a state the engine produced and then refused to
++accept: `apply_move` handed back a tile that `normalise_position` rejects
++("Tile C5 carries barbarians and cannot have an owner", "Neutral militia town
++cannot have armies"). So the invariant is the engine validating its own output:
++
++    pos' = apply_move(pos, move);  normalise_position(pos')   must not raise
++
++Every `apply_move` return is checked, and because an END move runs
++`barbarian_turn` and `_grow_towns` inside it, checking the return covers the
++barbarian phase too -- the test also re-validates after an explicit
++`barbarian_turn` call so that path is exercised on its own.
++
++Random-move games, deterministic seeds, fixed layout (the v1.1 board).
++
++    python3 proof_roundtrip.py [games] [max_plies] [seed0]
++
++Exits 0 on 0 wedges; prints the wedge count and the first failing states.
++"""
++
++import random
++import sys
++
++import pocket_conquest as pc
++
++
++def validate(pos, where, log):
++    """Re-accept the engine's own state; return True when it validates."""
++    try:
++        pc.normalise_position(pos)
++        return True
++    except ValueError as exc:
++        log.append((where, str(exc)))
++        return False
++
++
++def run_game(seed, max_plies):
++    """Play one random-move game; return its wedge log (empty = clean)."""
++    rng = random.Random(seed)
++    pos = pc.initial_position()
++    log = []
++    for ply in range(max_plies):
++        if pos.get("winner"):
++            break
++        moves = pc.legal_moves(pos)
++        if not moves:
++            break
++        move = rng.choice(moves)
++        try:
++            pos = pc.apply_move(pos, move, rng)
++        except ValueError as exc:  # an illegal move from legal_moves is a bug too
++            log.append((f"seed {seed} ply {ply} apply {move}", str(exc)))
++            return log
++        if not validate(pos, f"seed {seed} ply {ply} after {move}", log):
++            return log
++        # Exercise the barbarian phase on its own as well, on a copy, so a
++        # barbarian_turn that wedges is caught even on a board where no END
++        # move happens to run it.
++        if any(t.get("barbarians", 0) > 0 for t in pos["grid"].values()):
++            import copy
++            probe = copy.deepcopy(pos)
++            pc.barbarian_turn(probe, random.Random(seed * 1000003 + ply))
++            if not validate(probe, f"seed {seed} ply {ply} after barbarian_turn", log):
++                return log
++    return log
++
++
++def main():
++    games = int(sys.argv[1]) if len(sys.argv) > 1 else 120
++    max_plies = int(sys.argv[2]) if len(sys.argv) > 2 else 400
++    seed0 = int(sys.argv[3]) if len(sys.argv) > 3 else 1
++    wedges = []
++    games_with_wedge = 0
++    total_plies = 0
++    for g in range(games):
++        seed = seed0 + g
++        log = run_game(seed, max_plies)
++        if log:
++            games_with_wedge += 1
++            wedges.extend(log[:2])
++    print(f"games={games} max_plies={max_plies} seed0={seed0}")
++    print(f"games_with_a_wedge={games_with_wedge} rate={games_with_wedge / games:.1%}")
++    for where, msg in wedges[:10]:
++        print(f"  WEDGE {where}: {msg}")
++    print("RESULT: " + ("CLEAN (0 wedges)" if not wedges else f"{len(wedges)} wedge(s)"))
++    return 0 if not wedges else 1
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/pocket-conquest-bridge/proof_wedge.py b/pocket-conquest-bridge/proof_wedge.py
+new file mode 100644
+index 0000000..9a60e78
+--- /dev/null
++++ b/pocket-conquest-bridge/proof_wedge.py
+@@ -0,0 +1,211 @@
++#!/usr/bin/env python3
++"""0300 targeted proofs: the three defects, one scenario each, plus the invariant.
++
++Each scenario builds a board, runs the engine, and re-validates the result with
++`normalise_position` -- the wedge was a state the engine produced and then
++refused, so "the result validates" is part of every assertion.
++
++    python3 proof_wedge.py
++"""
++
++import copy
++import random
++
++import pocket_conquest as pc
++
++FAILS = []
++
++
++def check(name, cond, detail=""):
++    print(f"{'PASS' if cond else 'FAIL'}  {name}" + (f"  [{detail}]" if detail else ""))
++    if not cond:
++        FAILS.append(name)
++
++
++def validates(pos):
++    try:
++        pc.normalise_position(pos)
++        return True, ""
++    except ValueError as exc:
++        return False, str(exc)
++
++
++def board():
++    """A fresh v1.1 board with the barbarian camps removed, so scenarios are exact."""
++    pos = pc.initial_position()
++    for tile in pos["grid"].values():
++        tile["barbarians"] = 0
++        tile["camp"] = False
++    return pos
++
++
++def scenario_assault_on_occupied_town():
++    """(a) militia + barbarians in one town: both must be fought, owner only after both fall."""
++    pos = board()
++    # Southmere's tile: find the town with militia 1 and use it as the contested one.
++    town_names = [n for n, t in pos["grid"].items() if t["town"] is not None]
++    town = sorted(town_names)[0]
++    t = pos["grid"][town]
++    t["owner"] = None
++    t["armies"] = 0
++    t["town"]["militia"] = 3
++    t["barbarians"] = 2
++    # put an attacker next to it
++    nb = [n for n in pc._neighbors_in(pos["grid"], town) if pos["grid"][n]["terrain"] != "capital"]
++    src = nb[0]
++    pos["grid"][src]["owner"] = "S"
++    pos["grid"][src]["armies"] = 7
++    pos["grid"][src]["moved"] = False
++    pos["side"] = "S"
++    ok, why = validates(pos)
++    check("scenario board is valid before the assault", ok, why)
++
++    out = pc.apply_move(pos, f"M {src} {town} 6")
++    ok, why = validates(out)
++    dst = out["grid"][town]
++    check("assault on a militia+barbarian town leaves a valid state", ok, why)
++    check(
++        "the town is not owned while barbarians still hold it",
++        not (dst["owner"] is not None and dst["barbarians"] > 0),
++        f"owner={dst['owner']} barbs={dst['barbarians']} militia={dst['town']['militia']}",
++    )
++    check(
++        "the militia is fought first, then the barbarians (militia 0 afterwards)",
++        dst["town"]["militia"] == 0,
++        f"militia={dst['town']['militia']} barbs={dst['barbarians']}",
++    )
++    return out, town
++
++
++def scenario_weak_attacker():
++    """A stack that cannot clear the barbarians must not take the town."""
++    pos = board()
++    town = sorted(n for n, t in pos["grid"].items() if t["town"] is not None)[0]
++    t = pos["grid"][town]
++    t["owner"] = None
++    t["armies"] = 0
++    t["town"]["militia"] = 0
++    t["barbarians"] = 4
++    nb = [n for n in pc._neighbors_in(pos["grid"], town) if pos["grid"][n]["terrain"] != "capital"]
++    src = nb[0]
++    pos["grid"][src]["owner"] = "S"
++    pos["grid"][src]["armies"] = 2
++    pos["side"] = "S"
++    out = pc.apply_move(pos, f"M {src} {town} 1")
++    ok, why = validates(out)
++    dst = out["grid"][town]
++    check("a hopeless assault on an occupied town leaves a valid state", ok, why)
++    check(
++        "the town stays ownerless with its barbarians",
++        dst["owner"] is None and dst["barbarians"] > 0,
++        f"owner={dst['owner']} barbs={dst['barbarians']}",
++    )
++
++
++def scenario_partial_clear():
++    """Militia falls but the barbarians hold: the tile must stay ownerless, and valid.
++
++    Sweeps seeds because the die decides how far the assault gets; every produced
++    state must validate, and at least one seed must reach the partial-clear state
++    (militia 0, barbarians > 0, no owner) -- the exact branch the original bug
++    mishandled.
++    """
++    partial = 0
++    invalid = 0
++    for seed in range(40):
++        pos = board()
++        town = sorted(n for n, t in pos["grid"].items() if t["town"] is not None)[0]
++        t = pos["grid"][town]
++        t["owner"] = None
++        t["armies"] = 0
++        t["town"]["militia"] = 3
++        t["barbarians"] = 6
++        nb = [n for n in pc._neighbors_in(pos["grid"], town) if pos["grid"][n]["terrain"] != "capital"]
++        src = nb[0]
++        pos["grid"][src]["owner"] = "S"
++        pos["grid"][src]["armies"] = 5
++        pos["side"] = "S"
++        out = pc.apply_move(pos, f"M {src} {town} 5", random.Random(seed))
++        ok, why = validates(out)
++        if not ok:
++            invalid += 1
++            if invalid == 1:
++                print(f"   first invalid: seed {seed}: {why}")
++        dst = out["grid"][town]
++        if dst["owner"] is None and dst["town"]["militia"] == 0 and dst["barbarians"] > 0:
++            partial += 1
++    check("an assault that clears the militia but not the barbarians stays valid", invalid == 0,
++          f"{invalid}/40 invalid")
++    check("at least one seed reached the militia-cleared / barbarians-holding state", partial > 0,
++          f"{partial}/40 reached it")
++
++
++def scenario_growth():
++    """(b) an occupied town does not grow; a free one does."""
++    pos = board()
++    towns = sorted(n for n, t in pos["grid"].items() if t["town"] is not None)
++    occ, free = towns[0], towns[1]
++    pos["grid"][occ]["owner"] = None
++    pos["grid"][occ]["armies"] = 0
++    pos["grid"][occ]["town"]["militia"] = 0
++    pos["grid"][occ]["barbarians"] = 2
++    pos["grid"][free]["town"]["militia"] = 1
++    pos["turn"] = 3
++    before_occ = pos["grid"][occ]["town"]["militia"]
++    before_free = pos["grid"][free]["town"]["militia"]
++    pc._grow_towns(pos)
++    check(
++        "an occupied town does not grow militia",
++        pos["grid"][occ]["town"]["militia"] == before_occ,
++        f"{before_occ} -> {pos['grid'][occ]['town']['militia']}",
++    )
++    check(
++        "a free town still grows militia",
++        pos["grid"][free]["town"]["militia"] == before_free + 1,
++        f"{before_free} -> {pos['grid'][free]['town']['militia']}",
++    )
++    ok, why = validates(pos)
++    check("the grown board validates", ok, why)
++
++
++def scenario_barbarian_attack_on_neutral_town():
++    """(c) barbarians that do not wipe a neutral town's militia leave no armies on it."""
++    hits = 0
++    owners_bad = 0
++    for seed in range(60):
++        pos = board()
++        town = sorted(n for n, t in pos["grid"].items() if t["town"] is not None)[0]
++        t = pos["grid"][town]
++        t["owner"] = None
++        t["armies"] = 0
++        t["town"]["militia"] = 3
++        nb = [n for n in pc._neighbors_in(pos["grid"], town) if pos["grid"][n]["terrain"] != "capital"]
++        src = nb[0]
++        pos["grid"][src]["barbarians"] = 2
++        pos["grid"][src]["camp"] = True
++        pc._barbarians_attack(pos, src, town, random.Random(seed))
++        ok, why = validates(pos)
++        if not ok:
++            owners_bad += 1
++            if owners_bad == 1:
++                print(f"   first invalid: seed {seed}: {why}")
++        hits += 1 if pos["grid"][town]["barbarians"] > 0 else 0
++    check(
++        "a barbarian attack on a neutral militia town never leaves armies on it",
++        owners_bad == 0,
++        f"{owners_bad}/60 invalid",
++    )
++
++
++def main():
++    scenario_assault_on_occupied_town()
++    scenario_weak_attacker()
++    scenario_partial_clear()
++    scenario_growth()
++    scenario_barbarian_attack_on_neutral_town()
++    print(f"\nproof_wedge failures: {len(FAILS)}")
++    return 0 if not FAILS else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/pocket-conquest-bridge/rules.md b/pocket-conquest-bridge/rules.md
+index 2505e8c..80d203d 100644
+--- a/pocket-conquest-bridge/rules.md
++++ b/pocket-conquest-bridge/rules.md
+@@ -130,7 +130,12 @@ keep a token per tech beside your gold.
+   militia the same way.
+ - If barbarians wipe out a town's militia they **occupy** the town: it pays no
+   income to anyone until a player stack destroys the occupying barbarians. Then
+-  the town is normal again with 0 militia and regrows.
++  the town is normal again with 0 militia and regrows. An occupied town has 0
++  militia and never holds a stack, so the only thing defending it is the
++  barbarian stack itself.
++- Attacking an occupied town with a stack means fighting the barbarians that
++  hold it, and you take the town only if you destroy them. If your stack breaks
++  off, the barbarians keep the town.
+ - Destroying a camp's stack **clears the camp**: the tile becomes an ordinary
+   plain and can be claimed by walking in.
+ - Barbarian stacks never build, never research, never take income, and never
+@@ -143,8 +148,11 @@ turn.
+ ## Town growth
+ 
+ At the start of every third turn (turns 3, 6, 9, …) each town on the board gains
+-1 militia, up to a maximum of 4 — owned or neutral. On paper: add a token or
+-turn a die to show the militia.
++1 militia, up to a maximum of 4 — owned or neutral. A town occupied by
++barbarians does not grow: it comes back with 0 militia and starts growing only
++once a player stack has destroyed the occupying barbarians. On paper: add a
++token or turn a die to show the militia, and skip a town with a barbarian token
++on it.
+ 
+ ## Winning
+ 
