@@ -1,0 +1,9 @@
+functions in base: 89, new: 96
+vendor/script functions missing from the new page: none
+functions whose bodies changed: none
+functions added: ['bootScreens', 'markModePanes', 'nav', 'pickMode', 'routeOf', 'showScreen', 'syncChrome']
+CSS blocks in base: 169; missing verbatim in new: 0
+ids dropped: ['modePanel'] (unreferenced container ids are benign)
+ids added: ['docsBackBtn', 'gameMenuBtn', 'introContinueBtn', 'introPlayBtn', 'menuDocsBtn', 'menuIntroBtn', 'menuPlayBtn', 'menuResumeBtn', 'menuSettingsBtn', 'playBackBtn', 'screen-docs', 'screen-game', 'screen-intro', 'screen-menu', 'screen-play', 'screen-settings', 'settingsBackBtn', 'shareStatus']
+dropped ids still referenced in the base: none
+RESULT: STATE AND LOGIC UNTOUCHED

@@ -1,0 +1,83 @@
+== 1. screens exist and the lid opens on intro ==
+PASS  all six screens exist  [[True, True, True, True, True, True]]
+PASS  boot lands on intro  [['screen-intro']]
+PASS  boot hash is empty or #/intro
+PASS  Continue hidden before any game
+PASS  game state exists behind the lid (49 tiles)  [49]
+== 2. navigation both ways ==
+PASS  Play -> menu  [['screen-menu']]
+PASS  Menu/Play -> play  [['screen-play']]
+PASS  Play back -> menu
+PASS  Menu/Settings -> settings
+PASS  Settings back -> menu
+PASS  Menu/Docs -> docs
+PASS  Docs back -> menu
+PASS  browser back play -> menu  [['screen-menu']]
+PASS  browser back menu -> intro  [['screen-intro']]
+PASS  browser forward -> menu  [['screen-menu']]
+PASS  Menu back -> intro
+== 3. opponent choice starts and marks the game ==
+PASS  vs Computer -> game  [['screen-game']]
+PASS  mode is computer  [computer]
+PASS  hidden select mirrors the mode  [computer]
+PASS  computer card is aria-pressed  [['computer']]
+PASS  intro Continue now offered
+PASS  game renders 49 tiles  [49]
+PASS  game screen has no endpoint inputs
+== 4. state survives navigation, both directions ==
+PASS  a build changed the state (test is not vacuous)  [gold 10->5, armies 3->4]
+PASS  state identical after menu/settings/docs trip
+PASS  board DOM identical after the trip  [9738 vs 9738 bytes]
+PASS  Resume went to the game
+== 5. a Juno game mid-await survives navigation ==
+PASS  Juno wait state renders 'Waiting…'  [Waiting…]
+PASS  Juno game id survives  [g-0303-await]
+PASS  Juno lock survives
+PASS  End turn still reads Waiting…  [Waiting…]
+== 6. Friend game: mode pane, code round-trip, share links ==
+PASS  friend mode shows the share panel on the game screen  [['mode-friend']]
+PASS  PC3 code produced  [PC3.eyJ2Ijoz]
+PASS  legacy PC1 code produced (v1.0 board)  [PC1.eyJ2Ijoy]
+PASS  PC3 share link lands on the game  [['screen-game']]
+PASS  PC3 share link is in friend mode  [friend]
+PASS  PC3 share link loads the 49-tile v1.1 board  [49]
+PASS  PC3 share link cleared the code from the URL  [http://127.0.0.1:8977/index.html#/game]
+PASS  share-link status is shown
+PASS  share-link game survives a menu trip
+PASS  legacy PC1 link lands on the game  [['screen-game']]
+PASS  legacy PC1 link loads the 30-tile v1.0 board  [30]
+PASS  legacy link is friend mode  [friend]
+PASS  bad code lands on play with a visible error, not a broken game  ["That share link did not load: That doesn't look like a Pocket Conquest code (it should start with PC1. or PC3.)."]
+== 7. settings persist across navigation ==
+PASS  Juno URL kept  [https://example.test/juno-api]
+PASS  Agent URL kept  [https://example.test/agent-move]
+PASS  settings live only on the settings screen
+== 8. Docs: every section, aligned wording, no contradiction ==
+PASS  all rule sections present  [['The board', 'Income and building', 'Moving', 'Combat — the assault', 'Treasures and relics', 'The tech tree', 'Fog of war', 'Barbarians', 'Town growth', 'Winning', 'Turn order']]
+PASS  aligned treasures wording present
+PASS  aligned Banking wording present
+PASS  docs carries no contradictory '3 or 4 plains tiles'
+PASS  docs carries no contradictory 'pays +1 gold'
+PASS  docs carries no contradictory 'each town you own pays +1'
+PASS  docs carries no contradictory '2-4 plain tiles'
+PASS  Docs back -> menu
+== 9. 430 px: no horizontal overflow on any screen ==
+PASS  430 px intro: no horizontal scroll  [scrollWidth 430 vs 430]
+PASS  430 px intro: right screen only  [['screen-intro']]
+PASS  430 px menu: no horizontal scroll  [scrollWidth 430 vs 430]
+PASS  430 px menu: right screen only  [['screen-menu']]
+PASS  430 px play: no horizontal scroll  [scrollWidth 430 vs 430]
+PASS  430 px play: right screen only  [['screen-play']]
+PASS  430 px settings: no horizontal scroll  [scrollWidth 430 vs 430]
+PASS  430 px settings: right screen only  [['screen-settings']]
+PASS  430 px docs: no horizontal scroll  [scrollWidth 430 vs 430]
+PASS  430 px docs: right screen only  [['screen-docs']]
+PASS  430 px game: no horizontal scroll  [scrollWidth 430 vs 430]
+PASS  430 px game: right screen only  [['screen-game']]
+PASS  no page errors at 430 px  [[]]
+== 10. screenshots + closure ==
+PASS  screenshots written for 6 screens x 2 widths  [12]
+PASS  no new external hosts (fonts only)  [['fonts.googleapis.com', 'fonts.gstatic.com']]
+PASS  no JS page errors  [[]]
+
+RESULT: ALL PASS

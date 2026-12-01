@@ -1,0 +1,7 @@
+PASS  state identical after 10 round trips
+PASS  still on the game after the loop
+PASS  no page errors after rapid navigation  [[]]
+PASS  share link loads ply 9 from the code  [9]
+PASS  share link keeps a clean URL  [http://127.0.0.1:8977/index.html#/game]
+PASS  reload after a share link starts a fresh game (no re-import)  [{'ply': 1, 'mode': 'computer', 'log': 1}]
+RESULT: ALL PASS
