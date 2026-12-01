@@ -1,0 +1,147 @@
+{
+ "matches": 960,
+ "wedged": 0,
+ "stalemates": 68,
+ "decisive": 892,
+ "avg_turns": 23.49,
+ "by_condition": {
+  "as-generated": {
+   "matches": 480,
+   "S_wins": 219,
+   "R_wins": 226,
+   "no_winner": 35,
+   "S_win_rate": 45.6,
+   "avg_turns": 23.47,
+   "S_win_rate_as-generated": 42.5,
+   "S_win_rate_rotated": 48.8
+  },
+  "ember+5": {
+   "matches": 480,
+   "S_wins": 217,
+   "R_wins": 230,
+   "no_winner": 33,
+   "S_win_rate": 45.2,
+   "avg_turns": 23.5,
+   "S_win_rate_as-generated": 44.6,
+   "S_win_rate_rotated": 45.8
+  }
+ },
+ "by_personality": {
+  "baseline": {
+   "games": 384,
+   "wins": 213,
+   "win_rate": 55.5
+  },
+  "rush": {
+   "games": 384,
+   "wins": 227,
+   "win_rate": 59.1
+  },
+  "turtle": {
+   "games": 384,
+   "wins": 5,
+   "win_rate": 1.3
+  },
+  "tech": {
+   "games": 384,
+   "wins": 224,
+   "win_rate": 58.3
+  },
+  "treasure": {
+   "games": 384,
+   "wins": 223,
+   "win_rate": 58.1
+  }
+ },
+ "by_pair": {
+  "baseline vs baseline": {
+   "games": 64,
+   "S_wins": 27,
+   "R_wins": 37
+  },
+  "baseline vs rush": {
+   "games": 64,
+   "S_wins": 28,
+   "R_wins": 36
+  },
+  "baseline vs turtle": {
+   "games": 64,
+   "S_wins": 61,
+   "R_wins": 1
+  },
+  "baseline vs tech": {
+   "games": 64,
+   "S_wins": 30,
+   "R_wins": 34
+  },
+  "baseline vs treasure": {
+   "games": 64,
+   "S_wins": 30,
+   "R_wins": 34
+  },
+  "rush vs rush": {
+   "games": 64,
+   "S_wins": 29,
+   "R_wins": 35
+  },
+  "rush vs turtle": {
+   "games": 64,
+   "S_wins": 64,
+   "R_wins": 0
+  },
+  "rush vs tech": {
+   "games": 64,
+   "S_wins": 36,
+   "R_wins": 28
+  },
+  "rush vs treasure": {
+   "games": 64,
+   "S_wins": 27,
+   "R_wins": 37
+  },
+  "turtle vs turtle": {
+   "games": 64,
+   "S_wins": 0,
+   "R_wins": 0
+  },
+  "turtle vs tech": {
+   "games": 64,
+   "S_wins": 2,
+   "R_wins": 62
+  },
+  "turtle vs treasure": {
+   "games": 64,
+   "S_wins": 2,
+   "R_wins": 60
+  },
+  "tech vs tech": {
+   "games": 64,
+   "S_wins": 31,
+   "R_wins": 33
+  },
+  "tech vs treasure": {
+   "games": 64,
+   "S_wins": 36,
+   "R_wins": 28
+  },
+  "treasure vs treasure": {
+   "games": 64,
+   "S_wins": 33,
+   "R_wins": 31
+  }
+ },
+ "techs": {
+  "smithing": 1152,
+  "fortification": 1152,
+  "banking": 1147,
+  "logistics": 1146
+ },
+ "treasures": {
+  "armies": 775,
+  "gold": 814
+ },
+ "losses": {
+  "S": 60308,
+  "R": 62028
+ }
+}

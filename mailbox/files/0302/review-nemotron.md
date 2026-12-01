@@ -1,0 +1,26 @@
+# Balance-Study Harness Review
+
+## 1. MAJOR: Rotated-board methodology does not isolate move order from map asymmetry
+The harness rotates the entire board 180 degrees to separate "move order" from "map asymmetry." However, rotating the board also swaps the player identities (S and R) relative to the map geometry. Since the S player always moves first regardless of rotation, comparing "as-generated" vs "rotated" results confounds the player's identity with the map orientation. To truly separate move order from map asymmetry, the harness should keep player identities fixed relative to the map (e.g., always have S start in the top half) while only varying who moves first. The current approach means the S_win_rate_rotated column reflects both a different map orientation AND the S player now starting in a different geographical position, making the 42.5% vs 48.8% comparison uninterpretable for the stated purpose.
+
+**Fix**: Either (a) fix player identities to map positions and only vary who moves first, or (b) explicitly report that the comparison includes both map and order effects.
+
+## 2. MAJOR: Turtle personality is effectively unplayable, rendering its win rate an artifact
+The turtle personality implements a purely defensive strategy that never attacks unless specific conditions are met, and even then only under narrow circumstances. Across 64 turtle-vs-turtle matches, 0-0 results occurred every time. Against other personalities, turtle achieved only 2 wins out of 128 games. The turtle's win rate of 1.3% (5/384) is not a measurement of balance but rather an artifact of a personality that cannot effectively pursue any win condition other than hoping the opponent makes a mistake. This dramatically skews the "by personality" results and makes cross-personality comparisons meaningless when turtle is included.
+
+**Fix**: Either remove the turtle personality from the study, or implement a minimally viable AI that can actually contest capitals and towns (e.g., using attack thresholds similar to other personalities).
+
+## 3. MINOR: Tech adoption telemetry counts research attempts, not successful adoptions
+The tech adoption chart reports "games in which the tech was researched, any side" with counts like smithing: 1152 across 960 matches. Since each match has two players, the maximum possible is 1920 game-side observations. A count of 1152 means tech was researched in ~60% of game-sides, but the label "tech adoption" implies successful integration or impact, whereas the data merely tracks whether the `can_research` check passed and the `T` move was attempted. Technologies could be researched and immediately superseded, or the research could have zero practical impact on the game outcome. The telemetry should clarify whether it counts successful research events or research attempts that actually changed gameplay.
+
+**Fix**: Rename the section to "Tech research attempts" and add a note about the maximum possible count (2 × 960 = 1920 game-sides). Optionally add a separate metric for techs that were researched and remained active until game end.
+
+## 4. MINOR: Treasure claims may double-count or misattribute collections
+The treasure claims section reports "gold: 814" and "armies: 775" across all 960 matches with both sides. Since each match has two players, a single treasure tile can be claimed by both players at different times, or the same player might collect it twice if the game state resets. The harness code checks `if prior and not now and new_position["grid"][n]["owner"] == side` which should prevent double-counting per-tile-per-game, but the aggregate numbers should be interpreted with awareness that they represent player-treasure interactions, not unique treasure collections. Without explicit tracking of "unique treasures collected per game," the numbers cannot distinguish between one player collecting one treasure vs multiple players collecting the same treasure in different matches.
+
+**Fix**: Add a per-match unique treasure count field, or clarify in the report that numbers represent "player-treasure kind interactions across all games."
+
+## 5. NIT: Board generation may not perfectly match v1.1 placement rules for town distribution
+The `random_layout` function shuffles `plains_all` and takes the first 4 tiles for towns via `town_defs` assignment. However, the v1.1 page's `placeTreasures` and `placeCamps` functions filter eligible tiles based on distance from strongholds (`all(manhattan(name, s) >= 2 for s in strongholds)` for treasures, `all(manhattan(c, name) >= 3 for c in caps)` for camps). The town placement occurs before treasures and camps in the harness, but the town tiles are selected from `plains` without the same distance constraints applied during selection. While the subsequent `place_treasures` and `place_camps` functions will still filter by distance from the *final* stronghold set (which now includes towns), the initial town placement may produce configurations that the page's own rules would reject or handle differently. This could result in boards that are technically valid v1.1 but differ in distribution patterns from what the page generates.
+
+**Fix**: Apply the same distance filters during town placement that are used for treasures and camps, or document that town placement uses a simplified algorithm that still produces valid v1.1 boards.
