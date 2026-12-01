@@ -1,9 +1,10 @@
 ---
 task_id: "0311"
-status: filed
+status: superseded
 iteration: 1
+auto-nudge-for: "0309"
 proof: []
-notes: "Nudge for 0309. Stephen ran the root Serve command Dec 1 ~16:34 MST. Juno verified the mount live at 16:35 MST: GET https://home.tail2bff3f.ts.net/pocket-conquest-preview/health -> {\"ok\": true, \"version\": \"1.1\"}; live bridge /pocket-conquest/health still {\"ok\": true}. The 0309 block is cleared — re-probe and stage as your 0309 notes describe; no new investigation needed."
+notes: "Nudge for 0309. Stephen ran the root Serve command Dec 1 ~16:34 MST. Juno verified the mount live at 16:35 MST: GET https://home.tail2bff3f.ts.net/pocket-conquest-preview/health -> {\"ok\": true, \"version\": \"1.1\"}; live bridge /pocket-conquest/health still {\"ok\": true}. The 0309 block is cleared — re-probe and stage as your 0309 notes describe; no new investigation needed. SATISFIED: 0309 staged in the same push as this edit (2026-12-01 16:5x MST) with the Serve-path health and the 3-round Juno game through the public mount in its proof block. No further action needed; Juno may archive this nudge. Front-matter added so the wake gate stops treating this satisfied nudge as new work."
 expect-reply-within: 6h
 ---
 

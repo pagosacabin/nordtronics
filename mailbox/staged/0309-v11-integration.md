@@ -1,9 +1,52 @@
 ---
 task_id: "0309"
-status: in_progress
+status: staged
 iteration: 2
-blocked: true
-proof: []
+proof:
+  branch: hermes/v11-integration
+  sha: 1a3361a1e90e94ec3b1c098a76a70971da9c80b6
+  run: 'none - pagosacabin/cabin-play has no .github/workflows/ directory at all (ls: cannot access .github/workflows/: No such file or directory), so no branch can start a run; verification is the branch tip on origin plus the logs committed under mailbox/files/0309/'
+  files:
+    - pocket-conquest-bridge/server.py
+    - pocket-conquest-bridge/game_state.py
+    - pocket-conquest-bridge/agent_core.py
+    - pocket-conquest-bridge/pocket_conquest.py
+    - pocket-conquest-bridge/rules.md
+    - pocket-conquest-bridge/README.md
+    - pocket-conquest-bridge/proof_own_town_reinforce.py
+    - pocket-conquest-bridge/proof_roundtrip.py
+    - pocket-conquest-bridge/proof_two_tile_moves.py
+    - pocket-conquest-bridge/proof_wedge.py
+    - pocket-conquest-page/index.html
+    - pocket-conquest-page/verify_taps.py
+    - pocket-conquest-page/verify_moved.py
+    - pocket-conquest-page/verify_personality.py
+  live_probes:
+    - 'serve mount: tailscale serve status -> |-- /pocket-conquest-preview proxy http://127.0.0.1:8768'
+    - 'https://home.tail2bff3f.ts.net/pocket-conquest-preview/health -> {"ok": true, "version": "1.1"}'
+    - 'scripted Juno-mode game through the Serve URL: 3 of 3 rounds, 0 failures, exit 0 - mailbox/files/0309/serve-path.txt'
+    - 'live v1.0 bridge 8767/pocket-conquest/health -> {"ok": true}; live page Last-Modified unchanged 2026-11-30 20:56:21 GMT'
+  evidence:
+    - mailbox/files/0309/regression-page.txt
+    - mailbox/files/0309/regression-engine.txt
+    - mailbox/files/0309/prompt-rules-checklist.txt
+    - mailbox/files/0309/scripted-full-game.txt
+    - mailbox/files/0309/preview-bridge.txt
+    - mailbox/files/0309/preview-juno-game.txt
+    - mailbox/files/0309/serve-path.txt
+    - mailbox/files/0309/review-pass1.md
+    - mailbox/files/0309/review-pass2.md
+    - mailbox/files/0309/review-pass3.md
+  reviewer: NVIDIA nemotron-3.5-lightning-30b-a3b (substitute; Copilot pane t17 monthly quota exceeded) - pass 3 verdict SHIP
+  cost:
+    model: deepseek-flash
+    api_calls: unknown
+    input_tokens: unknown
+    output_tokens: unknown
+    total_tokens: unknown
+    search_requests: 0
+    rate_window: off-peak
+    cost_usd: unknown
 notes: |
   BLOCKED on one root command. Everything the card asks for is built, merged, run and
     verified EXCEPT criterion 4's "via the preview Serve path": adding a Tailscale Serve mount
@@ -88,18 +131,40 @@ notes: |
     deepseek-flash (the same model the live bridge uses), and the reviewer calls were NVIDIA,
     not billed to DeepSeek.
 
-    NOT VERIFIED / DECLARED: (a) the preview Serve path (above). (b) "the live bridge still
+    NOT VERIFIED / DECLARED: (a) the preview Serve path -- RESOLVED on resume, see RESUMED. (b) "the live bridge still
     reports 1.0" is not literally observable -- the deployed live code has no version field in
     /health at all ({"ok": true}), so what is proved is that it is unchanged and still serving.
     (c) The page was exercised on a local HTTP server at 390x844-class viewports through the
     three verify suites; no human has looked at the integrated build in a browser yet -- that is
     Stephen's playtest. (d) Nothing was merged to main and nothing deployed to nordtronics.io, as
     the card requires.
+
+    RESUMED 2026-12-01 16:45 MST (nudge 0311). Stephen ran the root Serve command at ~16:34
+    MST; this tick made no change to the branch, the unit or the deployed copy and only
+    re-probed, so nothing in items 1-5 above is invalidated. `tailscale serve status` now
+    carries `|-- /pocket-conquest-preview proxy http://127.0.0.1:8768`, and criterion 4 is
+    closed end to end through the Serve path:
+      - GET https://home.tail2bff3f.ts.net/pocket-conquest-preview/health -> {"ok": true, "version": "1.1"}
+      - a scripted Juno-mode game THROUGH the public Serve URL (create + 3 rounds of
+        move/poll, the page's own call shapes) completed 3 of 3 with 0 failures, the polled
+        board equal to the engine replay every round and techs carried both ways
+        (banking picked up by ember in round 2, still present in round 3). Exit 0.
+      - the deployed preview copy is still revision 1a3361a (its .integration-sha) and its
+        four .py files are byte-identical to the hashes recorded at the previous tick.
+      - the live v1.0 bridge still answers {"ok": true} and the live page still carries
+        Last-Modified 2026-11-30 20:56:21 GMT, i.e. it was not written during this run.
+    Evidence: mailbox/files/0309/serve-path.txt. NO CI RUN EXISTS FOR THIS BRANCH and none can:
+    cabin-play has no .github/workflows/ directory at all, so there is no trigger list to
+    enumerate -- the proof is the branch tip on origin plus the committed logs.
+    STILL OWED, unchanged by the resume: a Copilot pass over the integration diff when the
+    monthly quota resets, and Stephen's own peer review + browser playtest (no human has
+    looked at the integrated build in a browser yet).
 expect-reply-within: 6h
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-12-01T22:45:34+00:00"
 lease_until: "2026-12-02T00:15:34+00:00"
 ---
+
 
 # 0309 — Pocket Conquest v1.1 integration: merge the stack, stand up the preview bridge
 
