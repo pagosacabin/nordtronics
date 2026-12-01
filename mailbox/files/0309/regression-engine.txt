@@ -1,0 +1,70 @@
+0309 engine regression @ 1a3361a1e90e94ec3b1c098a76a70971da9c80b6 2026-12-01T16:06:02-07:00
+
+===== python3 pocket_conquest.py --selftest
+PASS: empty_reply_rejected
+PASS: exception_then_recovery
+agent_core selftest total failures: 0
+pocket_conquest selftest total failures: 0
+exit=0
+PASS lines: 36
+
+===== python3 agent_core.py --selftest
+PASS: extra_prose_accepted
+PASS: empty_reply_rejected
+PASS: exception_then_recovery
+agent_core selftest total failures: 0
+exit=0
+PASS lines: 8
+
+===== python3 game_state.py
+game_state selftest: 0 failures
+exit=0
+PASS lines: 0
+
+===== python3 proof_two_tile_moves.py
+PASS  no generated move lands on the range-2 fight tile  [[]]
+PASS  no generated pincer targets a range-2 destination  [[]]
+
+RESULT: ALL PASS
+exit=0
+PASS lines: 20
+
+===== python3 proof_own_town_reinforce.py
+PASS  A3 matches the page: owner, armies and militia  [owner=S, armies=2, militia=2]
+PASS  A1 is emptied and spent, as the page leaves it  [armies=0, moved=False]
+
+RESULT: ALL PASS
+exit=0
+PASS lines: 35
+
+===== python3 proof_techs.py
+PASS prompt_carries_the_rules -- rules present, 3949 chars, 'T logistics' parses
+PASS bridge_agent_researches_in_a_probe_game -- local bridge on :8799 with a loopback stub -> move 'T banking' (prompt carried TECH: rules and offered T banking); engine applies it: techs ['banking'], gold 25
+
+proof_techs total failures: 0
+exit=0
+PASS lines: 9
+
+===== python3 proof_roundtrip.py
+games=120 max_plies=400 seed0=1
+games_with_a_wedge=0 rate=0.0%
+RESULT: CLEAN (0 wedges)
+exit=0
+PASS lines: 0
+
+===== python3 proof_wedge.py
+PASS  the grown board validates
+PASS  a barbarian attack on a neutral militia town never leaves armies on it  [0/60 invalid]
+
+proof_wedge failures: 0
+exit=0
+PASS lines: 12
+
+===== python3 proof_v11_board.py
+PASS growth_on_turn_three -- turn 3: {'D1': 1, 'E3': 1, 'C5': 1, 'G5': 2} -> {'D1': 2, 'E3': 2, 'C5': 2, 'G5': 3}
+PASS growth_caps_and_repeats -- militia by turn 10 (growth on 3, 6, 9): {'D1': 4, 'E3': 4, 'C5': 4, 'G5': 4}
+PASS prompt_names_the_new_board -- prompt says 7x7 (A-G,1-7) for a v1.1 board and 6x5 (A-F,1-5) for a v1.0 one
+proof_v11_board total failures: 0
+exit=0
+PASS lines: 7
+

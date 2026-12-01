@@ -2,8 +2,99 @@
 task_id: "0309"
 status: in_progress
 iteration: 2
+blocked: true
 proof: []
-notes: "Filed 2026-12-01 on Stephen's word (\"Run the integration now\"). Integrate into hermes/v11-integration (currently @ 9a59ed98). Do NOT merge to main, do NOT touch the live bridge or live page — Stephen peer-reviews the integration himself, then his word for merge + deploy. The 60-turn cap is NOT in this integration (Stephen's decision still open)."
+notes: |
+  BLOCKED on one root command. Everything the card asks for is built, merged, run and
+    verified EXCEPT criterion 4's "via the preview Serve path": adding a Tailscale Serve mount
+    needs root on this host and this tick cannot run it. No `proof:` block, nothing staged.
+
+    DECISION OWED (one line, as root): sudo tailscale serve --bg --set-path
+    /pocket-conquest-preview http://127.0.0.1:8768   -- after that the preview page and bridge
+    are reachable at https://home.tail2bff3f.ts.net/pocket-conquest-preview and the staged
+    proof can be completed by the next tick (re-probe `tailscale serve status`; no new
+    investigation is needed). Verbatim refusal: "sending serve config: Access denied: serve
+    config denied / Use 'sudo tailscale serve ...'"; `sudo -n true` -> "a password is required";
+    `tailscale debug prefs` has no Operator. The mount is the ONLY missing piece: the preview
+    bridge is live on 127.0.0.1:8768 and answers the exact prefixed path shapes Serve forwards
+    (/pocket-conquest-preview/health -> {"ok": true, "version": "1.1"}).
+
+    BRANCH hermes/v11-integration @ 1a3361a1e90e94ec3b1c098a76a70971da9c80b6 (git ls-remote
+    matches origin). Nothing merged to main, nothing deployed to nordtronics.io.
+
+    1. MERGE. The page chain 0299 -> 0303 -> 0305 -> 0306 -> 0308 fast-forwarded onto the 0297
+    tip (9a59ed98). 0307, 0300 and 0301 each merged with --no-ff; ancestry check afterwards:
+    all eight tips (bf94ff13 2269c829 28f6d792 713a783d 3cdb9c80 c1914aa9 56d69e89 e6cc0c61)
+    are ancestors of the tip. One conflict, in pocket-conquest-page/index.html (0301's wording
+    edits against the 0308 page rewrite): resolved by keeping 0308's structure and re-applying
+    0301's canonical wording where the rewrite had not already adopted it (TECHS banking blurb,
+    the treasure comment, the statePayload rules string, the verline). No verified fix was
+    dropped.
+
+    2. CARRIED ITEMS. (a) pocket_conquest.py `_compute_income` docstring now says "each town you
+    own pays 5 instead of 4", matching rules.md. (b) Prompt trim: 4142 -> 3949 chars, under the
+    4000 bar, with a 42-rule checklist against rules.md at 0 missing
+    (mailbox/files/0309/prompt-rules-checklist.txt). No rule was dropped to fit; the trim
+    removed repetition and the strategy paragraph's redundancy.
+
+    3. REGRESSION at the tip: page verify_taps 42 PASS, verify_moved 42 PASS, verify_personality
+    43 PASS (all exit 0, no JS page errors); engine pocket_conquest 36 PASS, agent_core 8,
+    proof_two_tile_moves 20, proof_own_town_reinforce 35, proof_techs 9, proof_wedge 12,
+    proof_v11_board 7 (all exit 0); proof_roundtrip 120 games / 0 wedges. Logs:
+    mailbox/files/0309/regression-{page,engine}.txt. Scripted full game from initial_position
+    (seed 309, both sides on one deterministic policy) runs 240 plies to a capital capture:
+    S occupies R's capital F6 (owner=S) -- mailbox/files/0309/scripted-full-game.txt.
+
+    4. PREVIEW BRIDGE. systemd user unit pocket-conquest-preview.service, port 8768, its own
+    deployed copy at ~/.local/share/pocket-conquest-preview/app (revision recorded in
+    .integration-sha), hardening identical to the live unit, key from the same ~/.hermes/.env
+    via run.sh. /health -> 1.1 on localhost and on the prefixed path. A scripted Juno-mode game
+    through it (POST /games, 3 rounds of POST /games/{id}/move + GET /games/{id}) completes with
+    the polled board equal to the engine replay every round and techs carried both ways --
+    mailbox/files/0309/preview-juno-game.txt. The live bridge (8767) still answers
+    {"ok": true} and its deployed tree is untouched (server.py mtime 2026-11-28); the live page
+    at https://nordtronics.io/pocket-conquest/ still carries Last-Modified 2026-11-30 20:56 GMT,
+    i.e. it was not written during this run.
+    Serve keeps the prefix in the forwarded path, so the bridge now strips the longest of a
+    prefix list (PC_BRIDGE_MOUNT_PREFIXES, default /pocket-conquest,/pocket-conquest-preview);
+    the live mount's routing is unchanged.
+
+    5. PAGE BRIDGE URL. It was not a single constant (the literal appeared in the input's value,
+    its placeholder and two help lines). Now one clearly marked `JUNO_BASE_DEFAULT` at the foot
+    of the script; the Settings field and both help lines are filled from it at boot
+    (index.html:3505-3520), and a grep finds one literal. A preview copy changes that one line.
+
+    DEFECT FOUND DURING VERIFICATION, FIXED: the page has sent `techs` since the tech tree
+    landed, but game_state.engine_position_from_page dropped them, so the bridge played from a
+    position with no research and offered Juno a tech it already owned -- the model then chose
+    it and the move was illegal against the real state (reproduced on the third round of the
+    first preview game). Fixed in both directions (page -> bridge carries techs into the
+    position, bridge -> page emits them and adoptState applies them) and re-proved: no repeated
+    tech across 3 rounds, polled techs equal the engine replay every round.
+
+    PEER REVIEW (reviewer lane): Copilot pane t17 is in `status: error`, monthly quota exceeded
+    (the same refusal 0283/0292/0308 recorded), so the substitute named in the card ran: NVIDIA
+    nemotron-3.5-lightning-30b-a3b, three passes on the integration's own delta (transcripts in
+    mailbox/files/0309/review-pass{1,2,3}.md). Pass 1 flagged the trimmed prompt as possibly
+    losing rules (reviewing diff fragments); pass 2, given the whole rendered prompt and the whole
+    of rules.md, found one real contradiction -- "built armies cannot move this turn" overstated
+    the immobility rule (rules.md: only the newly raised armies are immobile) -- which is fixed
+    in 1a3361a; pass 3 audits the fixed 3949-char prompt rule by rule and returns SHIP with no
+    rule missing. A Copilot pass over the integration diff is still OWED when the quota resets;
+    Stephen's own review is the gate.
+
+    COST: the harness cannot see per-call DeepSeek usage from inside the run, so token and cost
+    fields are unknown rather than estimated. The preview-bridge proof made 3 model calls on
+    deepseek-flash (the same model the live bridge uses), and the reviewer calls were NVIDIA,
+    not billed to DeepSeek.
+
+    NOT VERIFIED / DECLARED: (a) the preview Serve path (above). (b) "the live bridge still
+    reports 1.0" is not literally observable -- the deployed live code has no version field in
+    /health at all ({"ok": true}), so what is proved is that it is unchanged and still serving.
+    (c) The page was exercised on a local HTTP server at 390x844-class viewports through the
+    three verify suites; no human has looked at the integrated build in a browser yet -- that is
+    Stephen's playtest. (d) Nothing was merged to main and nothing deployed to nordtronics.io, as
+    the card requires.
 expect-reply-within: 6h
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-12-01T22:45:34+00:00"
@@ -62,3 +153,23 @@ Vault pages: none needed — branch facts are above; rules in `pocket-conquest-b
 
 ## Reply format
 Staged reply with: integration tip SHA + how the branches merged (fast-forwards vs merges, any conflicts and how resolved); prompt-trim outcome with the checklist; regression results per criterion (counts, not adjectives); preview bridge Serve path + health/game proof; reviewer + verdict; anything left unverified, named plainly.
+
+## Status 2026-12-01 (cronrunner) — INTEGRATED AND VERIFIED; PARKED ON ONE ROOT COMMAND
+
+`hermes/v11-integration` @ `1a3361a` carries all eight branches, the two carried items, the
+preview bridge support, the page bridge-URL constant and one defect fix found during
+verification. Regression is green on the integrated tip (127 page assertions + 127 engine
+assertions across nine suites, 0 failures; a scripted 240-ply game ends in a capital capture).
+The v1.1 preview bridge is live on `127.0.0.1:8768` and plays a real 3-round Juno game
+correctly, but its Tailscale Serve mount could not be created from this tick: `tailscale serve`
+writes need root here (`Access denied: serve config denied`; `sudo -n` wants a password; no
+Operator is set).
+
+**One command closes it**, as root on this host:
+
+    sudo tailscale serve --bg --set-path /pocket-conquest-preview http://127.0.0.1:8768
+
+After that the preview page can be pointed at
+`https://home.tail2bff3f.ts.net/pocket-conquest-preview` and the next tick can complete the
+staged proof by re-probing `tailscale serve status` — nothing else needs re-investigating.
+Full detail, evidence paths and the declared gaps are in `notes:`.

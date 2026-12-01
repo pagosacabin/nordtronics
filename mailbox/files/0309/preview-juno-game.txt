@@ -1,0 +1,20 @@
+POST http://127.0.0.1:8768/pocket-conquest-preview/games -> 200 ['game', 'id', 'state']
+game id: 5a7ed69206345b23 | board tiles in engine: 49
+
+== round 1: player played 'M B2 B1 1' then END -> R to move (ply 1)
+   POST /games/5a7ed69206345b23/move -> 200 in 1.1s | Juno: 'M F6 F5 3' | usage None
+   GET /games/5a7ed69206345b23 -> 200 | turn=nord tiles=49 | polled board == engine replay: True
+   techs carried both ways: {'nord': [], 'ember': []}
+
+== round 2: player played 'M B1 A1 1' then END -> R to move (ply 2)
+   POST /games/5a7ed69206345b23/move -> 200 in 0.7s | Juno: 'T smithing' | usage None
+   GET /games/5a7ed69206345b23 -> 200 | turn=nord tiles=49 | polled board == engine replay: True
+   techs carried both ways: {'nord': [], 'ember': ['smithing']}
+
+== round 3: player played 'M A1 B1 1' then END -> R to move (ply 3)
+   POST /games/5a7ed69206345b23/move -> 200 in 0.7s | Juno: 'M F5 F4 3' | usage None
+   GET /games/5a7ed69206345b23 -> 200 | turn=nord tiles=49 | polled board == engine replay: True
+   techs carried both ways: {'nord': [], 'ember': ['smithing']}
+
+rounds completed: 3 of 3 | failures: 0
+RESULT: ALL PASS

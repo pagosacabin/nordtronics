@@ -1,0 +1,116 @@
+0309 prompt-vs-rules.md checklist
+prompt: agent_core.build_prompt(rich_position(), legal_moves) | length = 3949 chars (bar 4000)
+rules.md is canonical; every rule below must be represented in the prompt.
+
+OK   Board        7x7 grid of A-G x 1-7, orthogonal neighbours only
+        -> 7x7 grid (A-G,1-7), orthogonal moves
+OK   Capitals     capital pays 5 gold; occupying the enemy capital wins at once
+        -> END collects gold (cap 5
+        -> Win by occupying enemy capital
+OK   Hills        a defender on a hill adds +1 per round
+        -> +1 hill H
+OK   Towns        a town pays 4 gold; militia defends before any stack
+        -> town 4
+        -> a town's militia defends it before its owner's stack
+OK   Plains       plains (and hills) pay 2 gold
+        -> plain/hill 2
+OK   Income       income is collected at end of turn
+        -> END collects gold
+OK   Build        5 gold per army, only at your capital or a town you own
+        -> Build: 5g/army at your capital or owned town
+OK   Build        no building at a town captured this turn
+        -> (not captured this turn)
+OK   Build        armies raised this turn cannot move
+        -> built armies cannot move this turn
+OK   Move         one tile orthogonally; splitting is allowed
+        -> Move: 1 tile, split allowed
+OK   Move         moving onto an empty or friendly tile claims it
+        -> Empty tile claimed
+OK   Move         a stack that moved or fought cannot move again (~)
+        -> moved stacks stop (~=moved/built)
+OK   Move         Logistics allows two tiles along an unblocked path, but then no attack
+        -> logistics 15g: your stacks may move 2 tiles along an unblocked path
+        -> cannot attack that turn
+OK   Combat       rounds of armies+1d6 vs armies+1d6, ties to the defender
+        -> each round atk+1d6 vs def+1d6(+1 hill H), ties to def
+OK   Combat       loser loses 1 army +1 per 3 points of margin; winner loses none
+        -> the loser loses 1 army plus 1 more
+        -> per 3 points of margin, the winner loses none
+OK   Combat       fight only while strictly outnumbering, else break off marked moved
+        -> keep fighting only while strictly
+        -> otherwise the assault ends where it stands (stack marked moved)
+OK   Combat       a tile falls only at 0 defenders, then attackers move in
+        -> (you move in)
+OK   Combat       Pincer: an adjacent stack joins every round, stays put, takes losses after the main stack
+        -> Pincer (+): an adjacent stack adds its armies
+        -> takes losses after the main stack
+OK   Combat       a town fights with its militia, not the owner's stack
+        -> ASSAULT (enemy tile or militia town)
+OK   Treasures    3-4 plain tiles carry a treasure (2-3 at v1.0 6x5)
+        -> 3-4 plain tiles carry a treasure (2-3 in a v1.0 6x5 game)
+OK   Treasures    gold cache pays +10 and is then gone
+        -> a gold cache pays +10 gold
+        -> either is then gone
+OK   Treasures    reinforcements add +3 armies and are then gone
+        -> reinforcements add +3 armies
+OK   Treasures    relic +2 attack/defense, belongs to the tile's owner, moves with the tile
+        -> attack relic adds +2 when its holder attacks from that tile
+        -> defense relic adds +2 when its holder defends it
+        -> capturing the tile hands the relic to the taker
+OK   Tech         four flat techs, no prerequisites
+        -> 4 flat techs, no prerequisites
+OK   Tech         at most one research per turn, any time before END, cost paid at once, both sides
+        -> at most ONE per turn
+        -> any time in your turn before you end it (after a move or build)
+        -> both sides
+        -> may research
+OK   Tech         Smithing 10g +1 attack; Fortification 10g +1 defense
+        -> smithing 10g: your stacks +1 in assault rounds
+        -> fortification 10g: your stacks +1 when defending
+OK   Tech         Banking 15g: each town you own pays 5 instead of 4
+        -> banking 15g: each town you own pays 5 instead of 4 at income
+OK   Tech         tech bonuses add to relic bonuses
+        -> Tech bonuses add to relic bonuses
+OK   Tech         research is the move 'T <tech>'
+        -> Research is the move 'T <tech>'
+OK   Fog          towns/treasures/camps start face-down; capitals, hills, plains visible
+        -> towns, treasures and barbarian camps start face-down; capitals, hills and plains are
+        -> visible
+OK   Fog          both capitals' neighbours revealed at setup
+        -> both capitals' neighbours start revealed
+OK   Fog          a tile flips when your stack stands on or moves adjacent to it, and stays revealed
+        -> A tile flips (and stays revealed) when your stack is on it or moves adjacent to it
+OK   Fog          hidden contents are not usable ('?' = unrevealed, do not plan on it)
+        -> '?' = unrevealed
+        -> do not plan on its contents
+OK   Barbarians   three hidden camps hold 2 barbarian armies each
+        -> three hidden camps hold 2 barbarian armies each
+OK   Barbarians   after each player's turn every revealed stack steps 1 toward nearest stack/town, ties to lower tile name
+        -> After each player's turn every REVEALED barbarian stack steps 1 tile toward the nearest
+        -> ties to the lower tile name
+OK   Barbarians   it attacks the tile it enters as the attacker
+        -> attacks it as the attacker under the
+OK   Barbarians   barbarians never enter a capital
+        -> barbarians never enter a capital
+OK   Barbarians   a destroyed camp becomes an ordinary plain
+        -> A camp whose stack
+        -> becomes an ordinary plain
+OK   Barbarians   barbarians that beat a town's militia occupy it; no income until cleared, then 0 militia and regrows
+        -> Barbarians that beat a town's militia occupy it
+        -> pays no income to anyone until a stack of yours destroys them
+OK   Town growth  every third turn each town gains 1 militia up to 4
+        -> at the start of every third turn (3, 6, 9, ...) every town on the board gains 1
+        -> militia, up to 4
+OK   Town growth  a town you take keeps 0 militia and regrows
+        -> a town you take
+        -> keeps 0 militia and regrows
+OK   Winning      occupy the enemy capital; no other ending
+        -> Win by occupying enemy capital
+
+NOT represented, by design (they are properties of the barbarian side the agent never plays,
+and are enforced by the engine rather than chosen by a player): barbarians never build,
+never research, never take income, never fight one another (rules.md Barbarians, last bullet).
+Start-state facts (3 armies + 10 gold a side, Nordhold first) are carried in the board/state
+lines of the prompt at game start, not in the rules block.
+
+RESULT: 42 rules checked, 0 missing

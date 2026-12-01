@@ -1,0 +1,22 @@
+0309 page regression @ 1a3361a1e90e94ec3b1c098a76a70971da9c80b6 2026-12-01T16:06:40-07:00
+
+===== /usr/bin/python3 verify_taps.py http://127.0.0.1:8976/index.html
+PASS  no attack panel against an own town  [None]
+
+RESULT: ALL PASS
+exit=0
+PASS lines: 42
+
+===== /usr/bin/python3 verify_moved.py http://127.0.0.1:8976/index.html
+PASS  no JS page errors  [[]]
+
+RESULT: ALL PASS
+exit=0
+PASS lines: 42
+
+===== /usr/bin/python3 verify_personality.py http://127.0.0.1:8976/index.html
+PASS  no JS page errors  [[]]
+
+RESULT: ALL PASS
+exit=0
+PASS lines: 43

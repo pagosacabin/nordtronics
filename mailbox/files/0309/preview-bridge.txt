@@ -1,0 +1,49 @@
+0309 preview bridge proof  2026-12-01T16:08:16-07:00
+
+== unit
+ActiveState=active
+SubState=running
+Restart=on-failure
+MainPID=2240986
+Environment=PC_BRIDGE_PORT=8768 PC_BRIDGE_MOUNT_PREFIXES=/pocket-conquest-preview,/pocket-conquest
+WorkingDirectory=/home/astroboy/.local/share/pocket-conquest-preview/app
+
+== deployed revision
+1a3361a1e90e94ec3b1c098a76a70971da9c80b6
+82a5b338a30e7cb84f21f824cf4de627017b2d778f7634fa6efbfe8458931996  /home/astroboy/.local/share/pocket-conquest-preview/app/server.py
+7db85a093ff269d386abc3ef8338b46d75193c0de02d5914abe31f30a56aa904  /home/astroboy/.local/share/pocket-conquest-preview/app/game_state.py
+c0a66371d4c327d73f192433dfa36100ebc3dcc52952da6cc28a0d505202a12c  /home/astroboy/.local/share/pocket-conquest-preview/app/agent_core.py
+78edc4dc7dd3747ae7949102c25c3f36cd280ebf82732b9a754dd0a22115994d  /home/astroboy/.local/share/pocket-conquest-preview/app/pocket_conquest.py
+
+== health, localhost
+{"ok": true, "version": "1.1"}
+== health, prefixed (the exact path shape Serve forwards under /pocket-conquest-preview)
+{"ok": true, "version": "1.1"}
+== live v1.0 bridge, untouched
+{"ok": true}
+ActiveState=active
+MainPID=1678369
+
+== Serve config, read-only
+https://home.tail2bff3f.ts.net (tailnet only)
+|-- /                proxy http://127.0.0.1:9120
+|-- /chese-move      proxy http://127.0.0.1:8765
+|-- /pocket-conquest proxy http://127.0.0.1:8767
+
+
+== the Serve mount could NOT be added: root is required, verbatim:
+sending serve config: Access denied: serve config denied
+
+Use 'sudo tailscale serve --bg --set-path /pocket-conquest-preview http://127.0.0.1:8768'.
+(sudo -n: 'a password is required'; tailscale debug prefs shows no Operator)
+
+== the exact command that adds it (needs root — decision owed)
+sudo tailscale serve --bg --set-path /pocket-conquest-preview http://127.0.0.1:8768
+
+== live page, byte-unchanged (Cloudflare-served; Last-Modified predates this run by a day)
+server: cloudflare
+last-modified: Mon, 30 Nov 2026 20:56:21 GMT
+1b75837023f89f76a16000f30e459a829733dab75e8cba449fd5af7032e14ca6  -
+
+== live bridge deployed tree, untouched
+-rw-r--r--. 1 astroboy astroboy 31501 2026-11-28 07:34:56.769562901 -0700 /home/astroboy/.local/share/pocket-conquest-bridge/app/server.py
