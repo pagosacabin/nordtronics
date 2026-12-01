@@ -1,10 +1,13 @@
 ---
 task_id: "0297"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: ""
 expect-reply-within: 24h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-01T04:25:52+00:00"
+lease_until: "2026-12-01T05:55:52+00:00"
 ---
 
 # 0297 — Pocket Conquest: relax the research rule — research any time during your turn
