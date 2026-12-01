@@ -1,0 +1,810 @@
+You are reviewing one small branch on a browser board game (Pocket Conquest). Be a strict,
+concrete peer reviewer: number your findings, give each a severity (BLOCKER/MAJOR/MINOR/NIT),
+name the exact function and line you mean, and end with a line "Verdict: SHIP" or "Verdict: FIX".
+
+The card being implemented (verbatim):
+
+---
+task_id: "0305"
+status: in_progress
+iteration: 2
+proof: []
+notes: "Filed 2026-12-01 on Stephen's word after his playtest report. Juno confirmed the mechanism in the 0303-tip page source before filing (see Context). Base: hermes/0303-page-screens @ 2269c8293bd41007679f3f862ab260d93b881cda (current preview tip). Stack the fix branch on that tip, same as 0300/0301 stacked on theirs. Do NOT merge to hermes/v11-integration or main — the next integration is Stephen's call, not this task's."
+expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-01T17:15:23+00:00"
+lease_until: "2026-12-01T18:45:23+00:00"
+---
+
+# 0305 — Logistics two-tile move: tap handler rejects range-2 destinations
+
+## Assignment
+- Hermes: fix the page tap handler, run the tap-sequence tests, check the Python engine/bridge two-tile path, stage proof.
+- Newton: code support if Hermes routes it via Herdr.
+- Copilot: peer review (quota reset Nov 30 17:00). If quota blocks again, Newton/agy substitute as on 0299/0303 — say which ran.
+- Juno: independent verification of the branch SHA and test log before close.
+
+## Context
+Stephen's playtest (2026-12-01, preview build): with Logistics researched, the two-space destinations highlight, but tapping one just deselects — the move never executes.
+
+Juno confirmed the mechanism in the 0303-tip source of `pocket-conquest-page/index.html`:
+- `moveDestinations(id, side)` (line ~962) correctly returns range-2 destinations (value 2) under Logistics, excluding fight tiles at range 2 and paths through fight tiles.
+- `renderBoard()` highlights from `moveDestinations()` — so range-2 tiles light up.
+- `doMove()` accepts range-2 destinations via `moveDestinations()` and correctly bars pincer support on a two-tile move (`dests[toId] > 1 && supportId` → reject).
+- **`onTileTap()` (line ~2149) gates the destination tap on `neighbors(ui.sel).indexOf(id) >= 0`** — range 1 only. A tap on a highlighted range-2 tile falls through to the select/deselect branch. The tap handler was never updated for Logistics.
+
+Vault pages: none needed — the facts are in the page source cited above and in `pocket-conquest-bridge/rules.md` (Logistics: move 2 tiles, no attack after).
+
+## Task
+1. Fix `onTileTap()` so a tap on any tile in `moveDestinations(ui.sel, S.turn)` is treated as a destination tap (range 1 or 2). The attack branch must keep firing only for real attack targets — `moveDestinations` already excludes fight tiles at range 2, so this should fall out naturally; prove it with a test, don't just assert it.
+2. Verify the Python engine/bridge two-tile path (Juno mode): a two-tile move submitted through the bridge validates and applies, and a two-tile move ending on or passing through a fight tile is rejected. Report the result with evidence. If the engine has a defect here, stage the finding — do not fix engine code in this task unless it is the identical gating mistake (one-line class); anything larger becomes a follow-up task.
+3. Branch: `hermes/0305-logistics-two-tile-tap`, stacked on `hermes/0303-page-screens` @ 2269c8293bd41007679f3f862ab260d93b881cda. Page file only for the fix (`pocket-conquest-page/index.html`), plus test files.
+
+## Success criteria
+1. With Logistics owned, tapping a highlighted range-2 destination executes the two-tile move — both a straight two-tile path and an L-shaped (turn) path.
+2. Range-1 behavior unchanged: plain moves, attacks with support/pincer, tap-selected-tile deselects, tap own stack selects it.
+3. Rules preserved and test-proven: a two-tile move cannot end on a fight tile (enemy stack or militia town), cannot pass through a fight tile, and takes no pincer support.
+4. Fog interaction: a selected stack can move two tiles onto a face-down tile and the tile flips/reveals correctly (the unrevealed-tile early return in `onTileTap` only fires when nothing is selected — prove the selected-stack path still works at range 2).
+5. Without Logistics, nothing changes: no range-2 highlights, no range-2 moves.
+6. Engine/bridge two-tile path: verified working with evidence, or the defect staged with evidence.
+7. Proof staged: branch SHA on origin + committed test log (scripted tap-sequence test against the page logic, PASS/FAIL counts, in the style of the 0299/0303 verify scripts) + peer-review verdict.
+
+## Constraints
+- One deliverable: Logistics two-tile moves work from the page UI; engine path verified or its defect reported.
+- No rules changes. `rules.md` is canonical; Logistics stays "move 2 tiles, no attack after."
+- Do not merge to `hermes/v11-integration` or main; do not deploy. The next integration and any preview refresh are Stephen's call.
+- Cost: DeepSeek-flash tier for build/test work; no premium-model spend.
+
+## Proof
+- Branch `hermes/0305-logistics-two-tile-tap` SHA on origin (Juno verifies against origin herself).
+- Committed test log under `mailbox/files/0305/` (tap-sequence results + engine-path check output).
+- Peer-review verdict in the staged reply (reviewer named).
+
+## Reply format
+Staged reply with: branch name + tip SHA; what changed in `onTileTap` (before/after gate); test results per success criterion (counts, not adjectives); engine/bridge finding; reviewer + verdict; anything left unverified, named plainly.
+
+
+Canonical rules excerpt (rules.md):
+
+Rounds repeat until one side is wiped out or the attacker breaks off. A stack
+keeps fighting only while its remaining armies are strictly greater than the
+defenders'; otherwise it stops and stays where it is, marked moved, with its
+losses. A tile falls only when its defenders reach 0; the surviving attackers
+then move in.
+
+**Pincer (+).** A friendly stack adjacent to the target may join: it adds its
+armies to every round, stays where it is, and takes losses after the main
+stack. Both stacks are spent for the turn.
+
+**Towns.** A town with militia fights with its militia, not with the owner's
+stack. A neutral town is defended by its militia alone; taking it leaves you
+owning the town with 0 militia, and it regrows under town growth.
+
+## Treasures
+
+2–4 plain tiles carry a treasure, at least two tiles from every capital and
+town, and only one kind of hidden content per tile.
+
+- **Gold cache** — the first stack to move onto the tile gains 10 gold; the
+  cache is then gone and the tile is an ordinary owned plain.
+- **Reinforcements** — the first stack to move onto the tile gains 3 armies;
+  then gone.
+- **Relic** — stays on its tile and belongs to the tile's owner: an attack relic
+  adds +2 when its holder attacks from that tile, a defense relic adds +2 when
+  its holder defends it. Taking the tile takes the relic with it.
+
+## Tech tree
+
+Four flat techs, no prerequisites. At most one research per turn, at any point
+
+The complete code diff for the page (the only production file changed):
+
+diff --git a/pocket-conquest-page/index.html b/pocket-conquest-page/index.html
+index f090a72..4c2dccd 100644
+--- a/pocket-conquest-page/index.html
++++ b/pocket-conquest-page/index.html
+@@ -2144,11 +2144,16 @@ function onTileTap(id) {
+   // A tile this side has not revealed cannot be inspected or selected; it can
+   // still be a destination (moving onto a face-down tile flips it).
+   if (!ui.sel && !isRevealed(humanSide(), id)) return;
+-  // Destination tap?
+-  if (ui.sel && ui.sel !== id && S.tiles[ui.sel].owner === S.turn && movable(S.tiles[ui.sel]) > 0 &&
+-      neighbors(ui.sel).indexOf(id) >= 0) {
++  // Destination tap? The reachable set comes from moveDestinations(), the same
++  // function renderBoard() highlights from, so the gate and the highlights can
++  // never disagree: range 1, or range 2 with Logistics (it already excludes a
++  // two-tile path that is blocked by, or ends on, a fight).
++  var selTile = ui.sel && S.tiles[ui.sel];
++  var dests = (selTile && selTile.owner === S.turn && movable(selTile) > 0)
++    ? moveDestinations(ui.sel, S.turn) : null;
++  if (dests && ui.sel !== id && dests[id]) {
+     var count = Math.min(ui.moveCount, movable(S.tiles[ui.sel]));
+-    if (t.armies > 0 && t.owner !== S.turn) {
++    if (dests[id] === 1 && t.armies > 0 && t.owner !== S.turn) {
+       var supports = neighbors(id).filter(function (n) {
+         return n !== ui.sel && S.tiles[n].owner === S.turn && movable(S.tiles[n]) > 0;
+       });
+
+The test suite that verifies it, verify_taps.py (drives real board taps in Chromium):
+
+#!/usr/bin/env python3
+"""0305: tap-sequence test for the Logistics two-tile move.
+
+Drives the real page in Chromium and taps real board buttons ([data-tile]),
+so this exercises the same onTileTap() path a finger does -- not a direct
+doMove() call.
+
+Cases map to the task's success criteria:
+  1. Logistics: a straight two-tile destination tap executes the move (C1)
+  2. Logistics: an L-shaped (turn) two-tile path executes (C1)
+  3. Range-1 unchanged: plain move, attack panel, deselect, select own stack (C2)
+  4. Two-tile move cannot end on a fight tile, and a fight on the intermediate
+     tile blocks the path (C3)
+  5. No pincer on a two-tile move: doMove refuses a support, and the tap path
+     never opens the attack panel for a range-2 destination (C3)
+  6. Fog: a selected stack moves two tiles onto a face-down tile and it flips (C4)
+  7. Without Logistics: no range-2 highlight, and a range-2 tap does not move (C5)
+  8. Highlight/tap agreement: every tile renderBoard() marks reachable is a tile
+     a tap will move to (the bug was exactly this disagreement) (C1/C5)
+
+Usage: /usr/bin/python3 verify_taps.py <url> [label]
+Exit 0 only when every check passes.
+"""
+import sys
+from playwright.sync_api import sync_playwright
+
+TARGET = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8977/index.html"
+LABEL = sys.argv[2] if len(sys.argv) > 2 else "page"
+
+fails = []
+
+
+def check(name, cond, detail=""):
+    print(f"{'PASS' if cond else 'FAIL'}  {name}" + (f"  [{detail}]" if detail else ""), flush=True)
+    if not cond:
+        fails.append(name)
+
+
+# Reset the board to a controlled plains field; every case then places only what
+# it asserts on. Fog is cleared unless the case sets it.
+FIXTURE = """(opts) => {
+  S = newState(fixedLayout(V11_SHAPE));
+  S.fog = null; S.turn = 'nord'; S.ply = 1; S.winner = null; S.log = [];
+  S.techs = { nord: opts.logistics ? ['logistics'] : [], ember: [] };
+  S.researchedPly = { nord: 0, ember: 0 };
+  Object.keys(S.tiles).forEach(function (id) {
+    S.tiles[id] = { id: id, terrain: 'plains', name: '', owner: null, armies: 0, immobile: 0,
+                    acquiredPly: 0, capitalSide: null, militia: 0, treasure: null,
+                    camp: false, barbarians: 0 };
+  });
+  (opts.stacks || []).forEach(function (s) {
+    var t = S.tiles[s.id];
+    t.owner = s.owner; t.armies = s.armies || 0; t.immobile = 0;
+    if (s.terrain) t.terrain = s.terrain;
+    if (s.militia) { t.militia = s.militia; t.terrain = 'town'; }
+    if (s.barbarians) t.barbarians = s.barbarians;
+  });
+  if (opts.fog) S.fog = { nord: opts.fog, ember: [] };
+  ui.mode = 'computer'; ui.sel = null; ui.pendingAttack = null; ui.assault = null;
+  ui.locked = false; ui.busy = false; ui.newGameArmed = false; ui.moveCount = 1;
+  render();
+  return true;
+}"""
+
+STATE = """() => ({
+  sel: ui.sel, pending: ui.pendingAttack,
+  reachable: Array.from(document.querySelectorAll('#board [data-tile].reachable'))
+                  .map(e => e.getAttribute('data-tile')).sort(),
+  fogged: Array.from(document.querySelectorAll('#board [data-tile].fog'))
+                .map(e => e.getAttribute('data-tile')).sort(),
+  tiles: Object.fromEntries(Object.keys(S.tiles).map(id => [id, {
+    owner: S.tiles[id].owner, armies: S.tiles[id].armies, terrain: S.tiles[id].terrain,
+    barbarians: S.tiles[id].barbarians, militia: S.tiles[id].militia }])),
+  log: S.log.map(l => l.text || JSON.stringify(l)),
+  fogNord: S.fog ? S.fog.nord.slice().sort() : null
+})"""
+
+
+def st(page):
+    return page.evaluate(STATE)
+
+
+def fixture(page, logistics=False, stacks=None, fog=None):
+    page.evaluate(FIXTURE, {"logistics": logistics, "stacks": stacks or [], "fog": fog})
+    page.wait_for_timeout(120)
+
+
+def tap(page, tile):
+    page.click(f'#board [data-tile="{tile}"]')
+    page.wait_for_timeout(120)
+
+
+def dests(page, src):
+    return page.evaluate(
+        "(src) => moveDestinations(src, S.turn)", src)
+
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(args=["--no-sandbox"])
+    ctx = browser.new_context(viewport={"width": 1100, "height": 1700})
+    page = ctx.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+
+    page.goto(TARGET)
+    page.wait_for_timeout(500)
+    # Reach the game screen through the UI so the board is visible and clickable.
+    page.click("#introPlayBtn"); page.wait_for_timeout(150)
+    page.click("#menuPlayBtn"); page.wait_for_timeout(150)
+    page.click('.opp-card[data-mode="computer"]'); page.wait_for_timeout(300)
+
+    print(f"== tap-sequence test on {LABEL}: {TARGET}")
+
+    # ---------------------------------------------------------------- 1 & 2
+    print("== 1. Logistics: straight two-tile destination tap")
+    fixture(page, logistics=True, stacks=[{"id": "A1", "owner": "nord", "armies": 3}])
+    tap(page, "A1")
+    d = st(page)
+    check("A1 selected by tap", d["sel"] == "A1", str(d["sel"]))
+    check("A3 highlighted as reachable at range 2", "A3" in d["reachable"], str(d["reachable"]))
+    tap(page, "A3")
+    d = st(page)
+    check("tap on A3 executes the two-tile move",
+          d["tiles"]["A3"]["owner"] == "nord" and d["tiles"]["A3"]["armies"] == 3
+          and d["tiles"]["A1"]["armies"] == 0,
+          f"A3={d['tiles']['A3']}, A1={d['tiles']['A1']}")
+    check("the tap did not merely deselect (bug signature)",
+          d["sel"] is not None, str(d["sel"]))
+    check("a move line was logged", any(" to A3" in t for t in d["log"]), str(d["log"])[-1:] or "")
+
+    print("== 2. Logistics: L-shaped (turn) two-tile path")
+    fixture(page, logistics=True, stacks=[{"id": "C1", "owner": "nord", "armies": 2}])
+    tap(page, "C1")
+    d = st(page)
+    check("D2 highlighted (turn path C1-D1-D2)", "D2" in d["reachable"], str(d["reachable"]))
+    check("D2 is a range-2 destination in the model", dests(page, "C1").get("D2") == 2,
+          str(dests(page, "C1")))
+    tap(page, "D2")
+    d = st(page)
+    check("tap on D2 executes the L-shaped move",
+          d["tiles"]["D2"]["owner"] == "nord" and d["tiles"]["D2"]["armies"] == 2
+          and d["tiles"]["C1"]["armies"] == 0,
+          f"D2={d['tiles']['D2']}, C1={d['tiles']['C1']}")
+
+    # ---------------------------------------------------------------- 3
+    print("== 3. Range-1 behaviour unchanged")
+    fixture(page, logistics=True, stacks=[{"id": "A1", "owner": "nord", "armies": 3}])
+    tap(page, "A1"); tap(page, "A2")
+    d = st(page)
+    check("range-1 plain move still works",
+          d["tiles"]["A2"]["owner"] == "nord" and d["tiles"]["A2"]["armies"] == 3,
+          str(d["tiles"]["A2"]))
+
+    fixture(page, logistics=True, stacks=[{"id": "A1", "owner": "nord", "armies": 3},
+                                          {"id": "A2", "owner": "ember", "armies": 2},
+                                          {"id": "B2", "owner": "nord", "armies": 2}])
+    tap(page, "A1")
+    d = st(page)
+    check("an adjacent enemy is a range-1 tap target (attack, not a move)",
+          "A2" in d["reachable"], str(d["reachable"]))
+    tap(page, "A2")
+    d = st(page)
+    check("range-1 tap on an enemy opens the attack panel", d["pending"] is not None,
+          str(d["pending"])[:80])
+    check("attack sources from A1 to A2",
+          bool(d["pending"]) and d["pending"].get("from") == "A1" and d["pending"].get("to") == "A2",
+          str(d["pending"])[:120])
+    check("pincer support offered at range 1", bool(d["pending"]) and "B2" in (d["pending"].get("supports") or []),
+          str(d["pending"].get("supports") if d["pending"] else None))
+    check("no move happened on the attack tap", d["tiles"]["A2"]["owner"] == "ember",
+          str(d["tiles"]["A2"]))
+
+    fixture(page, logistics=True, stacks=[{"id": "A1", "owner": "nord", "armies": 3},
+                                          {"id": "B1", "owner": "nord", "armies": 2}])
+    tap(page, "B1")
+    check("tap on an own stack selects it", st(page)["sel"] == "B1", str(st(page)["sel"]))
+    tap(page, "B1")
+    check("tap on the selected tile deselects", st(page)["sel"] is None, str(st(page)["sel"]))
+
+    # ---------------------------------------------------------------- 4
+    print("== 4. Two-tile move vs a fight tile")
+    fixture(page, logistics=True, stacks=[{"id": "A1", "owner": "nord", "armies": 3},
+                                          {"id": "A3", "owner": "ember", "armies": 2}])
+    tap(page, "A1")
+    d = st(page)
+    check("a fight tile at range 2 is not a destination", "A3" not in d["reachable"], str(d["reachable"]))
+    tap(page, "A3")
+    d = st(page)
+    check("tap on that tile does not move the stack",
+          d["tiles"]["A1"]["armies"] == 3 and d["tiles"]["A3"]["owner"] == "ember",
+          f"A1={d['tiles']['A1']}, A3={d['tiles']['A3']}")
+    check("no two-tile attack panel was opened",
+          d["pending"] is None or d["pending"].get("to") != "A3", str(d["pending"])[:80])
+
+    fixture(page, logistics=True, stacks=[{"id": "A1", "owner": "nord", "armies": 3},
+                                          {"id": "A2", "owner": "ember", "armies": 2}])
+    tap(page, "A1")
+    d = st(page)
+    check("a fight on the intermediate tile blocks the path past it",
+          "A3" not in d["reachable"], str(d["reachable"]))
+
+    fixture(page, logistics=True, stacks=[{"id": "A1", "owner": "nord", "armies": 3},
+                                          {"id": "A3", "barbarians": 2, "owner": None}])
+    tap(page, "A1")
+    check("a barbarian stack at range 2 is not a destination",
+          "A3" not in st(page)["reachable"], str(st(page)["reachable"]))
+
+    fixture(page, logistics=True, stacks=[{"id": "A1", "owner": "nord", "armies": 3},
+                                          {"id": "A3", "militia": 2, "owner": "neutral"}])
+    tap(page, "A1")
+    check("a militia town at range 2 is not a destination",
+          "A3" not in st(page)["reachable"], str(st(page)["reachable"]))
+
+    # ---------------------------------------------------------------- 5
+    print("== 5. No pincer support on a two-tile move")
+    fixture(page, logistics=True, stacks=[{"id": "A1", "owner": "nord", "armies": 3},
+                                          {"id": "B3", "owner": "nord", "armies": 2}])
+    refused = page.evaluate(
+        "() => doMove('nord', 'A1', 'A3', 1, 'B3')")
+    check("doMove refuses a support on a range-2 move", refused is False, str(refused))
+    d = st(page)
+    check("the refused two-tile pincer left the board untouched",
+          d["tiles"]["A1"]["armies"] == 3 and d["tiles"]["A3"]["armies"] == 0,
+          f"A1={d['tiles']['A1']}, A3={d['tiles']['A3']}")
+    tap(page, "A1"); tap(page, "A3")
+    d = st(page)
+    check("a plain tap-move to that tile still works (no support attached)",
+          d["tiles"]["A3"]["owner"] == "nord" and d["tiles"]["A3"]["armies"] == 3,
+          str(d["tiles"]["A3"]))
+    check("no attack panel for a range-2 destination", d["pending"] is None, str(d["pending"])[:60])
+
+    # ---------------------------------------------------------------- 6
+    print("== 6. Fog: two-tile move onto a face-down tile")
+    fixture(page, logistics=True, fog=["A1", "A2"],
+            stacks=[{"id": "A1", "owner": "nord", "armies": 2},
+                    {"id": "A3", "owner": "ember", "armies": 0, "terrain": "plains"}])
+    d = st(page)
+    check("A3 starts face-down (test is not vacuous)", "A3" in d["fogged"], str(d["fogged"]))
+    tap(page, "A1")
+    d = st(page)
+    check("a stack can be selected on a revealed tile", d["sel"] == "A1", str(d["sel"]))
+    # renderBoard() returns early for face-down tiles, so a fog tile never
+    # carries the .reachable class at any range (unchanged by this fix; the
+    # range-1 fog destination behaves the same). The destination is still in
+    # the model the tap handler now reads, which is what matters.
+    check("the face-down tile is a range-2 destination in the model",
+          dests(page, "A1").get("A3") == 2, str(dests(page, "A1")))
+    check("face-down tiles carry no .reachable class (pre-existing render path)",
+          "A3" not in d["reachable"] and "A3" in d["fogged"], str(d["reachable"]))
+    tap(page, "A3")
+    d = st(page)
+    check("tapping the face-down tile executes the move",
+          d["tiles"]["A3"]["owner"] == "nord" and d["tiles"]["A3"]["armies"] == 2,
+          str(d["tiles"]["A3"]))
+    check("the tile flipped: A3 is now revealed", d["fogNord"] is not None and "A3" in d["fogNord"],
+          str(d["fogNord"]))
+    check("A3 is no longer rendered face-down", "A3" not in d["fogged"], str(d["fogged"]))
+
+    # ---------------------------------------------------------------- 7
+    print("== 7. Without Logistics nothing changes")
+    fixture(page, logistics=False, stacks=[{"id": "A1", "owner": "nord", "armies": 3}])
+    tap(page, "A1")
+    d = st(page)
+    check("no range-2 highlight without Logistics", "A3" not in d["reachable"], str(d["reachable"]))
+    check("only the orthogonal neighbours are reachable",
+          d["reachable"] == ["A2", "B1"], str(d["reachable"]))
+    tap(page, "A3")
+    d = st(page)
+    check("a range-2 tap without Logistics does not move",
+          d["tiles"]["A1"]["armies"] == 3 and d["tiles"]["A3"]["owner"] is None,
+          f"A1={d['tiles']['A1']}, A3={d['tiles']['A3']}")
+
+    # ---------------------------------------------------------------- 8
+    print("== 8. Every highlighted tile is a tile a tap will move to")
+    # Sweep every tile of a logistics board: for each, select the stack, then
+    # compare renderBoard()'s reachable set with moveDestinations() and tap each
+    # destination once to prove it executes.
+    mismatch = []
+    misses = []
+    for src in ["A1", "C4", "G7", "D2"]:
+        fixture(page, logistics=True, stacks=[{"id": src, "owner": "nord", "armies": 2}])
+        tap(page, src)
+        d = st(page)
+        model = sorted(dests(page, src).keys())
+        if d["reachable"] != model:
+            mismatch.append({"src": src, "rendered": d["reachable"], "model": model})
+        for dst in model:
+            fixture(page, logistics=True, stacks=[{"id": src, "owner": "nord", "armies": 2}])
+            tap(page, src)
+            tap(page, dst)
+            t = st(page)["tiles"][dst]
+            if not (t["owner"] == "nord" and t["armies"] == 2):
+                misses.append({"src": src, "dst": dst, "tile": t})
+    check("rendered highlights equal moveDestinations() on every sampled source",
+          mismatch == [], str(mismatch)[:300])
+    check("every highlighted destination accepts the tap", misses == [], str(misses)[:300])
+
+    check("no JS page errors", errors == [], str(errors)[:300])
+
+    # ---------------------------------------------------------------- 9
+    print("== 9. Own militia town: the page reinforces (engine divergence, see the engine proof)")
+    fixture(page, logistics=True, stacks=[{"id": "A1", "owner": "nord", "armies": 2},
+                                          {"id": "A3", "owner": "nord", "militia": 2}])
+    tap(page, "A1")
+    d = st(page)
+    check("own militia town is a range-2 destination on the page", "A3" in d["reachable"], str(d["reachable"]))
+    tap(page, "A3")
+    d = st(page)
+    check("the page reinforces rather than assaulting its own militia",
+          d["tiles"]["A3"]["owner"] == "nord" and d["tiles"]["A3"]["armies"] == 2
+          and d["tiles"]["A3"]["militia"] == 2 and d["tiles"]["A1"]["armies"] == 0,
+          f"A3={d['tiles']['A3']}, A1={d['tiles']['A1']['armies']}")
+    check("no attack panel against an own town", d["pending"] is None, str(d["pending"])[:60])
+
+    ctx.close()
+    browser.close()
+
+print()
+print(f"RESULT: {'ALL PASS' if not fails else str(len(fails)) + ' FAIL(S)'}")
+for f in fails:
+    print("  - " + f)
+sys.exit(0 if not fails else 1)
+
+
+The engine proof, proof_two_tile_moves.py (is_legal -> apply_move, the bridge's own path):
+
+#!/usr/bin/env python3
+"""0305 criterion 6: the Python engine / bridge two-tile path.
+
+Drives the bridge's own validate+apply pair (pocket_conquest.is_legal ->
+pocket_conquest.apply_move, which is exactly what server.py calls on a
+submitted move) and checks:
+
+  1. With Logistics, a straight two-tile move is legal and applies.
+  2. Without Logistics the same move is refused (no range-2 leak).
+  3. With Logistics, an L-shaped two-tile path is legal and applies.
+  4. A two-tile move that would END on a fight tile is refused.
+  5. A two-tile move whose INTERMEDIATE tile is a fight is refused.
+  6. A pincer/support is refused on a two-tile move.
+  7. The mover is spent afterwards: it has no moves and no assaults.
+  8. legal_moves() never offers a two-tile assault (no "M src dst n + sup n"
+     where the destination is at range 2) and never offers a two-tile move
+     onto a fight tile.
+
+Run: /usr/bin/python3 proof_engine_two_tile.py   (from the bridge directory)
+"""
+import copy
+import os
+import sys
+
+# The bridge module lives in the repo checkout; run this from there.
+sys.path.insert(0, os.getcwd())
+
+import pocket_conquest as pc  # noqa: E402
+
+fails = []
+
+
+def check(name, cond, detail=""):
+    print(f"{'PASS' if cond else 'FAIL'}  {name}" + (f"  [{detail}]" if detail else ""))
+    if not cond:
+        fails.append(name)
+
+
+def base():
+    """A clean v1.1 position: every tile unowned plains, then the pieces."""
+    pos = pc.initial_position("v1.1")
+    for name, tile in pos["grid"].items():
+        tile.update({"terrain": "plain", "owner": None, "town": None, "capital": None,
+                     "armies": 0, "moved": False, "built": False, "built_armies": 0,
+                     "treasure": None})
+    pos["side"] = "S"
+    pos["techs"] = {"S": [], "R": []}
+    pos["gold"] = {"S": 0, "R": 0}
+    pos["captured_this_turn"] = []
+    pos["researched_this_turn"] = []
+    return pos
+
+
+def place(pos, name, owner=None, armies=0, terrain=None, militia=0):
+    t = pos["grid"][name]
+    t["owner"] = owner
+    t["armies"] = armies
+    if terrain:
+        t["terrain"] = terrain
+    if militia:
+        t["terrain"] = "town"
+        t["town"] = {"name": "Test Town", "militia": militia}
+
+
+def with_logistics(pos):
+    pos["techs"]["S"] = ["logistics"]
+    return pc.normalise_position(copy.deepcopy(pos))
+
+
+def main():
+    print(f"engine module: {pc.__file__}")
+    print(f"logistics range constant: {pc.TECH_LOGISTICS_RANGE}")
+
+    # 1 + 2 -- straight two-tile move, with and without Logistics.
+    p = base()
+    place(p, "A1", "S", 3)
+    place(p, "A2")
+    place(p, "A3")
+    plain = pc.normalise_position(copy.deepcopy(p))
+    check("range-2 move refused without Logistics", not pc.is_legal(plain, "M A1 A3 2"),
+          f"is_legal={pc.is_legal(plain, 'M A1 A3 2')}")
+    check("A3 not offered to the model without Logistics",
+          "M A1 A3 2" not in pc.legal_moves(plain))
+    fast = with_logistics(p)
+    check("range-2 straight move legal with Logistics", pc.is_legal(fast, "M A1 A3 2"),
+          str(pc.move_destinations(fast, "A1")))
+    applied = pc.apply_move(fast, "M A1 A3 2")
+    check("straight two-tile move applied through the bridge path",
+          applied["grid"]["A3"]["owner"] == "S" and applied["grid"]["A3"]["armies"] == 2
+          and applied["grid"]["A1"]["armies"] == 1,
+          f"A3={applied['grid']['A3']['armies']}, A1={applied['grid']['A1']['armies']}")
+
+    # 3 -- L-shaped (turn) path.
+    p = base()
+    place(p, "C1", "S", 2)
+    fast = with_logistics(p)
+    check("A1 is not a route to D2 (no diagonal)", pc.move_destinations(fast, "C1").get("C2") == 1,
+          str(pc.move_destinations(fast, "C1")))
+    check("L-shaped two-tile path legal (C1->D1->D2)", pc.is_legal(fast, "M C1 D2 1"),
+          str(pc.move_destinations(fast, "C1")))
+    applied = pc.apply_move(fast, "M C1 D2 1")
+    check("L-shaped two-tile move applied",
+          applied["grid"]["D2"]["owner"] == "S" and applied["grid"]["D2"]["armies"] == 1,
+          str(applied["grid"]["D2"]))
+
+    # 4 -- a two-tile move may not end on a fight.
+    p = base()
+    place(p, "A1", "S", 3)
+    place(p, "A3", "R", 2)
+    fast = with_logistics(p)
+    check("two-tile move onto an enemy stack is illegal", not pc.is_legal(fast, "M A1 A3 2"),
+          str(pc.move_destinations(fast, "A1")))
+    check("that tile is not in move_destinations at all", "A3" not in pc.move_destinations(fast, "A1"))
+
+    p = base()
+    place(p, "A1", "S", 3)
+    place(p, "A3", terrain="town", militia=2, owner=None)
+    fast = with_logistics(p)
+    check("two-tile move onto a militia town is illegal", not pc.is_legal(fast, "M A1 A3 2"),
+          str(pc.move_destinations(fast, "A1")))
+    p = base()
+    place(p, "A1", "S", 3)
+    place(p, "A3", terrain="town", militia=2, owner="S")
+    fast = with_logistics(p)
+    # FINDING (pre-existing, NOT caused by 0305): _is_attack_target() treats any
+    # town with militia as a fight tile regardless of owner, so a two-tile move
+    # onto your OWN militia town is excluded from move_destinations. The same
+    # predicate makes a range-1 move onto it "legal" but resolves it as an
+    # assault against your own militia (proved below), while the page reinforces.
+    print("FINDING  own militia town at range 2 is refused by the engine: "
+          f"{'A3' not in pc.move_destinations(fast, 'A1')}")
+    check("the engine's own-town rule is range-independent (same predicate both ranges)",
+          "A3" not in pc.move_destinations(fast, "A1"), str(pc.move_destinations(fast, "A1")))
+    own = base()
+    place(own, "A1", "S", 3)
+    place(own, "A2", terrain="town", militia=2, owner="S")
+    own = pc.normalise_position(copy.deepcopy(own))
+    legal1 = pc.is_legal(own, "M A1 A2 1")
+    fought = pc.apply_move(copy.deepcopy(own), "M A1 A2 1")
+    print(f"FINDING  range-1 move onto the same own town: is_legal={legal1}, "
+          f"after apply A2 armies={fought['grid']['A2']['armies']} "
+          f"(reinforcement would leave 4), A1 armies={fought['grid']['A1']['armies']} (was 3)")
+    check("the page and the engine disagree on own militia towns (engine finding staged)",
+          legal1 and fought["grid"]["A2"]["armies"] != 3 and fought["grid"]["A1"]["armies"] > 0,
+          f"attack resolved in place: A2 armies={fought['grid']['A2']['armies']}, "
+          f"A1 armies={fought['grid']['A1']['armies']} (a reinforcement would move the stack in)")
+
+    # 5 -- a fight on the intermediate tile blocks the path.
+    p = base()
+    place(p, "A1", "S", 3)
+    place(p, "A2", "R", 1)
+    fast = with_logistics(p)
+    check("path through an enemy stack is blocked", "A3" not in pc.move_destinations(fast, "A1"),
+          str(pc.move_destinations(fast, "A1")))
+    check("the move past a blocking fight is illegal", not pc.is_legal(fast, "M A1 A3 2"))
+
+    # 6 -- no pincer on a two-tile move.
+    p = base()
+    place(p, "A1", "S", 3)
+    place(p, "B3", "S", 2)
+    fast = with_logistics(p)
+    check("support on a two-tile move is refused", not pc.is_legal(fast, "M A1 B3 1 + B3 1"),
+          "support id == dest")
+    check("support from an adjacent stack on a two-tile move is refused",
+          not pc.is_legal(fast, "M A1 A3 1 + B3 1"), str(pc.move_destinations(fast, "A1")))
+
+    # 7 -- the mover is spent after a two-tile move.
+    p = base()
+    place(p, "A1", "S", 3)
+    fast = with_logistics(p)
+    applied = pc.apply_move(fast, "M A1 A3 1")
+    check("the two-tile mover is marked moved", applied["grid"]["A3"]["moved"] is True,
+          str(applied["grid"]["A3"].get("moved")))
+    check("the mover offers no further moves this turn",
+          not any(m.startswith("M A3 ") for m in pc.legal_moves(applied)),
+          str([m for m in pc.legal_moves(applied) if m.startswith("M A3 ")]))
+
+    # 8 -- the move generator never offers a two-tile assault nor a two-tile
+    #      move onto a fight tile.
+    p = base()
+    place(p, "A1", "S", 3)
+    place(p, "A3", "R", 2)          # fight at range 2
+    place(p, "A2", "S", 2)          # support candidate
+    fast = with_logistics(p)
+    moves = pc.legal_moves(fast)
+    two_tile = [m for m in moves if m.startswith("M A1 ") and m.split()[2] in ("A3",)]
+    check("no generated move lands on the range-2 fight tile", two_tile == [], str(two_tile))
+    pincers = [m for m in moves if "+" in m and m.split()[2] in
+               ("B2", "C1", "A3", "B1", "A2")]
+    bad = [m for m in pincers if pc.move_destinations(fast, "A1").get(m.split()[2], 0) > 1]
+    check("no generated pincer targets a range-2 destination", bad == [], str(bad))
+
+    print()
+    print(f"RESULT: {'ALL PASS' if not fails else str(len(fails)) + ' FAIL(S)'}")
+    for f in fails:
+        print("  - " + f)
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+
+Test output on the fixed page:
+== tap-sequence test on fixed (hermes/0305): http://127.0.0.1:8977/index.html
+== 1. Logistics: straight two-tile destination tap
+PASS  A1 selected by tap  [A1]
+PASS  A3 highlighted as reachable at range 2  [['A2', 'A3', 'B1', 'B2', 'C1']]
+PASS  tap on A3 executes the two-tile move  [A3={'owner': 'nord', 'armies': 3, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}, A1={'owner': 'nord', 'armies': 0, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}]
+PASS  the tap did not merely deselect (bug signature)  [A3]
+PASS  a move line was logged  []]
+== 2. Logistics: L-shaped (turn) two-tile path
+PASS  D2 highlighted (turn path C1-D1-D2)  [['A1', 'B1', 'B2', 'C2', 'C3', 'D1', 'D2', 'E1']]
+PASS  D2 is a range-2 destination in the model  [{'D1': 1, 'B1': 1, 'C2': 1, 'E1': 2, 'D2': 2, 'A1': 2, 'B2': 2, 'C3': 2}]
+PASS  tap on D2 executes the L-shaped move  [D2={'owner': 'nord', 'armies': 2, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}, C1={'owner': 'nord', 'armies': 0, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}]
+== 3. Range-1 behaviour unchanged
+PASS  range-1 plain move still works  [{'owner': 'nord', 'armies': 3, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}]
+PASS  an adjacent enemy is a range-1 tap target (attack, not a move)  [['A2', 'B1', 'B2', 'C1']]
+PASS  range-1 tap on an enemy opens the attack panel  [{'from': 'A1', 'to': 'A2', 'count': 3, 'supports': ['B2']}]
+PASS  attack sources from A1 to A2  [{'from': 'A1', 'to': 'A2', 'count': 3, 'supports': ['B2']}]
+PASS  pincer support offered at range 1  [['B2']]
+PASS  no move happened on the attack tap  [{'owner': 'ember', 'armies': 2, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}]
+PASS  tap on an own stack selects it  [B1]
+PASS  tap on the selected tile deselects  [None]
+== 4. Two-tile move vs a fight tile
+PASS  a fight tile at range 2 is not a destination  [['A2', 'B1', 'B2', 'C1']]
+PASS  tap on that tile does not move the stack  [A1={'owner': 'nord', 'armies': 3, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}, A3={'owner': 'ember', 'armies': 2, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}]
+PASS  no two-tile attack panel was opened  [None]
+PASS  a fight on the intermediate tile blocks the path past it  [['A2', 'B1', 'B2', 'C1']]
+PASS  a barbarian stack at range 2 is not a destination  [['A2', 'B1', 'B2', 'C1']]
+PASS  a militia town at range 2 is not a destination  [['A2', 'B1', 'B2', 'C1']]
+== 5. No pincer support on a two-tile move
+PASS  doMove refuses a support on a range-2 move  [False]
+PASS  the refused two-tile pincer left the board untouched  [A1={'owner': 'nord', 'armies': 3, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}, A3={'owner': None, 'armies': 0, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}]
+PASS  a plain tap-move to that tile still works (no support attached)  [{'owner': 'nord', 'armies': 3, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}]
+PASS  no attack panel for a range-2 destination  [None]
+== 6. Fog: two-tile move onto a face-down tile
+PASS  A3 starts face-down (test is not vacuous)  [['A3', 'A4', 'A5', 'A6', 'A7', 'B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']]
+PASS  a stack can be selected on a revealed tile  [A1]
+PASS  the face-down tile is a range-2 destination in the model  [{'B1': 1, 'A2': 1, 'C1': 2, 'B2': 2, 'A3': 2}]
+PASS  face-down tiles carry no .reachable class (pre-existing render path)  [['A2']]
+PASS  tapping the face-down tile executes the move  [{'owner': 'nord', 'armies': 2, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}]
+PASS  the tile flipped: A3 is now revealed  [['A1', 'A2', 'A3', 'A4', 'B3']]
+PASS  A3 is no longer rendered face-down  [['A5', 'A6', 'A7', 'B1', 'B2', 'B4', 'B5', 'B6', 'B7', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']]
+== 7. Without Logistics nothing changes
+PASS  no range-2 highlight without Logistics  [['A2', 'B1']]
+PASS  only the orthogonal neighbours are reachable  [['A2', 'B1']]
+PASS  a range-2 tap without Logistics does not move  [A1={'owner': 'nord', 'armies': 3, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}, A3={'owner': None, 'armies': 0, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}]
+== 8. Every highlighted tile is a tile a tap will move to
+PASS  rendered highlights equal moveDestinations() on every sampled source  [[]]
+PASS  every highlighted destination accepts the tap  [[]]
+PASS  no JS page errors  [[]]
+== 9. Own militia town: the page reinforces (engine divergence, see the engine proof)
+PASS  own militia town is a range-2 destination on the page  [['A2', 'A3', 'B1', 'B2', 'C1']]
+PASS  the page reinforces rather than assaulting its own militia  [A3={'owner': 'nord', 'armies': 2, 'terrain': 'town', 'barbarians': 0, 'militia': 2}, A1=0]
+PASS  no attack panel against an own town  [None]
+
+RESULT: ALL PASS
+
+
+Test output on the base revision (negative control, same script):
+== tap-sequence test on base 2269c82 (control): http://127.0.0.1:8978/index.html
+== 1. Logistics: straight two-tile destination tap
+PASS  A1 selected by tap  [A1]
+PASS  A3 highlighted as reachable at range 2  [['A2', 'A3', 'B1', 'B2', 'C1']]
+FAIL  tap on A3 executes the two-tile move  [A3={'owner': None, 'armies': 0, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}, A1={'owner': 'nord', 'armies': 3, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}]
+PASS  the tap did not merely deselect (bug signature)  [A3]
+FAIL  a move line was logged  []]
+== 2. Logistics: L-shaped (turn) two-tile path
+PASS  D2 highlighted (turn path C1-D1-D2)  [['A1', 'B1', 'B2', 'C2', 'C3', 'D1', 'D2', 'E1']]
+PASS  D2 is a range-2 destination in the model  [{'D1': 1, 'B1': 1, 'C2': 1, 'E1': 2, 'D2': 2, 'A1': 2, 'B2': 2, 'C3': 2}]
+FAIL  tap on D2 executes the L-shaped move  [D2={'owner': None, 'armies': 0, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}, C1={'owner': 'nord', 'armies': 2, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}]
+== 3. Range-1 behaviour unchanged
+PASS  range-1 plain move still works  [{'owner': 'nord', 'armies': 3, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}]
+PASS  an adjacent enemy is a range-1 tap target (attack, not a move)  [['A2', 'B1', 'B2', 'C1']]
+PASS  range-1 tap on an enemy opens the attack panel  [{'from': 'A1', 'to': 'A2', 'count': 3, 'supports': ['B2']}]
+PASS  attack sources from A1 to A2  [{'from': 'A1', 'to': 'A2', 'count': 3, 'supports': ['B2']}]
+PASS  pincer support offered at range 1  [['B2']]
+PASS  no move happened on the attack tap  [{'owner': 'ember', 'armies': 2, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}]
+PASS  tap on an own stack selects it  [B1]
+PASS  tap on the selected tile deselects  [None]
+== 4. Two-tile move vs a fight tile
+PASS  a fight tile at range 2 is not a destination  [['A2', 'B1', 'B2', 'C1']]
+PASS  tap on that tile does not move the stack  [A1={'owner': 'nord', 'armies': 3, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}, A3={'owner': 'ember', 'armies': 2, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}]
+PASS  no two-tile attack panel was opened  [None]
+PASS  a fight on the intermediate tile blocks the path past it  [['A2', 'B1', 'B2', 'C1']]
+PASS  a barbarian stack at range 2 is not a destination  [['A2', 'B1', 'B2', 'C1']]
+PASS  a militia town at range 2 is not a destination  [['A2', 'B1', 'B2', 'C1']]
+== 5. No pincer support on a two-tile move
+PASS  doMove refuses a support on a range-2 move  [False]
+PASS  the refused two-tile pincer left the board untouched  [A1={'owner': 'nord', 'armies': 3, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}, A3={'owner': None, 'armies': 0, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}]
+FAIL  a plain tap-move to that tile still works (no support attached)  [{'owner': None, 'armies': 0, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}]
+PASS  no attack panel for a range-2 destination  [None]
+== 6. Fog: two-tile move onto a face-down tile
+PASS  A3 starts face-down (test is not vacuous)  [['A3', 'A4', 'A5', 'A6', 'A7', 'B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']]
+PASS  a stack can be selected on a revealed tile  [A1]
+PASS  the face-down tile is a range-2 destination in the model  [{'B1': 1, 'A2': 1, 'C1': 2, 'B2': 2, 'A3': 2}]
+PASS  face-down tiles carry no .reachable class (pre-existing render path)  [['A2']]
+FAIL  tapping the face-down tile executes the move  [{'owner': 'ember', 'armies': 0, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}]
+FAIL  the tile flipped: A3 is now revealed  [['A1', 'A2']]
+FAIL  A3 is no longer rendered face-down  [['A3', 'A4', 'A5', 'A6', 'A7', 'B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']]
+== 7. Without Logistics nothing changes
+PASS  no range-2 highlight without Logistics  [['A2', 'B1']]
+PASS  only the orthogonal neighbours are reachable  [['A2', 'B1']]
+PASS  a range-2 tap without Logistics does not move  [A1={'owner': 'nord', 'armies': 3, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}, A3={'owner': None, 'armies': 0, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}]
+== 8. Every highlighted tile is a tile a tap will move to
+PASS  rendered highlights equal moveDestinations() on every sampled source  [[]]
+FAIL  every highlighted destination accepts the tap  [[{'src': 'A1', 'dst': 'A3', 'tile': {'owner': None, 'armies': 0, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}}, {'src': 'A1', 'dst': 'B2', 'tile': {'owner': None, 'armies': 0, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}}, {'src': 'A1', 'dst': 'C1', 'tile': {'owner': None, 'armies': 0,]
+PASS  no JS page errors  [[]]
+
+RESULT: 8 FAIL(S)
+  - tap on A3 executes the two-tile move
+  - a move line was logged
+  - tap on D2 executes the L-shaped move
+  - a plain tap-move to that tile still works (no support attached)
+  - tapping the face-down tile executes the move
+  - the tile flipped: A3 is now revealed
+  - A3 is no longer rendered face-down
+  - every highlighted destination accepts the tap
+
+
+Engine proof output:
+engine module: /home/astroboy/wt/0303/pocket-conquest-bridge/pocket_conquest.py
+logistics range constant: 2
+PASS  range-2 move refused without Logistics  [is_legal=False]
+PASS  A3 not offered to the model without Logistics
+PASS  range-2 straight move legal with Logistics  [{'B1': 1, 'A2': 1, 'C1': 2, 'B2': 2, 'A3': 2}]
+PASS  straight two-tile move applied through the bridge path  [A3=2, A1=1]
+PASS  A1 is not a route to D2 (no diagonal)  [{'B1': 1, 'D1': 1, 'C2': 1, 'A1': 2, 'B2': 2, 'E1': 2, 'D2': 2, 'C3': 2}]
+PASS  L-shaped two-tile path legal (C1->D1->D2)  [{'B1': 1, 'D1': 1, 'C2': 1, 'A1': 2, 'B2': 2, 'E1': 2, 'D2': 2, 'C3': 2}]
+PASS  L-shaped two-tile move applied  [{'terrain': 'plain', 'owner': 'S', 'town': None, 'capital': None, 'armies': 1, 'moved': True, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  two-tile move onto an enemy stack is illegal  [{'B1': 1, 'A2': 1, 'C1': 2, 'B2': 2}]
+PASS  that tile is not in move_destinations at all
+PASS  two-tile move onto a militia town is illegal  [{'B1': 1, 'A2': 1, 'C1': 2, 'B2': 2}]
+FINDING  own militia town at range 2 is refused by the engine: True
+PASS  the engine's own-town rule is range-independent (same predicate both ranges)  [{'B1': 1, 'A2': 1, 'C1': 2, 'B2': 2}]
+FINDING  range-1 move onto the same own town: is_legal=True, after apply A2 armies=0 (reinforcement would leave 4), A1 armies=3 (was 3)
+PASS  the page and the engine disagree on own militia towns (engine finding staged)  [attack resolved in place: A2 armies=0, A1 armies=3 (a reinforcement would move the stack in)]
+PASS  path through an enemy stack is blocked  [{'B1': 1, 'A2': 1, 'C1': 2, 'B2': 2}]
+PASS  the move past a blocking fight is illegal
+PASS  support on a two-tile move is refused  [support id == dest]
+PASS  support from an adjacent stack on a two-tile move is refused  [{'B1': 1, 'A2': 1, 'C1': 2, 'B2': 2, 'A3': 2}]
+PASS  the two-tile mover is marked moved  [True]
+PASS  the mover offers no further moves this turn  [[]]
+PASS  no generated move lands on the range-2 fight tile  [[]]
+PASS  no generated pincer targets a range-2 destination  [[]]
+
+RESULT: ALL PASS
+
+
+Judge: does the fix address the reported mechanism (a tap gate using neighbors() instead of
+moveDestinations())? Are the success criteria actually covered by the tests shown? Is range-1
+behaviour, the no-pincer rule, and the fog path genuinely preserved? Is the staged engine finding
+(own militia town treated as a fight target) correctly characterised as pre-existing and out of
+this task's scope? Report only real defects, not style preferences.
