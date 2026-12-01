@@ -1,10 +1,13 @@
 ---
 task_id: "0302"
-status: filed
-iteration: 2
+status: in_progress
+iteration: 3
 proof: []
 notes: "Amended 2026-11-30 23:13: supersedes the 120-game smoke-test scope. The full balance-study harness below replaces it — 500-1000 matches, multiple AI personalities, full telemetry. The question is strategic balance, not just whether bots finish games."
 expect-reply-within: 24h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-01T11:37:56+00:00"
+lease_until: "2026-12-01T13:07:56+00:00"
 ---
 
 # 0302 — Pocket Conquest: full balance-study simulation harness (500–1000 matches)
