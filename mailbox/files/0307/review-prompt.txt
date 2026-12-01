@@ -1,0 +1,118 @@
+You are reviewing one small branch on the Python engine behind a browser board game
+(Pocket Conquest). Be a strict, concrete peer reviewer: number your findings, give each a
+severity (BLOCKER/MAJOR/MINOR/NIT), name the exact function and line, and end with a line
+"Verdict: SHIP" or "Verdict: FIX".
+
+The card being implemented (verbatim):
+
+---
+# 0307 - Engine: your OWN militia town is a fight target (0305 finding F1)
+
+## Task
+1. Fix `_is_attack_target()` (and any sibling predicate that shares the mistake) so militia defend only against a side other than the town's owner, and an own militia town accepts a reinforcing move at range 1 and range 2.
+2. Preserve every real fight: an enemy-owned militia town still assaults; a barbarian stack still fights wherever it stands, including a barbarian-occupied town (0300 semantics: occupied towns pay no income until the barbarians are destroyed - moving onto one must fight them, not reinforce past them); enemy stacks still fight; a two-tile move still cannot end on or pass through a fight tile, and still takes no pincer.
+3. Branch: `hermes/0307-engine-own-town-reinforce`, stacked on `hermes/0305-logistics-two-tile-tap` @ 28f6d79.
+
+## Success criteria
+1. Range 1: a move onto your own militia town reinforces - armies add to the town, militia unchanged, no assault, no losses, mover spent.
+2. Range 2 (Logistics): an own militia town is offered in `move_destinations`/`legal_moves()` and a two-tile reinforcement applies; a two-tile move still cannot end on or pass through an enemy fight tile.
+3. Enemy militia town: still an attack target at range 1 (assault resolves per the combat rules); still excluded as a two-tile destination.
+4. Barbarian-occupied town: still a fight - moving onto it assaults the barbarians; the town returns to its owner with 0 militia on victory (0300 behavior unchanged).
+5. Page/engine agreement: the engine now matches the page's case-9 behavior (own-town reinforcement).
+6. Regression: engine selftest passes; 0305's `proof_two_tile_moves.py` still passes (updated only where a check legitimately depended on the old predicate); the F1 evidence case fails on the base revision and passes on the fix.
+7. Proof staged: branch SHA on origin + committed test log (PASS/FAIL counts) + peer-review verdict.
+---
+
+Constraint: no rules changes beyond aligning the predicate with rules.md and the page.
+
+Evidence on the branch tip (18dc4b7):
+  proof_own_town_reinforce.py  30 PASS / 0 FAIL   (the same file on base 28f6d79: 7 FAIL)
+  proof_two_tile_moves.py      ALL PASS (two checks updated: they had asserted the F1 bug)
+  pocket_conquest.py --selftest   0 failures;  game_state.py selftest: 0 failures
+  proof.py / proof_techs.py / proof_games.py fail identically on base 28f6d79 (pre-existing,
+  unrelated to this predicate: an old board fixture, a tech-probe assertion, and a 30-tile
+  payload the v1.1 server rejects).
+
+DIFF:
+diff --git a/pocket-conquest-bridge/pocket_conquest.py b/pocket-conquest-bridge/pocket_conquest.py
+index 7a6539c..6c1c8a8 100644
+--- a/pocket-conquest-bridge/pocket_conquest.py
++++ b/pocket-conquest-bridge/pocket_conquest.py
+@@ -671,13 +671,22 @@ def winner(position: dict) -> str | None:
+ 
+ 
+ def _is_attack_target(tile: dict, side: str | None) -> bool:
+-    """Return True if moving into tile triggers combat for side."""
++    """Return True if moving into tile triggers combat for side.
++
++    A town's militia is the town's own garrison: it fights a side other than
++    the town's owner, so your OWN militia town takes a reinforcing move instead
++    of an assault (0307, 0305 finding F1 -- the page already worked this way).
++    A neutral town has no owner, so its militia fights anyone, and a barbarian
++    attacker (`side` is None) is always foreign.
++    """
+     if tile["owner"] not in (None, side) and tile["armies"] > 0:
+         return True
+     if tile.get("barbarians", 0) > 0:
+         return True
+     if tile["town"] is not None and tile["town"]["militia"] > 0:
+-        return True
++        owner = tile["owner"]
++        if owner is None or side is None or owner != side:
++            return True
+     return False
+DIFF of the one updated 0305 test file (scope: two assertions that had encoded the bug):
+
+diff --git a/pocket-conquest-bridge/proof_two_tile_moves.py b/pocket-conquest-bridge/proof_two_tile_moves.py
+index ac66352..29dfa8f 100644
+--- a/pocket-conquest-bridge/proof_two_tile_moves.py
++++ b/pocket-conquest-bridge/proof_two_tile_moves.py
+@@ -122,28 +122,34 @@ def main():
+     place(p, "A1", "S", 3)
+     place(p, "A3", terrain="town", militia=2, owner="S")
+     fast = with_logistics(p)
+-    # FINDING (pre-existing, NOT caused by 0305): _is_attack_target() treats any
+-    # town with militia as a fight tile regardless of owner, so a two-tile move
+-    # onto your OWN militia town is excluded from move_destinations. The same
+-    # predicate makes a range-1 move onto it "legal" but resolves it as an
+-    # assault against your own militia (proved below), while the page reinforces.
+-    print("FINDING  own militia town at range 2 is refused by the engine: "
+-          f"{'A3' not in pc.move_destinations(fast, 'A1')}")
++    # 0307 update: this was the F1 FINDING from 0305 (any town with militia was
++    # a fight tile regardless of owner, so an own town was refused here and
++    # assaulted at range 1). _is_attack_target() now follows the town's owner,
++    # so this check asserts the fixed behaviour: an own town is a destination at
++    # range 2 exactly as it is at range 1.
++    print("0307  own militia town at range 2 is a destination: "
++          f"{pc.move_destinations(fast, 'A1').get('A3')}")
+     check("the engine's own-town rule is range-independent (same predicate both ranges)",
+-          "A3" not in pc.move_destinations(fast, "A1"), str(pc.move_destinations(fast, "A1")))
++          pc.move_destinations(fast, "A1").get("A3") == 2, str(pc.move_destinations(fast, "A1")))
+     own = base()
+     place(own, "A1", "S", 3)
+     place(own, "A2", terrain="town", militia=2, owner="S")
+     own = pc.normalise_position(copy.deepcopy(own))
+     legal1 = pc.is_legal(own, "M A1 A2 1")
+     fought = pc.apply_move(copy.deepcopy(own), "M A1 A2 1")
+-    print(f"FINDING  range-1 move onto the same own town: is_legal={legal1}, "
++    print(f"0307  range-1 move onto the same own town: is_legal={legal1}, "
+           f"after apply A2 armies={fought['grid']['A2']['armies']} "
+-          f"(reinforcement would leave 4), A1 armies={fought['grid']['A1']['armies']} (was 3)")
+-    check("the page and the engine disagree on own militia towns (engine finding staged)",
+-          legal1 and fought["grid"]["A2"]["armies"] != 3 and fought["grid"]["A1"]["armies"] > 0,
+-          f"attack resolved in place: A2 armies={fought['grid']['A2']['armies']}, "
+-          f"A1 armies={fought['grid']['A1']['armies']} (a reinforcement would move the stack in)")
++          f"(reinforcement leaves 1 here), A1 armies={fought['grid']['A1']['armies']} (was 3)")
++    # 0307 update: 0305 staged the page/engine disagreement as a finding; this
++    # now asserts they AGREE -- the move reinforces (armies join, militia stays,
++    # the mover keeps what it did not send) instead of assaulting its own town.
++    check("the page and the engine agree on own militia towns (0307 fixed the engine)",
++          legal1 and fought["grid"]["A2"]["armies"] == 1
++          and fought["grid"]["A2"]["town"]["militia"] == 2
++          and fought["grid"]["A1"]["armies"] == 2,
++          f"A2 armies={fought['grid']['A2']['armies']}, "
++          f"militia={fought['grid']['A2']['town']['militia']}, "
++          f"A1 armies={fought['grid']['A1']['armies']}")
+ 
+     # 5 -- a fight on the intermediate tile blocks the path.
+     p = base()

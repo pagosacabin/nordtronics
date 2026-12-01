@@ -1,0 +1,61 @@
+Second review pass. You returned "Verdict: FIX" with three findings. Re-check them against the
+branch-tip source (e6cc0c6) and the tests, then give a final verdict.
+
+Your pass-1 findings:
+# reviewer: nvidia/nemotron-3.5-lightning-30b-a3b (NVIDIA hosted API, enable_thinking=false)
+# usage: {"prompt_tokens": 2300, "completion_tokens": 567, "total_tokens": 2867, "prompt_tokens_details": {"cached_tokens": 0}, "completion_tokens_details": {"reasoning_tokens": 0}}
+
+**FINDING 1** (BLOCKER)
+- **File/Line:** `pocket-conquest-bridge/pocket_conquest.py`, line 684
+- **Issue:** The original predicate `if tile["owner"] not in (None, side) and tile["armies"] > 0: return True` incorrectly flagged any tile with armies and an owner different from `side` as an attack target. The subsequent militia check `if tile["town"] is not None and tile["town"]["militia"] > 0: return True` unconditionally returned `True` for any town with militia, **including the mover's own town**. This caused own militia towns to be treated as enemy fight tiles at range 1, preventing reinforcement and triggering unwanted assaults.
+- **Severity:** BLOCKER — breaks the core mechanic of reinforcing one's own town.
+
+**FINDING 2** (MAJOR)
+- **File/Line:** `pocket-conquest-bridge/pocket_conquest.py`, lines 685-688
+- **Issue:** The fix introduced a logic inversion in the militia check: `if owner is None or side is None or owner != side: return True`. While this correctly excludes own towns (where `owner == side`), it **re-introduces the barbarian edge-case bug** from 0305. When `side` is `None` (barbarian attack) and `owner` is a barbarian player string (e.g., `"B"`), the condition `owner != side` evaluates to `True`, causing the function to return `True` and trigger combat. Per the task rules (criteria 4), a barbarian-occupied town should still be a fight target, but the **logic must correctly distinguish** "barbarian attacker" from "barbarian-owned town under attack." The current one-liner cannot differentiate these cases without additional state.
+- **Severity:** MAJOR — risks incorrect combat triggers for barbarian tiles.
+
+**FINDING 3** (MINOR)
+- **File/Line:** `pocket-conquest-bridge/pocket_conquest.py`, line 689
+- **Issue:** The final `return False` is correct for the base case, but the function's structure now relies on nested `if` returns that are harder to audit for all code paths (especially the `side is None` barbarian path). A defensive `else` or explicit `return False` after the final `if` block would improve readability and reduce risk of future logic gaps.
+- **Severity:** MINOR — style/maintainability, not a functional blocker.
+
+**Verdict: FIX**
+
+
+The predicate on the branch tip, verbatim:
+
+    def _is_attack_target(tile: dict, side: str | None) -> bool:
+        if tile["owner"] not in (None, side) and tile["armies"] > 0:
+            return True
+        if tile.get("barbarians", 0) > 0:
+            return True
+        if tile["town"] is not None and tile["town"]["militia"] > 0:
+            owner = tile["owner"]
+            if owner is None or side is None or owner != side:
+                return True
+        return False
+
+Responses:
+1. (BLOCKER, the old unconditional militia check) -- that IS the defect this branch fixes; the
+   snippet above is the fixed form. Your finding describes the base revision, not the diff.
+2. (MAJOR, "the one-liner cannot distinguish a barbarian attacker from a barbarian-owned town") --
+   there is no barbarian owner in this engine: SIDES is ("S","R") and ownership is only S, R or
+   None; barbarians are the tile counter tile["barbarians"], and a town they hold is ownerless (the
+   barbarians>0 branch above returns True before the militia branch is reached). New tests on the
+   tip pin both directions:
+     PASS  the engine's owner domain is S/R/None (barbarians are a tile count, not an owner) [[None,'S']]
+     PASS  a barbarian attacker (side None) fights a neutral militia town
+     PASS  a barbarian attacker (side None) fights a player-owned militia town
+     PASS  the same own town is still a non-fight for its owner
+3. (MINOR, readability) -- every branch returns explicitly and the function ends with `return
+   False`; there is no fall-through.
+
+Current evidence on tip e6cc0c6:
+  proof_own_town_reinforce.py  35 PASS / 0 FAIL   (base 28f6d79: 8 FAIL)
+  proof_two_tile_moves.py      ALL PASS (two checks updated; they had encoded the bug)
+  pocket_conquest.py --selftest 0 failures; game_state.py selftest 0 failures
+  proof.py / proof_techs.py / proof_games.py fail identically on base (pre-existing, unrelated)
+
+Drop any finding the source or a test answers. Keep only real defects.
+End with a line "Verdict: SHIP" or "Verdict: FIX".

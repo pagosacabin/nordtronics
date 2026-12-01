@@ -1,0 +1,45 @@
+== fixed (hermes/0307 tip e6cc0c6)
+--- proof_own_town_reinforce.py
+PASS  A1 is emptied and spent, as the page leaves it  [armies=0, moved=False]
+
+RESULT: ALL PASS
+--- proof_two_tile_moves.py
+PASS  no generated pincer targets a range-2 destination  [[]]
+
+RESULT: ALL PASS
+--- proof.py
+  File "/home/astroboy/wt/0307/pocket-conquest-bridge/pocket_conquest.py", line 1027, in apply_move
+    raise ValueError(f"Illegal move: {move!r}")
+ValueError: Illegal move: 'B B5 2'
+--- proof_assault.py
+PASS the old rule's losses disagree with the margin-scaled round -- 0283 leaves 1, deployed leaves 10
+
+FAILURES: 0
+--- proof_techs.py
+PASS bridge_agent_researches_in_a_probe_game -- local bridge on :8799 with a loopback stub -> move 'T banking' (prompt carried TECH: rules and offered T banking); engine applies it: techs ['banking'], gold 25
+
+proof_techs total failures: 1
+--- proof_treasures.py
+PASS the old engine carries no treasure field at all
+
+FAILURES: 0
+--- proof_games.py
+   content-length: 47
+   body: {"error": "state.board must hold all 30 tiles"}
+FAIL: create did not return a game id
+--- proof_v11_board.py
+PASS growth_caps_and_repeats -- militia by turn 10 (growth on 3, 6, 9): {'D1': 4, 'E3': 4, 'C5': 4, 'G5': 4}
+PASS prompt_names_the_new_board -- prompt says 7x7 (A-G,1-7) for a v1.1 board and 6x5 (A-F,1-5) for a v1.0 one
+proof_v11_board total failures: 0
+--- proof_v11_fog.py
+      rules.md 7364 bytes, prompt 3819 bytes: both carry all rule systems
+PASS: rules.md and the AI prompt carry every rule system
+proof total failures: 0
+--- proof_bridge_fog.py
+PASS: the served state carries both reveal sets  [{"id": "5d7999bde6ea35c8", "game": "pocket-conquest", "state": {"game": "pocket-conquest", "turn": "nord", "ply": 1, "gold": {"nord": 10, "ember": 10}, "winner": null, "tiles": {"A1": {"id": "A1", "te]
+PASS: barbarian tiles survive the round-trip  [camps present in the served state]
+bridge fog proof failures: 0
+--- pocket_conquest.py --selftest
+pocket_conquest selftest total failures: 0
+--- game_state.py selftest
+game_state selftest: 0 failures

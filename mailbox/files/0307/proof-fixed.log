@@ -1,0 +1,43 @@
+== own-town reinforcement proof on fixed (hermes/0307)
+== 1. Range 1: a move onto your own militia town reinforces
+PASS  the own town is not an attack target  [False]
+PASS  the reinforcing move is legal
+PASS  the move applied (no assault)
+PASS  the armies joined the town  [2]
+PASS  the militia is unchanged  [2]
+PASS  the town is still owned by the mover  [S]
+PASS  the mover took no losses (1 army left at A1)  [1]
+PASS  the mover is spent  [True]
+PASS  the town tile is marked moved  [True]
+PASS  no further move is offered from the spent source  [[]]
+== 2. Range 2 (Logistics): own town is a two-tile destination
+PASS  the own town is offered at range 2  [{'B1': 1, 'A2': 1, 'C1': 2, 'B2': 2, 'A3': 2}]
+PASS  legal_moves offers the two-tile reinforcement
+PASS  the two-tile reinforcement applied
+PASS  the armies joined the town  [2]
+PASS  the militia is unchanged  [2]
+PASS  the mover is spent  [True]
+PASS  an enemy town at range 2 is not a destination  [{'B1': 1, 'A2': 1, 'C1': 2, 'B2': 2}]
+PASS  the two-tile move onto the enemy town is illegal
+PASS  an enemy stack on the intermediate tile still blocks the path  [{'B1': 1, 'A2': 1, 'C1': 2, 'B2': 2}]
+== 3. An enemy militia town still fights
+PASS  the enemy town is an attack target
+PASS  the assault on the enemy town resolved
+PASS  the enemy town was taken (owner is the attacker)  [owner=S, militia=0]
+PASS  the assault cost the attacker its action  [True]
+PASS  an enemy town is still excluded as a two-tile destination  [{'B1': 1, 'A2': 1, 'C1': 2, 'B2': 2}]
+== 4. A barbarian-occupied town is still a fight
+PASS  the occupied town is an attack target
+PASS  the assault on the barbarians resolved
+PASS  the barbarians are gone  [0]
+PASS  the town is held by the attacker with 0 militia  [owner=S, militia=0]
+PASS  the engine's owner domain is S/R/None (barbarians are a tile count, not an owner)  [[None, 'S']]
+PASS  a barbarian attacker (side None) fights a neutral militia town
+PASS  a barbarian attacker (side None) fights a player-owned militia town
+PASS  the same own town is still a non-fight for its owner
+== 5. Page agreement: the page's case-9 outcome, engine side
+PASS  the page's case-9 move is legal in the engine
+PASS  A3 matches the page: owner, armies and militia  [owner=S, armies=2, militia=2]
+PASS  A1 is emptied and spent, as the page leaves it  [armies=0, moved=False]
+
+RESULT: ALL PASS

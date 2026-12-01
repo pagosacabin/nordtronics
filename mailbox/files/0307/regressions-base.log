@@ -1,0 +1,10 @@
+== BASE 28f6d79 (pre-existing failures, for comparison)
+--- proof_techs.py
+FAIL prompt_carries_the_rules -- 4096
+proof_techs total failures: 1
+--- proof.py
+    raise ValueError(f"Illegal move: {move!r}")
+ValueError: Illegal move: 'B B5 2'
+--- proof_games.py
+   body: {"error": "state.board must hold all 30 tiles"}
+FAIL: create did not return a game id
