@@ -1,0 +1,5 @@
+ANCESTOR-OF-0297 hermes/0292a-page-7x7 162af6a
+ANCESTOR-OF-0297 hermes/0292b-tech-tree e37be7e
+ANCESTOR-OF-0297 hermes/0292c-fog-barbarians 6f759c2
+ANCESTOR-OF-0297 hermes/0296-tech-button-fix aa39931
+ANCESTOR-OF-0297 hermes/0297-research-anytime 9a59ed9

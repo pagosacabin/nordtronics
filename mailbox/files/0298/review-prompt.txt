@@ -1,0 +1,288 @@
+You are reviewing an INTEGRATION branch for a browser board game (Pocket Conquest v1.1).
+
+Facts given: the integration branch hermes/v11-integration is the tip of a straight commit chain that already contains all five task branches (0292a page 7x7, 0292b tech tree, 0292c fog+barbarians, 0296 tech-button markers, 0297 research-any-time). Nothing was merged because 0297's tip is a descendant of every other branch tip. The live preview serves the 0292c page byte-for-byte; the integration page equals preview + the 0296 and 0297 changes only.
+
+Review ONLY what is below. Do not invent file contents. Look for: (a) any inconsistency between the page, the engine (can_research) and rules.md about when research is allowed; (b) any remaining code path enforcing a removed rule; (c) anything in the diff that changes behaviour beyond the two described fixes (technology costs, board values, fog, barbarians, treasures); (d) any defect that would make the integrated branch unfit as a single v1.1 integration branch.
+
+Give findings numbered 1..N, each with a severity (BLOCKER / MAJOR / MINOR / NIT) and the exact evidence (quote the line). If you find nothing at a severity, say so. Then end with exactly one line: Verdict: SHIP or Verdict: NO SHIP.
+
+=== MATERIAL ===
+### Ancestry / integration facts
+ANCESTOR-OF-0297 hermes/0292a-page-7x7 162af6a
+ANCESTOR-OF-0297 hermes/0292b-tech-tree e37be7e
+ANCESTOR-OF-0297 hermes/0292c-fog-barbarians 6f759c2
+ANCESTOR-OF-0297 hermes/0296-tech-button-fix aa39931
+ANCESTOR-OF-0297 hermes/0297-research-anytime 9a59ed9
+
+### git log of the integration branch (five task commits, one straight chain):
+9a59ed9 0297: research is legal any time in your turn (one per turn, paid at once)
+aa39931 0296: owned techs are non-interactive markers; research row unmistakably buttons
+6f759c2 0292c: fog of war + barbarians — engine, bridge, rules.md, page UI
+e37be7e 0292b: review pass 1 -- income wording in the agent rules string
+52ec7bc 0292b: tech tree -- engine, bridge prompt, page UI, proofs
+162af6a 0292a: review pass 2 — the militia number is visible on every town
+
+### page diff: live preview (== 0292c tip) -> integration tip (the two fixes only)
+--- /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/0298/page-0292c.html	2026-11-30 22:01:59.713373845 -0700
++++ /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/0298/page-0297.html	2026-11-30 22:01:59.719373790 -0700
+@@ -202,13 +202,40 @@
+       .techbar { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-top: 10px; }
+       .techbar .tside { display: flex; align-items: center; gap: 6px; font-size: .82rem; }
+       .techbar .tname { font-weight: 700; color: var(--ink-soft); }
+-      .techbar .chip { border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; background: var(--panel-2); }
+-      .techbar .chip.none { opacity: .55; }
+-      .techbar .tresearch { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: .8rem; color: var(--ink-soft); }
+-      .techbar .techbtn { font: inherit; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 8px; padding: 3px 8px; cursor: pointer; }
+-      .techbar .techbtn:disabled { opacity: .45; cursor: default; }
+-      .techbar .techbtn .cost { margin-left: 5px; color: var(--gold); font-weight: 700; }
+-      .techbar .techbtn.done { border-color: var(--reach); }
++      /* Owned techs are a display list, deliberately NOT pills or buttons: a
++         squared, dashed, flat marker with a tick and no pointer/gesture states.
++         0296: they used to be round pills in the same shape as the research
++         buttons, and players tapped them expecting a research to fire. */
++      .techbar .techown {
++        display: inline-flex; align-items: center; gap: 4px;
++        border: 1px dashed var(--line); border-radius: 3px; padding: 0 6px;
++        background: transparent; color: var(--ink-soft);
++        font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
++        cursor: default; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none;
++        user-select: none; pointer-events: none;
++      }
++      .techbar .techown .tick { color: var(--reach); font-size: .8rem; text-transform: none; }
++      .techbar .techown.none { border-style: none; padding: 0; opacity: .55; font-weight: 600; letter-spacing: 0; text-transform: none; }
++      .techbar .tresearch {
++        display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
++        font-size: .8rem; color: var(--ink-soft);
++        border-left: 3px solid var(--gold); padding-left: 10px;
++      }
++      .techbar .tresearch .tlabel { font-weight: 700; color: var(--ink); }
++      .techbar .tresearch .tlabel .tmark { color: var(--gold); margin-right: 3px; }
++      .techbar .techbtn {
++        font: inherit; font-size: .82rem; font-weight: 700; color: var(--ink);
++        background: var(--panel-2); border: 1px solid var(--gold); border-bottom-width: 3px;
++        border-radius: 9px; padding: 3px 10px; cursor: pointer;
++        box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
++        -webkit-tap-highlight-color: transparent;
++      }
++      .techbar .techbtn:hover:not(:disabled) { background: var(--panel); }
++      .techbar .techbtn:active:not(:disabled) { transform: translateY(1px); border-bottom-width: 1px; }
++      .techbar .techbtn:disabled { opacity: .5; cursor: not-allowed; border-bottom-width: 1px; box-shadow: none; }
++      .techbar .techbtn .cost { margin-left: 6px; color: var(--gold); font-weight: 700; }
++      .techbar .techbtn .short { color: var(--danger); font-weight: 600; font-size: .72rem; }
++      .techbar .tresearch .why { font-style: italic; }
+ 
+       details.rules { margin-top: 10px; }
+       details.rules summary { cursor: pointer; font-family: "Marcellus", Georgia, serif; font-size: 1.05rem; padding: 6px 0; }
+@@ -344,7 +371,7 @@
+             <li><b>Combined assault:</b> friendly stacks next to the target can join the assault — their armies are summed with the main stack's every round. They stay put; only the main stack advances when the tile falls. Every stack that fights is spent for the turn.</li>
+             <li><b>Treasures:</b> 3 or 4 plains tiles per board hold a treasure (2 or 3 in a v1.0 6×5 game), placed at least 2 spaces away from any capital or town and marked with a dashed gold border so you can fight over them. Move onto a treasure tile to claim it. A <b>gold cache</b> pays +10 gold and a <b>reinforcements</b> cache adds 3 armies to the claiming stack — both are gone once claimed. A <b>relic</b> stays on its tile and is randomly an attack or defense relic: +2 while you hold the tile. An attack relic adds +2 to your assault rolls when attacking from that tile; a defense relic adds +2 to your rolls when defending that tile. Lose the tile, lose the bonus — the tile's new owner holds the relic.</li>
+             <li><b>Town growth:</b> at the start of every third turn (turns 3, 6, 9 …) every town on the board adds 1 militia, up to 4. Paper-playable: put one more token on each town. A town's militia fights before the owner's stack, so a grown town is a real obstacle — and a town you take keeps growing its militia back.</li>
+-            <li><b>Tech tree (4 techs, flat — no prerequisites):</b> at the start of your turn, before any stack moves or any army is built, you may research <b>one</b> tech and pay its cost at once. Both sides can research. <b>Smithing</b> (10g) +1 to your assault rolls; <b>Fortification</b> (10g) +1 to your defense rolls; <b>Logistics</b> (15g) your stacks may move 2 tiles — a stack that moves 2 tiles cannot attack that turn; <b>Banking</b> (15g) each town you own pays +1 gold. A tech bonus adds to a relic bonus: a held attack relic and Smithing is +3 on that tile. Paper-playable: a small chart with a token on each tech you own.</li>
++            <li><b>Tech tree (4 techs, flat — no prerequisites):</b> at any point in your own turn, before you end it, you may research <b>one</b> tech and pay its cost at once — after moving or building is fine. Both sides can research. <b>Smithing</b> (10g) +1 to your assault rolls; <b>Fortification</b> (10g) +1 to your defense rolls; <b>Logistics</b> (15g) your stacks may move 2 tiles — a stack that moves 2 tiles cannot attack that turn; <b>Banking</b> (15g) each town you own pays +1 gold. A tech bonus adds to a relic bonus: a held attack relic and Smithing is +3 on that tile. Paper-playable: a small chart with a token on each tech you own.</li>
+             <li><b>Income</b> lands at the end of your turn: capital 5, each town 4, every other tile you hold 2 — including tiles you've left empty. Held territory pays until someone takes it from you.</li>
+           </ul>
+         </details>
+@@ -472,10 +499,11 @@
+ }
+ var SIDE_NAME = { nord: "Nordhold", ember: "Ember Court", neutral: "Neutral" };
+ var ARMY_COST = 5;
+-// v1.1 tech tree (task 0292b): flat, no prerequisites, four techs. At most one
+-// research per turn, and only as your first action -- before any stack moves or
+-// any army is built. Cost is paid at once and the effect is immediate. Every
+-// effect is paper-playable: a token on a small chart plus arithmetic.
++// v1.1 tech tree (task 0292b; ordering relaxed by 0297): flat, no prerequisites,
++// four techs. At most one research per turn, at any point in your own turn before
++// you end it -- after moving or building is fine. Cost is paid at once and the
++// effect is immediate. Every effect is paper-playable: a token on a small chart
++// plus arithmetic.
+ var TECHS = {
+   smithing:      { cost: 10, name: "Smithing",      blurb: "+1 attack in assaults" },
+   fortification: { cost: 10, name: "Fortification", blurb: "+1 defense when defending" },
+@@ -805,28 +833,19 @@
+ function techsOf(side) {
+   return (S.techs && S.techs[side]) ? S.techs[side].slice() : [];
+ }
+-// Research is the first action of a turn: nothing has moved and nothing has
+-// been built yet. `immobile` marks both (a built army, or a stack that has
+-// acted), and it is cleared for the incoming side at end of turn.
+-function actedThisTurn(side) {
+-  for (var id in S.tiles) {
+-    var t = S.tiles[id];
+-    if (t.owner === side && t.immobile > 0) return true;
+-  }
+-  return false;
+-}
++// Research (0297): allowed at any point in your own turn, before you end it --
++// moving or building first no longer locks it out. Still at most one per turn,
++// still paid at once, still only on your own turn and never after the game ends.
+ function canResearch(side, tech) {
+   if (!S || S.winner || S.turn !== side) return false;
+   if (!TECHS[tech] || hasTech(side, tech)) return false;
+   if (S.researchedPly[side] === S.ply) return false;
+-  if (actedThisTurn(side)) return false;
+   return S.gold[side] >= TECHS[tech].cost;
+ }
+ function researchBlockedReason(side) {
+   if (!S || S.winner) return "game over";
+   if (S.turn !== side) return "not your turn";
+   if (S.researchedPly[side] === S.ply) return "one tech per turn";
+-  if (actedThisTurn(side)) return "research comes first, before moving or building";
+   return "";
+ }
+ function doResearch(side, tech) {
+@@ -1277,26 +1296,48 @@
+   var el = $("techBar");
+   if (!el || !S) return;
+   var html = "";
++  // Owned techs: a display list only. Rendered as static markers (span.techown),
++  // never as buttons or pills, so a tap on one cannot be read as a research.
+   ["nord", "ember"].forEach(function (side) {
+     var list = techsOf(side);
+     html += '<div class="tside ' + side + '"><span class="tname">' + SIDE_NAME[side] + ' techs</span>' +
+       (list.length
+-        ? list.map(function (t) { return '<span class="chip">' + TECHS[t].name + '</span>'; }).join("")
+-        : '<span class="chip none">none</span>') + '</div>';
++        ? list.map(function (t) {
++          return '<span class="techown" aria-label="researched tech: ' + TECHS[t].name +
++            '"><span class="tick" aria-hidden="true">\u2713</span>' + TECHS[t].name + '</span>';
++        }).join("")
++        : '<span class="techown none">none</span>') + '</div>';
+   });
+   var side = humanSide();
+   var human = isHumanTurn() && !ui.assault;
+   if (human) {
+-    var btns = TECH_ORDER.map(function (tech) {
+-      var have = hasTech(side, tech);
++    // Only still-researchable techs become buttons; an owned tech is never a
++    // button, and every button carries its gold cost.
++    var open = TECH_ORDER.filter(function (tech) { return !hasTech(side, tech); });
++    // Why research is blocked right now. "" (the function's own sentinel, see
++    // researchBlockedReason) means the only remaining obstacle is gold.
++    var why = researchBlockedReason(side) || "";
++    var goldBlocked = why === "";
++    var btns = open.map(function (tech) {
+       var ok = canResearch(side, tech);
+-      return '<button class="techbtn' + (have ? " done" : "") + '" data-tech="' + tech + '"' +
+-        (ok ? "" : " disabled") + '>' + (have ? "✓ " : "") + TECHS[tech].name +
+-        '<span class="cost">' + TECHS[tech].cost + 'g</span></button>';
++      var afford = S.gold[side] >= TECHS[tech].cost;
++      return '<button type="button" class="techbtn" data-tech="' + tech + '"' +
++        (ok ? "" : " disabled") + ' title="Research ' + TECHS[tech].name + ' for ' +
++        TECHS[tech].cost + ' gold">' + TECHS[tech].name +
++        '<span class="cost">' + TECHS[tech].cost + 'g</span>' +
++        (goldBlocked && !afford ? '<span class="short">\u2014 short</span>' : '') +
++        '</button>';
+     }).join("");
+-    var why = researchBlockedReason(side);
+-    html += '<div class="tresearch"><span>Research ' + SIDE_NAME[side] + '</span>' + btns +
+-      (why ? '<span class="why">' + why + '</span>' : '<span class="why">first action of the turn</span>') + '</div>';
++    // The reason line: a real block wins; otherwise gold is the only obstacle.
++    if (goldBlocked && open.length) {
++      var cheapest = Math.min.apply(null, open.map(function (t) { return TECHS[t].cost; }));
++      why = (S.gold[side] < cheapest) ? "not enough gold" : "";
++    }
++    html += '<div class="tresearch"><span class="tlabel"><span class="tmark" aria-hidden="true">\u2726</span>Research ' +
++      SIDE_NAME[side] + '</span>' +
++      (btns || '<span class="why">all ' + TECH_ORDER.length + ' techs researched</span>') +
++      (why ? '<span class="why">' + why + '</span>'
++        : (open.length ? '<span class="why">any time in your turn</span>' : '')) + '</div>';
+   }
+   el.innerHTML = html;
+   Array.prototype.forEach.call(el.querySelectorAll("button.techbtn"), function (b) {
+@@ -1627,7 +1668,8 @@
+ 
+ function aiTakeTurn() {
+   var side = "ember", foe = "nord";
+-  // Research first (it must be the first action): prefer the tech that pays.
++  // Research first (still one per turn, now legal any time in the turn): prefer
++  // the tech that pays.
+   ["banking", "logistics", "smithing", "fortification"].forEach(function (tech) {
+     if (!S.winner && canResearch(side, tech) && S.tiles) doResearch(side, tech);
+   });
+@@ -1723,7 +1765,7 @@
+     fog: S.fog ? { nord: S.fog.nord.slice(), ember: S.fog.ember.slice() } : null,
+     board: tiles,
+     legal: legalSummary(side),
+-    rules: "Army costs 5 gold, built at your capital or a town you own. Stacks move 1 tile orthogonally per turn (2 with the Logistics tech; a stack that moves 2 tiles cannot attack). Combat is an assault fought in rounds: attacker rolls combined armies + 1d6 (+1 with the Smithing tech) vs defender armies + 1d6 (+1 defender on hills, +1 with the Fortification tech); higher total wins the round, ties to the defender; the loser loses 1 army plus 1 more per 3 points of margin, the winner loses none; rounds repeat until the defenders hit 0 or the attacker breaks off (an assault from a plan presses on while it outnumbers the defenders, then breaks off); a support stack joins the assault and is spent for the turn; a tile falls only at 0 defenders. Tech tree (flat, no prerequisites, at most one research per turn and only as your first action before moving or building, cost paid at once): smithing 10g (+1 your assault rounds), fortification 10g (+1 your defense rounds), logistics 15g (move 2 tiles), banking 15g (+1 gold per town you own at income). Tech bonuses add to relic bonuses. Treasures: 2-3 plains tiles at least 2 spaces from any capital or town carry a treasure field {kind: gold|armies|relic, bonus: attack|defense|null}; moving onto one claims it — gold pays +10 gold, armies adds 3 armies to the claiming stack, and both then clear the field; a relic keeps its field, its owner is the holder, and it gives +2 — an attack relic to assault rolls launched from that tile, a defense relic to rolls defending that tile. Income at end of your turn: capital 5, town 4, other tile 2; with Banking each town you own pays 5 instead of 4. Fog of war (v1.1): towns, treasures and barbarian camps start face-down and capitals, hills and plains are visible; a tile flips and stays revealed when a stack of yours stands on it or moves adjacent to it, and both capitals' neighbours start revealed. The board you are given shows '?' on tiles you have not revealed, and you must not plan on their contents. Barbarians (v1.1): three hidden camps hold 2 barbarian armies each; after each player's turn every revealed barbarian stack steps 1 tile toward the nearest player stack or town (ties to the lower tile name) and attacks it as the attacker under the assault rules if it lands there; barbarians never enter a capital; a camp whose stack is destroyed becomes an ordinary plain; barbarians that beat a town's militia occupy it and it pays no income until a stack destroys them. Win by occupying the enemy capital (" + capitalOf(other(side)) + "). Reply with JSON: {research:[tech], builds:[{tile,count}], moves:[{from,to,count,support?}]}."
++    rules: "Army costs 5 gold, built at your capital or a town you own. Stacks move 1 tile orthogonally per turn (2 with the Logistics tech; a stack that moves 2 tiles cannot attack). Combat is an assault fought in rounds: attacker rolls combined armies + 1d6 (+1 with the Smithing tech) vs defender armies + 1d6 (+1 defender on hills, +1 with the Fortification tech); higher total wins the round, ties to the defender; the loser loses 1 army plus 1 more per 3 points of margin, the winner loses none; rounds repeat until the defenders hit 0 or the attacker breaks off (an assault from a plan presses on while it outnumbers the defenders, then breaks off); a support stack joins the assault and is spent for the turn; a tile falls only at 0 defenders. Tech tree (flat, no prerequisites, at most one research per turn at any point in your turn before you end it — after moving or building is fine — cost paid at once): smithing 10g (+1 your assault rounds), fortification 10g (+1 your defense rounds), logistics 15g (move 2 tiles), banking 15g (+1 gold per town you own at income). Tech bonuses add to relic bonuses. Treasures: 2-3 plains tiles at least 2 spaces from any capital or town carry a treasure field {kind: gold|armies|relic, bonus: attack|defense|null}; moving onto one claims it — gold pays +10 gold, armies adds 3 armies to the claiming stack, and both then clear the field; a relic keeps its field, its owner is the holder, and it gives +2 — an attack relic to assault rolls launched from that tile, a defense relic to rolls defending that tile. Income at end of your turn: capital 5, town 4, other tile 2; with Banking each town you own pays 5 instead of 4. Fog of war (v1.1): towns, treasures and barbarian camps start face-down and capitals, hills and plains are visible; a tile flips and stays revealed when a stack of yours stands on it or moves adjacent to it, and both capitals' neighbours start revealed. The board you are given shows '?' on tiles you have not revealed, and you must not plan on their contents. Barbarians (v1.1): three hidden camps hold 2 barbarian armies each; after each player's turn every revealed barbarian stack steps 1 tile toward the nearest player stack or town (ties to the lower tile name) and attacks it as the attacker under the assault rules if it lands there; barbarians never enter a capital; a camp whose stack is destroyed becomes an ordinary plain; barbarians that beat a town's militia occupy it and it pays no income until a stack destroys them. Win by occupying the enemy capital (" + capitalOf(other(side)) + "). Reply with JSON: {research:[tech], builds:[{tile,count}], moves:[{from,to,count,support?}]}."
+   };
+ }
+ function applyPlan(side, plan) {
+
+### engine can_research (integration tip)
+def can_research(position: dict, side: str, tech: str) -> tuple[bool, str]:
+    """Return (ok, reason) for researching tech at any point in side's own turn.
+
+    0297 relaxed the ordering: research used to be the turn's first action, so
+    that a stack move or a build locked it out. It is now allowed anywhere in
+    your turn before you end it; the one-per-turn cap, the own-turn rule and the
+    immediate gold cost are unchanged.
+    """
+    if winner(position) is not None:
+        return False, "game over"
+    if position.get("side") != side:
+        return False, "not your turn"
+    if tech not in TECHS:
+        return False, "unknown tech"
+    if has_tech(position, side, tech):
+        return False, "already researched"
+    if position.get("researched_this_turn"):
+        return False, "one tech per turn"
+    if position["gold"][side] < TECH_COST[tech]:
+        return False, "not enough gold"
+    return True, ""
+
+
+def move_destinations(position: dict, src: str) -> dict[str, int]:
+
+### rules.md tech + turn order sections
+*Version 1.1 — 7×7 field, town growth, treasures, a tech tree, fog of war and
+barbarians. Paper-playable: everything below works with dice, tokens and simple
+arithmetic. The bridge reports `version 1.1` and the page shows v1.1.*
+
+## The board
+
+A 7×7 grid, columns A–G and rows 1–7. Every tile is orthogonal to its
+neighbours (no diagonals).
+
+- **Capitals** — Nordhold (Nordhold's side, S) and Emberhold (Ember's side, R),
+  one in rows 1–2 and one in rows 6–7, at least five Manhattan steps apart,
+  never on a hill. A capital pays 5 gold and is how you win: occupy the enemy
+  capital and the game ends at once.
+- **Hills** — seven fixed hill tiles (B1, C2, D4, F1, A5, D6, G3 on the fixed
+  board). A defender on a hill adds +1 to every assault round.
+- **Towns** — four towns: Northford (militia 1), Crossroads (militia 2),
+  Southmere (militia 1), Millbrook (militia 1). A town pays 4 gold to its owner
+  and its militia defends it before any stack does.
+- **Plains** — everything else: 2 gold.
+- **Logistics** (tech) lets a stack move two tiles along an unblocked path. A
+  stack that moves two tiles may not attack that turn, and may not move through
+  a tile that would fight.
+
+## Combat (assault)
+
+An assault is fought in rounds. Each round:
+
+- attacker total = attacking armies + 1d6 (+2 with an attack relic held on the
+  attacking tile) (+1 with Smithing)
+- defender total = defending armies + 1d6 (+1 on a hill) (+2 with a defense
+  relic on the defended tile) (+1 with Fortification)
+
+The higher total wins the round; a tie goes to the defender. The loser loses 1
+army plus 1 more for every 3 points of margin (margin 1–2: 1 army, 3–5: 2, 6–8:
+3, and so on). The winner loses nothing.
+
+Rounds repeat until one side is wiped out or the attacker breaks off. A stack
+keeps fighting only while its remaining armies are strictly greater than the
+## Tech tree
+
+Four flat techs, no prerequisites. At most one research per turn, at any point
+during your own turn before you end it — after moving or building is fine. Its
+cost is paid at once, and both sides may research.
+
+| Tech | Cost | Effect |
+|---|---|---|
+| Smithing | 10 gold | +1 on every assault round your stacks attack |
+| Fortification | 10 gold | +1 on every assault round your stacks defend |
+| Logistics | 15 gold | your stacks may move 2 tiles (but then may not attack) |
+| Banking | 15 gold | each town you own pays 5 instead of 4 |

@@ -1,0 +1,16 @@
+live v1.0 page  /pocket-conquest/        bytes=78413  sha256=1b75837023f89f76a16000f30e459a829733dab75e8cba449fd5af7032e14ca6
+live preview    /pocket-conquest-preview/ bytes=105287 sha256=290b55b0cc1802324080c2fb6c36068b52a49629a5555eaae64a9b1c7fbe2783
+0292c tip page (git 6f759c2)               bytes=105287  sha256=290b55b0cc1802324080c2fb6c36068b52a49629a5555eaae64a9b1c7fbe2783
+0296 tip page  (git aa39931)               bytes=108214  sha256=44bcb836516c2ec671fb62216abbbe8f9fd6bd5cdeaaecec48af220c3abbd1ce
+integration    (git 9a59ed9 / v11-integration) bytes=108051 sha256=7f3547655eb04e4058972f6bb47807f5503ebf1f9de71e64901e8805922a3528
+
+preview == 0292c tip page:  IDENTICAL
+integration == 0297 tip page: IDENTICAL
+
+feature presence (grep -ci):
+  live-1c62d5.html: techBar=0 barbarian=0 fog=0 research=0 techown=0
+  live-404a85.html: techBar=12 barbarian=54 fog=31 research=25 techown=0
+  page-0297.html: techBar=18 barbarian=54 fog=31 research=36 techown=6
+
+main tip of pagosacabin/cabin-play: db316d4cd14daaf96f9d26b7caa78c713e923811 (no commit made to it by this run)
+CI: .github present at the integration tip? 0 files under .github/

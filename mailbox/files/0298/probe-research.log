@@ -1,0 +1,8 @@
+turn-start legal research: ['T smithing', 'T fortification']
+after move M B2 B1 1 -> research legal: ['T smithing', 'T fortification']
+side to move: S | smithing owned: True gold: {'S': 0, 'R': 10}
+second research same turn: (False, 'one tech per turn')
+after build B B2 1 -> research legal: [] | gold: {'S': 5, 'R': 10} | can_research smithing: (False, 'not enough gold')
+other side refused: (False, 'not your turn')
+game over refused: (False, 'game over')
+researched_this_turn at turn start: [] | after research: ['smithing']
