@@ -1,10 +1,13 @@
 ---
 task_id: "0300"
-status: filed
-iteration: 2
+status: in_progress
+iteration: 3
 proof: []
 notes: "Amended 2026-11-30 23:15: added defect (c) — _barbarians_attack leaves armies on an ownerless neutral town. Same class of wedge, same round-trip test covers it."
 expect-reply-within: 24h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-01T11:04:25+00:00"
+lease_until: "2026-12-01T12:34:25+00:00"
 ---
 
 # 0300 — Pocket Conquest: fix the barbarian-occupied-town wedge
