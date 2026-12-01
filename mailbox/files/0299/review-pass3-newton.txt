@@ -1,0 +1,23 @@
+Peer review pass 3 on [index.html](file:///home/astroboy/wt/0299/pocket-conquest-page/index.html) (comparing [full-diff.txt](file:///home/astroboy/.hermes/profiles/cronrunner/cache/scratch/0299/full-diff.txt) and [pass2-diff.txt](file:///home/astroboy/.hermes/profiles/cronrunner/cache/scratch/0299/pass2-diff.txt)).
+
+### Assessment Summary
+- **(a) Layout & collisions:** Findings 5 and 6 and the 430px element-box clipping are resolved at both 430px (`51×52` tiles) and 980px (`73.7×75.2` tiles) for standard board states: `.tile:has(.barb) .tname { display: none; }` eliminates `.tname`/`.barb` overlap, `.tile:has(.armies.stacked) .glyph { display: none; }` and `.armies.stacked { top: 23px; }` (`27px` on desktop) clear stacked counters, and `.tile .barb .bl { display: none; }` keeps barbarian badges inside 430px tiles. Playwright box checks at 430px and 980px confirm zero pairwise bounding-box overlaps and zero child-vs-tile clipping for normal states, with the subtler caveats the box-only verifier misses noted in findings 1–3 below.
+- **(b) Assets & packaging:** CSS and inline SVG only (`GLYPH`, `BARB_ICON`, `dieFace`). No `<img>` tags, no external images, and no new dependencies beyond the base page's Google Fonts `<link>` tags in [index.html](file:///home/astroboy/wt/0299/pocket-conquest-page/index.html#L9-L11).
+- **(c) Rules & flavour:** No game rule, mechanic, or balance changes in the JS diff. `FLAVOR` lines ([index.html](file:///home/astroboy/wt/0299/pocket-conquest-page/index.html#L1473-L1505)) contain no numbers, modifiers, or rule statements, and `S.barbSeen` ([index.html](file:///home/astroboy/wt/0299/pocket-conquest-page/index.html#L931-L936)) only deduplicates the one-time human-side reveal log entry.
+
+### Findings
+
+1. **MINOR — Unclaimed treasure (and empty stronghold) `.tname` clips vertically inside its own box and truncates horizontally at 430px**  
+   In `@media (max-width: 560px)` ([index.html](file:///home/astroboy/wt/0299/pocket-conquest-page/index.html#L266-L276)), `.tile` has `min-height: 52px`, `padding: 3px`, and `.tile .glyph, .tile.town .glyph { margin-top: 20px; }` with a `16px` SVG. On `.tile.treasure` (`border: 2px`), `42px` of inner height minus `36px` (`margin-top` + SVG) minus `1px` `margin-bottom` leaves only `clientHeight: 5` for `.tname` (`scrollHeight: 8`), so `overflow: hidden` clips ~3px off the bottom of `"Gold +10"`, `"+3 armies"`, `"Relic Atk +2"`, and `"Relic Def +2"`. `"Relic Atk +2"` (`scrollWidth: 43`) and `"Relic Def +2"` (`scrollWidth: 44`) also exceed the `41px` inner width and truncate with `…`. (Empty 0-militia towns/0-army capitals clip by `1px`: `clientHeight: 7` vs `scrollHeight: 8`.) The box-vs-tile verifier misses this because `.tname`'s box stays inside `.tile`.
+
+2. **MINOR — Hidden `.glyph` reduces subtype/terrain legibility on occupied tiles**  
+   - At `<= 560px`, `.tile:has(.barb) .glyph { display: none; }` ([index.html](file:///home/astroboy/wt/0299/pocket-conquest-page/index.html#L275)) drops the terrain/relic SVG when barbarians stand on hills or unclaimed treasure. Hills still read via `.tile.hills` fill/texture and treasures via the gold dashed border/glow, but the specific treasure subtype (gold vs armies vs relic) is hidden until tapped.
+   - At all widths, `.tile:has(.armies.stacked) .glyph { display: none; }` ([index.html](file:///home/astroboy/wt/0299/pocket-conquest-page/index.html#L252)) hides the town SVG on garrisoned towns; at 430px `.tname` is also hidden ([index.html](file:///home/astroboy/wt/0299/pocket-conquest-page/index.html#L274)), leaving only `.tile.town` shading and the `.militia` (`⚔N`) badge to indicate a town.
+
+3. **MINOR — Double-digit `.militia` (`⚔10`+) collides with `.coord` at 430px**  
+   In `@media (max-width: 560px)`, `.tile .militia` is right-aligned at `top: 3px; right: 3px;` with `font-size: .7rem`. Single-digit militia (`⚔1`–`⚔8`) clears `.coord` (`~2px` gap), but in a long game where militia reaches 2 digits (`⚔10`), `.militia` widens to `~32.5px` and overlaps `.coord` by `~3.8px × 10px` on a `51px`-wide tile.
+
+4. **NIT — Redundant `.tile:has(.armies.stacked) .glyph { display: none; }` inside `@media (max-width: 560px)`**  
+   The identical rule is already declared unconditionally just above the media query at [index.html](file:///home/astroboy/wt/0299/pocket-conquest-page/index.html#L252), so [index.html](file:///home/astroboy/wt/0299/pocket-conquest-page/index.html#L271) duplicates it without effect.
+
+Verdict: SHIP

@@ -1,0 +1,35 @@
+0299 — flavour lines added (all rule-neutral: no numbers, no modifiers, no rule hints)
+
+turn (endPly, alternating sides):
+  "The drums pick up — {side} takes the field."
+  "A crow crosses the board and settles on {side}'s banner."
+  "{side} counts the day's takings and sharpens what needs sharpening."
+  "Dust on the road: {side} is on the move again."
+
+combatWin (finishAssault, assault won):
+  "The line breaks, and somewhere a cook drops a ladle."
+  "Shields up, shields down — the field belongs to {side}."
+  "A short, ugly scuffle. Then the banner goes up."
+
+combatHold (finishAssault, assault held):
+  "The defenders dig in and the assault falters."
+  "Not today: the wall holds, and the attackers bleed for it."
+  "A grim round. The attackers pull back to count their living."
+
+treasure (claimTreasure):
+  "Buried coin, still cold from the ground."
+  "The chest creaks open. Somebody whistles."
+  "Old loot, new owner — the board notices."
+
+tech (doResearch):
+  "The smiths have been busy in the night."
+  "New tricks for the same old war."
+  "Research pays off, one grudging innovation at a time."
+
+barbarianReveal (revealFor, once per newly seen stack):
+  "Smoke on the ridge: barbarians, and they have seen you."
+  "The camp stops being a rumour."
+  "War paint, bad tempers, and a very old grudge."
+
+Round-robin: flavorLine(kind, side) keeps one counter per kind (flavorTurn), so
+consecutive lines of the same kind never repeat until the list is exhausted.

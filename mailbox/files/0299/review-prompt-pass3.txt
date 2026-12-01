@@ -1,0 +1,14 @@
+Peer review pass 3 (final) of a single-file static game page restyle. Read-only: do not edit any file.
+
+Repo/worktree: /home/astroboy/wt/0299 - branch hermes/0299-board-game-flair, tip commit bf94ff1.
+Full diff vs the base v1.1 page (9a59ed9): /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/0299/full-diff.txt
+The pass-2 fix alone (6fe206c..bf94ff1): /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/0299/pass2-diff.txt
+
+In pass 2 two findings were still open: (5) tile name `.tname` and barbarian badge `.barb` colliding, and (6) `.armies.stacked` colliding with other tile furniture on crowded tiles; there was also a 430px clipping report. The pass-2 fix is the CSS in the `@media (max-width: 560px)` block plus the `.tile:has(.barb) .tname` rule.
+
+Review exactly these, concisely:
+(a) Are findings 5 and 6 and the 430px clipping resolved, and does the fix introduce any new collision or clipping at 430px or 980px? Note the verifier measures element boxes against the tile box and pairwise overlaps of .coord/.tname/.armies/.militia/.glyph/.barb, and it now reports ALL PASS at both widths. Say if you see a case it cannot catch (e.g. text overflowing its own box, a hidden glyph losing terrain legibility).
+(b) CSS/SVG art only: no external images, no new dependencies, still one self-contained static HTML file.
+(c) No game rule or balance change in the JS diff (7x7 board, tech tree Smithing/Fortification/Logistics/Banking, fog of war, barbarians, treasures, town growth, research any time in your turn, one tech per turn). Flavour lines must not state numbers or change rules.
+
+Output: numbered findings, each with severity MAJOR / MINOR / NIT, then a final line exactly `Verdict: SHIP` or `Verdict: FIX`.
