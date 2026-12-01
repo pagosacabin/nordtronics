@@ -1,10 +1,13 @@
 ---
 task_id: "0309"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-01 on Stephen's word (\"Run the integration now\"). Integrate into hermes/v11-integration (currently @ 9a59ed98). Do NOT merge to main, do NOT touch the live bridge or live page — Stephen peer-reviews the integration himself, then his word for merge + deploy. The 60-turn cap is NOT in this integration (Stephen's decision still open)."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-01T22:45:34+00:00"
+lease_until: "2026-12-02T00:15:34+00:00"
 ---
 
 # 0309 — Pocket Conquest v1.1 integration: merge the stack, stand up the preview bridge
