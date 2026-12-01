@@ -1,0 +1,20 @@
+# 0307 bridge-backed proof flakiness sample — TIP e6cc0c6, 2026-12-01T20:32:40Z
+-- run 1: proof_assault.py / proof_treasures.py
+FAILURES: 0
+FAILURES: 0
+-- run 2: proof_assault.py / proof_treasures.py
+FAIL Juno answered on the big-stack board -- no assault in 5 attempts
+FAILURES: 1
+FAIL ember claimed the gold cache on the wire -- no C3->C2 move in 6 attempts
+FAIL ember claimed the reinforcements on the wire -- no C3->C2 move in 6 attempts
+FAIL ember captured the relic tile on the wire -- no C3->C2 move in 6 attempts
+FAIL POST /pocket-conquest-move returns a legal move
+FAILURES: 4
+-- run 3: proof_assault.py / proof_treasures.py
+FAIL Juno answered with an assault -- no assault in 5 attempts
+FAILURES: 1
+FAIL ember claimed the gold cache on the wire -- no C3->C2 move in 6 attempts
+FAIL ember claimed the reinforcements on the wire -- no C3->C2 move in 6 attempts
+FAIL ember captured the relic tile on the wire -- no C3->C2 move in 6 attempts
+FAIL POST /pocket-conquest-move returns a legal move
+FAILURES: 4

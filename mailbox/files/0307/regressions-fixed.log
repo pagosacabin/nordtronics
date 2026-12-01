@@ -1,45 +1,90 @@
-== fixed (hermes/0307 tip e6cc0c6)
+# 0307 regression suite — FIXED tip (hermes/0307-engine-own-town-reinforce @ e6cc0c6)
+# rerun by the staging tick 2026-12-01T20:3xZ, cwd /home/astroboy/wt/0307 (clean tree at the tip)
+# command: bash run_suite.sh /home/astroboy/wt/0307
+== fixed (hermes/0307 tip e6cc0c6) (/home/astroboy/wt/0307)
 --- proof_own_town_reinforce.py
+== 5. Page agreement: the page's case-9 outcome, engine side
+PASS  the page's case-9 move is legal in the engine
+PASS  A3 matches the page: owner, armies and militia  [owner=S, armies=2, militia=2]
 PASS  A1 is emptied and spent, as the page leaves it  [armies=0, moved=False]
 
 RESULT: ALL PASS
+   [exit 0]
 --- proof_two_tile_moves.py
+PASS  the two-tile mover is marked moved  [True]
+PASS  the mover offers no further moves this turn  [[]]
+PASS  no generated move lands on the range-2 fight tile  [[]]
 PASS  no generated pincer targets a range-2 destination  [[]]
 
 RESULT: ALL PASS
+   [exit 0]
 --- proof.py
+  File "/home/astroboy/wt/0307/pocket-conquest-bridge/proof.py", line 97, in main
+    pc.apply_move(pc.apply_move(pc.apply_move(pc.initial_position(), "B B5 2"),
+                                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/astroboy/wt/0307/pocket-conquest-bridge/pocket_conquest.py", line 1027, in apply_move
     raise ValueError(f"Illegal move: {move!r}")
 ValueError: Illegal move: 'B B5 2'
+   [exit 1]
 --- proof_assault.py
+   0283 (one round, 2 losses max): C2 S/1 armies, C3 10 armies
+   deployed (rounds, 1+floor(margin/3)): captured in 1 round(s), C2 ember/10, C3 0
+PASS the old rule cannot take the tile where the deployed engine does
 PASS the old rule's losses disagree with the margin-scaled round -- 0283 leaves 1, deployed leaves 10
 
 FAILURES: 0
+   [exit 0]
 --- proof_techs.py
+PASS one_tech_per_turn_and_gold -- 40 gold -> 25 after Banking; no second research offered; reopens after END
+PASS research_is_allowed_any_time_in_turn -- allowed after B B2 1 and after M B2 B3 1; second refused; other side and game over refused
+FAIL prompt_carries_the_rules -- 4096
 PASS bridge_agent_researches_in_a_probe_game -- local bridge on :8799 with a loopback stub -> move 'T banking' (prompt carried TECH: rules and offered T banking); engine applies it: techs ['banking'], gold 25
 
 proof_techs total failures: 1
+   [exit 1]
 --- proof_treasures.py
+   b44052e: gold 10, B4 treasure None | deployed: gold 20, B4 treasure None
+PASS the old engine pays nothing for the cache
+PASS the deployed engine pays +10
 PASS the old engine carries no treasure field at all
 
 FAILURES: 0
+   [exit 0]
 --- proof_games.py
+   access-control-allow-origin: *
+   access-control-allow-methods: GET, POST, OPTIONS
+   content-type: application/json
    content-length: 47
    body: {"error": "state.board must hold all 30 tiles"}
 FAIL: create did not return a game id
+   [exit 1]
 --- proof_v11_board.py
+PASS legacy_6x5_still_loads -- 30 tiles, capitals B5/E1, F5 neighbours ['F4', 'E5'], legal moves 14
+PASS ragged_board_refused -- 48-tile board refused: Grid must be a full 7x7 or 6x5 board, got 48 tiles
+PASS growth_on_turn_three -- turn 3: {'D1': 1, 'E3': 1, 'C5': 1, 'G5': 2} -> {'D1': 2, 'E3': 2, 'C5': 2, 'G5': 3}
 PASS growth_caps_and_repeats -- militia by turn 10 (growth on 3, 6, 9): {'D1': 4, 'E3': 4, 'C5': 4, 'G5': 4}
 PASS prompt_names_the_new_board -- prompt says 7x7 (A-G,1-7) for a v1.1 board and 6x5 (A-F,1-5) for a v1.0 one
 proof_v11_board total failures: 0
+   [exit 0]
 --- proof_v11_fog.py
+PASS: barbarians occupy a town; a player stack retakes it
+PASS: the AI prompt hides contents and carries both rules
+PASS: v1.0 games are unchanged
       rules.md 7364 bytes, prompt 3819 bytes: both carry all rule systems
 PASS: rules.md and the AI prompt carry every rule system
 proof total failures: 0
+   [exit 0]
 --- proof_bridge_fog.py
-PASS: the served state carries both reveal sets  [{"id": "5d7999bde6ea35c8", "game": "pocket-conquest", "state": {"game": "pocket-conquest", "turn": "nord", "ply": 1, "gold": {"nord": 10, "ember": 10}, "winner": null, "tiles": {"A1": {"id": "A1", "te]
+PASS: the model never sees a hidden town's name  [hidden town names absent]
+PASS: POST /games creates a game  [200 {'id': '1e3ca9379daa79a9', 'game': 'pocket-conquest', 'state': {'game': 'pocket-conquest', 'turn': 'nord', 'ply': 1, 'gold': {'nord': 10, 'ember': 10}, 'winner': None, 'tiles': {'A1': {'id': 'A1', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'B1': {'id': 'B1', 'terrain': 'hills', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'C1': {'id': 'C1', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'D1': {'id': 'D1', 'terrain': 'town', 'name': 'Northford', 'owner': 'neutral', 'armies': 1, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'E1': {'id': 'E1', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'F1': {'id': 'F1', 'terrain': 'hills', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'G1': {'id': 'G1', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': True, 'barbarians': 2}, 'A2': {'id': 'A2', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'B2': {'id': 'B2', 'terrain': 'capital', 'name': '', 'owner': 'nord', 'armies': 3, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'C2': {'id': 'C2', 'terrain': 'hills', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'D2': {'id': 'D2', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'E2': {'id': 'E2', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'F2': {'id': 'F2', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'G2': {'id': 'G2', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'A3': {'id': 'A3', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'B3': {'id': 'B3', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'C3': {'id': 'C3', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'D3': {'id': 'D3', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'E3': {'id': 'E3', 'terrain': 'town', 'name': 'Millbrook', 'owner': 'neutral', 'armies': 1, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'F3': {'id': 'F3', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'G3': {'id': 'G3', 'terrain': 'hills', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'A4': {'id': 'A4', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': True, 'barbarians': 2}, 'B4': {'id': 'B4', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'C4': {'id': 'C4', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'D4': {'id': 'D4', 'terrain': 'hills', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'E4': {'id': 'E4', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'F4': {'id': 'F4', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'G4': {'id': 'G4', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'A5': {'id': 'A5', 'terrain': 'hills', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'B5': {'id': 'B5', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'C5': {'id': 'C5', 'terrain': 'town', 'name': 'Southmere', 'owner': 'neutral', 'armies': 1, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'D5': {'id': 'D5', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'E5': {'id': 'E5', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'F5': {'id': 'F5', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'G5': {'id': 'G5', 'terrain': 'town', 'name': 'Crossroads', 'owner': 'neutral', 'armies': 2, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'A6': {'id': 'A6', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'B6': {'id': 'B6', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'C6': {'id': 'C6', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'D6': {'id': 'D6', 'terrain': 'hills', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'E6': {'id': 'E6', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'F6': {'id': 'F6', 'terrain': 'capital', 'name': '', 'owner': 'ember', 'armies': 3, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'G6': {'id': 'G6', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'A7': {'id': 'A7', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'B7': {'id': 'B7', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'C7': {'id': 'C7', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'D7': {'id': 'D7', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': True, 'barbarians': 2}, 'E7': {'id': 'E7', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'F7': {'id': 'F7', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, 'G7': {'id': 'G7', 'terrain': 'plains', 'name': '', 'owner': None, 'armies': 0, 'immobile': 0, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}}, 'fog': {'nord': ['B1', 'A2', 'B2', 'C2', 'B3', 'F5', 'E6', 'F6', 'G6', 'F7'], 'ember': ['B1', 'A2', 'B2', 'C2', 'B3', 'F5', 'E6', 'F6', 'G6', 'F7']}}}]
+PASS: GET /games/<id> returns 200  [200]
+PASS: the served state carries both reveal sets  [{"id": "1e3ca9379daa79a9", "game": "pocket-conquest", "state": {"game": "pocket-conquest", "turn": "nord", "ply": 1, "gold": {"nord": 10, "ember": 10}, "winner": null, "tiles": {"A1": {"id": "A1", "te]
 PASS: barbarian tiles survive the round-trip  [camps present in the served state]
 bridge fog proof failures: 0
+   [exit 0]
 --- pocket_conquest.py --selftest
+PASS: exception_then_recovery
+agent_core selftest total failures: 0
 pocket_conquest selftest total failures: 0
 --- game_state.py selftest
 game_state selftest: 0 failures
