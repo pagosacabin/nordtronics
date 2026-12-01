@@ -1,0 +1,32 @@
+=== config get lsp.trusted_workspaces (cronrunner profile) ===
+  - /home/astroboy/nordtronics
+  - /home/astroboy/cabin-play
+
+=== config get lsp.trusted_workspaces (default profile) ===
+  - /home/astroboy/nordtronics
+  - /home/astroboy/cabin-play
+
+=== yaml loads (independent parser, /usr/bin/python3) ===
+/home/astroboy/.hermes/config.yaml -> {"trusted_workspaces": ["/home/astroboy/nordtronics", "/home/astroboy/cabin-play"]} top-level keys: 42
+/home/astroboy/.hermes/profiles/cronrunner/config.yaml -> {"trusted_workspaces": ["/home/astroboy/nordtronics", "/home/astroboy/cabin-play"]} top-level keys: 40
+
+=== comment preservation (before -> after) ===
+default:    46 -> 46
+cronrunner: 36 -> 36
+
+=== lsp service status ===
+LSP Service
+===========
+  enabled:         True
+  wait_mode:       document
+  wait_timeout:    5.0s
+  install_strategy:auto
+  active clients:  none
+
+
+=== gateway process (count + uptime) ===
+gateway procs: 5
+1986725    18:40:49 /home/astroboy/.hermes/tools/python-3.14.9+20261021-linux-x6
+
+=== gateway log: config errors since the write (08:02) ===
+(no output above = none)

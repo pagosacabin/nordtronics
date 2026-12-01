@@ -1,0 +1,276 @@
+{
+  "service": {
+    "enabled": true,
+    "wait_mode": "document",
+    "wait_timeout": 5.0,
+    "install_strategy": "auto",
+    "clients": [],
+    "broken": [],
+    "disabled_servers": [],
+    "broken_retry_seconds": 0.0,
+    "warmup_timeout": 0.0,
+    "exclude_roots": [],
+    "trusted_workspaces": [
+      "/home/astroboy/nordtronics",
+      "/home/astroboy/cabin-play"
+    ],
+    "untrusted_skipped": []
+  },
+  "registry": [
+    {
+      "server_id": "pyright",
+      "extensions": [
+        ".py",
+        ".pyi"
+      ],
+      "description": "Python \u2014 Microsoft pyright",
+      "binary_status": "installed"
+    },
+    {
+      "server_id": "typescript",
+      "extensions": [
+        ".ts",
+        ".tsx",
+        ".js",
+        ".jsx",
+        ".mjs",
+        ".cjs",
+        ".mts",
+        ".cts"
+      ],
+      "description": "JavaScript/TypeScript \u2014 typescript-language-server",
+      "binary_status": "installed"
+    },
+    {
+      "server_id": "vue-language-server",
+      "extensions": [
+        ".vue"
+      ],
+      "description": "Vue.js \u2014 @vue/language-server",
+      "binary_status": "missing"
+    },
+    {
+      "server_id": "svelte-language-server",
+      "extensions": [
+        ".svelte"
+      ],
+      "description": "Svelte \u2014 svelte-language-server",
+      "binary_status": "missing"
+    },
+    {
+      "server_id": "astro-language-server",
+      "extensions": [
+        ".astro"
+      ],
+      "description": "Astro \u2014 @astrojs/language-server",
+      "binary_status": "missing"
+    },
+    {
+      "server_id": "gopls",
+      "extensions": [
+        ".go"
+      ],
+      "description": "Go \u2014 gopls",
+      "binary_status": "missing"
+    },
+    {
+      "server_id": "rust-analyzer",
+      "extensions": [
+        ".rs"
+      ],
+      "description": "Rust \u2014 rust-analyzer",
+      "binary_status": "manual-only"
+    },
+    {
+      "server_id": "clangd",
+      "extensions": [
+        ".c",
+        ".cpp",
+        ".cc",
+        ".cxx",
+        ".h",
+        ".hh",
+        ".hpp",
+        ".hxx"
+      ],
+      "description": "C/C++ \u2014 clangd",
+      "binary_status": "installed"
+    },
+    {
+      "server_id": "bash-language-server",
+      "extensions": [
+        ".sh",
+        ".bash",
+        ".zsh",
+        ".ksh"
+      ],
+      "description": "Bash \u2014 bash-language-server",
+      "binary_status": "installed"
+    },
+    {
+      "server_id": "yaml-language-server",
+      "extensions": [
+        ".yaml",
+        ".yml"
+      ],
+      "description": "YAML \u2014 yaml-language-server",
+      "binary_status": "installed"
+    },
+    {
+      "server_id": "lua-language-server",
+      "extensions": [
+        ".lua"
+      ],
+      "description": "Lua \u2014 lua-language-server",
+      "binary_status": "manual-only"
+    },
+    {
+      "server_id": "laravel-lsp",
+      "extensions": [
+        ".blade.php"
+      ],
+      "description": "Laravel Blade \u2014 laravel-lsp (manual: composer global require laravel/lsp)",
+      "binary_status": "manual-only"
+    },
+    {
+      "server_id": "intelephense",
+      "extensions": [
+        ".php"
+      ],
+      "description": "PHP \u2014 intelephense",
+      "binary_status": "missing"
+    },
+    {
+      "server_id": "ocaml-lsp",
+      "extensions": [
+        ".ml",
+        ".mli"
+      ],
+      "description": "OCaml \u2014 ocaml-lsp",
+      "binary_status": "missing"
+    },
+    {
+      "server_id": "dockerfile-ls",
+      "extensions": [
+        ".dockerfile",
+        "Dockerfile"
+      ],
+      "description": "Dockerfile \u2014 dockerfile-language-server-nodejs",
+      "binary_status": "missing"
+    },
+    {
+      "server_id": "terraform-ls",
+      "extensions": [
+        ".tf",
+        ".tfvars"
+      ],
+      "description": "Terraform \u2014 terraform-ls",
+      "binary_status": "missing"
+    },
+    {
+      "server_id": "dart",
+      "extensions": [
+        ".dart"
+      ],
+      "description": "Dart \u2014 built-in language server",
+      "binary_status": "missing"
+    },
+    {
+      "server_id": "haskell-language-server",
+      "extensions": [
+        ".hs",
+        ".lhs"
+      ],
+      "description": "Haskell \u2014 haskell-language-server",
+      "binary_status": "missing"
+    },
+    {
+      "server_id": "julia",
+      "extensions": [
+        ".jl"
+      ],
+      "description": "Julia \u2014 LanguageServer.jl",
+      "binary_status": "missing"
+    },
+    {
+      "server_id": "clojure-lsp",
+      "extensions": [
+        ".clj",
+        ".cljs",
+        ".cljc",
+        ".edn"
+      ],
+      "description": "Clojure \u2014 clojure-lsp",
+      "binary_status": "missing"
+    },
+    {
+      "server_id": "nixd",
+      "extensions": [
+        ".nix"
+      ],
+      "description": "Nix \u2014 nixd",
+      "binary_status": "missing"
+    },
+    {
+      "server_id": "zls",
+      "extensions": [
+        ".zig",
+        ".zon"
+      ],
+      "description": "Zig \u2014 zls",
+      "binary_status": "missing"
+    },
+    {
+      "server_id": "gleam",
+      "extensions": [
+        ".gleam"
+      ],
+      "description": "Gleam \u2014 built-in language server",
+      "binary_status": "missing"
+    },
+    {
+      "server_id": "elixir-ls",
+      "extensions": [
+        ".ex",
+        ".exs"
+      ],
+      "description": "Elixir \u2014 elixir-ls",
+      "binary_status": "missing"
+    },
+    {
+      "server_id": "prisma",
+      "extensions": [
+        ".prisma"
+      ],
+      "description": "Prisma \u2014 built-in language server",
+      "binary_status": "missing"
+    },
+    {
+      "server_id": "kotlin-language-server",
+      "extensions": [
+        ".kt",
+        ".kts"
+      ],
+      "description": "Kotlin \u2014 kotlin-language-server",
+      "binary_status": "missing"
+    },
+    {
+      "server_id": "jdtls",
+      "extensions": [
+        ".java"
+      ],
+      "description": "Java \u2014 Eclipse JDT Language Server",
+      "binary_status": "missing"
+    },
+    {
+      "server_id": "powershell",
+      "extensions": [
+        ".ps1",
+        ".psm1",
+        ".psd1"
+      ],
+      "description": "PowerShell \u2014 PowerShellEditorServices (manual bundle)",
+      "binary_status": "manual-only"
+    }
+  ]
+}

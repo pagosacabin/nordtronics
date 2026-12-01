@@ -1,0 +1,21 @@
+=== probe run: 2026-12-01T08:03:59-07:00 ===
+enabled: True
+trusted_workspaces: ["/home/astroboy/nordtronics", "/home/astroboy/cabin-play"]
+untrusted_skipped: []
+handles/at: True
+cwd: /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/0304
+operator_workspace_roots: []
+trusted  now       : True
+trusted  no-config : False
+diagnostics: 1
+  [8:26] "undefined_thing_0304" is not defined [reportUndefinedVariable] (Pyright)
+
+=== file probed ===
+     1	"""Scratch probe for mailbox task 0304: deliberately references an undefined name.
+     2	
+     3	Deleted immediately after the diagnostics check; never committed.
+     4	"""
+     5	
+     6	
+     7	def compute_total(values):
+     8	    return sum(values) + undefined_thing_0304

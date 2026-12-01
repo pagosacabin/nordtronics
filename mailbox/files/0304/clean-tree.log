@@ -1,0 +1,11 @@
+=== clean-tree check 2026-12-01T08:04:44-07:00 ===
+\$ git status --porcelain
+?? .scratch0199/
+?? firmware/wildfire-node-v1/bench-override.ini
+?? hardware/solar-gate-mark1/
+?? hardware/solar-gate-v2/
+?? take_screenshots.py
+\$ git status --porcelain --ignored=no | grep -c probe
+0
+\$ git rev-parse HEAD
+1361a0cff93ca5d9a177274f303ac6ad931787ec

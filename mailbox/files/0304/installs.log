@@ -1,0 +1,20 @@
+=== installs performed 2026-12-01 (no root; ~/.local) ===
+
+-- shellcheck: koalaman/shellcheck v0.11.0 static linux.x86_64 tarball
+8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198  shellcheck.tar.xz
+-rwxr-xr-x. 1 astroboy astroboy 16213136 Dec  1 08:01 /home/astroboy/.local/bin/shellcheck
+ShellCheck - shell script analysis tool
+version: 0.11.0
+
+-- clangd: clangd/clangd 23.1.0 clangd-linux-23.1.0.zip (published sha256 e53b1a96196095faedb7642cf64964f7fb9ad4a0c1f00dd2c172a3d9dcbafdfd)
+e53b1a96196095faedb7642cf64964f7fb9ad4a0c1f00dd2c172a3d9dcbafdfd  clangd.zip
+lrwxrwxrwx. 1 astroboy astroboy        50 Dec  1 08:02 /home/astroboy/.local/bin/clangd -> /home/astroboy/.local/opt/clangd-23.1.0/bin/clangd
+-rwxr-xr-x. 1 astroboy astroboy 148913784 Sep  2 10:19 /home/astroboy/.local/opt/clangd-23.1.0/bin/clangd
+clangd version 23.1.0 (https://github.com/llvm/llvm-project ea7d852a70e8bdfaf601d6626a760f9771b2c4b4)
+Features: linux+grpc
+Platform: x86_64-unknown-linux-gnu
+
+-- why not dnf:
+sudo: a password is required
+package shellcheck is not installed
+package clang-tools-extra is not installed

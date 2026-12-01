@@ -1,0 +1,10 @@
+--- config.yaml.cronrunner.bak-0304	2026-11-30 11:10:09.650988577 -0700
++++ /home/astroboy/.hermes/profiles/cronrunner/config.yaml	2026-12-01 08:02:41.340217933 -0700
+@@ -361,3 +361,7 @@
+   disabled: []
+ _left_core_installed:
+   - homeassistant
++lsp:
++  trusted_workspaces:
++    - /home/astroboy/nordtronics
++    - /home/astroboy/cabin-play

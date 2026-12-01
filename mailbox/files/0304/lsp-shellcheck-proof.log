@@ -1,0 +1,10 @@
+enabled: True
+trusted_workspaces: ["/home/astroboy/nordtronics", "/home/astroboy/cabin-play"]
+untrusted_skipped: []
+handles/at: True
+cwd: /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/0304
+operator_workspace_roots: []
+trusted  now       : True
+trusted  no-config : False
+diagnostics: 1
+  [2:22] Double quote to prevent globbing and word splitting. [SC2086] (shellcheck)

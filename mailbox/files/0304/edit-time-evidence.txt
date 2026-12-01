@@ -1,0 +1,42 @@
+Edit-time diagnostics proof — mailbox task 0304 (2026-12-01, cron tick 08:00 MST)
+
+Workspace: /home/astroboy/nordtronics (git checkout, listed in lsp.trusted_workspaces
+for profile cronrunner; the same list is in the default profile's config.yaml).
+File: /home/astroboy/nordtronics/.lsp-probe-0304.py (untracked scratch file, deleted
+after the check — the tree is clean afterwards, see clean-tree.log).
+
+Step 1 — first write_file of the scratch file (undefined name), 08:03 MST.
+The post-write check answered after the tool result returned and surfaced:
+
+  LSP diagnostics introduced by your earlier edit of
+  /home/astroboy/nordtronics/.lsp-probe-0304.py (the language server answered after
+  that tool result returned):
+  <diagnostics file="/home/astroboy/nordtronics/.lsp-probe-0304.py">
+  ERROR [8:26] "undefined_thing_0304" is not defined [reportUndefinedVariable] (Pyright)
+  </diagnostics>
+
+Step 2 — patch that introduced a SECOND undefined name, same turn (in-band result).
+The patch tool's own JSON result carried the key `lsp_diagnostics` verbatim:
+
+  "lsp_diagnostics": "LSP diagnostics introduced by this edit:
+  <diagnostics file=\"/home/astroboy/nordtronics/.lsp-probe-0304.py\">
+  ERROR [8:26] \"undefined_thing_0304\" is not defined [reportUndefinedVariable] (Pyright)
+  ERROR [8:49] \"another_missing_0304\" is not defined [reportUndefinedVariable] (Pyright)
+  </diagnostics>"
+
+Step 3 — patch reverting both names to a clean body. The result carried NO
+`lsp_diagnostics` key — the check ran and found nothing to report.
+
+Step 4 — the same file re-checked by an out-of-band probe (lsp_probe.py), which
+builds the service from the cronrunner profile's config and asks pyright directly:
+see lsp-diagnostic-proof.log (pre-fix: 1 diagnostic at 8:26) and
+lsp-diagnostic-proof-clean.log (post-fix: 0 diagnostics).
+
+Trust was load-bearing, not incidental: in the same process, with cwd outside any
+git worktree (operator_workspace_roots == []), the gate returned
+
+  trusted  now       : True     (lsp.trusted_workspaces from config)
+  trusted  no-config : False    (what it was before this task's config change)
+
+so the diagnostics above are attributable to the new list rather than to the cron
+session's cwd happening to be the repo.

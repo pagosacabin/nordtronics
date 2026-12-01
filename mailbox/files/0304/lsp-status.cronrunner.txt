@@ -1,0 +1,66 @@
+LSP Service
+===========
+  enabled:         True
+  wait_mode:       document
+  wait_timeout:    5.0s
+  install_strategy:auto
+  active clients:  none
+
+Registered Servers
+==================
+  ✓ pyright                  [installed  ] .py, .pyi
+      Python — Microsoft pyright
+  ✓ typescript               [installed  ] .ts, .tsx, .js, .jsx, .mjs, … (+3)
+      JavaScript/TypeScript — typescript-language-server
+  · vue-language-server      [missing    ] .vue
+      Vue.js — @vue/language-server  [trusted workspaces only]
+  · svelte-language-server   [missing    ] .svelte
+      Svelte — svelte-language-server
+  · astro-language-server    [missing    ] .astro
+      Astro — @astrojs/language-server  [trusted workspaces only]
+  · gopls                    [missing    ] .go
+      Go — gopls  [trusted workspaces only]
+  ? rust-analyzer            [manual-only] .rs
+      Rust — rust-analyzer  [trusted workspaces only]
+  ✓ clangd                   [installed  ] .c, .cpp, .cc, .cxx, .h, … (+3)
+      C/C++ — clangd
+  ✓ bash-language-server     [installed  ] .sh, .bash, .zsh, .ksh
+      Bash — bash-language-server
+  ✓ yaml-language-server     [installed  ] .yaml, .yml
+      YAML — yaml-language-server
+  ? lua-language-server      [manual-only] .lua
+      Lua — lua-language-server  [trusted workspaces only]
+  ? laravel-lsp              [manual-only] .blade.php
+      Laravel Blade — laravel-lsp (manual: composer global require laravel/lsp)  [trusted workspaces only]
+  · intelephense             [missing    ] .php
+      PHP — intelephense
+  · ocaml-lsp                [missing    ] .ml, .mli
+      OCaml — ocaml-lsp  [trusted workspaces only]
+  · dockerfile-ls            [missing    ] .dockerfile, Dockerfile
+      Dockerfile — dockerfile-language-server-nodejs
+  · terraform-ls             [missing    ] .tf, .tfvars
+      Terraform — terraform-ls  [trusted workspaces only]
+  · dart                     [missing    ] .dart
+      Dart — built-in language server  [trusted workspaces only]
+  · haskell-language-server  [missing    ] .hs, .lhs
+      Haskell — haskell-language-server  [trusted workspaces only]
+  · julia                    [missing    ] .jl
+      Julia — LanguageServer.jl  [trusted workspaces only]
+  · clojure-lsp              [missing    ] .clj, .cljs, .cljc, .edn
+      Clojure — clojure-lsp  [trusted workspaces only]
+  · nixd                     [missing    ] .nix
+      Nix — nixd  [trusted workspaces only]
+  · zls                      [missing    ] .zig, .zon
+      Zig — zls  [trusted workspaces only]
+  · gleam                    [missing    ] .gleam
+      Gleam — built-in language server  [trusted workspaces only]
+  · elixir-ls                [missing    ] .ex, .exs
+      Elixir — elixir-ls  [trusted workspaces only]
+  · prisma                   [missing    ] .prisma
+      Prisma — built-in language server  [trusted workspaces only]
+  · kotlin-language-server   [missing    ] .kt, .kts
+      Kotlin — kotlin-language-server  [trusted workspaces only]
+  · jdtls                    [missing    ] .java
+      Java — Eclipse JDT Language Server  [trusted workspaces only]
+  ? powershell               [manual-only] .ps1, .psm1, .psd1
+      PowerShell — PowerShellEditorServices (manual bundle)  [trusted workspaces only]

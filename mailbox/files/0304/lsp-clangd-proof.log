@@ -1,0 +1,10 @@
+enabled: True
+trusted_workspaces: ["/home/astroboy/nordtronics", "/home/astroboy/cabin-play"]
+untrusted_skipped: []
+handles/at: True
+cwd: /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/0304
+operator_workspace_roots: []
+trusted  now       : True
+trusted  no-config : False
+diagnostics: 1
+  [1:21] Use of undeclared identifier 'missing_cpp_name_0304' [undeclared_var_use] (clang)

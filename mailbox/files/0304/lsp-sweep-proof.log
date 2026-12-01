@@ -1,0 +1,73 @@
+/home/astroboy/nordtronics/.scratch0199/fix1.py: 0 diagnostic(s)
+/home/astroboy/nordtronics/.scratch0199/fix2.py: 1 diagnostic(s)
+  [34:5] "seg" is not accessed [] (Pyright)
+/home/astroboy/nordtronics/.scratch0199/fplib.py: 16 diagnostic(s)
+  [107:34] No overloads for "round" match the provided arguments [reportCallIssue] (Pyright)
+  [107:40] Argument of type "str | Unknown" cannot be assigned to parameter "number" of type "_SupportsRound2[_T@round]" in function "round"
+  Type "str | Unknown" is not assignable to type "_SupportsRound2[_T@round]"
+    "str" is incompatible with protocol "_SupportsRound2[_T@round]"
+      "__round__" is not present [reportArgumentType] (Pyright)
+  [109:28] Argument of type "Literal['num']" cannot be assigned to parameter "key" of type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" in function "__getitem__"
+  Type "Literal['num']" is not assignable to type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]"
+    "Literal['num']" is incompatible with protocol "SupportsIndex"
+      "__index__" is not present
+    "Literal['num']" is not assignable to "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" [reportArgumentType] (Pyright)
+  [109:37] Argument of type "Literal['type']" cannot be assigned to parameter "key" of type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" in function "__getitem__"
+  Type "Literal['type']" is not assignable to type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]"
+    "Literal['type']" is incompatible with protocol "SupportsIndex"
+      "__index__" is not present
+    "Literal['type']" is not assignable to "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" [reportArgumentType] (Pyright)
+  [109:47] Argument of type "Literal['shape']" cannot be assigned to parameter "key" of type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" in function "__getitem__"
+  Type "Literal['shape']" is not assignable to type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]"
+    "Literal['shape']" is incompatible with protocol "SupportsIndex"
+      "__index__" is not present
+    "Literal['shape']" is not assignable to "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" [reportArgumentType] (Pyright)
+  [109:59] No overloads for "round" match the provided arguments [reportCallIssue] (Pyright)
+  [109:65] Argument of type "Literal['x']" cannot be assigned to parameter "key" of type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" in function "__getitem__"
+  Type "Literal['x']" is not assignable to type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]"
+    "Literal['x']" is incompatible with protocol "SupportsIndex"
+      "__index__" is not present
+    "Literal['x']" is not assignable to "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" [reportArgumentType] (Pyright)
+  [109:65] Argument of type "str | Unknown" cannot be assigned to parameter "number" of type "_SupportsRound2[_T@round]" in function "round"
+  Type "str | Unknown" is not assignable to type "_SupportsRound2[_T@round]"
+    "str" is incompatible with protocol "_SupportsRound2[_T@round]"
+      "__round__" is not present [reportArgumentType] (Pyright)
+  [109:75] No overloads for "round" match the provided arguments [reportCallIssue] (Pyright)
+  [109:81] Argument of type "Literal['y']" cannot be assigned to parameter "key" of type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" in function "__getitem__"
+  Type "Literal['y']" is not assignable to type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]"
+    "Literal['y']" is incompatible with protocol "SupportsIndex"
+      "__index__" is not present
+    "Literal['y']" is not assignable to "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" [reportArgumentType] (Pyright)
+  [109:81] Argument of type "str | Unknown" cannot be assigned to parameter "number" of type "_SupportsRound2[_T(1)@round]" in function "round"
+  Type "str | Unknown" is not assignable to type "_SupportsRound2[_T(1)@round]"
+    "str" is incompatible with protocol "_SupportsRound2[_T(1)@round]"
+      "__round__" is not present [reportArgumentType] (Pyright)
+  [109:100] Argument of type "Literal['w']" cannot be assigned to parameter "key" of type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" in function "__getitem__"
+  Type "Literal['w']" is not assignable to type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]"
+    "Literal['w']" is incompatible with protocol "SupportsIndex"
+      "__index__" is not present
+    "Literal['w']" is not assignable to "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" [reportArgumentType] (Pyright)
+  [109:107] Argument of type "Literal['h']" cannot be assigned to parameter "key" of type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" in function "__getitem__"
+  Type "Literal['h']" is not assignable to type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]"
+    "Literal['h']" is incompatible with protocol "SupportsIndex"
+      "__index__" is not present
+    "Literal['h']" is not assignable to "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" [reportArgumentType] (Pyright)
+  [109:123] Argument of type "Literal['drill']" cannot be assigned to parameter "key" of type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" in function "__getitem__"
+  Type "Literal['drill']" is not assignable to type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]"
+    "Literal['drill']" is incompatible with protocol "SupportsIndex"
+      "__index__" is not present
+    "Literal['drill']" is not assignable to "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" [reportArgumentType] (Pyright)
+  [3:8] "re" is not accessed [] (Pyright)
+  [3:16] "glob" is not accessed [] (Pyright)
+/home/astroboy/nordtronics/.scratch0199/place.py: 6 diagnostic(s)
+  [98:22] "group" is not a known attribute of "None" [reportOptionalMemberAccess] (Pyright)
+  [105:31] Object of type "None" is not subscriptable [reportOptionalSubscript] (Pyright)
+  [105:43] Object of type "None" is not subscriptable [reportOptionalSubscript] (Pyright)
+  [105:55] Object of type "None" is not subscriptable [reportOptionalSubscript] (Pyright)
+  [105:67] Object of type "None" is not subscriptable [reportOptionalSubscript] (Pyright)
+  [4:17] "math" is not accessed [] (Pyright)
+/home/astroboy/nordtronics/.scratch0199/rename.py: 0 diagnostic(s)
+/home/astroboy/nordtronics/.sweep-probe-0304.py: 1 diagnostic(s)
+  [2:16] "missing_sweep_name_0304" is not defined [reportUndefinedVariable] (Pyright)
+/home/astroboy/nordtronics/take_screenshots.py: 0 diagnostic(s)
+lsp sweep: 24 diagnostic(s) across 7 file(s)

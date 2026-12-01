@@ -1,0 +1,11 @@
+trusted_workspaces: ["/home/astroboy/nordtronics", "/home/astroboy/cabin-play"]
+operator_workspace_roots: []
+
+=== 1. gate for a server that runs project code (gopls) ===
+  trusted=False -> denied=True
+  trusted=True  -> denied=False
+
+=== 2. pyright interpreter, trusted vs untrusted ===
+  untrusted (root=None)          : /home/astroboy/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3
+  trusted   (nordtronics)        : /home/astroboy/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3
+  trusted   (hermes-agent, venv) : /home/astroboy/.hermes/hermes-agent/venv/bin/python
