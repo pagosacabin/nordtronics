@@ -1,10 +1,13 @@
 ---
 task_id: "0310"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-01 on Stephen's word. Stephen reviewed 0308's flat CSS/SVG art against ChatGPT's painted key art and rejected the flat look; Juno generated a full painted art set (Stephen picked splash A). Base = the 0309 integration tip — if 0309 has not staged yet, hold this task until it does; do not stack on the 0308 tip. Art sources: mailbox/files/0310/art/ in this repo (10 webp files, committed by Juno)."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-01T23:47:09+00:00"
+lease_until: "2026-12-02T01:17:09+00:00"
 ---
 
 # 0310 — Pocket Conquest painted art integration
