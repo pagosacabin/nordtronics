@@ -1,10 +1,13 @@
 ---
 task_id: "0323"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-02 09:1x MST from Stephen's playtest screenshots. The three difficulty buttons render identically; the only selection cue is the description text below, which Stephen flagged as not apparent, especially for a new player. Page-only change; stacks on the 0322 release line."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-02T16:15:29+00:00"
+lease_until: "2026-12-02T17:45:29+00:00"
 ---
 
 # 0323 — Highlight the selected difficulty button
