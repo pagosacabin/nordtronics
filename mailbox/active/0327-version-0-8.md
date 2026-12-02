@@ -1,10 +1,13 @@
 ---
 task_id: "0327"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-02 09:41 MST on Stephen's word (\"Ship this release as 0.8\"). Stephen's call: v1.0 overstates maturity — the game is ~85% finished (mechanics/presentation release-grade; Advanced archetypes, turn cap, and Bethany's playtest still ahead). Product version becomes 0.8; 0.9 when archetypes + mode badge + turn cap land; 1.0 after Bethany's playtest and a round of real games with no structural fixes. Internal v1.0/v1.1 board labels stay as code identifiers (share-code safety); players see 6×5 / 7×7 wording."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-02T18:15:58+00:00"
+lease_until: "2026-12-02T19:45:58+00:00"
 ---
 
 # 0327 — Product version 0.8: display, wording, and the road to 1.0
