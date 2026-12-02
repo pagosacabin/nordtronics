@@ -1,10 +1,13 @@
 ---
 task_id: "0316"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Nudge filed 2026-12-01 evening: Stephen reports the laptop rebooted, and Hermes staged 0312/0313 the same evening, so the worker is running again. 0262's restore_screen = true has been in ~/.config/herdr-core/config.toml since 2026-11-26 and the mechanism was proved in an isolated core; the owed proof is the real-core reboot recovery. If Herdr is not actually up, stage that finding instead of starting it. 0264 (the reboot decision) is moot once this stages — Juno closes it on 0262's verification."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-02T05:47:45+00:00"
+lease_until: "2026-12-02T07:17:45+00:00"
 ---
 
 # 0316 — Nudge: verify restore_screen kept the pane across the reboot, stage 0262
