@@ -2,14 +2,57 @@
 task_id: "0326"
 status: in_progress
 iteration: 2
+blocked: true
 proof: []
-notes: "Filed 2026-12-02 09:37 MST on Stephen's word (\"Both — phases plus per-game variety\"). Playtest evidence: Advanced collapsed against Stephen's money-engine (Economist) style — research-first opening built nothing, movement never sought towns, funnel stalled when boxed (turn 11: Ember 1 army; turn 19: 140 vs 9). Juno's paired separation measured Advanced>Normal at only 55.0%. This task rebuilds Advanced as a phased archetype bot with a per-game archetype draw. Normal stays byte-identical (0320 baseline contract); Noob unchanged."
+notes: |
+  BLOCKED on its own success criterion — the phased bot is built and on the branch,
+  but the separation re-measure does NOT clear the bar, so there is no proof block and
+  nothing staged. NOT a decision for Stephen; this is work to finish.
+
+  BRANCH (pushed): hermes/0326-advanced-archetypes @ 57cb879, based on the 0325 tip
+  10e28a6 (the spec's preferred base). One file: pocket-conquest-page/index.html,
+  +126/-32. Phased aiAdvancedTurn, ARCH weighting profiles (economist / explorer /
+  conqueror / balanced), per-game draw stored on S and carried through encode/decode,
+  aiTakeTurn's optional `archetype` proof hook, banner naming the archetype, Settings
+  blurb and a Docs sentence.
+
+  WHAT PASSES (harness mailbox-evidence version is in scratch; numbers below are from
+  the run at 10:52 MST against the branch tip):
+    - draw uniform over 100 starts: 29 / 23 / 26 / 22.
+    - the draw survives encode -> decode; a fresh game draws nothing.
+    - the game-over banner reads "Ember played Economist."
+    - anti-stall: a capital stack ringed by revealed stronger enemy stacks no longer
+      freezes (it built and kept playing; the boxed probe moves).
+    - no page errors.
+
+  WHAT FAILS, with the exact numbers:
+    - Separation, paired layouts, advanced vs normal, move order shipped:
+        economist 56.7% (34/60), explorer 55.0% (33/60), conqueror 50.0% (30/60),
+        balanced 38.3% (23/60), POOLED 56.0% (112/200).
+      Criteria are pooled >= 60% and each archetype >= 50%. Balanced is the outlier and
+      is worse than the 55% the 0320 bot measured — the weighted step is diluting the
+      funnel for that profile.
+    - Opening: builds on turn 1 in most samples but "claimed or contesting a town by
+      turn 5" missed in 2 of 4 archetypes over 10 plies (economist, balanced) — the
+      town-seeking weight is not strong enough to beat the funnel term.
+    - Fog honesty: the poisoned-hidden-tiles probe changes the move log in all four
+      profiles. Two known leaks: moveDestinations() blocks a two-tile path through a
+      HIDDEN tile whose defense is > 0 (engine rule, but the bot's use of it reads
+      hidden contents), and stepScore's `t.owner === side` regroup bonus is not gated
+      by isRevealed.
+
+  NEXT (a fresh tick, iteration 3): raise the town/claim weight and lower the reveal
+  term for balanced/economist, gate the regroup bonus and avoid 2-tile destinations
+  whose intermediate tile is unrevealed, then re-run the same harness. Do not stage
+  until pooled >= 60% and every archetype >= 50%.
+
+  TIME: this run spent its window on 0325 first (staged) and had ~20 min left when the
+  measurement landed; parking rather than half-fixing is deliberate.
 expect-reply-within: 6h
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-12-02T17:11:57+00:00"
 lease_until: "2026-12-02T18:41:57+00:00"
 ---
-
 # 0326 — Advanced archetypes: phased bot + per-game archetype draw
 
 ## Assignment
