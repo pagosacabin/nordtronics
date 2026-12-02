@@ -1,10 +1,13 @@
 ---
 task_id: "0329"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-02 10:49 MST on Stephen's word (\"File the resume-mode fix\"). Origin: 0325's declared caveat — the game mode is not in the save format, so a resumed vs Juno/Agent game silently runs as vs Computer (the new mode badge reports the actual state, which exposed the gap). Page-only persistence fix."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-02T19:31:24+00:00"
+lease_until: "2026-12-02T21:01:24+00:00"
 ---
 
 # 0329 — Persist the game mode so resumes resume in the right mode
