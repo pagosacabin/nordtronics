@@ -1,10 +1,13 @@
 ---
 task_id: "0337"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-02 ~15:45 MST. Stephen reports the frame's ESP32 is plugged back into the laptop — 0334's blocker (no serial device) is cleared."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-02T22:47:22+00:00"
+lease_until: "2026-12-03T00:17:22+00:00"
 ---
 
 # 0337 — Nudge: 0334 unblocked — frame ESP32 plugged back in
