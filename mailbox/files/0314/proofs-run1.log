@@ -1,0 +1,26 @@
+fresh board: {"ply": 1, "revealed": 9, "vis": {"towns": 1, "treasures": 0, "camps": 0}}
+finish: {"moved": true, "winner": "nord", "ply": 1, "revealed": 12, "vis": {"towns": 1, "treasures": 1, "camps": 0}, "capital": "B2", "from": "C2", "save": null}
+PASS  the game finished through the engine's win path  [nord]
+PASS  the finished board is fully revealed (Stephen's 48-tile case)  [9 -> 12 tiles revealed]
+PASS  the save is retired the moment the game finishes  [None]
+PASS  the fall overlay is up on the finished board
+PASS  View the field closes the overlay but keeps the finished board  [True]
+PASS  a finished game offers no Continue on the title
+after card: {"winner": null, "turn": "nord", "ply": 1, "revealed": 7, "vis": {"towns": 1, "treasures": 0, "camps": 0}}
+PASS  an opponent card after a finish starts a fresh game  [winner=None ply=1 (fresh board ply 1)]
+PASS  the fresh board's fog is a capital-ring set  [revealed=7 outside the rings=[]]
+PASS  the fresh board reveals no treasure and no camp, and no town outside the rings  [{"towns": 1, "treasures": 0, "camps": 0} ringTowns=1]
+PASS  the fresh board is on the game screen  [#/game]
+PASS  a mid-game opponent switch keeps the board exactly as it was  [{"ply": 7, "turn": "nord", "winner": null, "owners": "A1:null:0,B1:null:0,C1:null:0,D1:nul / {"ply": 7, "turn": "nord", "winner": null, "owners": "A1:null:0,B1:null:0,C1:null:0,D1:nul]
+PASS  (b) setup: the second game finished  [nord]
+juno payload: {"url": "http://127.0.0.1:1/pocket-conquest/games", "turn": 1, "gold": {"nord": 10, "ember": 10}, "winner": null, "revealed": 9, "vis": {"towns": 0, "treasures": 0, "camps": 0}, "outside": [], "ringTowns": 0, "sameFogAsLive": true, "live": {"winner": null, "ply": 1}}
+PASS  (b) Juno start after a finish creates the game from a fresh state  [{"turn": 1, "gold": {"nord": 10, "ember": 10}, "winner": null}]
+PASS  (b) the bridge payload's fog is a capital-ring set (no treasure, no camp, no town outside the rings)  [{"revealed": 9, "vis": {"towns": 0, "treasures": 0, "camps": 0}, "outside": [], "ringTowns": 0, "sameFogAsLive": true}]
+PASS  (b) the live board is fresh too  [{'winner': None, 'ply': 1}]
+PASS  (c) a reload on #/game after a finish lands on the title  [#/intro]
+PASS  (c) and offers no Continue
+PASS  (c) and leaves no finished save behind  [None]
+PASS  a mid-game reload still resumes the saved board  [['#/game', 5]]
+PASS  no JS page errors  [[]]
+
+RESULT: ALL PASS

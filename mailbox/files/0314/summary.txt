@@ -1,0 +1,57 @@
+0314 — starting again after a finished game: the numbers and logs behind the reply
+branch hermes/0314-fresh-start-after-finish @ b192b5b44982753d0965ceb79b50ba4b9976c25e
+base   hermes/0310-painted-art @ ad7ecefc455e599710e9a2f87c9a56ece42a9b07
+
+== What was wrong
+Juno's diagnosis is reproduced and confirmed: the fog machinery is sound; the game-flow entry
+points never reset a FINISHED game. Stephen's finished board (48 tiles revealed) was re-entered
+by the opponent cards, by Juno start (the bridge was created from the finished state) and by
+Continue/reload (the save written at game end was resumed as playable).
+
+== Approach chosen: treat-as-no-save, not clear-only-at-finish
+saveGame() refuses to persist a finished game AND removes the stored save; hasSavedGame() and
+resumeSavedGame() treat any decoded save carrying a winner as no save. Chosen over clearing only
+where the game ends because a save written by an older build — or by any path that writes before
+the winner is known — would otherwise still resurrect a finished board, and because render()
+calls saveGame() on every frame (a clear-only rule would be re-created by the next render).
+Persistence ends with the game; the live board, the fall overlay and "View the field" read S,
+not the save, so they are untouched.
+
+== Scripted proofs (proofs_0314.py; 20 checks; four consecutive runs, all PASS)
+Run 1 (proofs.log):
+  fresh board: ply 1, 9 tiles revealed, towns 1 / treasures 0 / camps 0
+  finish:      winner nord through doMove onto the undefended Ember capital, 12 tiles revealed
+  after card:  winner null, ply 1 (a fresh game), 7 tiles revealed, no tile outside the rings
+  juno POST:   turn 1, gold 10/10, winner null, 8 tiles revealed, fog identical to the live board
+  (c) reload on #/game -> #/intro, Continue hidden, no save left behind
+  (d) mid-game switch -> S.ply and every tile owner/armies byte-identical before and after
+  (e) fall overlay up on the finished board; View the field closes it and S.winner stays 'nord'
+Runs 2-4 (proofs-run1..3.log): 20 PASS each. Layouts are random per game, so these runs also
+show the checks are structural (ring membership, fog identity) and not a lucky layout.
+
+Note on "0 towns": a town sitting INSIDE a capital's ring is revealed on ANY fresh board (the
+ring rule reveals whatever is adjacent), so the proof asserts "no town outside the rings, and
+the towns revealed are exactly the ring towns" rather than an absolute zero. Treasures and
+camps are 0 in every run. The finished board in run 1 shows 1 treasure revealed — that is the
+conquest, and it is what the fresh board must not carry over.
+
+== Suites (logs committed)
+verify_taps 42 PASS, verify_moved 42 PASS, verify_personality 45 PASS, exit 0, no JS errors.
+
+verify_personality.py was edited (declared scope extension): its 390/320 px board-overflow probe
+fetched "#/game" directly, and with the new deep-link rule that now lands on the title — the
+probe would have measured the title screen and proved nothing about the board. It now enters the
+board through pickMode('computer') and asserts location.hash == '#/game' before measuring; two
+assertions added (43 -> 45), none removed.
+
+== Reviewer
+Copilot pane t17: live, quota-exceeded ("You have exceeded your monthly quota"), so the card's
+named substitute ran: nvidia/nemotron-3.5-lightning-30b-a3b (0298-0310's substitute). One pass,
+no findings, Verdict: SHIP (review-pass1.md). It found nothing; the proofs and suite logs are the
+evidence.
+
+== Not done / not verified
+- No CI and no ntfy receipt: cabin-play has no .github/workflows at all (ls -> no such directory),
+  so no workflow can fire on any branch and there is no compiled artifact.
+- Nothing was tested against a live Juno bridge endpoint: the Juno proof stubs fetch and inspects
+  the exact POST body the page builds (statePayload), which is the page's own payload — no network.

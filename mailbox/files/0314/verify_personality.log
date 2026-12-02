@@ -1,0 +1,53 @@
+== 0308 personality-pass proof on http://127.0.0.1:8932/index.html
+== 1. Splash: artwork behind, real controls above
+PASS  the artwork layer exists and is decorative (aria-hidden)
+PASS  the interface layer is a sibling above the art
+PASS  NEW GAME is a real <button> and is the topmost element at its centre  [tag/text/hit=True/NEW GAME/True]
+PASS  SETTINGS is a real <button> and is the topmost element at its centre  [tag/text/hit=True/SETTINGS/True]
+PASS  HOW TO PLAY is a real <button> and is the topmost element at its centre  [tag/text/hit=True/HOW TO PLAY/True]
+PASS  the sound toggle is a real button on the title screen
+PASS  every visible splash control, the mute toggle included, is at least 44 px tall  [[('introPlayBtn', 48), ('introSettingsBtn', 48), ('introDocsBtn', 48), ('muteBtn', 44)]]
+PASS  splash controls do not overlap one another  [[]]
+PASS  no horizontal overflow at 390 px on the title screen  [390/390]
+== 2. Splash routing, and Continue only when there is a game
+PASS  a first visit shows no Continue
+PASS  How to Play routes to the rulebook  [#/docs]
+PASS  back from the rulebook reaches the title screen  [#/intro]
+PASS  Settings routes to the settings screen  [#/settings]
+PASS  New Game routes straight to the Play setup  [#/play]
+PASS  choosing an opponent opens the board  [#/game]
+PASS  a distinctive stack is on the board before testing resume  [A1 {'owner': 'nord', 'armies': 5, 'terrain': 'plains', 'barbarians': 0}]
+PASS  a reload that lands on the board resumes the saved position  [#/game {'owner': 'nord', 'armies': 5, 'terrain': 'plains', 'barbarians': 0}]
+PASS  after a game is started, Continue is offered on the title screen
+PASS  Continue resumes the saved position  [#/game {'owner': 'nord', 'armies': 5, 'terrain': 'plains', 'barbarians': 0}]
+== 3. Faction identity
+PASS  the two faction panels render in different materials  [nord!=ember]
+PASS  both faction panels carry a painted emblem  [[1, 1] distinct=2]
+PASS  both capital tiles carry a painted emblem and painted ground  [[{'id': 'B2', 'painted': 1, 'art': True}, {'id': 'F6', 'painted': 1, 'art': True}]]
+PASS  no barbarian badge carries an emblem  [[0]]
+== 4. Legibility at phone width
+PASS  a board tile is at least 40 px at 390 px wide  [51.0x52.0]
+PASS  every tile counter/sigil sits inside its tile  [[]]
+PASS  no splash control or tile label is clipped horizontally  [[]]
+PASS  the board is on screen at 390 px  [#/game]
+PASS  no horizontal overflow at 390 px on the board screen  [390/390]
+PASS  the board is on screen at 320 px  [#/game]
+PASS  no horizontal overflow at 320 px on the board screen  [320/320]
+== 5. The capital-fall moment (real taps, both directions)
+PASS  on an untouched page the fall is announced but stays silent (no gesture yet)  [{'tokens': [], 'unlocked': False, 'shown': True}]
+PASS  after a real gesture the same fall does play its cue  [{'tokens': ['victory'], 'unlocked': True}]
+PASS  tapping the enemy capital opens the assault panel
+PASS  the tap-driven assault captures the capital and ends the game  [nord]
+PASS  the fall overlay is raised with the capital's name and the victor  [THE FALL OF EMBERHOLD / Nordhold triumphs]
+PASS  the moment plays in the winning variant  [fall side-nord won]
+PASS  the sound fires once a real gesture has unlocked audio  [['victory']]
+PASS  the announcement settles to a slim bar instead of blocking the board
+PASS  the announcement dismisses
+PASS  the finished board is still inspectable after the moment (no overlay intercepts it)  [{'tile': 'F6', 'topmost': None, 'inside': True}]
+PASS  the mute toggle turns sound off
+PASS  the losing direction plays its own variant  [THE FALL OF FROSTHOLD / Ember Court triumphs / fall side-ember lost]
+PASS  a muted page plays no cue  [['victory']]
+PASS  unmuting restores the cue  [['victory', 'defeat']]
+PASS  no JS page errors  [[]]
+
+RESULT: ALL PASS
