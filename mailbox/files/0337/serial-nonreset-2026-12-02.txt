@@ -1,0 +1,6 @@
+swap       : photo requested at px 245760 (raster at line 384/480, vsync 45746) -> applied at pos 0 of the next frame in 2632 us (vsync 45746), swap #77, mixed lines 0 (a bare pointer store would have mixed 96)
+live       : show 0 (shuffled 1/1)
+swap       : photo requested at px 40960 (raster at line 64/480, vsync 46343) -> applied at pos 0 of the next frame in 12851 us (vsync 46343), swap #78, mixed lines 0 (a bare pointer store would have mixed 416)
+live       : show 0 (shuffled 1/1)
+swap       : photo requested at px 10240 (raster at line 16/480, vsync 46939) -> applied at pos 0 of the next frame in 15505 us (vsync 46939), swap #79, mixed lines 0 (a bare pointer store would have mixed 464)
+live       : show 0 (shuffled 1/1)

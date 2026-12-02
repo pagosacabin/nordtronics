@@ -1,0 +1,40 @@
++ date -Is
+2026-12-02T15:47:19-07:00
++ cat /proc/uptime
+1217440.43 17856569.32
++ lsusb
++ sed -n 1,20p
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 001 Device 002: ID 174f:2459 Syntek Integrated Camera
+Bus 001 Device 008: ID 046d:c52f Logitech, Inc. Nano Receiver
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 003 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 003 Device 003: ID 04f3:0c4d Elan Microelectronics Corp. ELAN:Fingerprint
+Bus 003 Device 005: ID 0bda:4852 Realtek Semiconductor Corp. Bluetooth Radio
+Bus 003 Device 079: ID 0403:6001 Future Technology Devices International, Ltd FT232 Serial (UART) IC
+Bus 004 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
++ ls -l /dev/serial/by-id/
+total 0
+lrwxrwxrwx. 1 root root 13 Dec  2 15:29 usb-FTDI_FT232R_USB_UART_A5069RR4-if00-port0 -> ../../ttyUSB0
++ ls '/dev/ttyACM*'
++ head -2
+ls: cannot access '/dev/ttyACM*': No such file or directory
++ lsblk -o NAME,SIZE,TYPE,MOUNTPOINT
++ grep -vE loop
+NAME          SIZE TYPE MOUNTPOINT
+zram0         7.1G disk [SWAP]
+nvme0n1     476.9G disk 
+├─nvme0n1p1   600M part /boot/efi
+├─nvme0n1p2     2G part /boot
+└─nvme0n1p3 474.4G part /home
++ ls '/dev/mmcblk*' '/dev/sd?'
+ls: cannot access '/dev/mmcblk*': No such file or directory
+ls: cannot access '/dev/sd?': No such file or directory
++ journalctl -k --since '-90 min' --no-pager
++ grep -iE 'usb .*(new|disconnect)|ttyUSB|mmc'
+Dec 02 15:29:27 home kernel: usb 3-2: USB disconnect, device number 78
+Dec 02 15:29:46 home kernel: usb 3-2: new full-speed USB device number 79 using xhci_hcd
+Dec 02 15:29:46 home kernel: usb 3-2: New USB device found, idVendor=0403, idProduct=6001, bcdDevice= 6.00
+Dec 02 15:29:46 home kernel: usb 3-2: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+Dec 02 15:29:46 home kernel: ftdi_sio ttyUSB0: Unable to read latency timer: -32
+Dec 02 15:29:46 home kernel: usb 3-2: FTDI USB Serial Device converter now attached to ttyUSB0
