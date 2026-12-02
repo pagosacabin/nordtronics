@@ -1,10 +1,13 @@
 ---
 task_id: "0312"
-status: filed
-iteration: 2
+status: in_progress
+iteration: 3
 proof: []
 notes: "Filed 2026-12-01 from Stephen's first playtest of the painted preview (screenshots 17:59-18:00 MST). Bug confirmed by Juno in the 0310 page source: doMove sets from.moved = true ('whatever army is left at the source is spent') and movable() returns 0 for a moved tile — a partial move spends the whole source tile, so the remainder of a split stack cannot move. The engine has the same per-tile boolean. Amended 18:07 MST (iteration 2) with Stephen's merge symptom, same root cause: merging two unmoved stacks spends the destination tile, so the merged stack cannot move at all. Base: hermes/0310-painted-art @ ad7ecefc. 0313 (dark-theme contrast) forks from the same tip and also touches index.html — the two integrate by merge, as 0306/0307 did."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-02T04:00:57+00:00"
+lease_until: "2026-12-02T05:30:57+00:00"
 ---
 
 # 0312 — Split-stack movement: spent armies, not spent tiles
