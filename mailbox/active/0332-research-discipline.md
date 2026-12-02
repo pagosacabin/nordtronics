@@ -1,10 +1,13 @@
 ---
 task_id: "0332"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-02 12:15 MST from Stephen's playtest: he beat Advanced-Economist (turn 21, 154 vs 0 armies) and asked \"How do you play Economist and not go for banking first?\" Diagnosis from page-0326.js: the economist profile lists banking first, but (a) buildOrder \"one\" spends 5g before research every turn, keeping early gold under Banking's 15g cost, and (b) researchOne buys the first AFFORDABLE tech in the list, so at 10–14g Fortification/Smithing leapfrog Banking. Ember did get Banking eventually — late, after cheaper techs, with its income already strangled. Also: economist town weight 2 vs funnel 12 still loses the town race to a human money-engine player."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-02T20:37:59+00:00"
+lease_until: "2026-12-02T22:07:59+00:00"
 ---
 
 # 0332 — Archetype research discipline: the identity tech goes first, no leapfrogging
