@@ -1,10 +1,13 @@
 ---
 task_id: "0339"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-02 ~16:13 MST on Stephen's direction: if Hermes needs card access, build firmware that gives it rather than involving Stephen as middleman ('why involve a middleman'). Stephen will press the button for the shoot. He also reports he can see the SD card now — re-check the host first; it may already be reachable."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-02T23:45:23+00:00"
+lease_until: "2026-12-03T01:15:23+00:00"
 ---
 
 # 0339 — Unblock 0334 without a middleman: card access over serial
