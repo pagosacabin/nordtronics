@@ -1,10 +1,13 @@
 ---
 task_id: "0328"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-02 10:48 MST on Stephen's word (\"File the bridge-persistence follow-up\"). Origin: Copilot's 0324 release-pass MAJOR finding — the bridge GameStore is in-memory, so a restart loses the per-game capital map and the next move on a randomised board is refused 400 (page falls back to vs Computer). 0324 fixed the README to match reality and deferred persistence as a follow-up decision; Stephen took it. Locked security lane (backend API): Copilot 7-item checklist applies."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-02T18:36:32+00:00"
+lease_until: "2026-12-02T20:06:32+00:00"
 ---
 
 # 0328 — Persist the bridge game store across restarts
