@@ -1,0 +1,14 @@
+== ls .github (branch worktree)
+ls: cannot access '.github': No such file or directory
+
+== git ls-tree -r --name-only origin/hermes/0326-advanced-archetypes .github
+(empty output = no .github path on the branch)
+
+== gh api repos/pagosacabin/cabin-play/contents/.github/workflows
+GitHub Auth: curl
+User: pagosacabin
+Repo: pagosacabin/cabin-play
+{"message":"Not Found","documentation_url":"https://docs.github.com/rest/repos/contents#get-repository-content","status":"404"}gh: Not Found (HTTP 404)
+
+== gh run list --branch hermes/0326-advanced-archetypes
+(no rows = no run)
