@@ -1,0 +1,38 @@
+== preview unit
+ActiveState=active
+SubState=running
+FragmentPath=/home/astroboy/.config/systemd/user/pocket-conquest-preview.service
+MainPID=2388932
+NRestarts=0
+ExecMainStartTimestamp=Wed 2026-12-02 04:35:08 MST
+
+== listeners
+LISTEN 0      5                                   127.0.0.1:8767       0.0.0.0:*    users:(("python3",pid=1678369,fd=3))         
+LISTEN 0      5                                   127.0.0.1:8768       0.0.0.0:*    users:(("python3",pid=2388932,fd=3))         
+
+== live bridge 8767 (must be untouched)
+ActiveState=active
+MainPID=1678369
+NRestarts=0
+ExecMainStartTimestamp=Sat 2026-11-28 19:54:23 MST
+
+== live bridge health
+{"ok": true}
+
+== preview health (both mounts)
+{"ok": true, "version": "1.1"}
+{"ok": true, "version": "1.1"}
+
+== preview journal tail
+Dec 02 04:35:11 home run.sh[2388932]: pocket-conquest-move method=GET path=/pocket-conquest-preview/health status=200 source=none elapsed_ms=0
+Dec 02 04:35:11 home run.sh[2388932]: pocket-conquest-move method=GET path=/pocket-conquest/health status=200 source=none elapsed_ms=0
+Dec 02 04:35:24 home run.sh[2388932]: pocket-conquest-move method=POST path=/games status=200 source=engine elapsed_ms=1 event=create game=12b38a5d30c85983
+Dec 02 04:35:25 home run.sh[2388932]: pocket-conquest-move method=POST path=/games/12b38a5d30c85983/move status=200 source=model elapsed_ms=1119 event=game_move game=12b38a5d30c85983 adopted=False move=T_fortification usage={"prompt_tokens": 1229, "completion_tokens": 3, "total_tokens": 1232, "prompt_tokens_details": {"cached_tokens": 128}, "prompt_cache_hit_tokens": 128, "prompt_cache_miss_tokens": 1101}
+Dec 02 04:35:25 home run.sh[2388932]: pocket-conquest-move method=GET path=/games/12b38a5d30c85983 status=200 source=engine elapsed_ms=0 event=poll game=12b38a5d30c85983
+Dec 02 04:35:33 home run.sh[2388932]: pocket-conquest-move method=GET path=/health status=200 source=none elapsed_ms=0
+Dec 02 04:35:33 home run.sh[2388932]: pocket-conquest-move method=POST path=/games status=200 source=engine elapsed_ms=0 event=create game=669e6f64ae20dd7e
+Dec 02 04:35:34 home run.sh[2388932]: pocket-conquest-move method=POST path=/games/669e6f64ae20dd7e/move status=200 source=model elapsed_ms=795 event=game_move game=669e6f64ae20dd7e adopted=False move=M_F6_F5_1 usage={"prompt_tokens": 1229, "completion_tokens": 9, "total_tokens": 1238, "prompt_tokens_details": {"cached_tokens": 640}, "prompt_cache_hit_tokens": 640, "prompt_cache_miss_tokens": 589}
+Dec 02 04:35:34 home run.sh[2388932]: pocket-conquest-move method=GET path=/games/669e6f64ae20dd7e status=200 source=engine elapsed_ms=0 event=poll game=669e6f64ae20dd7e
+Dec 02 04:35:34 home run.sh[2388932]: pocket-conquest-move method=POST path=/pocket-conquest-move status=200 source=model elapsed_ms=780 moves_listed=0 legal=17 attempts=1 usage={"prompt_tokens": 1227, "completion_tokens": 5, "total_tokens": 1232, "prompt_tokens_details": {"cached_tokens": 640}, "prompt_cache_hit_tokens": 640, "prompt_cache_miss_tokens": 587}
+Dec 02 04:35:56 home run.sh[2388932]: pocket-conquest-move method=GET path=/pocket-conquest-preview/health status=200 source=none elapsed_ms=0
+Dec 02 04:35:56 home run.sh[2388932]: pocket-conquest-move method=GET path=/pocket-conquest/health status=200 source=none elapsed_ms=0

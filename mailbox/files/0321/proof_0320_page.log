@@ -1,0 +1,47 @@
+== S1 settings control
+PASS  default difficulty is Normal
+PASS  Normal button is the pressed one by default
+PASS  choosing Advanced persists it
+PASS  difficulty survives a reload
+PASS  the Play computer card shows the level  [Difficulty: Advanced]
+
+== S2 mid-game change applies on the next bot turn
+PASS  the next turn reads the new level without a reload  [['noob', 'advanced']]
+
+== L1 Noob builds at a random stronghold, Normal at the closest
+PASS  Normal always builds at the same (closest) site  [{'C3'}]
+PASS  Noob builds at more than one site (random stronghold)  [['C3', 'F6', 'G5']]
+
+== L2 Noob declines a marginal attack Normal takes
+PASS  Normal assaults the 4-stack with 5  [The line breaks, and somewhere a cook drops a ladle. Ember Court takes F5 with 5 armies! Ember Court clears a barbarian camp at F5 — it is an ordinary plain now. Ember Court assaults F5 (the barbarian]
+PASS  Noob does not assault it (5 < 4+2)  [Ember Court moves 5 from F6 to E6 — claimed!]
+
+== L3 Advanced claims an adjacent revealed treasure
+PASS  Advanced moves onto F7 and claims the gold  [{"owner": "ember", "treasure": null}]
+PASS  Normal walks past it and the treasure stays  [{"kind": "gold", "bonus": null}]
+
+== L4 Advanced makes a two-tile Logistics march
+PASS  Advanced ends the march two tiles from C4 (on B3)  [['B3']]
+PASS  Normal moves only one tile  [['B4']]
+
+== L5 Advanced reinforces a threatened town Normal leaves
+PASS  Advanced moves onto the threatened town G3  [{"G3": 10, "F3": 0}]
+PASS  Normal funnels away from it  [{"G3": 0}]
+
+== F1 no level attacks an unrevealed defender
+PASS  noob does not assault the face-down camp  [Ember Court moves 20 from F6 to E6 — claimed!]
+PASS  normal does not assault the face-down camp  [Ember Court moves 20 from F6 to E6 — claimed!]
+PASS  advanced does not assault the face-down camp  [Ember Court moves 20 from F6 to E6 — claimed!]
+
+== F2 Advanced does not defend against a HIDDEN enemy stack
+PASS  Advanced does not treat the face-down stack as a threat  [{"G3": 0}]
+
+== S3 separation: Advanced vs Noob, 100 matches
+    {"advWins": 79, "draws": 0, "n": 100, "avgPlies": 24}
+PASS  Advanced wins at least 65% of 100 matches  [{"advWins": 79, "draws": 0, "n": 100, "avgPlies": 24}]
+PASS  every match terminated  [{"advWins": 79, "draws": 0, "n": 100, "avgPlies": 24}]
+
+== R1 Normal regression vs the pre-change page (3ab23c2)
+PASS  20/20 seeded Normal turns are byte-identical to the pre-change bot  [same=20 diffs=[]]
+
+RESULT: PASS

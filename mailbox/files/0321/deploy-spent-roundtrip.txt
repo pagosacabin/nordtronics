@@ -1,0 +1,103 @@
+{
+  "create_request_tile_B2": {
+    "terrain": "capital",
+    "name": "",
+    "owner": "nord",
+    "armies": 5,
+    "militia": 0,
+    "immobile": 0,
+    "spent": 3,
+    "ready": 2,
+    "treasure": null,
+    "camp": false,
+    "barbarians": 0
+  },
+  "create_status": 200,
+  "create_reply_tile_B2": {
+    "id": "B2",
+    "terrain": "capital",
+    "name": "",
+    "owner": "nord",
+    "armies": 5,
+    "immobile": 0,
+    "spent": 3,
+    "acquiredPly": 0,
+    "treasure": null,
+    "camp": false,
+    "barbarians": 0
+  },
+  "game_id": "12b38a5d30c85983",
+  "engine_after_move": {
+    "B2": {
+      "armies": 3,
+      "spent": 3,
+      "built": 0
+    },
+    "B1": {
+      "armies": 2,
+      "spent": 2,
+      "built": 0
+    }
+  },
+  "side_after_end": "R",
+  "move_status": 200,
+  "juno_move": "T fortification",
+  "move_reply_tile_B2": {
+    "id": "B2",
+    "terrain": "capital",
+    "name": "",
+    "owner": "nord",
+    "armies": 3,
+    "immobile": 0,
+    "spent": 0,
+    "acquiredPly": 0,
+    "treasure": null,
+    "camp": false,
+    "barbarians": 0
+  },
+  "move_reply_tile_B1": {
+    "id": "B1",
+    "terrain": "hills",
+    "name": "",
+    "owner": "nord",
+    "armies": 2,
+    "immobile": 0,
+    "spent": 0,
+    "acquiredPly": 0,
+    "treasure": null,
+    "camp": false,
+    "barbarians": 0
+  },
+  "poll_status": 200,
+  "poll_turn": "nord",
+  "poll_winner": null,
+  "poll_tile_count": 49,
+  "poll_tile_B2": {
+    "id": "B2",
+    "terrain": "capital",
+    "name": "",
+    "owner": "nord",
+    "armies": 3,
+    "immobile": 0,
+    "spent": 0,
+    "acquiredPly": 0,
+    "treasure": null,
+    "camp": false,
+    "barbarians": 0
+  },
+  "poll_tile_B1": {
+    "id": "B1",
+    "terrain": "hills",
+    "name": "",
+    "owner": "nord",
+    "armies": 2,
+    "immobile": 0,
+    "spent": 0,
+    "acquiredPly": 0,
+    "treasure": null,
+    "camp": false,
+    "barbarians": 0
+  },
+  "poll_every_tile_has_counts": false,
+  "poll_embedded_engine_sha": null
+}

@@ -1,0 +1,54 @@
+== tap-sequence test on merged: http://127.0.0.1:8990/pocket-conquest-page/index.html
+== 1. Logistics: straight two-tile destination tap
+PASS  A1 selected by tap  [A1]
+PASS  A3 highlighted as reachable at range 2  [['A2', 'A3', 'B1', 'B2', 'C1']]
+PASS  tap on A3 executes the two-tile move  [A3={'owner': 'nord', 'armies': 3, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}, A1={'owner': 'nord', 'armies': 0, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}]
+PASS  the tap did not merely deselect (bug signature)  [A3]
+PASS  a move line was logged  []]
+== 2. Logistics: L-shaped (turn) two-tile path
+PASS  D2 highlighted (turn path C1-D1-D2)  [['A1', 'B1', 'B2', 'C2', 'C3', 'D1', 'D2', 'E1']]
+PASS  D2 is a range-2 destination in the model  [{'D1': 1, 'B1': 1, 'C2': 1, 'E1': 2, 'D2': 2, 'A1': 2, 'B2': 2, 'C3': 2}]
+PASS  tap on D2 executes the L-shaped move  [D2={'owner': 'nord', 'armies': 2, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}, C1={'owner': 'nord', 'armies': 0, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}]
+== 3. Range-1 behaviour unchanged
+PASS  range-1 plain move still works  [{'owner': 'nord', 'armies': 3, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}]
+PASS  an adjacent enemy is a range-1 tap target (attack, not a move)  [['A2', 'B1', 'B2', 'C1']]
+PASS  range-1 tap on an enemy opens the attack panel  [{'from': 'A1', 'to': 'A2', 'count': 3, 'supports': ['B2']}]
+PASS  attack sources from A1 to A2  [{'from': 'A1', 'to': 'A2', 'count': 3, 'supports': ['B2']}]
+PASS  pincer support offered at range 1  [['B2']]
+PASS  no move happened on the attack tap  [{'owner': 'ember', 'armies': 2, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}]
+PASS  tap on an own stack selects it  [B1]
+PASS  tap on the selected tile deselects  [None]
+== 4. Two-tile move vs a fight tile
+PASS  a fight tile at range 2 is not a destination  [['A2', 'B1', 'B2', 'C1']]
+PASS  tap on that tile does not move the stack  [A1={'owner': 'nord', 'armies': 3, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}, A3={'owner': 'ember', 'armies': 2, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}]
+PASS  no two-tile attack panel was opened  [None]
+PASS  a fight on the intermediate tile blocks the path past it  [['A2', 'B1', 'B2', 'C1']]
+PASS  a barbarian stack at range 2 is not a destination  [['A2', 'B1', 'B2', 'C1']]
+PASS  a militia town at range 2 is not a destination  [['A2', 'B1', 'B2', 'C1']]
+== 5. No pincer support on a two-tile move
+PASS  doMove refuses a support on a range-2 move  [False]
+PASS  the refused two-tile pincer left the board untouched  [A1={'owner': 'nord', 'armies': 3, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}, A3={'owner': None, 'armies': 0, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}]
+PASS  a plain tap-move to that tile still works (no support attached)  [{'owner': 'nord', 'armies': 3, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}]
+PASS  no attack panel for a range-2 destination  [None]
+== 6. Fog: two-tile move onto a face-down tile
+PASS  A3 starts face-down (test is not vacuous)  [['A3', 'A4', 'A5', 'A6', 'A7', 'B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']]
+PASS  a stack can be selected on a revealed tile  [A1]
+PASS  the face-down tile is a range-2 destination in the model  [{'B1': 1, 'A2': 1, 'C1': 2, 'B2': 2, 'A3': 2}]
+PASS  face-down tiles carry no .reachable class (pre-existing render path)  [['A2']]
+PASS  tapping the face-down tile executes the move  [{'owner': 'nord', 'armies': 2, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}]
+PASS  the tile flipped: A3 is now revealed  [['A1', 'A2', 'A3', 'A4', 'B3']]
+PASS  A3 is no longer rendered face-down  [['A5', 'A6', 'A7', 'B1', 'B2', 'B4', 'B5', 'B6', 'B7', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']]
+== 7. Without Logistics nothing changes
+PASS  no range-2 highlight without Logistics  [['A2', 'B1']]
+PASS  only the orthogonal neighbours are reachable  [['A2', 'B1']]
+PASS  a range-2 tap without Logistics does not move  [A1={'owner': 'nord', 'armies': 3, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}, A3={'owner': None, 'armies': 0, 'terrain': 'plains', 'barbarians': 0, 'militia': 0}]
+== 8. Every highlighted tile is a tile a tap will move to
+PASS  rendered highlights equal moveDestinations() on every sampled source  [[]]
+PASS  every highlighted destination accepts the tap  [[]]
+PASS  no JS page errors  [[]]
+== 9. Own militia town: the page reinforces (engine divergence, see the engine proof)
+PASS  own militia town is a range-2 destination on the page  [['A2', 'A3', 'B1', 'B2', 'C1']]
+PASS  the page reinforces rather than assaulting its own militia  [A3={'owner': 'nord', 'armies': 2, 'terrain': 'town', 'barbarians': 0, 'militia': 2}, A1=0]
+PASS  no attack panel against an own town  [None]
+
+RESULT: ALL PASS

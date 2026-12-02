@@ -1,0 +1,27 @@
+== marker presence in the merged page
+PRESENT 0318 growTownsIfDue barbarian guard  [if (t.barbarians > 0) continue;]
+PRESENT 0318 both-defenders sentence (page rules string)  [if militia and barbarians are ever both present, an attacker]
+PRESENT 0318 docs town-growth paragraph  [but never a town occupied by barbarians]
+PRESENT 0318 docs barbarians bullet  [An occupied town has 0 militia and does not regrow until the]
+PRESENT 0319 masked payload viewTile  [function viewTile(side, id, t)]
+PRESENT 0319 legalSummary mask threading  [function legalSummary(side, view)]
+PRESENT 0319 view-mode fight gating  [in view mode only a revealed tile may advertise a fight]
+PRESENT 0319 call site passes mask  [legal: legalSummary(side, mask),]
+PRESENT 0320 difficulty setting  [pc-difficulty]
+PRESENT 0320 Noob margin  [NOOB_ATTACK_MARGIN]
+PRESENT 0320 Advanced town bonus  [ADV_ATTACK_TOWN_BONUS]
+PRESENT 0320 Advanced logistics  [ADV_LOGISTICS_TWO]
+PRESENT 0320 Advanced defend  [ADV_DEFEND]
+
+== marker presence per revision (page only)
+2b1617d1 base  0 0 0 0 0 0 0 0 0 0 0 0 0
+0318           1 1 1 1 0 0 0 0 0 0 0 0 0
+0320           0 0 0 0 1 1 1 1 1 1 1 1 1
+0321 merge     1 1 1 1 1 1 1 1 1 1 1 1 1
+
+== merge-only page diff (ab13913..4b336a5)
+ pocket-conquest-bridge/agent_core.py | 14 +++++++-------
+ pocket-conquest-bridge/rules.md      |  3 ++-
+ pocket-conquest-page/index.html      | 10 ++++++----
+ 3 files changed, 15 insertions(+), 12 deletions(-)
+

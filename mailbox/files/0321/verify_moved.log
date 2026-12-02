@@ -1,0 +1,62 @@
+== split-stack tap test on merged: http://127.0.0.1:8990/pocket-conquest-page/index.html
+== 1. split 3 -> move 1, then move the remaining 2 (Stephen's case)
+PASS  the first move happened (2 left at A1, 1 at A2)  [A1={'owner': 'nord', 'armies': 2, 'terrain': 'plains', 'militia': 0, 'barbarians': 0}, A2={'owner': 'nord', 'armies': 1, 'terrain': 'plains', 'militia': 0, 'barbarians': 0}]
+PASS  A1 keeps 2 fresh armies (spent count is 0, not a tile flag)  [spent=0, ready=2]
+PASS  A2's arrival is spent  [spent=1, ready=0]
+PASS  selecting the remainder highlights its neighbours again  [['A2', 'B1']]
+PASS  the remaining 2 moved (A1 empty, B1 holds 2)  [A1={'owner': 'nord', 'armies': 0, 'terrain': 'plains', 'militia': 0, 'barbarians': 0}, B1={'owner': 'nord', 'armies': 2, 'terrain': 'plains', 'militia': 0, 'barbarians': 0}]
+PASS  two move lines were logged  [2]
+PASS  B1's arrival is spent, so it cannot move on  [0]
+PASS  the spent stack at B1 highlights nothing  [[]]
+PASS  A1 is empty after the split completed  [{'owner': 'nord', 'armies': 0, 'terrain': 'plains', 'militia': 0, 'barbarians': 0}]
+== 2. split, then assault with the remainder
+PASS  the split move happened (11 left at A1)  [{'owner': 'nord', 'armies': 11, 'terrain': 'plains', 'militia': 0, 'barbarians': 0}]
+PASS  the remainder can still reach the enemy tile  [['A2', 'B1']]
+PASS  the enemy tap opened the attack panel  [{'from': 'A1', 'to': 'B1', 'count': 11, 'supports': []}]
+PASS  the assault resolved (B1 is nord)  [{'owner': 'nord', 'armies': 11, 'terrain': 'plains', 'militia': 0, 'barbarians': 0}]
+PASS  the stack that took B1 arrives fully spent  [spent=11, armies=11]
+PASS  nothing is left movable at the assaulting tile  [spent=0, armies=0]
+PASS  the spent attacker highlights nothing  [[]]
+== 3. merge two unmoved stacks, then move the destination's count onward
+PASS  the merge happened (A2 holds 4, A1 empty)  [A1={'owner': 'nord', 'armies': 0, 'terrain': 'plains', 'militia': 0, 'barbarians': 0}, A2={'owner': 'nord', 'armies': 4, 'terrain': 'plains', 'militia': 0, 'barbarians': 0}]
+PASS  only the arrivals are spent: A2 keeps 2 ready (its original count)  [spent=2, ready=2]
+PASS  the merged stack can move (Stephen's merge symptom)  [['A1', 'A3', 'B2']]
+PASS  it moved exactly its fresh count (2 left at A2, all spent)  [A2={'owner': 'nord', 'armies': 2, 'terrain': 'plains', 'militia': 0, 'barbarians': 0} spent=2 A3={'owner': 'nord', 'armies': 2, 'terrain': 'plains', 'militia': 0, 'barbarians': 0}]
+PASS  no army is left movable on the merged tile  [0]
+PASS  the arrivals at A3 are spent too  [0]
+PASS  no leapfrog: only 2 armies ever moved out of A3  [{'owner': 'nord', 'armies': 2, 'terrain': 'plains', 'militia': 0, 'barbarians': 0}]
+== 4. merge into a partially spent stack: only the fresh count is movable
+PASS  the partially spent stack reports 2 ready of 3  [ready=2, spent=1]
+PASS  the merge added the 2 fresh armies (5 on A4, 3 spent)  [A4={'owner': 'nord', 'armies': 5, 'terrain': 'plains', 'militia': 0, 'barbarians': 0} spent=3]
+PASS  the merged stack's movable count is the destination's fresh 2  [2]
+PASS  it moved 2 and is now fully spent (3 left, 3 spent)  [A4={'owner': 'nord', 'armies': 3, 'terrain': 'plains', 'militia': 0, 'barbarians': 0} spent=3 ready=0]
+== 5. a fully spent stack is spent; rollover clears the count; built armies
+PASS  moving the whole stack leaves the destination fully spent  [spent=2, ready=0]
+PASS  after a full round the stack is fresh again (turn back to nord)  [nord]
+PASS  the spent count was cleared for the incoming side  [spent=0, ready=2]
+PASS  the build added one army  [2 -> 3]
+PASS  the newly built army adds no ready armies  [2 -> 2]
+PASS  next turn the built army can move  [ready=3, armies=3]
+== 6. share codes carry the counts; v3 marker and PC1 still load
+PASS  the code decoded (PC3)  [{'version': 'PC3.', 'a1spent': 0, 'a1ready': 2, 'a1armies': 2, 'a2spent': 1}]
+PASS  the split state survives the round trip: A1 fresh, A2 spent  [{'version': 'PC3.', 'a1spent': 0, 'a1ready': 2, 'a1armies': 2, 'a2spent': 1}]
+PASS  a v3 marker code loads as a fully spent stack  [{'a2spent': 1, 'a2ready': 0, 'a2armies': 1}]
+PASS  control: the same code without a spent map decodes fresh  [{'a2spent': 0, 'a2ready': 1}]
+PASS  a v1.0 game encodes as a legacy PC1 code  [{'prefix': 'PC1.', 'a1spent': 0, 'a1ready': 2, 'a1armies': 2, 'a2spent': 1, 'rows': 5, 'cols': 6}]
+PASS  the legacy code carries the split counts too (A1 fresh 2, A2 spent 1)  [{'prefix': 'PC1.', 'a1spent': 0, 'a1ready': 2, 'a1armies': 2, 'a2spent': 1, 'rows': 5, 'cols': 6}]
+== 7. Juno mode: the page's spent counts reach the engine as counts
+PASS  the bridge accepted the page state (49 tiles)  [49]
+PASS  the split source converts to engine spent=0 with 2 movable armies  [{'terrain': 'capital', 'owner': 'S', 'town': None, 'capital': 'S', 'armies': 2, 'moved': False, 'spent': 0, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  the arrival converts to engine spent=1  [{'terrain': 'plain', 'owner': 'S', 'town': None, 'capital': None, 'armies': 1, 'moved': True, 'spent': 1, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  the page sends the counts on the wire  [A1={'terrain': 'capital', 'name': '', 'owner': 'nord', 'armies': 2, 'militia': 0, 'immobile': 0, 'spent': 0, 'defenders': 2, 'ready': 2, 'treasure': None, 'camp': False, 'barbarians': 0}, A2={'terrain': 'plains', 'name': '', 'owner': 'nord', 'armies': 1, 'militia': 0, 'immobile': 0, 'spent': 1, 'defenders': 1, 'ready': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  the local stack was spent before the bridge answered  [{'spentBefore': 1, 'a2spent': 0, 'a2ready': 1, 'a2armies': 1, 'turn': 'nord'}]
+PASS  adopting the handed-back turn clears the page's spent count  [{'spentBefore': 1, 'a2spent': 0, 'a2ready': 1, 'a2armies': 1, 'turn': 'nord'}]
+== 8. Built-in computer: no stack moves twice in a ply; a full game completes
+PASS  no AI stack moved twice in one turn  [{'dup': [], 'sources': ['C4', 'A1']}]
+PASS  the AI did move (at least one move line)  [2]
+PASS  the scripted AI-vs-AI game ran to a winner or the ply cap without a JS error  [{'plies': 24, 'winner': 'ember', 'moves': 12, 'dup': [], 'armiesOnBoard': 73}]
+PASS  no stack on either side moved twice in one ply over the whole game  [[]]
+PASS  the scripted mover actually moved stacks  [12]
+PASS  no JS page errors  [[]]
+
+RESULT: ALL PASS

@@ -1,0 +1,4 @@
+ pocket-conquest-bridge/agent_core.py |  14 +-
+ pocket-conquest-bridge/rules.md      |   3 +-
+ pocket-conquest-page/index.html      | 331 +++++++++++++++++++++++++++++++++--
+ 3 files changed, 323 insertions(+), 25 deletions(-)

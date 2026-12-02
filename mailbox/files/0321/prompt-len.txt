@@ -1,0 +1,3 @@
+initial-position prompt: 3901 chars
+widest proof scenario (proof_techs.rich_position) prompt: 3997 chars
+cap 4000 -> OK

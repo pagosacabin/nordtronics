@@ -1,0 +1,62 @@
+== branch: hermes/0321-v11-release  tip: 4b336a537fdf1f43b70a28fc5e3f72015f920859
+   merge parents: ab13913de346eadb2eeafdbae66ef9c85d76bd7e 6ad8f6dda28a279d0d23675ae9a94c21da87a045
+== base for review: 2b1617d1e5d0314488ce28658002be2c5875c5c8
+
+== engine selftests
+agent_core selftest total failures: 0
+agent_core selftest total failures: 0
+pocket_conquest selftest total failures: 0
+
+== 0318 engine regression proof  (run with PYTHONPATH=. so the script finds the engine)
+== setup
+PASS  co-occupied tile is a town with militia 2 and barbarians 2  [militia 2 barbarians 2]
+
+== strong attacker (20) x 300 seeded runs
+PASS  every capture cleared both groups and no owned tile carried barbarians  [300 captures in 300 runs; 0 violations]
+PASS  a strong attacker captures in most runs  [300/300]
+
+== weak attacker (1) x 300 seeded runs
+PASS  every weak-attacker capture cleared both groups  [3 captures in 300 runs; 0 violations]
+
+== the occupied town does not grow militia in the engine
+PASS  engine growth leaves an occupied town's militia unchanged  [[2, 2, 2]]
+
+RESULT: ALL PASS
+
+== existing engine proofs
+--- proof_techs.py
+PASS logistics_two_tile_move_blocks_the_attack -- M B2 B4 1 illegal without Logistics, legal with it; the mover is spent; defended landings refused
+PASS banking_raises_town_income -- 2 owned towns: 13 -> 15 gold, and END pays 15
+PASS one_tech_per_turn_and_gold -- 40 gold -> 25 after Banking; no second research offered; reopens after END
+PASS research_is_allowed_any_time_in_turn -- allowed after B B2 1 and after M B2 B3 1; second refused; other side and game over refused
+PASS prompt_carries_the_rules -- rules present, 3997 chars, 'T logistics' parses
+PASS bridge_agent_researches_in_a_probe_game -- local bridge on :8799 with a loopback stub -> move 'T banking' (prompt carried TECH: rules and offered T banking); engine applies it: techs ['banking'], gold 25
+
+proof_techs total failures: 0
+--- proof_v11_fog.py
+PASS: revealed barbarians march 1 tile, ties to the lower name
+PASS: a cleared camp becomes an ordinary plain
+PASS: barbarians occupy a town; a player stack retakes it
+PASS: the AI prompt hides contents and carries both rules
+PASS: v1.0 games are unchanged
+      rules.md 8387 bytes, prompt 3720 bytes: both carry all rule systems
+PASS: rules.md and the AI prompt carry every rule system
+proof total failures: 0
+--- proof_v11_board.py
+PASS board_shape -- 49 tiles, capitals ['B2', 'F6'] (manhattan 8), 7 hills, 4 towns ['Crossroads', 'Millbrook', 'Northford', 'Southmere']
+PASS adapter_roundtrip_7x7 -- page payload 49 tiles -> engine position 49 tiles, capitals B2/F6 preserved
+PASS legacy_6x5_still_loads -- 30 tiles, capitals B5/E1, F5 neighbours ['F4', 'E5'], legal moves 14
+PASS ragged_board_refused -- 48-tile board refused: Grid must be a full 7x7 or 6x5 board, got 48 tiles
+PASS growth_on_turn_three -- turn 3: {'D1': 1, 'E3': 1, 'C5': 1, 'G5': 2} -> {'D1': 2, 'E3': 2, 'C5': 2, 'G5': 3}
+PASS growth_caps_and_repeats -- militia by turn 10 (growth on 3, 6, 9): {'D1': 4, 'E3': 4, 'C5': 4, 'G5': 4}
+PASS prompt_names_the_new_board -- prompt says 7x7 (A-G,1-7) for a v1.1 board and 6x5 (A-F,1-5) for a v1.0 one
+proof_v11_board total failures: 0
+--- proof_split_stacks.py
+PASS  the page's spent counts reach the engine exactly  [B4={'terrain': 'plain', 'owner': 'S', 'town': None, 'capital': None, 'armies': 3, 'moved': True, 'spent': 1, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, B5={'terrain': 'capital', 'owner': 'S', 'town': None, 'capital': 'S', 'armies': 3, 'moved': False, 'spent': 0, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  the engine's counts reach the page exactly  [{'id': 'B4', 'terrain': 'plains', 'name': '', 'owner': 'nord', 'armies': 3, 'immobile': 0, 'spent': 1, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  a bridge-side split move merges with the counts intact  [{'terrain': 'plain', 'owner': 'S', 'town': None, 'capital': None, 'armies': 5, 'moved': True, 'spent': 3, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  and the page sees 2 movable of 5 with 3 spent  [{'id': 'B4', 'terrain': 'plains', 'name': '', 'owner': 'nord', 'armies': 5, 'immobile': 0, 'spent': 3, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+== 8. a full engine game completes under the count model
+PASS  the game terminated (winner or frame cap) without an exception  [frames=600, winner=None]
+
+RESULT: ALL PASS
