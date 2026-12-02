@@ -1,0 +1,73 @@
+===== proof_split_stacks
+== 1. a split stack: move 1, then move the remaining 2
+PASS  the first move left 1 army at B5, fresh (spent 0)  [{'terrain': 'capital', 'owner': 'S', 'town': None, 'capital': 'S', 'armies': 1, 'moved': False, 'spent': 0, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  the arrival at B4 is spent (spent 2, movable 0)  [{'terrain': 'plain', 'owner': 'S', 'town': None, 'capital': None, 'armies': 2, 'moved': True, 'spent': 2, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  legal moves still offer the remainder from B5  [['M B5 B4 1', 'M B5 A5 1', 'M B5 C5 1']]
+PASS  and only the remainder: no move of 2 or 3 armies from B5
+PASS  the second move happened (B5 empty, A5 holds 1)  [B5={'terrain': 'capital', 'owner': 'S', 'town': None, 'capital': 'S', 'armies': 0, 'moved': False, 'spent': 0, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, A5={'terrain': 'hill', 'owner': 'S', 'town': None, 'capital': None, 'armies': 1, 'moved': True, 'spent': 1, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+== 2. merge two unmoved stacks, then move the destination's original count
+PASS  the merge produced 4 armies at B4 with 2 spent (the arrivals)  [{'terrain': 'plain', 'owner': 'S', 'town': None, 'capital': None, 'armies': 4, 'moved': True, 'spent': 2, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  the merged stack reports its original 2 armies movable  [2]
+PASS  the merged stack can move at all (Stephen's merge symptom)  [['M B4 B3 1', 'M B4 B3 2', 'M B4 A4 1', 'M B4 A4 2', 'M B4 C4 1', 'M B4 C4 2', 'M B4 B5 1', 'M B4 B5 2']]
+PASS  no leapfrog: a move of 3 armies is not offered
+PASS  the fresh count moved onward (C4 2 spent, B4 2 spent of 2)  [B4={'terrain': 'plain', 'owner': 'S', 'town': None, 'capital': None, 'armies': 2, 'moved': True, 'spent': 2, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, C4={'terrain': 'plain', 'owner': 'S', 'town': None, 'capital': None, 'armies': 2, 'moved': True, 'spent': 2, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+== 3. merge into a partially spent stack: only the fresh count is movable
+PASS  the destination now holds 5 armies, 3 spent  [{'terrain': 'plain', 'owner': 'S', 'town': None, 'capital': None, 'armies': 5, 'moved': True, 'spent': 3, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  exactly the 2 fresh armies are movable  [2]
+== 4. an assault spends every army that fought
+PASS  the town fell to S  [{'terrain': 'town', 'owner': 'S', 'town': {'name': 'Crossroads', 'militia': 0}, 'capital': None, 'armies': 12, 'moved': True, 'spent': 12, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  the armies that took it arrive fully spent  [{'terrain': 'town', 'owner': 'S', 'town': {'name': 'Crossroads', 'militia': 0}, 'capital': None, 'armies': 12, 'moved': True, 'spent': 12, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  a held assault leaves every survivor spent  [{'terrain': 'plain', 'owner': 'S', 'town': None, 'capital': None, 'armies': 1, 'moved': True, 'spent': 1, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  and offers no further move from that tile
+== 5. built armies cannot move the turn they are built, but can next turn
+PASS  the build added one army to B5 (3 -> 4)  [{'terrain': 'capital', 'owner': 'S', 'town': None, 'capital': 'S', 'armies': 4, 'moved': False, 'spent': 0, 'built': True, 'built_armies': 1, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  only the 3 unbuilt armies are movable  [3]
+PASS  a move of 4 armies is not legal, 3 is
+PASS  next S turn all 4 armies are movable  [4]
+== 6. END zeroes the spent count for the side whose turn begins
+PASS  B4 is spent mid-turn
+PASS  after a full round B4 is fresh again (0 spent, 2 movable)  [{'terrain': 'plain', 'owner': 'S', 'town': None, 'capital': None, 'armies': 2, 'moved': False, 'spent': 0, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+== 7. bridge adapter: the counts round-trip page -> engine -> page
+PASS  the page's spent counts reach the engine exactly  [B4={'terrain': 'plain', 'owner': 'S', 'town': None, 'capital': None, 'armies': 3, 'moved': True, 'spent': 1, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, B5={'terrain': 'capital', 'owner': 'S', 'town': None, 'capital': 'S', 'armies': 3, 'moved': False, 'spent': 0, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  the engine's counts reach the page exactly  [{'id': 'B4', 'terrain': 'plains', 'name': '', 'owner': 'nord', 'armies': 3, 'immobile': 0, 'spent': 1, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  a bridge-side split move merges with the counts intact  [{'terrain': 'plain', 'owner': 'S', 'town': None, 'capital': None, 'armies': 5, 'moved': True, 'spent': 3, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  and the page sees 2 movable of 5 with 3 spent  [{'id': 'B4', 'terrain': 'plains', 'name': '', 'owner': 'nord', 'armies': 5, 'immobile': 0, 'spent': 3, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+== 8. a full engine game completes under the count model
+PASS  the game terminated (winner or frame cap) without an exception  [frames=600, winner=None]
+
+RESULT: ALL PASS
+===== proof_v11_board
+PASS board_shape -- 49 tiles, capitals ['B2', 'F6'] {'B2': ('S', 3), 'F6': ('R', 4)} (manhattan 8), 7 hills, 4 towns ['Crossroads', 'Millbrook', 'Northford', 'Southmere']
+PASS adapter_roundtrip_7x7 -- page payload 49 tiles -> engine position 49 tiles, capitals B2/F6 preserved
+PASS legacy_6x5_still_loads -- 30 tiles, capitals B5/E1, F5 neighbours ['F4', 'E5'], legal moves 14
+PASS ragged_board_refused -- 48-tile board refused: Grid must be a full 7x7 or 6x5 board, got 48 tiles
+PASS growth_on_turn_three -- turn 3: {'D1': 1, 'E3': 1, 'C5': 1, 'G5': 2} -> {'D1': 2, 'E3': 2, 'C5': 2, 'G5': 3}
+PASS growth_caps_and_repeats -- militia by turn 10 (growth on 3, 6, 9): {'D1': 4, 'E3': 4, 'C5': 4, 'G5': 4}
+PASS prompt_names_the_new_board -- prompt says 7x7 (A-G,1-7) for a v1.1 board and 6x5 (A-F,1-5) for a v1.0 one
+proof_v11_board total failures: 0
+===== proof_v11_fog
+fog of war + barbarians proof (pocket_conquest pocket_conquest)
+PASS: setup fog: capital rings revealed, towns hidden, v1.0 open
+PASS: view_for never leaks hidden contents
+PASS: reveal on adjacency, revealed tiles stay revealed
+PASS: a camp flips when a stack moves adjacent
+PASS: revealed barbarians march 1 tile, ties to the lower name
+PASS: a cleared camp becomes an ordinary plain
+PASS: barbarians occupy a town; a player stack retakes it
+PASS: the AI prompt hides contents and carries both rules
+PASS: v1.0 games are unchanged
+      rules.md 8502 bytes, prompt 3686 bytes: both carry all rule systems
+PASS: rules.md and the AI prompt carry every rule system
+proof total failures: 0
+===== proof_techs
+PASS smithing_flips_a_tie_to_a_win -- tie 9 v 9 -> defender holds; with Smithing 10 v 9 -> attacker wins by 1, defender loses 1
+PASS fortification_flips_a_tie_to_a_hold -- attacker 10 v 9 wins without it; with Fortification 10 v 10 is a tie -> defender holds (plain tie margin 0), attacker loses 1
+PASS tech_and_relic_stack -- attack relic +2 and Smithing +1 = +3 on one tile (total 10)
+PASS logistics_two_tile_move_blocks_the_attack -- M B2 B4 1 illegal without Logistics, legal with it; the mover is spent; defended landings refused
+PASS banking_raises_town_income -- 2 owned towns: 13 -> 15 gold, and END pays 15
+PASS one_tech_per_turn_and_gold -- 40 gold -> 25 after Banking; no second research offered; reopens after END
+PASS research_is_allowed_any_time_in_turn -- allowed after B B2 1 and after M B2 B3 1; second refused; other side and game over refused
+PASS prompt_carries_the_rules -- rules present, 3963 chars, 'T logistics' parses
+PASS bridge_agent_researches_in_a_probe_game -- local bridge on :8799 with a loopback stub -> move 'T banking' (prompt carried TECH: rules and offered T banking); engine applies it: techs ['banking'], gold 25
+
+proof_techs total failures: 0

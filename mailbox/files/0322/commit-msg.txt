@@ -1,0 +1,14 @@
+0322: second-player compensation — Emberhold starts with 4 armies (v1.1)
+
+Nordhold always moves first, so Ember is always the second player. Juno's
+paired-seed audit measured a 58.3% first-mover win rate on the merged 0321
+page; Stephen chose +1 army at the second player's capital as the
+compensation.
+
+- engine: BOARDS["v1.1"].capitals F6 (R) 3 -> 4; v1.0 untouched (3/3)
+- page: newState() gives the ember capital 4 armies on a 7-wide board only
+- rules.md, bridge prompt (_RULES_CONDENSED), page Docs, page rules string and
+  both new-game log lines carry the compensation sentence
+- bridge prompt re-wrapped and tightened to 3963 chars (was 3997) with the new
+  sentence present: every rule clause kept, proof_techs still asserts <= 4000
+- proof_v11_board asserts 3/4 explicitly (it previously asserted 3/3)

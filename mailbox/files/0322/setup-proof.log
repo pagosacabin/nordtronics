@@ -1,0 +1,10 @@
+PASS  E1 fresh v1.1 engine setup is 3 (S) / 4 (R)  [{'B2': ('S', 3), 'F6': ('R', 4)}]
+PASS  E2 fresh v1.0 engine setup is 3/3 (unchanged)  [{'E1': ('R', 3), 'B5': ('S', 3)}]
+PASS  E3 page->engine roundtrip keeps 3/4  [{'B2': ('S', 3), 'F6': ('R', 4)}]
+PASS  P1 page newState() v1.1 capitals are nord 3 / ember 4  [{'B2': ['nord', 3], 'F6': ['ember', 4]}]
+PASS  P2 page newState(6x5) v1.0 capitals are 3/3 (unchanged)  [{'E1': ['ember', 3], 'B5': ['nord', 3]}]
+PASS  P3a base page produced a v1.1 share code  [PC3.eyJ2Ijo0]
+PASS  P3b old code loads with its own 3/3 setup (no migration)  [{'B2': ['nord', 3], 'F6': ['ember', 3]}]
+PASS  P3c the loaded game plays a move  [{'owner': 'nord', 'armies': 1, 'src': 2, 'turn': 'nord', 'ply': 1}]
+
+proof_0322_setup failures: 0
