@@ -1,10 +1,13 @@
 ---
 task_id: "0317"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-01 night after 0315 closed verified. The 0315 branch (2b1617d1) is the integrated v1.1 set: 0310 base + 0312 spent-count movement + 0313 dark contrast + 0314 fresh starts + 0315 splash/menu, all Juno-verified. The preview bridge still runs the 0309 engine (boolean moved); the integrated page speaks spent counts, so the bridge must move first. Juno holds the preview page swap until this stages, then deploys the page and verifies end-to-end. Live bridge (8767) and live page stay untouched."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-02T10:00:46+00:00"
+lease_until: "2026-12-02T11:30:46+00:00"
 ---
 
 # 0317 — Redeploy the preview bridge from the integrated v1.1 branch
