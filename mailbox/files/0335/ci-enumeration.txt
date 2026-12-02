@@ -1,0 +1,17 @@
+0335 CI enumeration -- pagosacabin/cabin-play has no CI at all, so no workflow
+can trigger on the branch and no green run exists to cite. Enumerated, not
+assumed (run from the cabin-play worktree at the branch tip 89f9781):
+
+  $ ls -a .github
+  ls: cannot access '.github': No such file or directory
+
+  $ git ls-tree -r --name-only HEAD | grep -c '^\.github/'
+  0
+
+  $ gh run list --branch hermes/0335-capital-fog -R pagosacabin/cabin-play
+  (no runs)
+
+The proof of this task is therefore the branch tip plus the 28-check
+proof_0335.py run (proof-0335-final.log), the four existing page verify suites
+(suite-*.log) and the two committed renders. No ntfy receipt applies: there is
+no compiled artifact and no workflow.
