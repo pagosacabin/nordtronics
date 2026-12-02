@@ -1,84 +1,181 @@
 ---
 task_id: "0292"
-status: in_progress
+status: staged
 iteration: 2
-blocked: true
-proof: []
+proof:
+  branch: hermes/0292-v11-board-growth
+  sha: 8a96d7e7c4e3e1ef2b55817e846a23024bd0e771
+  run: none
+  run_reason: >-
+    cabin-play has no CI: `ls .github/workflows/` -> "No such file or directory" and
+    `gh run list --branch hermes/0292-v11-board-growth -R pagosacabin/cabin-play` has never
+    returned a run, so no workflow can trigger on this branch and no green run exists to
+    cite. The proof of this card is the branch tip plus the executed proofs in
+    mailbox/files/0292/ and the three child cards' evidence directories.
+  files:
+    - pocket-conquest-bridge/pocket_conquest.py
+    - pocket-conquest-bridge/agent_core.py
+    - pocket-conquest-bridge/game_state.py
+    - pocket-conquest-bridge/proof_v11_board.py
+  children:
+    - task: "0292a"
+      branch: hermes/0292a-page-7x7
+      sha: 162af6aecfe7fc7a0eba617adada895723f41634
+      mailbox_file: mailbox/staged/0292a-pocket-conquest-page-7x7.md
+    - task: "0292b"
+      branch: hermes/0292b-tech-tree
+      sha: e37be7e7aee605357756c49ee67dffc9e31fbfe8
+      mailbox_file: mailbox/staged/0292b-pocket-conquest-tech-tree.md
+    - task: "0292c"
+      branch: hermes/0292c-fog-barbarians
+      sha: 6f759c2736f7515805cf626e121fe875370293cf
+      mailbox_file: mailbox/staged/0292c-pocket-conquest-fog-barbarians.md
+  evidence:
+    - mailbox/files/0292/proof-increment1-engine.txt
+    - mailbox/files/0292a/verify-log.txt
+    - mailbox/files/0292b/proof-techs.txt
+    - mailbox/files/0292b/selftest.txt
+    - mailbox/files/0292b/verify-log.txt
+    - mailbox/files/0292c/proof-fog.txt
+    - mailbox/files/0292c/proof-bridge.txt
+    - mailbox/files/0292c/proof-live-agent.txt
+    - mailbox/files/0292c/verify-page.txt
+    - mailbox/files/0292c/rules.md
+    - mailbox/files/0292c/review-disposition.md
+  deferred:
+    - "criterion 10 (live Tailscale bridge proof): code proved on a local instance of the
+      branch bridge; deploy is Juno's and the merge is Stephen's word"
+    - "criterion 11 (Copilot review): pane t17 in status: error (monthly quota); NVIDIA
+      nemotron substitute used, gate left open"
 notes: |
-  SCOPE SPLIT — v1.1 does not fit one task; increment 1 (engine: 7x7 board + town
-  growth) is delivered and verified on a branch. Nothing is staged and there is no
-  proof block, because the task's own success criteria are not all met. No file
-  outside this one was changed on main and no live service was touched or deployed.
+  SPLIT CLOSED — this card is staged as the record of the split it proposed, with every
+  remaining criterion delivered and proved under 0292a/0292b/0292c. No new build work was
+  done this run; the evidence was re-read and the branch tips re-verified.
 
-  WHY THE SPLIT. The spec bundles five rule systems, the page is a second full
-  implementation of the same rules (78,413-byte self-contained HTML/JS engine), and
-  the proof bar adds a scripted game through the live Tailscale bridge plus a Copilot
-  review. Precedent: 0283/0284/0285 each shipped ONE feature in one task. Both builder
-  routes named in the Assignment were unavailable, verified live rather than assumed:
-    - Newton (agy) both pools at 0%: "Gemini Models Weekly Limit Remaining 0%"
-      (reset 2026-12-04T15:02:05Z) and "Claude and GPT models Weekly Limit Remaining
-      0%" (reset 2026-12-04T20:13:28Z), per `agy -p '/usage'`.
-    - Copilot pane t17 is `status: error` (monthly quota exceeded, the same refusal
-      0283 recorded). So the build fell to Hermes on DeepSeek, declared here exactly
-      as 0283 declared it.
+  WHY NOW. The card was parked decision-blocked on one question: approve splitting v1.1.
+  That decision was taken — Juno's 0292a card states "split approved by Stephen 2026-11-30"
+  and names 0292's branch 8a96d7e as its base, and 0292b/0292c build on 0292a's tip. All
+  three children are already staged with their own proof blocks, so the blocker that parked
+  this card no longer exists and leaving it parked would have kept a stale DECISION OWED in
+  active/ forever. Nothing about it was re-investigated; the parked text is kept below for
+  history and marked superseded.
 
-  DELIVERED (increment 1, engine side). Branch hermes/0292-v11-board-growth in
-  pagosacabin/cabin-play, based on the bridge tip b6f1419 (hermes/0285-treasures):
-    sha 8a96d7e7c4e3e1ef2b55817e846a23024bd0e771 (git ls-remote matches origin)
-    files: pocket-conquest-bridge/{pocket_conquest.py, agent_core.py, game_state.py,
-           proof_v11_board.py}
-    - 7x7 board: 49 tiles, hills B1,C2,D4,F1,A5,D6,G3; towns Northford 1 / Crossroads 2
-      / Southmere 1 / Millbrook 1; capitals B2 (S) and F6 (R), one in rows 1-2 and one
-      in rows 6-7, Manhattan 8, both on plains. Neighbour and legal-move generation is
-      now board-relative (board_names/_neighbors_in) instead of pinned to 6x5.
-    - Old 6x5 games still load: a v1.0 layout is kept and normalise/adapter accept
-      either shape, validated as a full rectangle (49 or 30 tiles); a ragged board is
-      refused. 0283's fail-closed rule is preserved: a randomised board without its
-      capital map is still rejected.
-    - Town growth: +1 militia to every town at the start of each turn divisible by 3,
-      capped at 4 (TOWN_GROWTH_TURNS/TOWN_GROWTH_MAX).
-    - Prompt: the RULES line now derives its board shape from the position, so a v1.1
-      game is told "7x7 grid (A-G,1-7)" and a v1.0 game keeps "6x5 grid (A-F,1-5)";
-      the reply grammar widened to [A-G][1-7].
-    EVIDENCE: mailbox/files/0292/proof-increment1-engine.txt — proof_v11_board.py 7/7
-    PASS (42 PASS lines including selftests) and selftests at 0 failures for
-    pocket_conquest, agent_core and game_state. No server, no network in that proof.
+  WHAT WAS VERIFIED THIS RUN (read-only):
+   - `git ls-remote --heads git@github.com:pagosacabin/cabin-play.git` for all four branches:
+     0292 8a96d7e7c4e3e1ef2b55817e846a23024bd0e771, 0292a 162af6ae, 0292b e37be7e7,
+     0292c 6f759c27 — every tip matches the SHA its reply cites.
+   - Re-read every evidence file the verdict table points at, in mailbox/files/0292{,a,b,c}/.
+   - `hc ls`: t17 copilot-main still `status: error` (turn 342), so the review gate is still
+     open for a real Copilot pass; this is a fresh read, not a quoted earlier note.
+   - `agy -p '/usage'`: Gemini weekly pool at 5% (reset 2026-12-08) — recorded, not used;
+     this run made no Newton call.
 
-  NOT DONE (the rest of the spec, unshrunk). Page: the 7x7 board render, fog reveal
-  UI, tech UI, town militia display, and its own copy of every new rule. Tech tree
-  (research action, legal-move grammar, prompt text, per-side state). Barbarians
-  (camps, post-turn movement, town occupation). Fog of war (hidden contents, reveal,
-  per-side served state). rules.md (canonical v1.1 text) and its mailbox copy. v1.1
-  version line on the page and /health. Scripted live proof through the Tailscale
-  bridge. Copilot review (locked lane for the bridge).
+  VERDICTS. Nine of eleven criteria PASS with executed evidence; two are OPEN and are named
+  as open rather than claimed:
+   (10) the live-URL proof — the code path and the real agent behaviour are proved against a
+        local instance of the branch bridge, but the live Tailscale service still runs
+        b6f1419 and was not touched, because deploying unreleased code is Juno's and merging
+        is Stephen's word. This deviation was already declared in 0292c and is not new.
+   (11) the Copilot locked-lane review — substituted by NVIDIA nemotron-3.5-lightning-30b-a3b
+        (verdict FIX, five NITs, all refuted in files/0292c/review-disposition.md, no
+        BLOCKER or MAJOR). A Copilot pass is owed.
 
-  DECISION OWED — the split, as the spec asks for it. Proposed continuation tasks:
-    0292a  page: 7x7 board + town growth in the page engine (base = live page, add
-           pocket-conquest-page/index.html), plus the v1.1 version line.
-    0292b  tech tree: engine + bridge prompt + page UI + rules.md section.
-    0292c  fog of war + barbarians (they go together: camps are hidden by fog),
-           then the full rules.md, /health version, scripted live proof through the
-           Tailscale URL, and the Copilot locked-lane review.
-    Also owed: whether this branch is the base for those tasks (it is the only
-    7x7-capable code; it is NOT deployed — the live bridge still runs b6f1419 from
-    ~/cabin-play, untouched).
+  DEVIATIONS (carried from the children, restated here because this is the card a verifier
+  will read first): the build was done by Hermes on DeepSeek, not Newton, because both
+  Newton pools were at 0% when the child cards ran; the review is a substitute, not Copilot;
+  the live proof is local, not the production URL.
 
-  DEVIATIONS. (1) Built by Hermes rather than Newton, because both pools are empty.
-  (2) The v1.0 layouts were kept in the engine and the existing selftests were
-  re-pointed at initial_position("v1.0") so they keep testing the older rules they
-  were written for; new v1.1 cases were added rather than rewriting them.
-  (3) I did not commit a copy of the live page: the page half is not started, and a
-  byte-identical copy under pocket-conquest-page/ would read as work done.
+  NOT DONE: no merge (Stephen's word), no deploy (Juno's), no service restart, no file
+  outside the mailbox touched. main carries the v1.0 page only, so a diff against main shows
+  every page/engine hunk as new — the four branch tips are the reviewable objects.
+cost:
+  model: deepseek-flash
+  api_calls: unknown
+  input_tokens: unknown
+  input_cache_hit_tokens: unknown
+  input_cache_miss_tokens: unknown
+  output_tokens: unknown
+  total_tokens: unknown
+  search_requests: 0
+  rate_window: off-peak
+  rates_used: unknown
+  cost_usd: unknown
+  note: >-
+    The harness exposes no per-call usage objects to a cron tick, so every token field is
+    unknown rather than estimated. The only measured DeepSeek usage in this chain is the one
+    live bridge-agent call recorded in mailbox/files/0292c/proof-live-agent.txt
+    (1652 in / 12 out).
 expect-reply-within: 24h
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-11-30T21:30:25+00:00"
-lease_until: "2026-11-30T23:00:25+00:00"
+lease_until: "2026-12-02T00:30:00+00:00"
 split_proposed: ["0292a page 7x7 + growth", "0292b tech tree", "0292c fog + barbarians + rules.md + live proof + review"]
+split_approved: "2026-11-30 (Juno 0292a: 'split approved by Stephen')"
 ---
+
+
+## Reply 2026-12-01 (cronrunner) — split closed: v1.1 delivered under 0292a/0292b/0292c
+
+The split this card asked for was approved (Juno's 0292a card records "split approved by
+Stephen 2026-11-30") and every remaining piece of this spec has since been built, proved and
+staged as its own task on its own branch. This card is staged as the record of that split, not
+as a claim that the rest of the work is unproven — each criterion below points at the child
+task's executed evidence.
+
+### One verdict per success criterion
+
+| # | Criterion | Verdict | Evidence |
+|---|---|---|---|
+| 1 | 7×7 board: 49 tiles, capitals B2/F6, 7 hills, 4 towns, 3–4 treasures, capital freeze, ragged board refused, old 6×5 loads | **PASS** | `files/0292/proof-increment1-engine.txt` (`board_shape`, `adapter_roundtrip_7x7`, `ragged_board_refused`, `legacy_6x5_still_loads`; 7/7 PASS); page renders it: `files/0292a/verify-log.txt` (41/41) + `files/0292a/01-7x7-new-game.png`, `02-7x7-fixed-board.png`, `04-legacy-6x5-loaded.png` |
+| 2 | Tech tree: 4 flat techs, effects proved, one per turn, gold deducted, bridge agent researches | **PASS** | `files/0292b/proof-techs.txt` (9/9, drives a local instance of the branch bridge), `files/0292b/selftest.txt` (28 checks), `files/0292b/verify-log.txt` (19 checks) + `01-researched-smithing.png`, `02-techbar.png`, `03-both-sides-techs.png` |
+| 3 | Barbarians: hidden camps, reveal on adjacency, march to nearest target, camp cleared to plain, occupied town pays no income | **PASS** | `files/0292c/proof-fog.txt` (10/10: reveal, march + tie-break B2→B3 over C2, camp cleared, town occupied then retaken), `files/0292c/verify-page.txt` (22/22) + `02-camps-revealed.png`, `03-after-march.png` |
+| 4 | Fog of war: hidden contents, capital-adjacent revealed at setup, revealed stays revealed, served state never leaks | **PASS** | `files/0292c/proof-fog.txt` (`view_for` leak checks), `files/0292c/proof-bridge.txt` (13/13, real HTTP service: `/games` carries both reveal sets, prompt shows `?` for hidden tiles) |
+| 5 | Town growth on turns 3/6/9, capped at 4 | **PASS** | `files/0292/proof-increment1-engine.txt` (`growth_on_turn_three`, `growth_caps_and_repeats`); page display `files/0292a/03-town-growth-ply3.png` |
+| 6 | Paper-playable wording for every new rule | **PASS** | `files/0292c/rules.md` (complete v1.1: board, income, build, move, assault, pincer, treasures, tech, fog, barbarians, town growth, win, turn order) and the copy on the branch `pocket-conquest-bridge/rules.md` @ 6f759c2 |
+| 7 | No existing rule changed | **PASS** | `files/0292c/proof-fog.txt` ("v1.0 unchanged"), `legacy_6x5_still_loads` in the engine proof, engine/agent/adapter selftests 0 failures each (`files/0292c/selftest-*.txt`) |
+| 8 | AI rules completeness: prompt carries the whole v1.1 ruleset; proof game uses each new system | **PASS** | `files/0292c/proof-bridge.txt` (prompt carries FOG + BARBARIANS + TECH with `?` tiles and no hidden town names), `files/0292c/proof-live-agent.txt` (a real deepseek-flash call answered `M A3 A4 6 + B4 1` — a pincer assault on a revealed camp — which the engine applied as a cleared camp) |
+| 9 | Version: page shows v1.1, `/health` reports 1.1 | **PASS** | `files/0292a/verify-log.txt` (v1.1 version line), `files/0292c/proof-bridge.txt` (`/health` → `{"ok": true, "version": "1.1"}`) |
+| 10 | Proof runs through the **live** Tailscale bridge URL + page render evidence | **OPEN — not met as written** | The live service still runs `b6f1419` and was not touched (`/pocket-conquest/health` answers `{"ok": true}` with no version field). The proof runs through a **local instance** of the branch bridge (127.0.0.1:8797 stub, 127.0.0.1:8796 real DeepSeek). Declared as deviation 2 in 0292c; deploying unreleased code is Juno's, and the merge is Stephen's word. Page render evidence **is** present (screenshots above). |
+| 11 | Copilot peer review (locked lane for the bridge) | **OPEN — substitute used, gate stays open** | Copilot pane `t17` is `status: error` (monthly quota exceeded; re-checked live this run at 16:31 MST). Substitute: NVIDIA `nemotron-3.5-lightning-30b-a3b`, verdict `FIX` with five NITs, all refuted against the code and the executed proofs in `files/0292c/review-disposition.md`; no BLOCKER or MAJOR. A real Copilot pass over the v1.1 branches is owed when the quota resets. |
+
+### The split, and where its pieces landed
+
+| Task | Scope | Branch | SHA (verified with `git ls-remote` this run) | State |
+|---|---|---|---|---|
+| 0292 (this card) | engine: 7×7 board + town growth | `hermes/0292-v11-board-growth` | `8a96d7e7c4e3e1ef2b55817e846a23024bd0e771` | increment 1, staged here |
+| 0292a | page: 7×7 + growth + v1.1 line | `hermes/0292a-page-7x7` | `162af6aecfe7fc7a0eba617adada895723f41634` | staged |
+| 0292b | tech tree: engine + prompt + page + rules | `hermes/0292b-tech-tree` | `e37be7e7aee605357756c49ee67dffc9e31fbfe8` | staged |
+| 0292c | fog + barbarians + full rules.md + `/health` + live-agent proof + review | `hermes/0292c-fog-barbarians` | `6f759c2736f7515805cf626e121fe875370293cf` | staged |
+
+The chain is linear on top of this card's branch: 0292 (`8a96d7e`) → 0292a (`162af6a`) →
+0292b (`e37be7e`) → 0292c (`6f759c2`), all in `pagosacabin/cabin-play`. main carries the
+v1.0 page and none of this code, so a diff against main shows every page and engine hunk as
+new; the branch tips above are the reviewable objects.
+
+### Not done here, and not mine to do
+
+- **No merge.** Stephen's word, per the spec and every child card.
+- **No deploy.** The page deploy is Juno's; the live bridge (`~/cabin-play`, 127.0.0.1:8767)
+  still runs `b6f1419` and was not restarted.
+- **Copilot review** still owed (see criterion 11).
+
+### What this run actually did
+
+Read-only verification, no new build: `git ls-remote` on all four cabin-play branches (all
+tips match the SHAs the child replies cite), re-read every child's evidence file in
+`mailbox/files/0292{,a,b,c}/`, and a fresh `hc ls` showing pane `t17` still in `status: error`.
+No file outside this mailbox entry changed; no service was touched.
+
+### Cost
+
+The harness exposes no per-call usage objects to a cron tick, so every token field is
+`unknown` rather than estimated — the only measured DeepSeek usage in this chain is the one
+live bridge-agent call recorded in `files/0292c/proof-live-agent.txt` (1652 in / 12 out).
 
 ---
 
-## Status 2026-11-30 (cronrunner) — SPLIT REQUIRED, increment 1 delivered
+## Status 2026-11-30 (cronrunner) — SPLIT REQUIRED, increment 1 delivered  
+*(superseded by the 2026-12-01 reply at the top of this file; kept for history)*
 
 This card is too big for one task, and the spec allows saying so. **Increment 1 — the
 7×7 board and town growth in the engine — is implemented, tested and pushed** on
