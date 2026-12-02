@@ -1,0 +1,48 @@
+== P1/P2 custom-agent payload = Ember's fog view
+PASS  unrevealed camp hides treasure/camp/barbarians  [{"terrain": "plains", "name": "", "owner": null, "armies": 0, "militia": 0, "immobile": 0, "spent": 0, "defenders": 0, "ready": 0, "treasure": null, "camp": false, "barbarians": 0, "unrevealed": true}]
+PASS  unrevealed tile hides enemy stack and army numbers  [{"terrain": "plains", "name": "", "owner": null, "armies": 0, "militia": 0, "immobile": 0, "spent": 0, "defenders": 0, "ready": 0, "treasure": null, "camp": false, "barbarians": 0, "unrevealed": true}]
+PASS  unrevealed tile keeps its face-up terrain and name  [{"terrain": "plains", "name": "", "owner": null, "armies": 0, "militia": 0, "immobile": 0, "spent": 0, "defenders": 0, "ready": 0, "treasure": null, "camp": false, "barbarians": 0, "unrevealed": true}]
+PASS  unrevealed tile is marked unrevealed  [{"terrain": "plains", "name": "", "owner": null, "armies": 0, "militia": 0, "immobile": 0, "spent": 0, "defenders": 0, "ready": 0, "treasure": null, "camp": false, "barbarians": 0, "unrevealed": true}]
+PASS  the true state still holds the camp (the map is masked, not the game)  [{"terrain": "plains", "name": "", "owner": null, "armies": 0, "militia": 0, "immobile": 0, "spent": 0, "defenders": 2, "ready": 0, "treasure": {"kind": "gold", "bonus": null}, "camp": true, "barbarians": 2}]
+PASS  unrevealed enemy stack reports no owner, armies or readiness  [{"terrain": "plains", "name": "", "owner": null, "armies": 0, "militia": 0, "immobile": 0, "spent": 0, "defenders": 0, "ready": 0, "treasure": null, "camp": false, "barbarians": 0, "unrevealed": true}]
+PASS  revealed tile carries full contents (relic intact)  [{"terrain": "town", "name": "Crossroads", "owner": null, "armies": 0, "militia": 0, "immobile": 0, "spent": 0, "defenders": 0, "ready": 0, "treasure": {"kind": "relic", "bonus": "attack"}, "camp": false, "barbarians": 0}]
+PASS  own tile is complete (armies/spent/ready)  [{"terrain": "capital", "name": "Emberhold", "owner": "ember", "armies": 5, "militia": 0, "immobile": 0, "spent": 2, "defenders": 5, "ready": 3, "treasure": null, "camp": false, "barbarians": 0}]
+PASS  no legal move advertises an attack on an unrevealed tile  [[]]
+PASS  a revealed defender still advertises attack=true  [[{'from': 'F6', 'to': 'F5', 'distance': 1, 'maxArmies': 3, 'attack': True}]]
+PASS  the true (bridge) legal list still flags the hidden camp as a fight
+
+== P3 Juno bridge payloads unchanged vs base 2b1617d
+PASS  create payload (statePayload('nord')) byte-identical  [len base=11583 new=11583]
+PASS  move payload (statePayload('ember')) byte-identical  [len base=11382 new=11382]
+
+== B1 hidden camp: bot may blunder in, assault resolves
+   new : {"e6owner": "ember", "e6barb": 0, "f6armies": 0} | E6 in log: True
+   base: {"e6owner": null, "e6barb": 2, "f6armies": 0} | E6 in log: False
+PASS  base revision never touches the unrevealed camp (leak control)  [Ember Court moves 20 from F6 to F5 — claimed!]
+PASS  new revision steps in and the assault resolves on E6  [The line breaks, and somewhere a cook drops a ladle. Ember Court takes E6 with 20 armies! Ember Court clears a barbarian camp at E6 — it is an ordinary plain now. Ember Court assaults E6 (the barbarians, 2) from F6 — round 1: 20 +  = 21 vs 2 +  = 3. Won by 18 — the barbarians loses 2 and is wiped out!]
+
+== B2 revealed defender too strong to attack is still avoided
+   new : {"e6owner": null, "e6barb": 40, "f6armies": 0} | E6 in log: False
+   base: {"e6owner": null, "e6barb": 40, "f6armies": 0} | E6 in log: False
+PASS  new revision does not step into the revealed 40-stack  [Ember Court moves 20 from F6 to F5 — claimed!]
+PASS  and still moves elsewhere (avoidance, not paralysis)  [{"e6owner": null, "e6armies": 0, "e6barb": 40, "f6armies": 0, "f6spent": 0, "log": ["Ember Court moves 20 from F6 to F5 \u2014 claimed!"], "logtext": "Ember Court moves 20 from F6 to F5 \u2014 claimed!"}]
+PASS  base revision behaves identically (unchanged here)  [Ember Court moves 20 from F6 to F5 — claimed!]
+
+== B3 a revealed weaker target is still attacked
+   new : {"e6owner": "ember", "e6barb": 0} | E6 in log: True
+   base: {"e6owner": "ember", "e6barb": 0} | E6 in log: True
+PASS  new revision attacks the revealed defender  [Shields up, shields down — the field belongs to Ember Court. Ember Court takes E6 with 20 armies! Ember Court assaults E6 (the barbarians, 1) from F6 — round 1: 20 +  = 21 vs 1 +  = 2. Won by 19 — the barbarians loses 1 and is wiped out!]
+PASS  base revision attacks it identically (behaviour unchanged here)  [The line breaks, and somewhere a cook drops a ladle. Ember Court takes E6 with 20 armies! Ember Court assaults E6 (the barbarians, 1) from F6 — round 1: 20 +  = 21 vs 1 +  = 2. Won by 19 — the barbarians loses 1 and is wiped out!]
+
+== D1 docs wording
+PASS  agent pane says Ember's view with fog applied
+PASS  the old 'full game state' claim is gone
+PASS  negative control: the base revision DID carry 'full game state' (twice)  [count=2]
+
+== R1 Juno-mode roundtrip against the preview bridge
+   create -> b8078f284e6f7cd7
+PASS  bridge created the game  [["id", "game", "state"]]
+   move -> {"id": "b8078f284e6f7cd7", "move": "T smithing"}
+PASS  bridge answered Ember's move and handed the turn back  [{"move": "T smithing", "turn": "nord"}]
+
+RESULT: PASS
