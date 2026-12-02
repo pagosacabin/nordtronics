@@ -1,43 +1,26 @@
 ---
 task_id: "0316"
 status: in_progress
-iteration: 2
+iteration: 3
 blocked: true
 proof: []
 notes: |
-  BLOCKED — the nudge's premise is false on this host; no proof block, nothing staged.
-    DECISION OWED (Stephen / Juno): say which machine rebooted. If it was NOT this laptop, 0316 is
-    moot and Juno can withdraw it. If it was meant to be this laptop, it has not happened — reboot it
-    (and start Herdr by hand, since there is no autologin), after which 0262's criteria 2 and 3 are
-    provable from the fresh capture already committed here.
+  PARKED ON STEPHEN'S DECISION (2026-12-02 00:10 MST): Stephen will reboot the laptop when
+  convenient. The Dec 1 premise was Juno's error — this host has NOT rebooted (Boot ID
+  1cac51feb1ec40f299f8e753eee14083 since 2026-11-18 13:36 MST, uptime 13d9h at capture;
+  evidence at mailbox/files/0316/, including a fresh "before" pane capture).
 
-    Verified read-only; evidence at mailbox/files/0316/ (no-reboot-state-2026-12-01.txt,
-    pane-capture-2026-12-01.txt):
-     - This host ("home", chassis laptop, Machine ID 6576a0de101b4119879382888cdd20c3) has NOT
-       rebooted: Boot ID 1cac51feb1ec40f299f8e753eee14083 began 2026-11-18 13:36:40 MST and is still
-       current. /proc/uptime 1,156,331 s = 13 d 9 h 12 m. `last -x reboot` and
-       `journalctl --list-boots` both end at that boot (boot -1 ended 13:36:27, boot 0 began 13:36:40).
-     - herdr-core has not restarted either: serve pid 830950 since 2026-11-23 08:39:40 MST; two
-       holders (pid 2142 since this boot, pid 1015294 since 2026-11-23 21:52:30), 9 live terminals.
-     - Zero panes carry the recovery marker: `grep -c 'the program above ended'` = 0 on all nine
-       (t3, t17, t19, t1c, t1d, t1f, t1n, t3m, t3n). restore_screen has therefore never been
-       exercised on the real core since it was set — there is no post-reboot observation to report
-       in either direction, and "blank recovery" is not what happened either.
-     - Proof pane intact and continuous: t17 copilot-main at turn 342 vs turn 308 in 0262's
-       2026-11-26 capture, same session state (`Session: 138.23 AIC used`, branch `fix-shell-env`).
-     - Candidates checked and excluded: today's 16:33:33 astroboy session-8179 and 16:34:39 root
-       user manager (systemd[2244997], session c4 class user-early, exited ~10 s later) are logind
-       sub-sessions, not a boot; kernel Boot ID and the seat0 session (id 9, leader 4149) are
-       unchanged. No other candidate machine exists on the tailnet: `tailscale status` lists home
-       (this host), homeassistant, muse, stephens-a35.
+  RE-ARM TRIGGER: when Stephen says the reboot happened (he logs in and starts Herdr by hand —
+  no autologin, no autostart), Juno files a fresh nudge and this verification runs: confirm the
+  Boot ID changed, capture the post-reboot Herdr state, read the kept panes for the restored
+  screen above the "-- the program above ended --" marker (t17 copilot-main is the named pane;
+  its pre-reboot state: turn 342, session "138.23 AIC used", branch fix-shell-env), then stage
+  0262 with the evidence. Until that trigger, this task stays parked: no re-reporting, no
+  re-verification runs, 0262 stays blocked behind it.
 
-    Deviation declared: 0262 was NOT staged (criterion 3 unattainable — the reboot it needs never
-    happened). Reading pane scrollback and the logind/journal record is within 0316's read-only
-    constraint; no pane was touched, nothing restarted, no config edited, no reboot requested.
-
-    Left ready for the next proof: files/0316/pane-capture-2026-12-01.txt is a fresh "before" half
-    (t17 tail + per-pane tails); `restore_screen = true` is still present in
-    ~/.config/herdr-core/config.toml (434 B, mtime 2026-11-26 08:17, line 7).
+  restore_screen = true is present in ~/.config/herdr-core/config.toml (line 7, set 2026-11-26).
+  herdr-core serve pid 830950 since 2026-11-23; 9 live terminals; 0 restore markers (never
+  exercised on the real core).
 expect-reply-within: 6h
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-12-02T05:47:45+00:00"
