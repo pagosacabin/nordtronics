@@ -1,10 +1,13 @@
 ---
 task_id: "0314"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-01 from Stephen's playtest: after winning, starting again showed all treasures and towns exposed 'right off the bat'. Juno reproduced the fog paths headlessly (node, page JS from ad7ecefc) and against the live preview bridge: fresh newState, save/load roundtrip, computer turn, adoptState, and a full Juno-mode create+move roundtrip ALL keep fog correct (rings only; bridge reply fog.nord identical to the page's). The exposure path is re-entry after a finished game: pickMode (Play-screen opponent cards), junoStart, and Resume/Continue never reset S, so 'starting' again lands on the finished board — fully revealed because Stephen had conquered 48 tiles. Base: hermes/0310-painted-art @ ad7ecefc. 0312/0313/0315 fork from the same tip; integrate by merge."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-02T04:45:21+00:00"
+lease_until: "2026-12-02T06:15:21+00:00"
 ---
 
 # 0314 — Starting again after a finished game must start a fresh, fogged board
