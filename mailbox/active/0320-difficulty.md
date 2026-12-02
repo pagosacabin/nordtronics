@@ -1,10 +1,13 @@
 ---
 task_id: "0320"
-status: filed
-iteration: 2
+status: in_progress
+iteration: 3
 proof: []
 notes: "Filed 2026-12-02 01:25 MST at Stephen's direction ('Lets implement a easy/normal/hard setting also'). Iteration 2 (01:29 MST): levels renamed to Noob/Normal/Advanced at Stephen's word ('I do like the noob/normal/advanced game play'). Base: hermes/0319-agent-fog-honesty tip (fog honesty lands first; difficulty never comes from hidden information). If 0319 has not staged when this is picked up, base on hermes/0315-splash-home @ 2b1617d1 and merge 0319 in when it lands, noting the merge. Side choice and starting-gold handicap stay separate draft items — not in this task."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-02T10:41:15+00:00"
+lease_until: "2026-12-02T12:11:15+00:00"
 ---
 
 # 0320 — Difficulty setting: Noob / Normal / Advanced for vs Computer
