@@ -1,0 +1,157 @@
+# 0316 — Herdr state at the time of the nudge (read-only capture)
+
+Captured by the cronrunner mailbox worker on 2026-12-01 at 22:48-22:50 MST.
+Purpose: answer 0316's question ('did restore_screen hold across the reboot?') with
+evidence. Finding: this host has not rebooted. See the mailbox reply for the reading.
+
+## System boot identity and uptime
+
+```
+$ date -Is; echo; cat /proc/uptime; echo; hostnamectl | sed -n '1,12p'; echo; who -b; uptime
+2026-12-01T22:48:49-07:00
+
+1156331.05 16898624.83
+
+     Static hostname: home
+           Icon name: computer-laptop
+             Chassis: laptop 💻
+   Chassis Asset Tag: NO Asset Tag
+          Machine ID: 6576a0de101b4119879382888cdd20c3
+             Boot ID: 1cac51feb1ec40f299f8e753eee14083
+    Operating System: Fedora Linux 44 (KDE Plasma Desktop Edition)
+         CPE OS Name: cpe:/o:fedoraproject:fedora:44
+      OS Support End: Wed 2027-05-19
+OS Support Remaining: 5month 2w 1d
+              Kernel: Linux 7.3.3-200.fc44.x86_64
+        Architecture: x86-64
+
+         system boot  2026-11-18 13:36
+ 22:48:50 up 13 days,  9:12,  1 user,  load average: 0.67, 0.46, 0.39
+```
+
+
+## Boot history (last -x reboot)
+
+```
+$ last -x reboot | head -10
+reboot   system boot  7.3.3-200.fc44.* Wed Nov 18 13:36   still running
+reboot   system boot  7.3.3-200.fc44.* Wed Nov 18 13:32 - 13:36  (00:03)
+reboot   system boot  7.3.3-200.fc44.* Fri Nov 13 08:01 - crash (5+05:31)
+reboot   system boot  7.3.3-100.fc43.* Fri Nov 13 07:48 - 08:01  (00:12)
+reboot   system boot  7.3.3-100.fc43.* Thu Nov 12 20:19 - 07:48  (11:28)
+reboot   system boot  7.3.3-100.fc43.* Wed Nov 11 18:25 - 20:19 (1+01:53)
+reboot   system boot  7.3.3-100.fc43.* Wed Nov 11 18:24 - 18:24  (00:00)
+reboot   system boot  7.3.3-100.fc43.* Wed Nov 11 17:43 - 18:24  (00:40)
+reboot   system boot  7.2.15-100.fc43* Wed Nov 11 17:41 - 17:42  (00:01)
+reboot   system boot  7.2.15-100.fc43* Sun Nov  8 18:11 - 17:40 (2+23:29)
+```
+
+
+## Boot history (journalctl --list-boots)
+
+```
+$ journalctl --list-boots | tail -8
+-7 0dc8bd61daa746dd8e732a5959243a70 Wed 2026-11-11 17:43:09 MST Wed 2026-11-11 18:24:06 MST
+ -6 a6ad9386ca7044829430ca7345026589 Wed 2026-11-11 18:24:18 MST Wed 2026-11-11 18:24:53 MST
+ -5 0f9229cb009346709e73b9fbd56e6955 Wed 2026-11-11 18:25:05 MST Thu 2026-11-12 20:19:06 MST
+ -4 b72443433bc042a39a0a17e2c53b8844 Thu 2026-11-12 20:19:18 MST Fri 2026-11-13 07:48:17 MST
+ -3 f4807c50c0524db4a4c33384540f4325 Fri 2026-11-13 07:48:29 MST Fri 2026-11-13 08:01:20 MST
+ -2 a81a950c26d54e999199e6808a616eeb Fri 2026-11-13 08:01:35 MST Wed 2026-11-18 13:31:59 MST
+ -1 52a12ce4257c498694425ed96dcc84ca Wed 2026-11-18 13:32:43 MST Wed 2026-11-18 13:36:27 MST
+  0 1cac51feb1ec40f299f8e753eee14083 Wed 2026-11-18 13:36:40 MST Tue 2026-12-01 22:48:50 MST
+```
+
+
+## herdr-core serve + holder process start times
+
+```
+$ ps -o pid,lstart,etime,cmd -p 830950 2142 1015294
+PID                  STARTED     ELAPSED CMD
+   2142 Wed Nov 18 13:36:53 2026 13-09:12:13 /home/astroboy/.local/bin/herdr-core hold --socket /run/user/1000/herdr-core/default.holder.316d5ece.sock
+ 830950 Mon Nov 23 08:39:40 2026  8-14:09:26 /home/astroboy/.local/bin/herdr-core serve
+1015294 Mon Nov 23 21:52:30 2026  8-00:56:36 /home/astroboy/.local/bin/herdr-core hold --socket /run/user/1000/herdr-core/default.holder.6e9efbba.sock
+```
+
+
+## hc server status
+
+```
+$ export PATH=$HOME/.local/bin:$PATH; hc server status
+{"core":{"id":"b5f627c1098bc294d1c08d5017248613","name":"home"},"finished":8,"holder":{"current":true,"instance":"9b2daaac955ec9b660fd0917b305659c","pid":1015294,"terminals":2},"holders":[{"current":false,"instance":"0f239cd7e2eee593920c24b7e7a9eb74","pid":2142,"terminals":7},{"current":true,"instance":"9b2daaac955ec9b660fd0917b305659c","pid":1015294,"terminals":2}],"installed_by":null,"keeps_running_after_logout":true,"live":9,"logout_linger_user":"astroboy","pid":830950,"uptime_ms":652795200,"version":"0.1.22"}
+```
+
+
+## hc ls (terminal list, pre-reboot layout)
+
+```
+$ export PATH=$HOME/.local/bin:$PATH; hc ls
+{"hidden_finished":8,"terminals":[{"address":"t3","agent":"zsh","cwd":"/home/astroboy","state":"live","turn":0,"where":"crew / Hermes"},{"address":"t17","agent":"copilot","cwd":"/home/astroboy","name":"copilot-main","parent":"t3","state":"live","status":"error","turn":342,"where":"crew / Copilot"},{"address":"t19","agent":"antigravity","cwd":"/home/astroboy","name":"agy-main","parent":"t3","state":"live","status":"done","turn":17,"where":"crew / Hermes"},{"address":"t1c","agent":"zsh","cwd":"/home/astroboy","state":"live","turn":0,"where":"crew / Hermes 2"},{"address":"t1d","agent":"zsh","cwd":"/home/astroboy","state":"live","turn":0,"where":"crew / Hermes"},{"address":"t1f","agent":"zsh","cwd":"/home/astroboy","state":"live","turn":0,"where":"crew / Hermes 2"},{"address":"t1n","agent":"antigravity","cwd":"/home/astroboy","state":"live","status":"done","turn":3,"where":"crew / Antigravity"},{"address":"t3m","agent":"zsh","cwd":"/home/astroboy/nordtronics","state":"live","turn":2,"where":"nordtronics / 1"},{"address":"t3n","agent":"zsh","cwd":"/home/astroboy/cabin-play","state":"live","turn":0,"where":"cabin-play / 1"}]}
+```
+
+
+## restore_screen config state
+
+```
+$ ls -l ~/.config/herdr-core/config.toml; echo; nl -ba ~/.config/herdr-core/config.toml | sed -n '1,12p'
+-rw-r--r--. 1 astroboy astroboy 434 Nov 26 08:17 /home/astroboy/.config/herdr-core/config.toml
+
+     1	# herdr-core settings — read by `herdr-core serve` from ~/.config/herdr-core/config.toml
+     2	#
+     3	# restore_screen: when a kept terminal's program is lost (reboot, shutdown, crash),
+     4	# show that program's last saved screen above the new shell, separated by a divider.
+     5	# Defaults to false. Written 2026-11-26 by the mailbox worker for task 0262; it was
+     6	# absent before this change, so the default (false) was in force.
+     7	restore_screen = true
+```
+
+
+## Restore-marker scan: 'the program above ended' per pane
+
+```
+$ export PATH=$HOME/.local/bin:$PATH; for t in t3 t17 t19 t1c t1d t1f t1n t3m t3n; do n=$(hc read $t 2>/dev/null | grep -c 'the program above ended'); echo "$t restore_markers=$n"; done
+t3 restore_markers=0
+t17 restore_markers=0
+t19 restore_markers=0
+t1c restore_markers=0
+t1d restore_markers=0
+t1f restore_markers=0
+t1n restore_markers=0
+t3m restore_markers=0
+t3n restore_markers=0
+```
+
+
+## Candidates examined and excluded: today's 16:33-16:34 logind/systemd-user events
+
+```
+$ journalctl --since '2026-12-01 16:30' --until '2026-12-01 16:42' | grep -E 'session-8179|systemd\[2244997\].*(default.target|shutdown.target)|session c4|Session 8180' | head -12
+Dec 01 16:33:33 home systemd[1]: Started session-8179.scope - Session 8179 of User astroboy.
+Dec 01 16:34:40 home systemd[2244997]: Queued start job for default target default.target.
+Dec 01 16:34:40 home systemd[2244997]: Reached target default.target - Main User Target.
+Dec 01 16:34:40 home systemd-logind[1249]: Removed session c4.
+Dec 01 16:34:50 home systemd[2244997]: Stopped target default.target - Main User Target.
+Dec 01 16:34:50 home systemd[2244997]: Reached target shutdown.target - Shutdown.
+Dec 01 16:34:53 home systemd[1]: session-8179.scope: Deactivated successfully.
+```
+
+
+## loginctl list-sessions (no seat0 session newer than boot)
+
+```
+$ loginctl list-sessions
+SESSION  UID USER     SEAT  LEADER  CLASS      TTY  IDLE SINCE
+      2 1000 astroboy -     1673    manager    -    no   -
+   8354 1000 astroboy -     2330924 background -    no   -
+      9 1000 astroboy seat0 4149    user       tty2 no   -
+
+3 sessions listed.
+```
+
+
+## No shutdown/reboot request from the worker this run
+
+```
+$ journalctl --since '2026-12-01 22:00' | grep -icE 'systemd-logind.*(reboot|power)|Reached target (reboot|shutdown)\.target' ; true
+0
+```
+

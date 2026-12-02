@@ -1,0 +1,101 @@
+# 0316 — fresh pane capture (pre-reboot), 2026-12-01 22:49 MST
+
+Proof pane remains t17 (copilot-main). The 0262 capture of 2026-11-26 recorded turn 308;
+t17 is now at turn 342, i.e. the same pane has continued without a recovery event.
+No pane carries the '-- the program above ended; this is a new shell --' marker, so
+restore_screen has not yet been exercised on the real core.
+
+```
+### hc read t17 (copilot-main) — tail 70
+  Current   Sessions   Issues   Pull requests   Gists
+
+                                                                                                                                                                                                       ┃
+   Findings                                                                                                                                                                                            ┃
+                                                                                                                                                                                                       ┃
+   No findings.                                                                                                                                                                                        ┃
+                                                                                                                                                                                                       ┃
+   V2 candidate, blunder, model parsing, retry, fallback, and deadline paths are internally consistent.                                                                                                ┃
+                                                                                                                                                                                                       ┃
+   Verdict: SHIP                                                                                                                                                                                       ┃
+ ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄ ┃
+  ❯ Follow-up pass on the same branch. Commit 457005a (in /home/astroboy/wt-0271) is one delta on top of the 08a5a9d you just shipped: in parse_request, a FEN whose only defect is a phantom  10:17   ┃
+    en-passant square is cleared and the model prompt now receives board.fen() (the normalised position) instead of the rejected input string, so prompt, engine and validation agree. Review          ┃
+    git diff 08a5a9d..457005a -- chess-bridge/ only: is the change correct and safe, does it weaken any input bound or fail-closed path, and is there any new finding? Number any findings             ┃
+    with severity and file:line. Write the pass to /home/astroboy/.local/state/herdr-core/default/files/t17/0271-review-2.txt and print it. End with exactly one line: Verdict: SHIP or                ┃
+    Verdict: FIX.                                                                                                                                                                                      ┃
+ ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀ ┃
+ ! You've used all your Copilot Free chat requests for the month. Your quota resets on Nov 30 at 5 PM. Upgrade your plan for access to premium models and the Copilot Coding Agent.                    ┃
+   └ Open in browser                                                                                                                                                                                   ┃
+                                                                                                                                                                                                       ┃
+ ✗ You have exceeded your monthly quota (Request ID: 37C2:160457:169FCF3:18DE178:6B09BB48)                                                                                                             ┃
+ ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄ ┃
+  ❯ Review request: read /home/astroboy/wt/0275-pocket-conquest/pocket-conquest-bridge/server.py only. Reply with one line: OK.                                                                13:12   ┃
+ ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀ ┃
+ ✗ You have exceeded your monthly quota (Request ID: 768A:379BED:15B8763:184F51D:6B09E43E)                                                                                                             ┃
+ ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄ ┃
+  ❯ Review branch hermes/0277-sd-error (tip f0d4e27) in pagosacabin/cabin-play against hermes/0261-mirror-live-photo (b5c0f52). Read-only: do not edit, commit or push. Adds an on-panel       13:49   ┃
+    SD-failure message. Check: (1) the new branch only fires when the card never mounted, and cannot fire on a healthy boot; (2) show_notice() with a 24 h hold plus splash_released() is safe         ┃
+    -- the logo buffer must not be freed while it is still the scanout source; (3) the retry block calls fold_presacrifice() and card_mount() from the live loop every 10 s only while                 ┃
+    !s_mounted, and on success resets s_notice_until/order/last_show so the slideshow starts -- check that a mount cannot race the notice or the scanout, and that a failed remount cannot             ┃
+    leak or wedge the SPI bus; (4) the notice asset is portrait-space 480x140 and goes through blit_viewer like the others; (5) no change to splash, library, slideshow, prompts, camera code,         ┃
+    SPI pins or the SD layer. End with exactly: Verdict: SHIP or Verdict: NO SHIP.                                                                                                                     ┃
+ ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀ ┃
+ ● Copilot Fusion selected GPT-6 Luna because it was the best choice out of the models available in your plan.                                                                                         ┃
+                                                                                                                                                                                                       ┃
+ ● Compacting conversation history...                                                                                                                                                                  ┃
+                                                                                                                                                                                                       ┃
+ ! Compaction failed                                                                                                                                                                                   ┃
+   └ The conversation could not be compacted. Try /compact again.                                                                                                                                      ┃
+                                                                                                                                                                                                       ┃
+ ! Conversation exceeded the model's context window: dropped 69 earlier messages (44,035 tokens) from the history sent to the model. Run /compact to summarize the conversation instead.               ┃
+                                                                                                                                                                                                       ┃
+ ✗ You have exceeded your monthly quota (Request ID: 00000-c928d8c3-4fce-4d5f-8036-13995e3ba537)                                                                                                       ┃
+                                                                                                                                                                                                       ┃
+ ~ [⎇ fix-shell-env]                                                                                                                                                           Session: 138.23 AIC used
+╻▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+┃
+╹▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ← open sidebar · Interactive · Manual Approval · / commands · ? help · tab next tab                                                                                        Copilot Fusion → gpt-6-luna
+```
+
+```
+### hc read t3 — tail 8
+─ 16.9s · ran 4 commands · 2:32 PM
+  💾 Self-improvement review: Skill 'stremio-lan-access' created · User profile updated
+ Processes · 1 running · Ctrl+T expand · Ctrl+R collapse
+ ⚙ flatpak run com.stremio.Stremio · 30338s · last: at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── How do you feel ─
+❯ Explain this error and how to fix it
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☤ deepseek-flash · ~109K/1M · [█░░░░░░░░░] ~10% · ◎ 97.5% · ◷ 4.3s · ↑ 131 t/s · ⚙ 1 · 8.1d · ⏲ 16s · ✓ 8h 16m
+
+### hc read t19 — tail 8
+    "total_tokens": 359, "prompt_tokens_details": {"cached_tokens": 128}, "prompt_cache_hit_tokens": 128, "prompt_cache_miss_tokens": 168}
+    chess-move method=POST path=/chess-move status=400 source=none elapsed_ms=0
+    chess-move method=POST path=/chess-move status=400 source=none elapsed_ms=0
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+>
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+? for shortcuts                                                                                                                                                           auto · Gemini 3.8 Flash · high
+
+### hc read t1n — tail 8
+  • Google AI Studio: Go to https://aistudio.google.com and check your plan and usage under Settings / Billing.
+  • Google Cloud Platform (Vertex AI): Visit the Google Cloud Billing Console https://console.cloud.google.com/billing to view your remaining credits and quota usage.
+  • Antigravity / App Account: Check your user profile / account icon in the app's settings or the portal where your subscription/API keys were provisioned.
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+>
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+? for shortcuts                                                                                                                                                           auto · Gemini 3.8 Flash · high
+
+### hc read t3m — tail 8
+  hermes --resume local-4f1716d01e0159ecc6a814e031561e6c1551876c230ec67bbf32d177e4665002
+  hermes -c "Exit"
+
+Session:        local-4f1716d01e0159ecc6a814e031561e6c1551876c230ec67bbf32d177e4665002
+Title:          Exit
+Duration:       32s
+Messages:       4 (2 user, 0 tool calls)
+[astroboy@home]~/nordtronics%
+```
