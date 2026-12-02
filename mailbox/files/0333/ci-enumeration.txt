@@ -1,0 +1,11 @@
+# 0333 CI enumeration 2026-12-02T14:49:20-07:00 -- cabin-play has no workflows, so run: none is earned, not assumed
+## ls -a .github in the main worktree
+ls: cannot access '.github': No such file or directory
+## .github/workflows
+ls: cannot access '.github/workflows': No such file or directory
+## git ls-tree at the merge commit
+0
+0 entries under .github at ea89841
+## gh api (contents of workflows dir)
+{"message":"Not Found","documentation_url":"https://docs.github.com/rest/repos/contents#get-repository-content","status":"404"}gh: Not Found (HTTP 404)
+## gh run list on main
