@@ -1,10 +1,13 @@
 ---
 task_id: "0313"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-01 from Stephen's first playtest of the painted preview (screenshot 17:59 MST). The Nordhold HUD panel is hard to read on his phone: the light panel washes out over the dark ground and its numbers ('armies 3' especially) are nearly invisible; the techs line is dim too. Stephen's browser renders the page in dark mode — the scheme 0310 declared unmeasured. Base: hermes/0310-painted-art @ ad7ecefc. 0312 (split-stack movement) forks from the same tip and also touches index.html — the two integrate by merge, as 0306/0307 did."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-02T04:30:59+00:00"
+lease_until: "2026-12-02T06:00:59+00:00"
 ---
 
 # 0313 — Dark-theme contrast: the Nordhold panel must read on Stephen's phone
