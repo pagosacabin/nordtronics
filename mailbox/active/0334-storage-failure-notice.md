@@ -1,10 +1,13 @@
 ---
 task_id: "0334"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-02 ~14:50 MST from 0278's declared follow-ups. The frame is a gift bound for Black Bart's; a silent freeze there is the failure Stephen already lived through on Nov 27. 0277 covers the unmounted card (notice + 10 s retry) and 0282 covers the empty card; the remaining gap is a card that mounts but fails mid-run writes/reads."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-02T21:50:29+00:00"
+lease_until: "2026-12-02T23:20:29+00:00"
 ---
 
 # 0334 — Living frame: name a mid-run storage failure instead of freezing silently
