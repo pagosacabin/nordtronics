@@ -1,0 +1,39 @@
+Copilot (t17, copilot-main, Copilot Fusion -> gpt-6-luna) review transcript, verbatim verdict lines.
+
+PASS 1 -- diff 063dd44..fdda9b5:
+  1. [MAJOR] The strike pass counts an adjacent stack's movable armies in winStack, but calls doMove with supportId set to null;
+     when the main stack needs that support, it attacks with less force than the test assumes.
+  2. [MINOR] strikeCandidate() assumes every stack two tiles away can gain two armies before striking, without checking available
+     gold or whether those armies can join it. This can trigger the exception for a town that isn't actually winnable.
+  3. [MINOR] The anti-stall fallback calls stepScore without strikeNow or townTargets, so its tie-breaking ignores the new
+     strike and town priorities.
+  Verdict: FIX
+
+  -> all three fixed in 8f30941 (supportId now joins the assault; the two-tile force counts no speculative army; the fallback
+     passes strikeNow/townTargets).
+
+PASS 2 -- diff fdda9b5..8f30941:
+  1. [MINOR] The two-tile estimate adds one army based only on available gold, but doesn't ensure a build site can place that
+     army with the stack or its support; the strike exception can still trigger on strength the stack can't bring to the town.
+  Verdict: FIX
+
+  -> fixed in 3c3b872 (gold AND buildSites(side).length required).
+
+PASS 3 -- diff 8f30941..3c3b872:
+  1. [MINOR] canBuildHere only confirms that some build site exists; it adds an army to every two-tile-out stack without
+     checking whether that army can join that stack or support its strike, so the force estimate can still be optimistic.
+  Verdict: FIX
+
+  -> resolved in 09e5706 by REMOVING the speculative army entirely: the window counts movable armies as they stand.
+
+PASS 4 -- diff 3c3b872..09e5706:
+  1. [MINOR] strikeCandidate() accepts force equal to current defense, but the strike pass requires strictly greater force;
+     for a d=2 target, it also ignores militia growth before the next turn. strikeNow still disables tech saving even when no
+     winnable strike occurs.
+  Verdict: FIX
+
+  -> ANSWERED, NOT PATCHED. See the reply's notes: the proposed tightening (defence + one turn of growth) makes the spec's own
+     scripted criterion C unattainable -- measured, not argued: with `need = defenseOf(t) + 1` the exception never opens on the
+     scripted position and the town is never taken (proof run at 09e5706+need+1 fails C; run at 3ce0e23 passes it). The
+     assault itself is gated on `total > defense` inside the strike pass, so the exception cannot attack at parity; the window
+     only decides whether gold is spent now instead of banked for the tech. Kept as-is, documented in the code at that point.

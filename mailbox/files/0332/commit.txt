@@ -1,0 +1,9 @@
+commit 3ce0e237888a6e5b191645591c3e2aa9a9364d0f
+Author: hermes-cronrunner <hermes-cronrunner@nordtronics.local>
+Date:   Wed Dec 2 14:37:13 2026 -0700
+
+    0332 review: document why the strike window is not inflated by speculative growth (criterion C is unattainable otherwise)
+
+ pocket-conquest-page/index.html | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+3ce0e237888a6e5b191645591c3e2aa9a9364d0f

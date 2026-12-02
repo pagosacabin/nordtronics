@@ -1,0 +1,4 @@
+er=18 tw=16 gar=True econ own 58/91 near 80 | bal own 54 near 72 | econSep 61.0 pooled 62.5
+er=24 tw=20 gar=True econ own 57/91 near 81 | bal own 54 near 72 | econSep 59.0 pooled 62.0
+er=30 tw=24 gar=True econ own 56/91 near 80 | bal own 54 near 72 | econSep 61.0 pooled 60.0
+er=24 tw=24 gar=False econ own 58/91 near 80 | bal own 54 near 72 | econSep 58.0 pooled 61.0

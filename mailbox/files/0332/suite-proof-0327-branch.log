@@ -1,0 +1,58 @@
+== C1. the product version is displayed, quiet, and legible both schemes
+PASS  docs screen shows 'Pocket Conquest 0.8' (light)  [Pocket Conquest 0.8 — the whole rulebook. Everything here wo]
+PASS  version line is rendered, not hidden (light)  [377x48]
+PASS  version line is quiet small type (light, 14.72rem)
+/home/astroboy/wt/0332/pocket-conquest-page/proof_0327.py:60: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px = list(im.getdata())
+PASS  version line legible (light, 13.49:1 >= 4.5:1)
+PASS  tab title carries the product version, not a ruleset label  [Pocket Conquest 0.8]
+PASS  docs screen shows 'Pocket Conquest 0.8' (dark)  [Pocket Conquest 0.8 — the whole rulebook. Everything here wo]
+PASS  version line is rendered, not hidden (dark)  [377x48]
+PASS  version line is quiet small type (dark, 14.72rem)
+PASS  version line legible (dark, 13.62:1 >= 4.5:1)
+== C2. no player-facing text presents v1.0/v1.1 as the product version
+PASS  no version-as-product wording on the title screen  [[]]
+PASS  no version-as-product wording on the play screen  [[]]
+PASS  no version-as-product wording on the settings screen  [[]]
+PASS  no version-as-product wording on the How to Play  [[]]
+PASS  no version-as-product wording on the game screen  [[]]
+PASS  game screen header names the board size
+   base-page scan (negative control): title screen=0; play screen=0; settings screen=0; How to Play=0; game screen=0
+FAIL  negative control: the same scan finds version wording on the base page
+== C3. no layout shift at 320/390/480 px
+PASS  no horizontal overflow at 320 px (branch 0, base 0)
+PASS  title and version line sit where they did at 320 px
+PASS  the docs panel starts at the same y at 320 px  [branch 142.0 base 142.0]
+   320 px panel height: branch 6782.6, base 6782.6 (delta +0.0)
+PASS  no horizontal overflow at 390 px (branch 0, base 0)
+PASS  title and version line sit where they did at 390 px
+PASS  the docs panel starts at the same y at 390 px  [branch 126.0 base 126.0]
+   390 px panel height: branch 5471.6, base 5471.6 (delta +0.0)
+PASS  no horizontal overflow at 480 px (branch 0, base 0)
+PASS  title and version line sit where they did at 480 px
+PASS  the docs panel starts at the same y at 480 px  [branch 130.0 base 130.0]
+   480 px panel height: branch 4625.7, base 4625.7 (delta +0.0)
+== C4. pre-0327 share codes still decode (base encoder -> branch decoder)
+   base produced PC3. code (2394 chars, 7x7) and a legacy PC1. code
+PASS  base page issues a PC3 7x7 code
+PASS  base page issues a legacy PC1 6x5 code
+PASS  the pre-0327 7x7 code decodes on the branch to the same game  [{'cols': 7, 'rows': 7, 'ply': 4, 'turn': 'nord', 'gold': {'nord': 17, 'ember': 9}, 'tiles': 49, 'fog': '12/10'} vs {'code': 'PC3.eyJ2Ijo0LCJzaGFwZSI6eyJjb2xzIjo3LCJyb3dzIjo3fSwibGF5b3V0Ijp7InNoYXBlIjp7ImNvbHMiOjcsInJvd3MiOjd9LCJjYXBpdGFscyI6eyJub3JkIjoiQjIiLCJlbWJlciI6IkY2In0sInRvd25zIjp7IkQxIjp7Im5hbWUiOiJOb3J0aGZvcmQiLCJtaWxpdGlhIjoxfSwiRzUiOnsibmFtZSI6IkNyb3Nzcm9hZHMiLCJtaWxpdGlhIjoyfSwiQzUiOnsibmFtZSI6IlNvdXRobWVyZSIsIm1pbGl0aWEiOjF9LCJFMyI6eyJuYW1lIjoiTWlsbGJyb29rIiwibWlsaXRpYSI6MX19fSwiZ29sZCI6eyJub3JkIjoxNywiZW1iZXIiOjl9LCJ0dXJuIjoibm9yZCIsInBseSI6NCwid2lubmVyIjpudWxsLCJ0aWxlcyI6eyJBMSI6W251bGwsMCwwLDAsMCwwXSwiQjEiOltudWxsLDAsMCwwLDAsMF0sIkMxIjpbbnVsbCwwLDAsMCwwLDBdLCJEMSI6WyJuZXV0cmFsIiwxLDAsMSwwLDBdLCJFMSI6W251bGwsMCwwLDAsMCwwXSwiRjEiOltudWxsLDAsMCwwLDAsMF0sIkcxIjpbbnVsbCwwLDAsMCwwLDBdLCJBMiI6WyJub3JkIiwxLDQsMCwwLDBdLCJCMiI6WyJub3JkIiwyLDAsMCwwLDBdLCJDMiI6W251bGwsMCwwLDAsMCwwXSwiRDIiOltudWxsLDAsMCwwLDAsMF0sIkUyIjpbbnVsbCwwLDAsMCwwLDBdLCJGMiI6W251bGwsMCwwLDAsMCwwXSwiRzIiOltudWxsLDAsMCwwLDAsMF0sIkEzIjpbbnVsbCwwLDAsMCwwLDBdLCJCMyI6W251bGwsMCwwLDAsMCwwXSwiQzMiOltudWxsLDAsMCwwLDAsMF0sIkQzIjpbbnVsbCwwLDAsMCwwLDBdLCJFMyI6WyJuZXV0cmFsIiwxLDAsMSwwLDBdLCJGMyI6W251bGwsMCwwLDAsMCwwXSwiRzMiOltudWxsLDAsMCwwLDAsMF0sIkE0IjpbbnVsbCwwLDAsMCwyLDFdLCJCNCI6W251bGwsMCwwLDAsMCwwXSwiQzQiOltudWxsLDAsMCwwLDAsMF0sIkQ0IjpbbnVsbCwwLDAsMCwwLDBdLCJFNCI6W251bGwsMCwwLDAsMCwwXSwiRjQiOltudWxsLDAsMCwwLDAsMF0sIkc0IjpbbnVsbCwwLDAsMCwwLDBdLCJBNSI6W251bGwsMCwwLDAsMCwwXSwiQjUiOltudWxsLDAsMCwwLDAsMF0sIkM1IjpbIm5ldXRyYWwiLDEsMCwxLDAsMF0sIkQ1IjpbbnVsbCwwLDAsMCwyLDFdLCJFNSI6W251bGwsMCwwLDAsMCwwXSwiRjUiOltudWxsLDAsMCwwLDAsMF0sIkc1IjpbIm5ldXRyYWwiLDIsMCwyLDAsMF0sIkE2IjpbbnVsbCwwLDAsMCwwLDBdLCJCNiI6W251bGwsMCwwLDAsMCwwXSwiQzYiOltudWxsLDAsMCwwLDAsMF0sIkQ2IjpbbnVsbCwwLDAsMCwwLDBdLCJFNiI6W251bGwsMCwwLDAsMCwwXSwiRjYiOlsiZW1iZXIiLDQsMCwwLDAsMF0sIkc2IjpbbnVsbCwwLDAsMCwwLDBdLCJBNyI6W251bGwsMCwwLDAsMCwwXSwiQjciOltudWxsLDAsMCwwLDAsMF0sIkM3IjpbbnVsbCwwLDAsMCwyLDFdLCJENyI6W251bGwsMCwwLDAsMCwwXSwiRTciOltudWxsLDAsMCwwLDAsMF0sIkY3IjpbbnVsbCwwLDAsMCwwLDBdLCJHNyI6W251bGwsMCwwLDAsMCwwXX0sInRyZWFzdXJlIjp7IkYyIjp7ImtpbmQiOiJnb2xkIiwiYm9udXMiOm51bGx9LCJDMyI6eyJraW5kIjoiYXJtaWVzIiwiYm9udXMiOm51bGx9LCJENyI6eyJraW5kIjoiYXJtaWVzIiwiYm9udXMiOm51bGx9LCJHNyI6eyJraW5kIjoicmVsaWMiLCJib251cyI6ImF0dGFjayJ9fSwiZm9nIjp7Im5vcmQiOlsiQTEiLCJBMiIsIkEzIiwiQjEiLCJCMiIsIkIzIiwiQzIiLCJFNiIsIkY1IiwiRjYiLCJGNyIsIkc2Il0sImVtYmVyIjpbIkEyIiwiQjEiLCJCMiIsIkIzIiwiQzIiLCJFNiIsIkY1IiwiRjYiLCJGNyIsIkc2Il19LCJzcGVudCI6eyJBMiI6MX0sImFyY2giOm51bGwsImZvZ09uIjp0cnVlfQ', 'prefix': 'PC3.', 'cols': 7, 'rows': 7, 'ply': 4, 'turn': 'nord', 'gold': {'nord': 17, 'ember': 9}, 'tiles': 49, 'fog': '12/10'}]
+PASS  the branch re-encodes the same game to the identical code
+   legacy decode: branch {'cols': 6, 'rows': 5, 'tileShape': {'cols': 6, 'rows': 5}, 'ply': 2, 'turn': 'nord', 'tiles': 30, 'a1': 2, 'a1spent': 0, 'a2': 1, 'a2spent': 1} / base {'cols': 6, 'rows': 5, 'tileShape': {'cols': 6, 'rows': 5}, 'ply': 2, 'turn': 'nord', 'tiles': 30, 'a1': 2, 'a1spent': 0, 'a2': 1, 'a2spent': 1}
+PASS  the pre-0327 legacy 6x5 code decodes exactly as the base build decodes it  [{'cols': 6, 'rows': 5, 'tileShape': {'cols': 6, 'rows': 5}, 'ply': 2, 'turn': 'nord', 'tiles': 30, 'a1': 2, 'a1spent': 0, 'a2': 1, 'a2spent': 1} vs {'cols': 6, 'rows': 5, 'tileShape': {'cols': 6, 'rows': 5}, 'ply': 2, 'turn': 'nord', 'tiles': 30, 'a1': 2, 'a1spent': 0, 'a2': 1, 'a2spent': 1}]
+PASS  the legacy code still carries its split move counts (A1 fresh 2, A2 spent 1)  [{'cols': 6, 'rows': 5, 'tileShape': {'cols': 6, 'rows': 5}, 'ply': 2, 'turn': 'nord', 'tiles': 30, 'a1': 2, 'a1spent': 0, 'a2': 1, 'a2spent': 1}]
+PASS  the pre-0327 legacy code still describes a 6x5 board  [6x5]
+   verLine 6x5: 6×5 game — the original board: three towns, an open field, no fog of war
+   verLine 7x7: 7×7 game — four towns with militia growth · 3-4 plain tiles carry a treasure · a 4-tech tree · fog of war and barbarian camps
+PASS  the game header names a 6x5 board for a loaded 6x5 game  [6×5 game — the original board: three towns, an open field, no fog of war]
+PASS  the game header names a 7x7 board for a loaded 7x7 game  [7×7 game — four towns with militia growth · 3-4 plain tiles carry a treasure · a 4-tech tree · fog of war and barbarian camps]
+PASS  a pre-0327 save lights up Continue  [{'present': True, 'shown': True, 'label': 'Continue'}]
+PASS  Continue resumes the pre-0327 game on the branch  [{'screen': 'screen-game', 'ply': 4, 'cols': 7, 'gold': {'nord': 17, 'ember': 9}}]
+== C5. the bridge prompt stays inside 4000 chars
+   prompt chars: before 2868, after 2873
+PASS  the bridge prompt is <= 4000 chars after the wording change  [2873]
+PASS  the prompt's rule content is otherwise untouched (only the two version phrases moved)
+== C6. no page errors while all of that ran
+PASS  no JS errors on the branch page  [[]]
+
+RESULT: FAILURES: negative control: the same scan finds version wording on the base page
