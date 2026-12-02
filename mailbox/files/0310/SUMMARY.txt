@@ -1,0 +1,78 @@
+0310 — painted art integration: the numbers behind the staged reply
+branch hermes/0310-painted-art @ ad7ecefc455e599710e9a2f87c9a56ece42a9b07
+base   hermes/v11-integration @ 1a3361a (the 0309 tip)
+
+== Asset route (criterion 5)
+Processed with ImageMagick from Juno's set (webp q80-82, per-item widths as the card asks):
+  splash.webp         1080x2359  253,328 B      splash-alt.webp     1024x2237  252,944 B
+  board-backdrop.webp 1024x1024  297,182 B      emblem-wolf.webp     256x256    17,954 B
+  fall-emberhold.webp 1080x2359  289,184 B      emblem-phoenix.webp  256x256    20,938 B
+  fall-frosthold.webp 1080x2359  326,042 B      tile-town.webp       256x256    29,736 B
+                                                tile-treasure.webp   256x256    31,354 B
+                                                tile-camp.webp       256x256    30,424 B
+  art total 1,549,086 B
+Finished page with the art embedded: 2,304,533 B = 2.30 MB  (< 3.5 MB -> embed route)
+The ten processed files are also committed under pocket-conquest-page/art/ and the CSS
+references them through :root custom properties (one copy of each blob, not one per rule).
+
+== Per-criterion results
+1. Splash: splash.webp full-bleed (.splash-art-img, object-fit: cover), title "Pocket
+   Conquest", tagline, Nordtronics credit and all four buttons live above it. Screenshot
+   0310-splash.jpg @390x844. Contrast of every splash text box: min 3.39:1.
+2. Board: board-backdrop.webp is the board ground; town/treasure/camp tiles carry their
+   painted art, capitals are the painted town art under a court scrim + the court's painted
+   shield + a gilt ring; plains/hills show the painted ground through; fog tiles reuse the
+   backdrop gone dark. Screenshot 0310-board-midgame.jpg (49 tiles, both capitals, 4 towns,
+   3 camps, a treasure, two stacks).
+3. Emblems: EMBLEM/BANNER now return the painted shields; every [data-emblem] slot (HUD
+   crest, splash banners, capital sigils, fall seal, win banner) renders them. The splash
+   crown above the title stays the crown — it is the title ornament, not a faction sigil.
+4. Fall: fall-emberhold/frosthold are the overlay art, chosen by the capital that fell.
+   Binding proved deterministically (fall-binding-probe.py): the computed background-image
+   data URI hashes equal to fall-emberhold.webp for Emberhold and fall-frosthold.webp for
+   Frosthold (sha256 prefix 1330c9f07b34881a / febbc108dfa917ea). Announcement text, horn,
+   timing and "View the field" are untouched (verify_personality covers all of them).
+   Screenshots 0310-fall-emberhold.jpg and 0310-fall-frosthold.jpg.
+5. Asset route: embedded, sizes above.
+6. Regression at the tip: verify_taps 42 PASS, verify_moved 42 PASS, verify_personality
+   43 PASS = 127 assertions, 0 FAIL, exit 0 on all three, no JS page errors. scrollWidth ==
+   innerWidth at 390 px and 320 px. Scripted AI-vs-AI game to a winner inside verify_moved.
+   Save+reload resume and both fall directions inside verify_personality. Engine and bridge
+   files untouched: the diff is index.html + verify_personality.py only.
+7. Proof: branch tip on origin (verified with git ls-remote), the three logs, four
+   screenshots, four review passes.
+
+== Readability harness (shots.py + the analysis in measure.txt)
+Every text box on four screens (194 boxes) measured against a second screenshot of the same
+frame with all glyphs made transparent:
+  splash 8 boxes min 3.39 | board 60 min 3.53 | fall-emberhold 63 min 4.69 |
+  fall-frosthold 63 min 4.03 | total: 0 boxes below 3:1.
+
+Two defects this harness caught and the fixes:
+ - tile coordinates read 1.67:1 on the dark board ground (dark ink on a painting). Fix:
+   light ink + dark shadow on .coord, a dark chip behind .tname, drop shadows on counters.
+ - the fall overlay's painting blanked the scoreboard (1.11:1 during the announcement). Fix:
+   a top mask on the art so the scoreboard keeps its own light, and a lighter scrim at the
+   foot so the painting still reads (lower-half mean went from (25,15,13) back to (48,26,20)
+   on emberhold, (21,19,22) to (40,33,36) on frosthold).
+
+== Reviewer
+Copilot pane t17 is in status: error (monthly quota exceeded, the same refusal
+0283/0292/0308/0309 recorded), so the substitute the card names ran:
+nvidia/nemotron-3.5-lightning-30b-a3b, four passes on this diff.
+ pass 1 FIX: flagged the panel color-mix fallbacks and (mistakenly) the plains/hills contrast.
+ pass 2 SHIP.
+ pass 3 FIX: correctly re-raised the fallbacks — a bare var() inside color-mix has no
+   fallback, so my first repair was cosmetic. Fixed with literal fallbacks
+   var(--panel, #f8eed7) / var(--panel-2, #ecdbb6).
+ pass 4 SHIP on the final diff (ad7ecef), no open findings.
+
+== Declared gaps
+ - No human has looked at the build in a browser. The screenshots are machine captures at
+   390x844; whether the paintings look right is Stephen's playtest, not something this run
+   can assert.
+ - The suites run in the default (light) colour scheme. The dark theme was not exercised;
+   the panels keep their own dark gradient and the art is scheme-independent, but that is
+   reasoning, not a measurement.
+ - Base64 art makes index.html 2.30 MB, so the file is slow to diff and to open in an
+   editor; that is the accepted cost of keeping the page single-file.

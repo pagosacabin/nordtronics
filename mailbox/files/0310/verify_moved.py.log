@@ -1,0 +1,52 @@
+== spent-flag tap test on 0310: http://127.0.0.1:8977/index.html
+== 1. F2 probe, range 1: a moved stack cannot move again
+PASS  the first move happened (2 -> 1 left at A1, 1 at A2)  [A1={'owner': 'nord', 'armies': 1, 'terrain': 'plains', 'militia': 0, 'barbarians': 0}, A2={'owner': 'nord', 'armies': 1, 'terrain': 'plains', 'militia': 0, 'barbarians': 0}]
+PASS  A1 is marked spent  [True]
+PASS  A1 reports 0 armies ready  [0]
+PASS  selecting the spent A1 highlights nothing  [[]]
+PASS  a second tap-move from A1 is refused (the F2 bug)  [A1={'owner': 'nord', 'armies': 1, 'terrain': 'plains', 'militia': 0, 'barbarians': 0}, B1={'owner': None, 'armies': 0, 'terrain': 'plains', 'militia': 0, 'barbarians': 0}]
+PASS  exactly one move line was logged  [1]
+== 2. F2 probe, range 2 (Logistics)
+PASS  the two-tile move happened (1 left at A1, 1 at A3)  [A1={'owner': 'nord', 'armies': 1, 'terrain': 'plains', 'militia': 0, 'barbarians': 0}, A3={'owner': 'nord', 'armies': 1, 'terrain': 'plains', 'militia': 0, 'barbarians': 0}]
+PASS  A1 is marked spent after the two-tile move  [True]
+PASS  A3 is marked spent too  [True]
+PASS  a second two-tile move from A1 is refused  [A1={'owner': 'nord', 'armies': 1, 'terrain': 'plains', 'militia': 0, 'barbarians': 0}, A4={'owner': None, 'armies': 0, 'terrain': 'plains', 'militia': 0, 'barbarians': 0}]
+PASS  no highlights on the spent stack at range 2 either  [[]]
+== 3. A fight spends the attacker and the support that joined
+PASS  the enemy tap opened the attack panel  [{'from': 'A1', 'to': 'A2', 'count': 8, 'supports': ['B2']}]
+PASS  the assault resolved (A2 is nord or its garrison is gone)  [A2={'owner': 'nord', 'armies': 8, 'terrain': 'plains', 'militia': 0, 'barbarians': 0}]
+PASS  the attacking stack at A1 is spent  [True]
+PASS  the support stack at B2 is spent  [True]
+PASS  both report 0 ready  [A1=0, B2=0]
+PASS  the spent support cannot move afterwards  [[]]
+== 4. Turn rollover clears the marker; a built army is still immobile
+PASS  A2 is spent before rollover
+PASS  after a full round the stack is fresh again (turn back to nord)  [nord]
+PASS  the spent marker was cleared for the incoming side  [False]
+PASS  its armies are ready to move again  [2]
+PASS  the build added one army  [2 -> 3]
+PASS  the newly built army adds no ready armies  [2 -> 2]
+== 5. Share code round trip keeps a spent stack spent
+PASS  the code decoded  [{'a1moved': True, 'a1ready': 0, 'a1armies': 1, 'a2moved': True}]
+PASS  the spent stack is still spent after decoding  [{'a1moved': True, 'a1ready': 0, 'a1armies': 1, 'a2moved': True}]
+PASS  and it still reports 0 ready  [{'a1moved': True, 'a1ready': 0, 'a1armies': 1, 'a2moved': True}]
+PASS  the tile it moved to is still spent  [{'a1moved': True, 'a1ready': 0, 'a1armies': 1, 'a2moved': True}]
+PASS  control: the same code without the `spent` map decodes fresh (the field is what carries it)  [{'a1moved': False, 'a1ready': 1}]
+PASS  a v1.0 game encodes as a legacy PC1 code  [{'prefix': 'PC1.', 'a1moved': True, 'a1ready': 0, 'a1armies': 2, 'rows': 5, 'cols': 6}]
+PASS  the legacy code carries the spent stack too  [{'prefix': 'PC1.', 'a1moved': True, 'a1ready': 0, 'a1armies': 2, 'rows': 5, 'cols': 6}]
+== 6. Juno mode: the page's state reaches the engine as moved:True
+PASS  the bridge accepted the page state (49 tiles)  [49]
+PASS  the spent source converts to engine moved:True  [True]
+PASS  the stack that arrived converts to engine moved:True  [True]
+PASS  the page sends 0 ready for the spent source and 1 army left there  [{'terrain': 'capital', 'name': '', 'owner': 'nord', 'armies': 2, 'militia': 0, 'defenders': 2, 'ready': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  the local stack was spent before the bridge answered  [{'spentBefore': True, 'a1moved': False, 'a1ready': 2, 'a1armies': 2, 'turn': 'nord'}]
+PASS  adopting the handed-back turn clears the page's spent marker  [{'spentBefore': True, 'a1moved': False, 'a1ready': 2, 'a1armies': 2, 'turn': 'nord'}]
+== 7. Built-in computer: every AI stack is spent; a full game completes
+PASS  no AI stack moved twice in one turn  [{'dup': [], 'sources': ['C4', 'A1']}]
+PASS  the AI did move (at least one move line)  [2]
+PASS  the scripted AI-vs-AI game ran to a winner or the ply cap without a JS error  [{'plies': 24, 'winner': 'ember', 'moves': 11, 'dup': [], 'armiesOnBoard': 72}]
+PASS  no stack on either side moved twice in one ply over the whole game  [[]]
+PASS  the scripted mover actually moved stacks  [11]
+PASS  no JS page errors  [[]]
+
+RESULT: ALL PASS

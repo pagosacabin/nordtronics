@@ -1,0 +1,30 @@
+FINAL measurements (after the pass-1 fix), 390x844 @2x, four screens:
+  screen                     text boxes   min contrast   JS errors   scrollWidth/inner
+  splash                          8        3.39:1          none        390/390
+  board (mid-game)               60        3.53:1          none        390/390
+  fall-emberhold                 63        6.11:1          none        390/390
+  fall-frosthold                 63        5.25:1          none        390/390
+  ALL                            194       min 3.39:1      -           0 boxes below 3:1
+
+Method: every text element's box is measured against a SECOND screenshot of the same
+frame in which every glyph is made transparent (colour:transparent, text-shadow:none), so
+the sampled pixels are the background a reader actually sees. These numbers were taken on
+the FINAL build, i.e. AFTER the new .tile.plains/.tile.hills patterns were added -- they are
+not inherited from the pre-change build.
+
+Note on the reviewer's pass-1 finding 2 (plains/hills patterns might drop contrast): the
+measurement above is of the final build, and the first build (before the plains/hills
+darkening) measured 1.67:1 on those very coordinates. The fix WAS the change to those
+patterns, and the numbers are the post-fix ones.
+
+Regression after the fix: 127 page assertions across verify_taps (42), verify_moved (42),
+verify_personality (43) -- ALL PASS, exit 0, no JS page errors.
+
+FINAL TIP (2125b20): the fall scrim was lightened after pass 2 so the painting actually reads
+(measured lower-half mean changed from (25,15,13) to (48,26,20) on emberhold, (21,19,22) to
+(40,33,36) on frosthold). Re-measured contrast on this tip: min 3.39:1 overall, 4.69:1 on the
+emberhold fall and 4.03:1 on the frosthold fall, 0 boxes below 3:1. Regression re-run on this
+tip: 127 assertions, ALL PASS, exit 0.
+Direction binding proved deterministically: the computed background-image data URI of the fall
+backdrop hashes equal to fall-emberhold.webp when Emberhold falls and to fall-frosthold.webp
+when Frosthold falls (sha256 of the URI, first 16 hex: 1330c9f07b34881a / febbc108dfa917ea).
