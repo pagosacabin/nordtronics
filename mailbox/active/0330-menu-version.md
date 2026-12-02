@@ -1,10 +1,13 @@
 ---
 task_id: "0330"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-02 11:56 MST from Stephen's playtest screenshot: \"first thing I see is version number is gone from the front and I don't see where to find version number anywhere else.\" 0327 placed the 0.8 display on the How to Play header + tab title and dropped it from the splash footer — Stephen wants it findable on the menu screen itself. Small page patch stacked on the 0327 tip."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-02T19:31:56+00:00"
+lease_until: "2026-12-02T21:01:56+00:00"
 ---
 
 # 0330 — Version number on the menu screen
