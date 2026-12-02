@@ -1,0 +1,278 @@
+[
+ {
+  "route": "#/intro",
+  "screen": "screen-intro",
+  "boxes": 8,
+  "min": 3.71,
+  "below3": 0,
+  "worst": [
+   {
+    "text": "Nordtronics Presents",
+    "cr": 3.71,
+    "color": "rgba(250, 240, 220, 0.97)",
+    "bg": [
+     132,
+     119,
+     110
+    ],
+    "cls": "splash-studio @ splash-ui",
+    "screen": "screen-intro"
+   },
+   {
+    "text": "Pocket Conquest",
+    "cr": 4.87,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     118,
+     105,
+     107
+    ],
+    "cls": "splash-title @ splash-ui",
+    "screen": "screen-intro"
+   },
+   {
+    "text": "New Game",
+    "cr": 4.92,
+    "color": "rgb(28, 19, 10)",
+    "bg": [
+     167,
+     125,
+     61
+    ],
+    "cls": "splash-btn primary @ splash-menu",
+    "screen": "screen-intro"
+   },
+   {
+    "text": "Two kingdoms. One crown.",
+    "cr": 5.46,
+    "color": "rgba(246, 232, 208, 0.92)",
+    "bg": [
+     87,
+     85,
+     89
+    ],
+    "cls": "splash-tagline @ splash-ui",
+    "screen": "screen-intro"
+   },
+   {
+    "text": "Sound on",
+    "cr": 7.04,
+    "color": "rgba(236, 222, 198, 0.68)",
+    "bg": [
+     11,
+     15,
+     22
+    ],
+    "cls": "mute @ splash-foot",
+    "screen": "screen-intro"
+   }
+  ]
+ },
+ {
+  "route": "#/play",
+  "screen": "screen-play",
+  "boxes": 13,
+  "min": 4.87,
+  "below3": 0,
+  "worst": [
+   {
+    "text": "Async play: send your turn to ",
+    "cr": 4.87,
+    "color": "rgb(107, 84, 54)",
+    "bg": [
+     226,
+     212,
+     184
+    ],
+    "cls": " @ opp-card",
+    "screen": "screen-play"
+   },
+   {
+    "text": "Two phones, share codes \u2014 each",
+    "cr": 4.87,
+    "color": "rgb(107, 84, 54)",
+    "bg": [
+     226,
+     212,
+     184
+    ],
+    "cls": " @ opp-card",
+    "screen": "screen-play"
+   },
+   {
+    "text": "Your own endpoint answers each",
+    "cr": 4.87,
+    "color": "rgb(107, 84, 54)",
+    "bg": [
+     226,
+     212,
+     184
+    ],
+    "cls": " @ opp-card",
+    "screen": "screen-play"
+   },
+   {
+    "text": "The built-in commander: builds",
+    "cr": 4.9,
+    "color": "rgb(107, 84, 54)",
+    "bg": [
+     226,
+     213,
+     185
+    ],
+    "cls": " @ opp-card",
+    "screen": "screen-play"
+   },
+   {
+    "text": "The built-in Ember Court comma",
+    "cr": 5.06,
+    "color": "rgb(107, 84, 54)",
+    "bg": [
+     230,
+     216,
+     188
+    ],
+    "cls": " @ panel modepane",
+    "screen": "screen-play"
+   }
+  ]
+ },
+ {
+  "route": "#/settings",
+  "screen": "screen-settings",
+  "boxes": 15,
+  "min": 4.97,
+  "below3": 0,
+  "worst": [
+   {
+    "text": "Async play: your finished turn",
+    "cr": 4.97,
+    "color": "rgb(107, 84, 54)",
+    "bg": [
+     229,
+     214,
+     184
+    ],
+    "cls": " @ panel",
+    "screen": "screen-settings"
+   },
+   {
+    "text": "https://home.tail2bff3f.ts.net",
+    "cr": 5.22,
+    "color": "rgb(107, 84, 54)",
+    "bg": [
+     236,
+     219,
+     182
+    ],
+    "cls": "juno-url @ ",
+    "screen": "screen-settings"
+   },
+   {
+    "text": "Juno game API base URL \u2014 this ",
+    "cr": 5.39,
+    "color": "rgb(107, 84, 54)",
+    "bg": [
+     234,
+     223,
+     200
+    ],
+    "cls": "flabel @ panel",
+    "screen": "screen-settings"
+   },
+   {
+    "text": "Agent endpoint URL",
+    "cr": 5.4,
+    "color": "rgb(107, 84, 54)",
+    "bg": [
+     235,
+     223,
+     199
+    ],
+    "cls": "flabel @ panel",
+    "screen": "screen-settings"
+   },
+   {
+    "text": "Play \u2192 vs Juno",
+    "cr": 6.61,
+    "color": "rgb(0, 0, 238)",
+    "bg": [
+     229,
+     215,
+     186
+    ],
+    "cls": " @ ",
+    "screen": "screen-settings"
+   }
+  ]
+ },
+ {
+  "route": "#/docs",
+  "screen": "screen-docs",
+  "boxes": 11,
+  "min": 5.48,
+  "below3": 0,
+  "worst": [
+   {
+    "text": "A 7\u00d77 grid, columns A\u2013G and ro",
+    "cr": 5.48,
+    "color": "rgb(107, 84, 54)",
+    "bg": [
+     234,
+     225,
+     205
+    ],
+    "cls": " @ panel docs",
+    "screen": "screen-docs"
+   },
+   {
+    "text": "A new game gives each side its",
+    "cr": 5.75,
+    "color": "rgb(107, 84, 54)",
+    "bg": [
+     241,
+     230,
+     206
+    ],
+    "cls": " @ panel docs",
+    "screen": "screen-docs"
+   },
+   {
+    "text": "The board",
+    "cr": 11.24,
+    "color": "rgb(51, 38, 26)",
+    "bg": [
+     233,
+     225,
+     204
+    ],
+    "cls": " @ panel docs",
+    "screen": "screen-docs"
+   },
+   {
+    "text": "Capitals",
+    "cr": 11.56,
+    "color": "rgb(51, 38, 26)",
+    "bg": [
+     236,
+     228,
+     207
+    ],
+    "cls": " @ ",
+    "screen": "screen-docs"
+   },
+   {
+    "text": "Plains",
+    "cr": 11.81,
+    "color": "rgb(51, 38, 26)",
+    "bg": [
+     240,
+     230,
+     207
+    ],
+    "cls": " @ ",
+    "screen": "screen-docs"
+   }
+  ]
+ }
+]

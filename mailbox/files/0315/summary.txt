@@ -1,0 +1,69 @@
+0315 — measurement summary (2026-12-01, cronrunner tick)
+
+Branch: hermes/0315-splash-home
+Base:   hermes/0310-painted-art @ ad7ecefc, with hermes/0312-split-stack-moves,
+        hermes/0313-dark-contrast and hermes/0314-fresh-start-after-finish merged
+Tip:    2b1617d  (measured at that tip; the only commit after the measured one is
+        a comment reword, see below)
+
+SUITES (390x844, Chromium headless, all against http://127.0.0.1:8985/index.html)
+  verify_splash.py         0 failures   (see verify_splash.log)
+  verify_taps.py           ALL PASS     (verify_taps.log)
+  verify_moved.py          ALL PASS     (verify_moved.log)
+  verify_personality.py    ALL PASS     (verify_personality.log)
+
+NEGATIVE CONTROLS (same harnesses against the unmodified base, 0314 worktree)
+  verify_splash.py  -> 8 FAILs: no beat (art and buttons both at opacity 1 from
+                       the first frame), no skip state, no seq-done, and the
+                       in-game Menu button lands nowhere (verify_splash-base-0314.log)
+  verify_moved.py   -> 0 FAILs on the base (0314 predates 0312's count model; the
+                       base copy of the suite is the old one, quoted only to show
+                       the merge did not leave a page defect)
+
+CONTRAST (measure_screens.py, the 0313 harness, computed colour over the measured
+backdrop median per text box; text hidden for the backdrop pass)
+  scheme  screen     boxes  minimum  boxes under 3:1
+  light   intro        8     3.71        0
+  light   play        13     4.87        0
+  light   settings    15     4.97        0
+  light   docs        11     5.48        0
+  dark    intro        8     3.71        0
+  dark    play        13     6.83        0
+  dark    settings    15     6.62        0
+  dark    docs        11     6.58        0
+  (measure-light.json / measure-dark.json carry every box: text, colour, backdrop,
+  ratio, selector.)
+
+OVERFLOW: documentElement.scrollWidth == innerWidth (390) on #/intro, #/play,
+  #/settings, #/docs in both schemes.
+
+SCREENSHOTS (shots/, 390x844 CSS px at device_scale_factor 2, JPEG q84)
+  0315-<scheme>-splash-art-only.jpg   ~0.7 s into the beat: picture, no buttons
+  0315-<scheme>-menu.jpg              settled menu: title, tagline, four buttons
+  0315-<scheme>-play.jpg / -settings.jpg / -docs.jpg   the restyled screens
+  The empty/loaded difference is real, not a label: the New Game button's own box
+  measures mean luminance 50.5 (art-only frame) vs 130.4 (settled menu).
+
+REVIEW
+  Copilot pane t17: agent live, status error, "You have exceeded your monthly
+  quota" / "You've used all your Copilot Free chat requests for the month"
+  (copilot-quota.txt). So the card's NVIDIA substitute was used.
+  nvidia/nemotron-3.5-lightning-30b-a3b — the model 0298-0314 used — spends its
+  entire completion budget on reasoning and returns empty content here
+  (review-lightning-a3b.md, 12,000 reasoning tokens, no answer).
+  nvidia/nemotron-3-ultra-550b-a55b: HTTP 503 (review-ultra.err).
+  mistralai/mistral-large-4-1t-a52b: no response inside 9 minutes (timed out).
+  nvidia/nemotron-3.5-bolt-e4b answered (review-pass1.md / review-pass2.md):
+  three findings, all NIT — two of them confirm the route/back-button changes as
+  correct, and one reads the explanatory HTML comment as leftover markup. The
+  comment was reworded to say plainly that no flat menu markup remains; the
+  substitute repeated the same three findings on the second pass and its verdict
+  stayed FIX over NITs only. No actionable defect was reported.
+
+PRE-EXISTING FLAKE, declared
+  The first verify_moved.py run on this branch failed one case ("the legacy code
+  carries the split counts too"): the fixture's target tile came back with 3
+  freshly raised immobile armies, i.e. an AI turn landed between the fixture and
+  the assertion (verify_moved-first-run.log). Three subsequent runs and the final
+  run pass; the page's encode/decode functions are byte-identical to 0312's and
+  0312 alone passes. Timing flake in the suite, not a page regression.
