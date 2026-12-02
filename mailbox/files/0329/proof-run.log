@@ -1,0 +1,53 @@
+PASS  A computer: the save records the mode  [{"v":2,"code":"PC3.eyJ2Ijo0LCJzaGFwZSI6eyJjb2xzIjo3LCJyb3dzI]
+PASS  A computer: the reload resumes in that mode  [computer]
+PASS  A computer: the badge reads computer  [vs Computer · Normal]
+PASS  A computer: Continue names the mode  [Continue vs Computer game]
+PASS  A computer: no page errors
+PASS  A juno: the save records the mode  [{"v":2,"code":"PC3.eyJ2Ijo0LCJzaGFwZSI6eyJjb2xzIjo3LCJyb3dzI]
+PASS  A juno: the reload resumes in that mode  [juno]
+PASS  A juno: the badge reads juno  [vs Juno]
+PASS  A juno: Continue names the mode  [Continue vs Juno game]
+PASS  A juno: no page errors
+PASS  A agent: the save records the mode  [{"v":2,"code":"PC3.eyJ2Ijo0LCJzaGFwZSI6eyJjb2xzIjo3LCJyb3dzI]
+PASS  A agent: the reload resumes in that mode  [agent]
+PASS  A agent: the badge reads agent  [vs Agent]
+PASS  A agent: Continue names the mode  [Continue vs Agent game]
+PASS  A agent: no page errors
+PASS  A friend: the save records the mode  [{"v":2,"code":"PC3.eyJ2Ijo0LCJzaGFwZSI6eyJjb2xzIjo3LCJyb3dzI]
+PASS  A friend: the reload resumes in that mode  [friend]
+PASS  A friend: the badge reads friend  [vs Friend]
+PASS  A friend: Continue names the mode  [Continue vs Friend game]
+PASS  A friend: no page errors
+PASS  C legacy save bytes are the bare code  [PC3.eyJ2]
+PASS  C a pre-0329 save resumes
+PASS  C it resumes as vs Computer (the old behaviour)  [computer]
+PASS  C the badge agrees  [vs Computer · Normal]
+PASS  C Continue names Computer  [Continue vs Computer game]
+PASS  C no page errors
+PASS  D a save carrying a winner is not resumable
+PASS  D Continue stays hidden for it
+PASS  E a Juno game is created on the preview bridge  [6754f62beb6a0e28]
+PASS  E the create reached the bridge  [['http://127.0.0.1:8768/pocket-conquest-preview/games']]
+PASS  E a refresh straight after the create keeps the game id  [6754f62beb6a0e28 vs 6754f62beb6a0e28]
+PASS  E and it is still a Juno game with the base URL  [juno]
+PASS  E End turn posts the turn to the bridge  [['http://127.0.0.1:8768/pocket-conquest-preview/games/6754f62beb6a0e28/move']]
+PASS  E Juno replied and the turn came back  [turn=nord ply=3]
+PASS  E the reload resumes the game
+PASS  E the resumed mode is juno  [juno]
+PASS  E the badge reads vs Juno  [vs Juno]
+PASS  E the bridge game id survived the reload  [6754f62beb6a0e28 vs 6754f62beb6a0e28]
+PASS  E the base URL survived the reload  [http://127.0.0.1:8768/pocket-conquest-preview]
+PASS  E the next turn posts to the SAME game id  [['http://127.0.0.1:8768/pocket-conquest-preview/games/6754f62beb6a0e28/move']]
+PASS  E the game continued rather than restarting  [ply 3 -> 5]
+PASS  E no page errors
+PASS  F the resumed mode is agent  [agent]
+PASS  F the badge reads vs Agent  [vs Agent]
+PASS  F the endpoint survived the reload  [http://127.0.0.1:8991/pocket-move]
+PASS  F Ember's turn after the resume reached the stub  [hits 0 -> 1]
+PASS  F no page errors
+PASS  G the resumed mode is computer  [computer]
+PASS  G the difficulty survived  [advanced]
+PASS  G the badge names the difficulty  [vs Computer · Advanced]
+PASS  G no page errors
+
+RESULT: ALL PASS
