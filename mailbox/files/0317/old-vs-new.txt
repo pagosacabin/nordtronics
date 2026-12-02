@@ -1,0 +1,13 @@
+== health on each (same marker: the deploy cannot be identified from it)
+   old (0309 install, port 8799)    {"ok": true, "version": "1.1"}
+   new (2b1617d1, port 8768)        {"ok": true, "version": "1.1"}
+
+== probe A: create with a 5-army stack carrying spent=3 (2 fresh armies)
+   request tile B2: {"terrain": "capital", "name": "", "owner": "nord", "armies": 5, "militia": 0, "immobile": 0, "spent": 3, "ready": 2, "treasure": null, "camp": false, "barbarians": 0}
+   old (0309 install, port 8799)    status=200 reply B2={"armies": 5, "immobile": 3, "spent": null}
+   new (2b1617d1, port 8768)        status=200 reply B2={"armies": 5, "immobile": 0, "spent": 3}
+
+== probe B: create with immobile 3 + spent 3 on a 5-army stack (6 > 5, illegal)
+   request tile B2: {"terrain": "capital", "name": "", "owner": "nord", "armies": 5, "militia": 0, "immobile": 3, "spent": 3, "ready": 0, "treasure": null, "camp": false, "barbarians": 0}
+   old (0309 install, port 8799)    status=200 body={"id": "fbb15bac59199b53", "game": "pocket-conquest", "state": {"game": "pocket-conquest", "turn": "nord", "ply": 1, "go
+   new (2b1617d1, port 8768)        status=400 body={"error": "tile B2 has immobile 3 + spent 3 > armies 5"}

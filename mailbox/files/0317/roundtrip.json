@@ -1,0 +1,60 @@
+{
+  "health": {
+    "status": 200,
+    "body": "{\"ok\": true, \"version\": \"1.1\"}"
+  },
+  "create_board": {
+    "tiles": 49,
+    "nord_tiles": [
+      "B2"
+    ],
+    "ember_tiles": [
+      "F6"
+    ],
+    "all_zero_spent": true
+  },
+  "create": {
+    "status": 200,
+    "id": "adb7334bec805ba0",
+    "state_keys": [
+      "game",
+      "gold",
+      "ply",
+      "techs",
+      "tiles",
+      "turn",
+      "winner"
+    ],
+    "tiles": 49,
+    "fog_key_present": false
+  },
+  "move": {
+    "status": 200,
+    "local_move_sent": "T smithing",
+    "juno_move": "T fortification",
+    "juno_move_legal_in_engine": true,
+    "reply_state_keys": [
+      "game",
+      "gold",
+      "ply",
+      "techs",
+      "tiles",
+      "turn",
+      "winner"
+    ],
+    "reply_tiles": 49
+  },
+  "poll": {
+    "status": 200,
+    "turn": "nord",
+    "ply": 3,
+    "winner": null,
+    "tiles": 49,
+    "every_tile_has_spent": true,
+    "fog_key_present": false
+  },
+  "legacy_move_endpoint": {
+    "status": 200,
+    "body_head": "{\"move\": \"T smithing\"}"
+  }
+}

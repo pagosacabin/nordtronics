@@ -1,0 +1,29 @@
+== deployed revision (.integration-sha)
+2b1617d1e5d0314488ce28658002be2c5875c5c8
+
+== branch tip on origin (git ls-remote / git rev-parse)
+2b1617d1e5d0314488ce28658002be2c5875c5c8
+2b1617d1e5d0314488ce28658002be2c5875c5c8	refs/heads/hermes/0315-splash-home
+
+== deployed file sha256 vs git blob at branch tip
+MATCH server.py 82a5b338a30e7cb84f21f824cf4de627017b2d778f7634fa6efbfe8458931996
+MATCH game_state.py 1afbc0eebdb7b8d6f74c41051e11206bdda9d71fb594c7b6e73adebda1949729
+MATCH agent_core.py 41e56c6a9fe91b6e0e34e4473bdd8d0e8e4bc026b231508ad4dbd36c777cb383
+MATCH pocket_conquest.py 4e799143535084cd120ed7e63d5757e4654a7d32c527d1ce3b8d2b6aa457b6e9
+MATCH hardening.py 45ce53d3a76a6bc12b8265ceeac392e599182b1f78a454a17d47635be42eb0fe
+MATCH rules.md 98ba7a9eab6c7c0b59c3d15907d614bb95f3031010f10a67d2745d206d949295
+MATCH README.md 6c69a35e3fa3061bc9c1479a982898d8edfaf9bed3fb6cceb06f175e44f33580
+MATCH requirements.txt 3327e5a83e6ce4ac681467a20def141c90f634394f429ea81b1fe46c49b4ab06
+MATCH run.sh a1b27c196436623974b401d7014012ff8609924259c10548c8e574b8a94e10ca
+
+== unit state
+ActiveState=active
+SubState=running
+FragmentPath=/home/astroboy/.config/systemd/user/pocket-conquest-preview.service
+MainPID=2362780
+NRestarts=0
+ExecMainStartTimestamp=Wed 2026-12-02 03:01:18 MST
+
+== listening
+LISTEN 0      5                                   127.0.0.1:8767       0.0.0.0:*    users:(("python3",pid=1678369,fd=3))         
+LISTEN 0      5                                   127.0.0.1:8768       0.0.0.0:*    users:(("python3",pid=2362780,fd=3))         
