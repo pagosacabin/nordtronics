@@ -1,0 +1,24 @@
+Copilot release review, pass 2 — pane t17, 2026-12-02 ~10:00-10:08 MST
+Scope: re-pass after the 0324 review commit cef926f (README restart story + unit source-of-truth comment).
+The request stated what changed, that persistence was deliberately NOT added (ProtectHome=read-only, release-day
+risk), pointed at the committed restart probe (3/3 PASS), and asked whether anything else blocks the merge.
+
+--- pane excerpt (box characters stripped) ---
+
+1. MAJOR — accepted operational limitation: The restart behavior remains: active randomized-board Juno games
+   cannot be re-adopted after the bridge restarts. The README now accurately documents the failure and fallback.
+   This is not a merge blocker if the redeploy is timed so no live Juno games depend on the current process.
+2. NIT — resolved: The service unit now identifies main as the source of truth.
+3. NIT — not release-blocking: proof_assault.py remains tied to a historical branch ref and host-specific paths,
+   but it is a proof-only script, not a runtime dependency.
+
+I found no other release blockers. Verdict: SHIP if the restart is coordinated around active Juno games.
+
+Verdict: SHIP
+
+--- end excerpt ---
+
+Restart coordination (the condition attached to SHIP): before the deploy, `journalctl --user -u
+pocket-conquest-bridge.service --since '45 min ago' | grep -c 'event=game_move'` returned 0, so no live Juno
+game was in flight. The deploy run recorded the old MainPID 1678369 -> new 2442597 with the old store gone,
+as expected.

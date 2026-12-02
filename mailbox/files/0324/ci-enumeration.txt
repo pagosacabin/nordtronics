@@ -1,0 +1,8 @@
+CI enumeration for cabin-play main (2026-12-02T16:41:23Z)
+$ cd /home/astroboy/wt/0324-main && ls .github
+ls: cannot access '.github': No such file or directory
+
+$ gh api repos/pagosacabin/cabin-play/contents/.github/workflows
+{"message":"Not Found","documentation_url":"https://docs.github.com/rest/repos/contents#get-repository-content","status":"404"}gh: Not Found (HTTP 404)
+
+$ gh run list --branch main -R pagosacabin/cabin-play --limit 3

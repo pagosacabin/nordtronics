@@ -1,0 +1,34 @@
+{
+  "game": "e92aa65a1be6cddf",
+  "created": {
+    "B2": [
+      "nord",
+      3
+    ],
+    "F6": [
+      "ember",
+      4
+    ]
+  },
+  "move": "T smithing",
+  "move_caps": {
+    "B2": [
+      "nord",
+      3
+    ],
+    "F6": [
+      "ember",
+      4
+    ]
+  },
+  "poll_caps": {
+    "B2": [
+      "nord",
+      3
+    ],
+    "F6": [
+      "ember",
+      4
+    ]
+  }
+}

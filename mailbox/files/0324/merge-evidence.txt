@@ -1,0 +1,22 @@
+merge evidence for task 0324 (2026-12-02T16:41:15Z)
+
+$ git ls-remote --heads origin main
+6d0865f25e2b510b2fc90aff66671a09a04e9d31	refs/heads/main
+
+$ git log --oneline -3 origin/main
+6d0865f Merge hermes/0322-second-player-army: Pocket Conquest v1.1 (release, task 0324)
+cef926f 0324 review pass: the restart story now matches the code, and the unit names main
+0ef1402 0322: second-player compensation — Emberhold starts with 4 armies (v1.1)
+
+$ git log -1 --format="%H %P %s" origin/main
+6d0865f25e2b510b2fc90aff66671a09a04e9d31 db316d4cd14daaf96f9d26b7caa78c713e923811 cef926f858149e02489a45544d6217934a70eb70 Merge hermes/0322-second-player-army: Pocket Conquest v1.1 (release, task 0324)
+
+$ git rev-parse origin/main^{tree} cef926f^{tree}   # merged tree vs reviewed branch tip
+11b3f34c2e86dc70b2253e18d82b50d9189e6ba4
+11b3f34c2e86dc70b2253e18d82b50d9189e6ba4
+
+$ git rev-list --count cef926f..origin/main   # commits main has beyond the reviewed tip
+1
+
+$ git diff --stat cef926f origin/main | tail -1
+(empty above == byte-identical trees)

@@ -1,0 +1,10 @@
+== R1 fixed board, no stored map (an adopted id after a restart)
+PASS  fixed-board adoption succeeds and labels both capitals  [{'B2': 'S', 'F6': 'R'}]
+
+== R2 randomised board, no stored map
+PASS  randomised-board adoption is refused with GameStateError  [a randomised board needs its capital map (POST /games records it)]
+
+== R3 the same board with its creation-time map -- what a restart loses
+PASS  with the stored map the randomised board converts  [{'C1': 'S', 'G7': 'R'}]
+
+probe failures: 0 

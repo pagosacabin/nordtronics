@@ -1,0 +1,51 @@
+== main tip 6d0865f25e2b510b2fc90aff66671a09a04e9d31
+preview 8768 before: {"ActiveState": "active", "MainPID": "2417000", "NRestarts": "0", "ExecMainStartTimestamp": "Wed 2026-12-02 07:39:46 MST"}
+live 8767 before: {"ActiveState": "active", "MainPID": "2442597", "NRestarts": "0", "ExecMainStartTimestamp": "Wed 2026-12-02 09:40:18 MST"}
+
+== deploy
+PASS  live unit is active after the restart  [{"ActiveState": "active", "MainPID": "2442660", "NRestarts": "0", "ExecMainStartTimestamp": "Wed 2026-12-02 09:40:24 MST"}]
+PASS  live unit has a new pid (the restart really happened)  [2442597 -> 2442660]
+PASS  live socket answers /health  [(200, '{"ok": true, "version": "1.1"}')]
+
+== deployed bytes vs git blobs at the tip
+MATCH agent_core.py 5f1535c9bc472e1863b7e466b72cb5ba98e7a69c3aea4886a5cc76ae4cc75736
+MATCH game_state.py 1afbc0eebdb7b8d6f74c41051e11206bdda9d71fb594c7b6e73adebda1949729
+MATCH hardening.py 45ce53d3a76a6bc12b8265ceeac392e599182b1f78a454a17d47635be42eb0fe
+MATCH pocket_conquest.py 721a52b9ce0ad6f2bb270a0d77b52df5efb8ac2fd4a6a11b200eef50cd9962dd
+MATCH README.md c6a57ffd21d780635acd73a7e0beec6f712fead9f709056c18c85370c21baad5
+MATCH requirements.txt 3327e5a83e6ce4ac681467a20def141c90f634394f429ea81b1fe46c49b4ab06
+MATCH rules.md bd350e3503bfb98d16bd985650f8018036ed45652b23aa2e75dc3dfa81f886b5
+MATCH run.sh a1b27c196436623974b401d7014012ff8609924259c10548c8e574b8a94e10ca
+MATCH server.py 82a5b338a30e7cb84f21f824cf4de627017b2d778f7634fa6efbfe8458931996
+PASS  every deployed file matches main's blobs  [[]]
+PASS  .integration-sha names main's tip
+
+== deployed prompt (built from the deployed bytes)
+agent_core loaded from /home/astroboy/.local/share/pocket-conquest-bridge/app/agent_core.py
+initial-position prompt: 3867 chars; SETUP: True BOTH: True
+PASS  deployed prompt carries the SETUP compensation sentence
+PASS  deployed prompt carries the both-defenders sentence
+PASS  deployed initial prompt <= 4000  [3867]
+widest (proof_techs rich) prompt: 3963 chars; SETUP: True BOTH: True
+PASS  deployed widest prompt <= 4000  [3963]
+PASS  deployed widest prompt carries the SETUP sentence
+
+== Juno-mode roundtrip against the LIVE bridge 8767
+create: 200 e92aa65a1be6cddf {'B2': ['nord', 3], 'F6': ['ember', 4]}
+PASS  live create returns the 3/4 setup  [{'B2': ['nord', 3], 'F6': ['ember', 4]}]
+move: 200 juno move: T smithing caps: {'B2': ['nord', 3], 'F6': ['ember', 4]}
+PASS  live Juno reply is a legal move  [T smithing]
+PASS  live reply state still shows ember's capital at 4  [{'B2': ['nord', 3], 'F6': ['ember', 4]}]
+poll: 200 {'B2': ['nord', 3], 'F6': ['ember', 4]}
+PASS  live poll shows ember's capital at 4  [{'B2': ['nord', 3], 'F6': ['ember', 4]}]
+
+== preview bridge 8768 untouched
+preview 8768 after: {"ActiveState": "active", "MainPID": "2417000", "NRestarts": "0", "ExecMainStartTimestamp": "Wed 2026-12-02 07:39:46 MST"}
+PASS  preview unit pid/state unchanged  [{'ActiveState': 'active', 'MainPID': '2417000', 'NRestarts': '0', 'ExecMainStartTimestamp': 'Wed 2026-12-02 07:39:46 MST'}]
+PASS  preview app files unchanged
+PASS  preview still answers /health  [(200, '{"ok": true, "version": "1.1"}')]
+live 8767 after: {"ActiveState": "active", "MainPID": "2442660", "NRestarts": "0", "ExecMainStartTimestamp": "Wed 2026-12-02 09:40:24 MST"}
+PASS  live unit active, pid changed once, no restart loop  [{'ActiveState': 'active', 'MainPID': '2442660', 'NRestarts': '0', 'ExecMainStartTimestamp': 'Wed 2026-12-02 09:40:24 MST'}]
+PASS  live app now carries the nine bridge files
+
+deploy_verify_0324 failures: 0 

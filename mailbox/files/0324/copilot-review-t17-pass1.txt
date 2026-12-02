@@ -1,0 +1,21 @@
+Copilot release review, pass 1 — pane t17, 2026-12-02 ~09:33-09:50 MST
+Scope: full v1.1 release diff db316d4..0ef1402a (69 commits, ~13.9k insertions)
+Prompt asked for numbered findings with severities and a final Verdict line; review-only, no merge, no service touch.
+
+--- pane excerpt (box characters stripped) ---
+
+1. MAJOR — server.py:619, game_state.py:195-219: A bridge restart clears the in-memory game store and its
+   per-game capital map. The page payload does not include original capital-side metadata; for randomized
+   boards, the restarted bridge rejects the next /games/{id}/move with 400 before it can re-adopt the game.
+   Juno then requires the player to use the fallback. This conflicts with the restart-recovery claim in
+   README.md:212-230 and is a risk during the planned redeploy.
+2. NIT — pocket-conquest-bridge.service:9-10: The unit still names hermes/0275-pocket-conquest as the source
+   of truth. That predates this release and lacks the current /games API; following the comment during
+   redeployment could install an incompatible bridge.
+3. NIT — proof_assault.py:333-339: The historical comparison relies on the hermes/0283-variable-board ref and
+   a hardcoded home-directory scratch path. This is proof-only, not a runtime dependency, but is not portable
+   to a clean checkout.
+
+Verdict: FIX
+
+--- end excerpt ---
