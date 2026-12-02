@@ -1,10 +1,13 @@
 ---
 task_id: "0324"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-02 09:18 MST on Stephen's deploy word (\"0322 task works great, I'd send it\") after his first playtest game on the 0322 preview build. This is the v1.1 release: merge the 0322 line to main and redeploy the live bridge. 0323 (difficulty highlight) is in flight separately and ships after as a page-only patch — do not wait for it."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-02T16:30:12+00:00"
+lease_until: "2026-12-02T18:00:12+00:00"
 ---
 
 # 0324 — v1.1 release: merge 0322 line to main, redeploy live bridge
