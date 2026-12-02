@@ -1,0 +1,19 @@
+Copilot peer review — pane t17 (copilot-main), turn 380 -> 381, 2026-12-02 ~09:25 MST
+Repo /home/astroboy/wt/0323, branch hermes/0323-difficulty-highlight, reviewed commit 10c0229.
+Review request quoted the 0323 success criteria; the reviewer read the diff itself
+(`git -C /home/astroboy/wt/0323 show HEAD`), the pre-change file, the theme/button CSS and the
+difficulty state functions, and computed contrast from the tokens before answering.
+
+--- pane excerpt (box characters stripped) ---
+
+1. None. The selected style follows the single aria-pressed="true" state, which existing load
+   and tap handlers update from pc-difficulty. Its outline does not affect layout; the gold ring
+   clears 3:1 in both schemes.
+
+Verdict: SHIP
+
+--- end excerpt ---
+
+Zero findings across BLOCKER/MAJOR/NIT. The review was requested but not posted to GitHub:
+cabin-play has no PR for this branch (page-only, release line still awaits Stephen's playtest
+word), matching 0320/0322 where the pane transcript is the review record.

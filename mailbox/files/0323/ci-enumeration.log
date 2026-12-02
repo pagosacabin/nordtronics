@@ -1,0 +1,10 @@
+CI enumeration for hermes/0323-difficulty-highlight (2026-12-02T16:28:45Z)
+
+$ cd /home/astroboy/wt/0323 && ls .github
+ls: cannot access '.github': No such file or directory
+
+$ gh api repos/pagosacabin/cabin-play/contents/.github/workflows
+{"message":"Not Found","documentation_url":"https://docs.github.com/rest/repos/contents#get-repository-content","status":"404"}gh: Not Found (HTTP 404)
+
+$ gh run list --branch hermes/0323-difficulty-highlight -R pagosacabin/cabin-play
+(exit 0)

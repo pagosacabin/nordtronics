@@ -1,0 +1,47 @@
+
+== LIGHT scheme
+PASS  [light] default is Normal, exactly one pressed  [{'pressed': ['normal'], 'blurb': 'Normal: the commander as it has always played — closest stronghold, attacks when stronger, funnels for the enemy capital.', 'stored': None, 'live': 'normal'}]
+PASS  [light] tapping noob highlights only it and updates the description  [{'pressed': ['noob'], 'blurb': 'Noob: builds at a random stronghold, demands a clear margin before attacking, and wanders half the time.', 'stored': 'noob', 'live': 'noob'}]
+PASS  [light] noob carries the ring, the others do not  [['solid/2px', 'none/3px', 'none/3px']]
+PASS  [light] noob survives a reload  [{'pressed': ['noob'], 'blurb': 'Noob: builds at a random stronghold, demands a clear margin before attacking, and wanders half the time.', 'stored': 'noob', 'live': 'noob'}]
+PASS  [light] tapping normal highlights only it and updates the description  [{'pressed': ['normal'], 'blurb': 'Normal: the commander as it has always played — closest stronghold, attacks when stronger, funnels for the enemy capital.', 'stored': 'normal', 'live': 'normal'}]
+PASS  [light] normal carries the ring, the others do not  [['none/3px', 'solid/2px', 'none/3px']]
+PASS  [light] normal survives a reload  [{'pressed': ['normal'], 'blurb': 'Normal: the commander as it has always played — closest stronghold, attacks when stronger, funnels for the enemy capital.', 'stored': 'normal', 'live': 'normal'}]
+PASS  [light] tapping advanced highlights only it and updates the description  [{'pressed': ['advanced'], 'blurb': 'Advanced: uses Logistics two-tile marches, claims revealed treasures, weighs its towns, and defends them.', 'stored': 'advanced', 'live': 'advanced'}]
+PASS  [light] advanced carries the ring, the others do not  [['none/3px', 'none/3px', 'solid/2px']]
+PASS  [light] advanced survives a reload  [{'pressed': ['advanced'], 'blurb': 'Advanced: uses Logistics two-tile marches, claims revealed treasures, weighs its towns, and defends them.', 'stored': 'advanced', 'live': 'advanced'}]
+PASS  [light] an invalid stored value falls back to Normal with its ring present  [{'pressed': ['normal'], 'blurb': 'Normal: the commander as it has always played — closest stronghold, attacks when stronger, funnels for the enemy capital.', 'stored': 'nonsense', 'live': 'normal'}]
+PASS  [light] no layout shift: button, row and description boxes identical for all three levels  [normal=[360, 701, 106.46875, 40] advanced=[360, 701, 106.46875, 40]]
+   pixels sel=(216, 190, 133) uns=(236, 219, 182) ring=(125, 90, 12) panel=(228, 215, 187) ink=(51, 38, 26)
+PASS  [light] the selected plate is painted differently from an unselected one  [sel=(216, 190, 133) uns=(236, 219, 182) ring=(125, 90, 12) panel=(228, 215, 187) ink=(51, 38, 26)]
+PASS  [light] the ring is drawn outside the border box (real outline pixels)  [sel=(216, 190, 133) uns=(236, 219, 182) ring=(125, 90, 12) panel=(228, 215, 187) ink=(51, 38, 26)]
+PASS  [light] state marker clears 3:1 against the panel stock (4.41:1)  [4.41]
+PASS  [light] state marker clears 3:1 against an unselected button (4.60:1)  [4.60]
+PASS  [light] label ink on the selected plate clears 4.5:1 (8.11:1)  [8.11]
+   CONTRAST_LIGHT ring/panel=4.41 ring/unselected=4.60 plate/unselected=1.32 ink/plate=8.11
+PASS  [light] no console or page errors on Settings
+
+== DARK scheme
+PASS  [dark] default is Normal, exactly one pressed  [{'pressed': ['normal'], 'blurb': 'Normal: the commander as it has always played — closest stronghold, attacks when stronger, funnels for the enemy capital.', 'stored': None, 'live': 'normal'}]
+PASS  [dark] tapping noob highlights only it and updates the description  [{'pressed': ['noob'], 'blurb': 'Noob: builds at a random stronghold, demands a clear margin before attacking, and wanders half the time.', 'stored': 'noob', 'live': 'noob'}]
+PASS  [dark] noob carries the ring, the others do not  [['solid/2px', 'none/3px', 'none/3px']]
+PASS  [dark] noob survives a reload  [{'pressed': ['noob'], 'blurb': 'Noob: builds at a random stronghold, demands a clear margin before attacking, and wanders half the time.', 'stored': 'noob', 'live': 'noob'}]
+PASS  [dark] tapping normal highlights only it and updates the description  [{'pressed': ['normal'], 'blurb': 'Normal: the commander as it has always played — closest stronghold, attacks when stronger, funnels for the enemy capital.', 'stored': 'normal', 'live': 'normal'}]
+PASS  [dark] normal carries the ring, the others do not  [['none/3px', 'solid/2px', 'none/3px']]
+PASS  [dark] normal survives a reload  [{'pressed': ['normal'], 'blurb': 'Normal: the commander as it has always played — closest stronghold, attacks when stronger, funnels for the enemy capital.', 'stored': 'normal', 'live': 'normal'}]
+PASS  [dark] tapping advanced highlights only it and updates the description  [{'pressed': ['advanced'], 'blurb': 'Advanced: uses Logistics two-tile marches, claims revealed treasures, weighs its towns, and defends them.', 'stored': 'advanced', 'live': 'advanced'}]
+PASS  [dark] advanced carries the ring, the others do not  [['none/3px', 'none/3px', 'solid/2px']]
+PASS  [dark] advanced survives a reload  [{'pressed': ['advanced'], 'blurb': 'Advanced: uses Logistics two-tile marches, claims revealed treasures, weighs its towns, and defends them.', 'stored': 'advanced', 'live': 'advanced'}]
+PASS  [dark] an invalid stored value falls back to Normal with its ring present  [{'pressed': ['normal'], 'blurb': 'Normal: the commander as it has always played — closest stronghold, attacks when stronger, funnels for the enemy capital.', 'stored': 'nonsense', 'live': 'normal'}]
+PASS  [dark] no layout shift: button, row and description boxes identical for all three levels  [normal=[360, 701, 106.46875, 40] advanced=[360, 701, 106.46875, 40]]
+   pixels sel=(100, 81, 41) uns=(47, 37, 24) ring=(230, 193, 104) panel=(40, 31, 21) ink=(240, 230, 210)
+PASS  [dark] the selected plate is painted differently from an unselected one  [sel=(100, 81, 41) uns=(47, 37, 24) ring=(230, 193, 104) panel=(40, 31, 21) ink=(240, 230, 210)]
+PASS  [dark] the ring is drawn outside the border box (real outline pixels)  [sel=(100, 81, 41) uns=(47, 37, 24) ring=(230, 193, 104) panel=(40, 31, 21) ink=(240, 230, 210)]
+PASS  [dark] state marker clears 3:1 against the panel stock (9.40:1)  [9.40]
+PASS  [dark] state marker clears 3:1 against an unselected button (8.72:1)  [8.72]
+PASS  [dark] label ink on the selected plate clears 4.5:1 (6.16:1)  [6.16]
+   CONTRAST_DARK ring/panel=9.40 ring/unselected=8.72 plate/unselected=1.97 ink/plate=6.16
+PASS  [dark] no console or page errors on Settings
+
+0 checks failed
+ALL PASS

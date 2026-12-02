@@ -1,0 +1,8 @@
+light shape (2218, 780, 3) differing px 14516 clusters 3
+   css x109-200 y854-900 px=14408
+   css x141-146 y874-880 px=81
+   clusters>=50px: 2 small noise px: 27
+dark shape (2218, 780, 3) differing px 14508 clusters 3
+   css x109-200 y854-900 px=14401
+   css x141-146 y874-880 px=81
+   clusters>=50px: 2 small noise px: 26
