@@ -1,10 +1,13 @@
 ---
 task_id: "0326"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-02 09:37 MST on Stephen's word (\"Both — phases plus per-game variety\"). Playtest evidence: Advanced collapsed against Stephen's money-engine (Economist) style — research-first opening built nothing, movement never sought towns, funnel stalled when boxed (turn 11: Ember 1 army; turn 19: 140 vs 9). Juno's paired separation measured Advanced>Normal at only 55.0%. This task rebuilds Advanced as a phased archetype bot with a per-game archetype draw. Normal stays byte-identical (0320 baseline contract); Noob unchanged."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-02T17:11:57+00:00"
+lease_until: "2026-12-02T18:41:57+00:00"
 ---
 
 # 0326 — Advanced archetypes: phased bot + per-game archetype draw
