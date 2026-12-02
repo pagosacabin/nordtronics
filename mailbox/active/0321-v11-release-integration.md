@@ -1,10 +1,13 @@
 ---
 task_id: "0321"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-02 04:3x MST. All four Dec 2 fixes are verified and closed: 0317 (preview bridge, closed + preview refreshed), 0318 town growth @ 6ad8f6d, 0319 fog honesty @ 3ab23c2, 0320 difficulty @ ab13913 (contains 0319). 0318 branched off 2b1617d1 separately; this task merges it into the 0320 line, re-proves everything on the merged branch, and redeploys the preview bridge (0318 changed agent_core.py + rules.md). Juno then swaps the preview page for Stephen's final playtest; his word after that authorizes merge to main + live deploy."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-02T11:30:23+00:00"
+lease_until: "2026-12-02T13:00:23+00:00"
 ---
 
 # 0321 — v1.1 release integration: merge 0318 into the 0320 line, redeploy preview bridge
