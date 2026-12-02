@@ -1,3 +1,10 @@
+---
+status: in_progress
+iteration: 1
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-02T16:42:07+00:00"
+lease_until: "2026-12-02T18:12:07+00:00"
+---
 
 ---
 task_id: "0325"
