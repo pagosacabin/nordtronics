@@ -1,0 +1,12 @@
+=== game_state selftest
+game_state selftest: 0 failures
+=== proof_roundtrip
+games=120 max_plies=400 seed0=1
+games_with_a_wedge=0 rate=0.0%
+RESULT: CLEAN (0 wedges)
+=== proof_v11_fog
+PASS: the AI prompt hides contents and carries both rules
+PASS: v1.0 games are unchanged
+      rules.md 8502 bytes, prompt 3686 bytes: both carry all rule systems
+PASS: rules.md and the AI prompt carry every rule system
+proof total failures: 0

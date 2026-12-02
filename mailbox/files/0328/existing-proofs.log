@@ -1,0 +1,15 @@
+=== game_state selftest
+game_state selftest: 0 failures
+selftest: 0 failures
+=== proof_roundtrip.py
+games=120 max_plies=400 seed0=1
+games_with_a_wedge=0 rate=0.0%
+RESULT: CLEAN (0 wedges)
+=== proof_techs.py
+PASS bridge_agent_researches_in_a_probe_game -- local bridge on :8799 with a loopback stub -> move 'T banking' (prompt carried TECH: rules and offered T banking); engine applies it: techs ['banking'], gold 25
+
+proof_techs total failures: 0
+=== proof_v11_fog.py
+      rules.md 8502 bytes, prompt 3686 bytes: both carry all rule systems
+PASS: rules.md and the AI prompt carry every rule system
+proof total failures: 0

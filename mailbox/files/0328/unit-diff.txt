@@ -1,0 +1,40 @@
+$ git diff 6d0865f..a8cf354 -- pocket-conquest-bridge/pocket-conquest-bridge.service
+diff --git a/pocket-conquest-bridge/pocket-conquest-bridge.service b/pocket-conquest-bridge/pocket-conquest-bridge.service
+index d9394fa..5d79a1c 100644
+--- a/pocket-conquest-bridge/pocket-conquest-bridge.service
++++ b/pocket-conquest-bridge/pocket-conquest-bridge.service
+@@ -25,6 +25,11 @@ PrivateTmp=yes
+ PrivateDevices=yes
+ ProtectSystem=strict
+ ProtectHome=read-only
++# 0328: per-instance writable state dir for the persisted game table. systemd
++# creates ~/.local/state/pocket-conquest-bridge, exports it as STATE_DIRECTORY
++# (server.py writes games.json there) and adds it to the writable paths, which is
++# the only filesystem write this unit gets -- ProtectHome=read-only stays.
++StateDirectory=pocket-conquest-bridge
+ ProtectKernelTunables=yes
+ ProtectKernelModules=yes
+ ProtectControlGroups=yes
+
+$ new file pocket-conquest-bridge/pocket-conquest-preview.service (host copy is the deployed one; diff vs ~/.config/systemd/user/pocket-conquest-preview.service)
+--- /home/astroboy/.config/systemd/user/pocket-conquest-preview.service	2026-12-01 15:52:11.956642257 -0700
++++ pocket-conquest-bridge/pocket-conquest-preview.service	2026-12-02 11:37:08.418766455 -0700
+@@ -2,6 +2,8 @@
+ # Mirrors pocket-conquest-bridge.service (same hardening, same key source via
+ # run.sh -> ~/.hermes/.env) and differs only in the port, the deployed copy and
+ # the mount prefixes it accepts.
++# 0328: added to the repo so both instances' state dirs are reviewable together;
++# the host copy in ~/.config/systemd/user/ is the deployed one.
+ [Unit]
+ Description=pocket-conquest-preview-bridge — v1.1 DeepSeek opponent endpoint for the Pocket Conquest preview
+ Documentation=file:///home/astroboy/.local/share/pocket-conquest-preview/app/README.md
+@@ -32,6 +34,9 @@
+ ProtectKernelTunables=yes
+ ProtectKernelModules=yes
+ ProtectControlGroups=yes
++# 0328: its own writable state dir, so the preview never reads the live games
++# (and vice versa).
++StateDirectory=pocket-conquest-preview
+ 
+ [Install]
+ WantedBy=default.target

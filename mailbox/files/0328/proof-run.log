@@ -1,0 +1,68 @@
+== A. the store
+PASS  A1a create() writes the state file  [/home/astroboy/.hermes/profiles/cronrunner/cache/scratch/pc0328-store-wl3zwdt0/one/games.json]
+PASS  A1b the state file is mode 600  [0o600]
+gamestore: loaded 1 game(s) from /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/pc0328-store-wl3zwdt0/one/games.json
+PASS  A1c a new store loads the game back
+PASS  A1d the per-game capital map survives the restart  [{'B2': 'S', 'F6': 'R'}]
+PASS  A2a put() succeeds
+gamestore: loaded 1 game(s) from /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/pc0328-store-wl3zwdt0/one/games.json
+PASS  A2b the moved position persists (turn/ply kept)  [turn=2 side=S]
+PASS  A2c the move count persists  [1]
+gamestore: state file unreadable (JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')); preserved as /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/pc0328-store-wl3zwdt0/two/games.json.corrupt-1796237139, starting empty
+PASS  A4a a corrupt state file starts the store empty
+PASS  A4b the corrupt file is preserved aside  [['games.json.corrupt-1796237139']]
+PASS  A4c the preserved file still holds the bad bytes  [{not json at all]
+PASS  A4d new games work after a corrupt start
+PASS  A5a live and preview write different files
+PASS  A5b the preview never sees the live game
+PASS  A5c the live store never sees the preview game
+gamestore: could not write /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/pc0328-store-wl3zwdt0/blocked/games.json: PermissionError(13, 'Permission denied')
+PASS  A7a a create that cannot be persisted raises
+PASS  A7b and leaves no game in memory  [0]
+gamestore: could not write /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/pc0328-store-wl3zwdt0/failput/games.json: PermissionError(13, 'Permission denied')
+PASS  A7c a put that cannot be persisted raises
+PASS  A7d and leaves the previous position in place  [moves=0]
+gamestore: loaded 12 game(s) from /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/pc0328-store-wl3zwdt0/killed/games.json
+gamestore: loaded 32 game(s) from /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/pc0328-store-wl3zwdt0/killed/games.json
+gamestore: loaded 50 game(s) from /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/pc0328-store-wl3zwdt0/killed/games.json
+gamestore: loaded 67 game(s) from /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/pc0328-store-wl3zwdt0/killed/games.json
+gamestore: loaded 83 game(s) from /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/pc0328-store-wl3zwdt0/killed/games.json
+gamestore: loaded 87 game(s) from /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/pc0328-store-wl3zwdt0/killed/games.json
+gamestore: loaded 93 game(s) from /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/pc0328-store-wl3zwdt0/killed/games.json
+gamestore: loaded 101 game(s) from /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/pc0328-store-wl3zwdt0/killed/games.json
+gamestore: loaded 110 game(s) from /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/pc0328-store-wl3zwdt0/killed/games.json
+gamestore: loaded 120 game(s) from /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/pc0328-store-wl3zwdt0/killed/games.json
+gamestore: loaded 123 game(s) from /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/pc0328-store-wl3zwdt0/killed/games.json
+PASS  A6a the state file always parsed after 12 kill -9 runs  [torn=0 parsed=12]
+gamestore: loaded 127 game(s) from /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/pc0328-store-wl3zwdt0/killed/games.json
+PASS  A6b a killed writer's temp files are swept on the next start  [before=1 after=0]
+gamestore: loaded 127 game(s) from /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/pc0328-store-wl3zwdt0/killed/games.json
+PASS  A6c the surviving file loads a live table  [127]
+== B. the real service under systemd
+PASS  B0 the test unit starts
+PASS  B1 /health ok  [/health]
+PASS  B2a a randomised-board game is created  [200 {'id': '50ce3029d1898365', 'game': 'pocket-conquest', 'state': {'game': 'pocket-conquest', 'turn': 'nord', 'ply': 1, 'go]
+PASS  B2b the first move succeeds  [200 {'id': '50ce3029d1898365', 'move': 'M F6 F5 4', 'state': {'game': 'pocket-conquest', 'turn': 'nord', 'ply': 3, 'gold': {'nord': 10, 'ember': 17}, 'techs': {'nor]
+PASS  B3a the unit restarts
+PASS  B3b /health ok after the restart
+PASS  B3c the restarted service is a new process  [2487407 -> 2487427]
+PASS  B3d the game is still there after the restart (GET 200, same state)  [GET 200]
+PASS  B4 the next move after the restart succeeds (no 400)  [200 {'id': '50ce3029d1898365', 'move': 'M F5 G5 4', 'state': {'game': 'pocket-conquest', 'turn': 'nord', 'ply': 5, 'gold': {'nord': 10, 'ember': 28}, 'techs': {'nor]
+PASS  B4b the game advanced rather than restarting from scratch  [5]
+PASS  B5a the state file exists in the unit's StateDirectory  [/home/astroboy/.local/state/pc0328-test/games.json]
+PASS  B5b the state file is mode 600  [0o600]
+PASS  B5c the file holds the live game and its capital map
+--- journal tail ---
+idge...
+Dec 02 11:45:47 home systemd[1673]: Stopped pc0328-test.service - 0328 proof instance of the Pocket Conquest bridge.
+Dec 02 11:45:47 home systemd[1673]: Started pc0328-test.service - 0328 proof instance of the Pocket Conquest bridge.
+Dec 02 11:45:47 home run.sh[2487427]: gamestore: loaded 1 game(s) from /home/astroboy/.local/state/pc0328-test/games.json
+Dec 02 11:45:47 home run.sh[2487427]: pocket-conquest-bridge: listening on http://127.0.0.1:8779 (model=deepseek-flash, max_concurrency=4, rate=60/min burst=10, origins=any)
+Dec 02 11:45:47 home run.sh[2487427]: pocket-conquest-move method=GET path=/health status=200 source=none elapsed_ms=0
+Dec 02 11:45:47 home run.sh[2487427]: pocket-conquest-move method=GET path=/pocket-conquest/games/50ce3029d1898365 status=200 source=engine elapsed_ms=0 event=poll game=50ce3029d1898365
+Dec 02 11:45:48 home run.sh[2487427]: pocket-conquest-move method=POST path=/pocket-conquest/games/50ce3029d1898365/move status=200 source=model elapsed_ms=1113 event=game_move game=50ce3029d1898365 adopted=False move=M_F5_G5_4 usage={"prompt_tokens": 1270, "completion_tokens": 7, "total_tokens": 1277, "prompt_tokens_details": {"cached_tokens": 1024}, "prompt_cache_hit_tokens": 1024, "prompt_cache_miss_tokens": 246}
+Dec 02 11:45:48 home systemd[1673]: Stopping pc0328-test.service - 0328 proof instance of the Pocket Conquest bridge...
+Dec 02 11:45:48 home systemd[1673]: Stopped pc0328-test.service - 0328 proof instance of the Pocket Conquest bridge.
+
+
+RESULT: ALL PASS
