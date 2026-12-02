@@ -59,6 +59,32 @@ notes: |
 
   Host changes: none outside the scratch worktree /home/astroboy/wt/0334 and the mailbox
   evidence. No config, no cron, no deploy, no board touched.
+
+  RE-PROBED 2026-12-02 15:33 MST -- the bench changed since this task was parked, so the
+  blocker is re-stated rather than re-declared. It is narrower, and still not clearable
+  from a tick:
+   - The FRAME IS ATTACHED NOW. An FTDI FT232R (0403:6001, serial A5069RR4) appeared on
+     /dev/ttyUSB0 at 15:29 MST, one minute before the tick
+     (/dev/serial/by-id/usb-FTDI_FT232R_USB_UART_A5069RR4-if00-port0). esptool flash_id
+     answers `ESP32-S3 (QFN56) rev v0.2, Embedded PSRAM 8MB, 16MB flash`, MAC
+     c4:9e:7e:08:6d:f4 -- exactly the N16R8 frame, on the FT232R console adapter this
+     firmware's README names. Read-only probe; its DTR/RTS resets rebooted the frame
+     twice (declared). Nothing was flashed.
+   - NO READABLE CARD IN THE FRAME. Reading the report partition (0x310000, 64 KiB) gives
+     six `SD mount failed` attempts and then `no card at boot -- error on panel, retrying
+     every 10 s`, `no-SD library holds 0 frames`. A present-but-failing card looks the same
+     from here (that is 0278's state), so this is "no readable card", not proof the slot is
+     empty.
+   - NO READER ON THE HOST EITHER. A generic USB card reader (14cd:1212) was attached
+     14:14-15:29 MST and was unplugged when the FT232R arrived; no /dev/mmcblk*, nothing
+     mounted.
+  So criteria 1 and 3 still need a person at the button: input is PIN_BTN plus ESP-NOW from
+  the camera node (not attached) -- this firmware has no serial command channel -- and
+  criterion 2 needs the card on a host reader to plant the zero-length LIVE0001.BIN. With
+  two USB changes in 75 minutes somebody is physically at the bench, and 0282 recorded what
+  flashing over a live button test costs, so the frame was not reflashed.
+  Evidence: mailbox/files/0334/bench-probe-2026-12-02.txt. DECISION OWED is unchanged in
+  substance: the card (and a hand for shoot/keep/discard/delete) must be at the bench.
 expect-reply-within: 6h
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-12-02T21:50:29+00:00"

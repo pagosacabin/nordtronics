@@ -1,0 +1,96 @@
+0334 bench probe -- 2026-12-02 15:33 MST 
+Read-only. Nothing was flashed and no mailbox transition was made.
+
+WHY THIS PROBE
+  The task was parked on "this host has NO serial device at all". At 2026-12-02 15:33 MST an
+  FTDI FT232R appeared on /dev/ttyUSB0 (kernel: attached 15:29:46, one minute before the
+  worker tick), so the blocker was re-probed rather than re-declared.
+
+USB / KERNEL
+Bus 003 Device 079: ID 0403:6001 Future Technology Devices International, Ltd FT232 Serial (UART) IC
+total 0
+lrwxrwxrwx. 1 root root 13 Dec  2 15:29 usb-FTDI_FT232R_USB_UART_A5069RR4-if00-port0 -> ../../ttyUSB0
+Dec 02 14:14:27 home kernel: usb 3-2: USB disconnect, device number 62
+Dec 02 14:14:27 home kernel: usb 4-2: USB disconnect, device number 4
+Dec 02 14:14:29 home kernel: usb 3-2: New USB device found, idVendor=14cd, idProduct=1212, bcdDevice= 1.00
+Dec 02 14:14:29 home kernel: usb 3-2: Product: Mass Storage Device
+Dec 02 15:29:27 home kernel: usb 3-2: USB disconnect, device number 78
+Dec 02 15:29:46 home kernel: usb 3-2: New USB device found, idVendor=0403, idProduct=6001, bcdDevice= 6.00
+Dec 02 15:29:46 home kernel: usb 3-2: Product: FT232R USB UART
+
+CHIP IDENTIFICATION (esptool flash_id, read-only)
+Connecting....
+Chip is ESP32-S3 (QFN56) (revision v0.2)
+Features: WiFi, BLE, Embedded PSRAM 8MB (AP_3v3)
+Crystal is 40MHz
+MAC: c4:9e:7e:08:6d:f4
+Uploading stub...
+Running stub...
+Stub running...
+Manufacturer: 68
+Device: 4018
+Detected flash size: 16MB
+Flash type set in eFuse: quad (4 data lines)
+Flash voltage set by eFuse to 3.3V
+Hard resetting via RTS pin...
+
+CURRENT REPORT PARTITION (0x310000, 64 KiB, read with esptool read_flash)
+report from task 0260 (4 record(s), 2436 B):
+
+
+########## PHOTOGRAPH ON THE 64-COLOUR BUILD ##########
+build      : Nov 28 2026 20:08:51
+mode       : 640x480 raster, 1 fb pixel = 1 DAC byte
+boot       : splash -> first card photo (0259: no placeholder image)
+splash     : 307200 B, sha256 d19ef73a8189d5fe1c39ff9eb0a8edcebea5bb73587d4a418c6528607d4e9f16, hold 6000 ms
+framebuffer: 0x3c1c0998, 307200 B in PSRAM (integrity ok)
+resolution : 640x480 native, 1 fb pixel = 1 DAC byte = 1 output pixel
+colour     : 8 bpp = 64 colours (RGB222 through the 6-bit DAC)
+timing     : pclk 25000000 Hz, h 96+48+640+16, v 2+33+480+10 -> 59.52 Hz configured
+data pins  : bit0=R_LSB/5 bit1=R_MSB/4 bit2=G_LSB/7 bit3=G_MSB/6 bit4=B_LSB/16 bit5=B_MSB/15; hsync 17, vsync 18, both active-low
+panel      : streaming (no_fb, 16-line bounce buffers, 10240 B each)
+splash     : held 6000 ms, holding the logo until the first card photo
+measured   : 60 vsync in 0.996 s -> 60.25 Hz refresh
+fills      : 1801 bounce fills -> 30.0 per frame (expected 30.0)
+sha256     : after 1.0 s streaming: unchanged (framebuffer not disturbed during scanout)
+held       : splash on screen; live loop takes over
+live       : esp-now ch 6, peer f0:16:1d:ae:2b:20
+live       : fold CMD0 R1=0x26
+live       : SD mount failed: ESP_ERR_NOT_SUPPORTED (262)
+live       : mount attempt 1 failed, retrying
+live       : fold CMD0 R1=0xff
+live       : SD mount failed: ESP_ERR_INVALID_SIZE (260)
+live       : mount attempt 2 failed, retrying
+live       : fold CMD0 R1=0xff
+live       : SD mount failed: ESP_ERR_INVALID_ARG (258)
+live       : mount attempt 3 failed, retrying
+live       : fold CMD0 R1=0xff
+live       : SD mount failed: ESP_ERR_TIMEOUT (263)
+live       : mount attempt 4 failed, retrying
+live       : fold CMD0 R1=0x3f
+live       : SD mount failed: ESP_ERR_INVALID_CRC (265)
+live       : mount attempt 5 failed, retrying
+live       : fold CMD0 R1=0xff
+live       : SD mount failed: ESP_ERR_INVALID_ARG (258)
+live       : mount attempt 6 failed, retrying
+live       : no-SD library holds 0 frames, next index 0 in /sdcard/LIVE
+swap       : no SD card requested at px 286720 (raster at line 448/480, vsync 520) -> applied at pos 0 of the next frame in 796 us (vsync 520), swap #1, mixed lines 0 (a bare pointer store would have mixed 32)
+live       : notice on panel for 86400 s (no SD card)
+splash     : logo buffer released (SD error on the panel)
+sd         : no card at boot -- error on panel, retrying every 10 s
+
+CONCLUSION
+  * The frame IS attached: ESP32-S3 with 8 MB PSRAM and 16 MB flash is exactly the N16R8
+    the frame runs, and the console adapter is the FT232R the firmware's own README names.
+  * No card is readable in the frame: six mount attempts fail and the app concludes
+    "no card at boot". (A present-but-failing card looks the same from here -- that is
+    0278's state -- so this is "no readable card", not proof the slot is empty.)
+  * No card reader is on the host: one was attached 14:14-15:29 MST (14cd:1212 Generic
+    Mass Storage, device 78 on usb 3-2) and was unplugged when the FT232R arrived; no
+    /dev/mmcblk*, nothing mounted.
+  * The firmware has no serial command channel (input is PIN_BTN plus ESP-NOW from the
+    camera node, which is not attached), so criterion 1 (shoot -> keep -> failed store)
+    and criterion 3 (shoot/keep/discard/delete regression) need a person at the button,
+    and criterion 2 needs the card on a host reader to plant the zero-length LIVE0001.BIN.
+  * Nothing was flashed. Two USB changes in 75 minutes means someone is physically at the
+    bench; 0282 recorded what flashing over a live button test costs.
