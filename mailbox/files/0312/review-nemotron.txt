@@ -1,0 +1,16 @@
+reviewer model: nvidia/nemotron-3.5-bolt-e4b
+
+1. MAJOR: `engine_position_from_page` logic for legacy decoding is incomplete. If `spent` is missing, it infers `moved` and sets `spent = armies if moved else 0`. This correctly handles the old truthy marker, but the logic relies on `immobile` being derived from `armies - ready`, which is correct for the old model, but the new structure requires `immobile` to be explicitly handled/derived consistently.
+2. MAJOR: `page_state_from_engine` calculation for `spent` uses `tile.get("spent", 0)` but then clamps it against `armies - immobile`. If `spent` is missing (legacy v3), it defaults to 0, potentially underreporting spent armies if the old `moved` flag was true.
+3. MAJOR: `_normalise_tile` correctly handles missing `spent` by inferring from `moved`, but the check `if not _is_strict_int(spent) or spent < 0 or spent > armies:` will fail if `spent` is `None` (which it is when inferring from `moved`), unless `_is_strict_int(None)` handles it gracefully (unverified, but likely leads to error if `spent` is None).
+4. MAJOR: `_movable_armies` correctly uses `spent` in the new model, but the old logic relied on `moved` being false. The transition seems mostly covered by the new logic, but the dependency on `spent` being correctly set in all paths is critical.
+5. MAJOR: `apply_move` logic for non-combat move (`src["moved"] = False` replaced by `_set_spent(src, src.get("spent", 0))`) correctly preserves existing spent state, which is necessary for splitting, but the initial setting of `src["moved"] = False` is redundant if `_set_spent` handles it.
+6. MAJOR: `apply_move` for merge (`_set_spent(dst, dst.get("spent", 0) + count)`) correctly accumulates spent armies, preventing double moves, fulfilling the requirement.
+7. MAJOR: `selftest` test case `test_moved_and_built_flags` asserts `pos_m["grid"]["B5"]["moved"] is False` for the remainder of a split stack, which confirms the split logic works as intended by the new model.
+8. MAJOR: `selftest` test case `test_surv` asserts `pos_surv["grid"]["B4"]["spent"] == 1` for a survivor, confirming the spent count is correctly set for the survivor.
+9. MAJOR: `selftest` test case `test_pincer` confirms the support stack is marked spent (`spendAll(t)`), which is correct.
+10. MAJOR: `selftest` test case `test_wiped` confirms vacated tile (`B4`) has `spent == 0`, which is correct.
+11. MAJOR: JavaScript `movable(t)` correctly uses `spent` and `immobile` counts, fulfilling the core requirement for stack splitting/merging.
+12. MAJOR: JavaScript `adoptState` correctly handles legacy `moved` flag by setting `spent = armies` if `moved` was true, fulfilling the legacy decode requirement.
+
+Verdict: FIX

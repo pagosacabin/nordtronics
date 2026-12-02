@@ -1,0 +1,37 @@
+== 1. a split stack: move 1, then move the remaining 2
+PASS  the first move left 1 army at B5, fresh (spent 0)  [{'terrain': 'capital', 'owner': 'S', 'town': None, 'capital': 'S', 'armies': 1, 'moved': False, 'spent': 0, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  the arrival at B4 is spent (spent 2, movable 0)  [{'terrain': 'plain', 'owner': 'S', 'town': None, 'capital': None, 'armies': 2, 'moved': True, 'spent': 2, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  legal moves still offer the remainder from B5  [['M B5 B4 1', 'M B5 A5 1', 'M B5 C5 1']]
+PASS  and only the remainder: no move of 2 or 3 armies from B5
+PASS  the second move happened (B5 empty, A5 holds 1)  [B5={'terrain': 'capital', 'owner': 'S', 'town': None, 'capital': 'S', 'armies': 0, 'moved': False, 'spent': 0, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, A5={'terrain': 'hill', 'owner': 'S', 'town': None, 'capital': None, 'armies': 1, 'moved': True, 'spent': 1, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+== 2. merge two unmoved stacks, then move the destination's original count
+PASS  the merge produced 4 armies at B4 with 2 spent (the arrivals)  [{'terrain': 'plain', 'owner': 'S', 'town': None, 'capital': None, 'armies': 4, 'moved': True, 'spent': 2, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  the merged stack reports its original 2 armies movable  [2]
+PASS  the merged stack can move at all (Stephen's merge symptom)  [['M B4 B3 1', 'M B4 B3 2', 'M B4 A4 1', 'M B4 A4 2', 'M B4 C4 1', 'M B4 C4 2', 'M B4 B5 1', 'M B4 B5 2']]
+PASS  no leapfrog: a move of 3 armies is not offered
+PASS  the fresh count moved onward (C4 2 spent, B4 2 spent of 2)  [B4={'terrain': 'plain', 'owner': 'S', 'town': None, 'capital': None, 'armies': 2, 'moved': True, 'spent': 2, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, C4={'terrain': 'plain', 'owner': 'S', 'town': None, 'capital': None, 'armies': 2, 'moved': True, 'spent': 2, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+== 3. merge into a partially spent stack: only the fresh count is movable
+PASS  the destination now holds 5 armies, 3 spent  [{'terrain': 'plain', 'owner': 'S', 'town': None, 'capital': None, 'armies': 5, 'moved': True, 'spent': 3, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  exactly the 2 fresh armies are movable  [2]
+== 4. an assault spends every army that fought
+PASS  the town fell to S  [{'terrain': 'town', 'owner': 'S', 'town': {'name': 'Crossroads', 'militia': 0}, 'capital': None, 'armies': 12, 'moved': True, 'spent': 12, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  the armies that took it arrive fully spent  [{'terrain': 'town', 'owner': 'S', 'town': {'name': 'Crossroads', 'militia': 0}, 'capital': None, 'armies': 12, 'moved': True, 'spent': 12, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  a held assault leaves every survivor spent  [{'terrain': 'plain', 'owner': 'S', 'town': None, 'capital': None, 'armies': 1, 'moved': True, 'spent': 1, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  and offers no further move from that tile
+== 5. built armies cannot move the turn they are built, but can next turn
+PASS  the build added one army to B5 (3 -> 4)  [{'terrain': 'capital', 'owner': 'S', 'town': None, 'capital': 'S', 'armies': 4, 'moved': False, 'spent': 0, 'built': True, 'built_armies': 1, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  only the 3 unbuilt armies are movable  [3]
+PASS  a move of 4 armies is not legal, 3 is
+PASS  next S turn all 4 armies are movable  [4]
+== 6. END zeroes the spent count for the side whose turn begins
+PASS  B4 is spent mid-turn
+PASS  after a full round B4 is fresh again (0 spent, 2 movable)  [{'terrain': 'plain', 'owner': 'S', 'town': None, 'capital': None, 'armies': 2, 'moved': False, 'spent': 0, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+== 7. bridge adapter: the counts round-trip page -> engine -> page
+PASS  the page's spent counts reach the engine exactly  [B4={'terrain': 'plain', 'owner': 'S', 'town': None, 'capital': None, 'armies': 3, 'moved': True, 'spent': 1, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}, B5={'terrain': 'capital', 'owner': 'S', 'town': None, 'capital': 'S', 'armies': 3, 'moved': False, 'spent': 0, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  the engine's counts reach the page exactly  [{'id': 'B4', 'terrain': 'plains', 'name': '', 'owner': 'nord', 'armies': 3, 'immobile': 0, 'spent': 1, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  a bridge-side split move merges with the counts intact  [{'terrain': 'plain', 'owner': 'S', 'town': None, 'capital': None, 'armies': 5, 'moved': True, 'spent': 3, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  and the page sees 2 movable of 5 with 3 spent  [{'id': 'B4', 'terrain': 'plains', 'name': '', 'owner': 'nord', 'armies': 5, 'immobile': 0, 'spent': 3, 'acquiredPly': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+== 8. a full engine game completes under the count model
+PASS  the game terminated (winner or frame cap) without an exception  [frames=600, winner=None]
+
+RESULT: ALL PASS

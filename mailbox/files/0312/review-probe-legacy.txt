@@ -1,0 +1,5 @@
+legacy tile moved=True  -> {'armies': 3, 'moved': True, 'spent': 3}
+legacy tile moved=False -> {'armies': 0, 'moved': False, 'spent': 0}
+no exception raised: OK
+old page ready=0 -> {'armies': 3, 'moved': True, 'spent': 3}
+engine -> page      -> {'armies': 3, 'immobile': 0, 'spent': 3}

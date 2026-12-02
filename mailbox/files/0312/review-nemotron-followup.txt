@@ -1,0 +1,8 @@
+reviewer model: nvidia/nemotron-3.5-bolt-e4b (follow-up pass)
+
+No, findings 1-5 are not defects based on the measured results.
+Finding 3 is necessary for correct state transition.
+Findings 1 and 2 show correct handling of legacy/minimal data.
+The logic appears sound and robust against the disputed findings.
+
+Verdict: SHIP

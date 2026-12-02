@@ -1,0 +1,26 @@
+engine module: /home/astroboy/wt/0312/pocket-conquest-bridge/pocket_conquest.py
+logistics range constant: 2
+PASS  range-2 move refused without Logistics  [is_legal=False]
+PASS  A3 not offered to the model without Logistics
+PASS  range-2 straight move legal with Logistics  [{'B1': 1, 'A2': 1, 'C1': 2, 'B2': 2, 'A3': 2}]
+PASS  straight two-tile move applied through the bridge path  [A3=2, A1=1]
+PASS  A1 is not a route to D2 (no diagonal)  [{'B1': 1, 'D1': 1, 'C2': 1, 'A1': 2, 'B2': 2, 'E1': 2, 'D2': 2, 'C3': 2}]
+PASS  L-shaped two-tile path legal (C1->D1->D2)  [{'B1': 1, 'D1': 1, 'C2': 1, 'A1': 2, 'B2': 2, 'E1': 2, 'D2': 2, 'C3': 2}]
+PASS  L-shaped two-tile move applied  [{'terrain': 'plain', 'owner': 'S', 'town': None, 'capital': None, 'armies': 1, 'moved': True, 'spent': 1, 'built': False, 'built_armies': 0, 'treasure': None, 'camp': False, 'barbarians': 0}]
+PASS  two-tile move onto an enemy stack is illegal  [{'B1': 1, 'A2': 1, 'C1': 2, 'B2': 2}]
+PASS  that tile is not in move_destinations at all
+PASS  two-tile move onto a militia town is illegal  [{'B1': 1, 'A2': 1, 'C1': 2, 'B2': 2}]
+0307  own militia town at range 2 is a destination: 2
+PASS  the engine's own-town rule is range-independent (same predicate both ranges)  [{'B1': 1, 'A2': 1, 'C1': 2, 'B2': 2, 'A3': 2}]
+0307  range-1 move onto the same own town: is_legal=True, after apply A2 armies=1 (reinforcement leaves 1 here), A1 armies=2 (was 3)
+PASS  the page and the engine agree on own militia towns (0307 fixed the engine)  [A2 armies=1, militia=2, A1 armies=2]
+PASS  path through an enemy stack is blocked  [{'B1': 1, 'A2': 1, 'C1': 2, 'B2': 2}]
+PASS  the move past a blocking fight is illegal
+PASS  support on a two-tile move is refused  [support id == dest]
+PASS  support from an adjacent stack on a two-tile move is refused  [{'B1': 1, 'A2': 1, 'C1': 2, 'B2': 2, 'A3': 2}]
+PASS  the two-tile mover is marked moved  [True]
+PASS  the mover offers no further moves this turn  [[]]
+PASS  no generated move lands on the range-2 fight tile  [[]]
+PASS  no generated pincer targets a range-2 destination  [[]]
+
+RESULT: ALL PASS
