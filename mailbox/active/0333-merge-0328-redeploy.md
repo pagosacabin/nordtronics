@@ -1,10 +1,13 @@
 ---
 task_id: "0333"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-02 12:18 MST on Stephen's word (\"Merge 0328 and redeploy both bridges\"). 0328 (bridge persistence) is Juno-verified on branch hermes/0328-bridge-persistence @ 9237f40, Copilot locked-lane SHIP. This task merges it to main and redeploys both bridge instances with the new StateDirectory units."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-02T21:45:35+00:00"
+lease_until: "2026-12-02T23:15:35+00:00"
 ---
 
 # 0333 — Merge 0328 to main, redeploy both bridges with persistence
