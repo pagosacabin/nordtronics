@@ -1,0 +1,6952 @@
+[
+ {
+  "screen": "splash",
+  "scheme": "dark",
+  "mode": "extended",
+  "boxes": 8,
+  "min": 2.7,
+  "below3": 1,
+  "scroll": [
+   390,
+   390
+  ],
+  "errors": [],
+  "res": null,
+  "worst": [
+   {
+    "text": "Nordtronics Presents",
+    "cr": 2.7,
+    "color": "rgba(240, 226, 200, 0.78)",
+    "bg": [
+     132,
+     119,
+     110
+    ],
+    "cls": "splash-studio @ splash-ui",
+    "size": "10.56px",
+    "screen": "screen-intro",
+    "y": 99,
+    "x": 29,
+    "w": 332,
+    "h": 12
+   },
+   {
+    "text": "Pocket Conquest",
+    "cr": 4.87,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     118,
+     105,
+     107
+    ],
+    "cls": "splash-title @ splash-ui",
+    "size": "33.54px",
+    "screen": "screen-intro",
+    "y": 117,
+    "x": 29,
+    "w": 332,
+    "h": 68
+   },
+   {
+    "text": "New Game",
+    "cr": 4.92,
+    "color": "rgb(28, 19, 10)",
+    "bg": [
+     167,
+     125,
+     61
+    ],
+    "cls": "splash-btn primary @ splash-menu",
+    "size": "14.4px",
+    "screen": "screen-intro",
+    "y": 395,
+    "x": 45,
+    "w": 300,
+    "h": 48
+   },
+   {
+    "text": "Two kingdoms. One crown.",
+    "cr": 5.45,
+    "color": "rgba(246, 232, 208, 0.92)",
+    "bg": [
+     87,
+     85,
+     90
+    ],
+    "cls": "splash-tagline @ splash-ui",
+    "size": "13.76px",
+    "screen": "screen-intro",
+    "y": 192,
+    "x": 29,
+    "w": 332,
+    "h": 16
+   },
+   {
+    "text": "Sound on",
+    "cr": 7.04,
+    "color": "rgba(236, 222, 198, 0.68)",
+    "bg": [
+     11,
+     15,
+     22
+    ],
+    "cls": "mute @ splash-foot",
+    "size": "10.56px",
+    "screen": "screen-intro",
+    "y": 567,
+    "x": 62,
+    "w": 91,
+    "h": 44
+   },
+   {
+    "text": "v1.1 \u00b7 dice, tokens, arithmeti",
+    "cr": 7.14,
+    "color": "rgba(236, 222, 198, 0.68)",
+    "bg": [
+     9,
+     9,
+     13
+    ],
+    "cls": " @ splash-foot",
+    "size": "10.56px",
+    "screen": "screen-intro",
+    "y": 583,
+    "x": 165,
+    "w": 163,
+    "h": 12
+   },
+   {
+    "text": "Settings",
+    "cr": 15.22,
+    "color": "rgb(247, 237, 218)",
+    "bg": [
+     25,
+     24,
+     27
+    ],
+    "cls": "splash-btn @ splash-menu",
+    "size": "14.4px",
+    "screen": "screen-intro",
+    "y": 451,
+    "x": 45,
+    "w": 300,
+    "h": 48
+   },
+   {
+    "text": "How to Play",
+    "cr": 16.01,
+    "color": "rgb(247, 237, 218)",
+    "bg": [
+     17,
+     19,
+     23
+    ],
+    "cls": "splash-btn @ splash-menu",
+    "size": "14.4px",
+    "screen": "screen-intro",
+    "y": 507,
+    "x": 45,
+    "w": 300,
+    "h": 48
+   }
+  ],
+  "all_below": [
+   {
+    "text": "Nordtronics Presents",
+    "cr": 2.7,
+    "color": "rgba(240, 226, 200, 0.78)",
+    "bg": [
+     132,
+     119,
+     110
+    ],
+    "cls": "splash-studio @ splash-ui",
+    "size": "10.56px",
+    "screen": "screen-intro",
+    "y": 99,
+    "x": 29,
+    "w": 332,
+    "h": 12
+   }
+  ],
+  "rows": [
+   {
+    "text": "Nordtronics Presents",
+    "cr": 2.7,
+    "color": "rgba(240, 226, 200, 0.78)",
+    "bg": [
+     132,
+     119,
+     110
+    ],
+    "cls": "splash-studio @ splash-ui",
+    "size": "10.56px",
+    "screen": "screen-intro",
+    "y": 99,
+    "x": 29,
+    "w": 332,
+    "h": 12
+   },
+   {
+    "text": "Pocket Conquest",
+    "cr": 4.87,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     118,
+     105,
+     107
+    ],
+    "cls": "splash-title @ splash-ui",
+    "size": "33.54px",
+    "screen": "screen-intro",
+    "y": 117,
+    "x": 29,
+    "w": 332,
+    "h": 68
+   },
+   {
+    "text": "New Game",
+    "cr": 4.92,
+    "color": "rgb(28, 19, 10)",
+    "bg": [
+     167,
+     125,
+     61
+    ],
+    "cls": "splash-btn primary @ splash-menu",
+    "size": "14.4px",
+    "screen": "screen-intro",
+    "y": 395,
+    "x": 45,
+    "w": 300,
+    "h": 48
+   },
+   {
+    "text": "Two kingdoms. One crown.",
+    "cr": 5.45,
+    "color": "rgba(246, 232, 208, 0.92)",
+    "bg": [
+     87,
+     85,
+     90
+    ],
+    "cls": "splash-tagline @ splash-ui",
+    "size": "13.76px",
+    "screen": "screen-intro",
+    "y": 192,
+    "x": 29,
+    "w": 332,
+    "h": 16
+   },
+   {
+    "text": "Sound on",
+    "cr": 7.04,
+    "color": "rgba(236, 222, 198, 0.68)",
+    "bg": [
+     11,
+     15,
+     22
+    ],
+    "cls": "mute @ splash-foot",
+    "size": "10.56px",
+    "screen": "screen-intro",
+    "y": 567,
+    "x": 62,
+    "w": 91,
+    "h": 44
+   },
+   {
+    "text": "v1.1 \u00b7 dice, tokens, arithmeti",
+    "cr": 7.14,
+    "color": "rgba(236, 222, 198, 0.68)",
+    "bg": [
+     9,
+     9,
+     13
+    ],
+    "cls": " @ splash-foot",
+    "size": "10.56px",
+    "screen": "screen-intro",
+    "y": 583,
+    "x": 165,
+    "w": 163,
+    "h": 12
+   },
+   {
+    "text": "Settings",
+    "cr": 15.22,
+    "color": "rgb(247, 237, 218)",
+    "bg": [
+     25,
+     24,
+     27
+    ],
+    "cls": "splash-btn @ splash-menu",
+    "size": "14.4px",
+    "screen": "screen-intro",
+    "y": 451,
+    "x": 45,
+    "w": 300,
+    "h": 48
+   },
+   {
+    "text": "How to Play",
+    "cr": 16.01,
+    "color": "rgb(247, 237, 218)",
+    "bg": [
+     17,
+     19,
+     23
+    ],
+    "cls": "splash-btn @ splash-menu",
+    "size": "14.4px",
+    "screen": "screen-intro",
+    "y": 507,
+    "x": 45,
+    "w": 300,
+    "h": 48
+   }
+  ]
+ },
+ {
+  "screen": "hud",
+  "scheme": "dark",
+  "mode": "extended",
+  "boxes": 79,
+  "min": 1.33,
+  "below3": 9,
+  "scroll": [
+   390,
+   390
+  ],
+  "errors": [],
+  "res": {
+   "screen": "",
+   "tiles": 49,
+   "techbtn": 4,
+   "techs": "Nordhold techsnoneEmber Court techsnone\u2726Research NordholdSmithing10gFortification10gLogistics15g\u2014 shortBanking15g\u2014 shortany time in your turn"
+  },
+  "worst": [
+   {
+    "text": "10",
+    "cr": 1.33,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     41,
+     60,
+     80
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 44,
+    "w": 18,
+    "h": 18
+   },
+   {
+    "text": "1",
+    "cr": 1.68,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     56,
+     75,
+     96
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 105,
+    "w": 9,
+    "h": 18
+   },
+   {
+    "text": "Frosthold",
+    "cr": 1.9,
+    "color": "rgb(14, 28, 43)",
+    "bg": [
+     58,
+     74,
+     92
+    ],
+    "cls": "capname @ side nord active",
+    "size": "10.88px",
+    "screen": "screen-game",
+    "y": 137,
+    "x": 22,
+    "w": 116,
+    "h": 12
+   },
+   {
+    "text": "\u2014 short",
+    "cr": 1.91,
+    "color": "rgb(178, 58, 38)",
+    "bg": [
+     65,
+     57,
+     46
+    ],
+    "cls": "short @ techbtn",
+    "size": "11.52px",
+    "screen": "screen-game",
+    "y": 350,
+    "x": 114,
+    "w": 44,
+    "h": 12
+   },
+   {
+    "text": "Turn",
+    "cr": 2.03,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     123,
+     118,
+     106
+    ],
+    "cls": "tlabel @ turnbox",
+    "size": "11.52px",
+    "screen": "screen-game",
+    "y": 131,
+    "x": 177,
+    "w": 36,
+    "h": 12
+   },
+   {
+    "text": "\u2014 short",
+    "cr": 2.06,
+    "color": "rgb(178, 58, 38)",
+    "bg": [
+     60,
+     52,
+     41
+    ],
+    "cls": "short @ techbtn",
+    "size": "11.52px",
+    "screen": "screen-game",
+    "y": 306,
+    "x": 254,
+    "w": 44,
+    "h": 12
+   },
+   {
+    "text": "Nordhold",
+    "cr": 2.52,
+    "color": "rgb(157, 189, 232)",
+    "bg": [
+     118,
+     113,
+     102
+    ],
+    "cls": "twho @ turnbox",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 169,
+    "x": 166,
+    "w": 58,
+    "h": 15
+   },
+   {
+    "text": "Ember Court techs",
+    "cr": 2.53,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     108,
+     103,
+     92
+    ],
+    "cls": "tname @ tside ember",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 225,
+    "x": 158,
+    "w": 117,
+    "h": 15
+   },
+   {
+    "text": "3",
+    "cr": 2.86,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     91,
+     110,
+     130
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 185,
+    "x": 70,
+    "w": 9,
+    "h": 18
+   },
+   {
+    "text": "Nordhold",
+    "cr": 3.12,
+    "color": "rgb(14, 28, 43)",
+    "bg": [
+     94,
+     106,
+     119
+    ],
+    "cls": " @ fhead",
+    "size": "16px",
+    "screen": "screen-game",
+    "y": 113,
+    "x": 53,
+    "w": 65,
+    "h": 18
+   },
+   {
+    "text": "any time in your turn",
+    "cr": 3.17,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     93,
+     88,
+     78
+    ],
+    "cls": "why @ tresearch",
+    "size": "12.8px",
+    "screen": "screen-game",
+    "y": 346,
+    "x": 177,
+    "w": 116,
+    "h": 15
+   },
+   {
+    "text": "none",
+    "cr": 3.52,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     87,
+     81,
+     72
+    ],
+    "cls": "techown none @ tside nord",
+    "size": "11.84px",
+    "screen": "screen-game",
+    "y": 226,
+    "x": 112,
+    "w": 28,
+    "h": 14
+   }
+  ],
+  "all_below": [
+   {
+    "text": "10",
+    "cr": 1.33,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     41,
+     60,
+     80
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 44,
+    "w": 18,
+    "h": 18
+   },
+   {
+    "text": "1",
+    "cr": 1.68,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     56,
+     75,
+     96
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 105,
+    "w": 9,
+    "h": 18
+   },
+   {
+    "text": "Frosthold",
+    "cr": 1.9,
+    "color": "rgb(14, 28, 43)",
+    "bg": [
+     58,
+     74,
+     92
+    ],
+    "cls": "capname @ side nord active",
+    "size": "10.88px",
+    "screen": "screen-game",
+    "y": 137,
+    "x": 22,
+    "w": 116,
+    "h": 12
+   },
+   {
+    "text": "\u2014 short",
+    "cr": 1.91,
+    "color": "rgb(178, 58, 38)",
+    "bg": [
+     65,
+     57,
+     46
+    ],
+    "cls": "short @ techbtn",
+    "size": "11.52px",
+    "screen": "screen-game",
+    "y": 350,
+    "x": 114,
+    "w": 44,
+    "h": 12
+   },
+   {
+    "text": "Turn",
+    "cr": 2.03,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     123,
+     118,
+     106
+    ],
+    "cls": "tlabel @ turnbox",
+    "size": "11.52px",
+    "screen": "screen-game",
+    "y": 131,
+    "x": 177,
+    "w": 36,
+    "h": 12
+   },
+   {
+    "text": "\u2014 short",
+    "cr": 2.06,
+    "color": "rgb(178, 58, 38)",
+    "bg": [
+     60,
+     52,
+     41
+    ],
+    "cls": "short @ techbtn",
+    "size": "11.52px",
+    "screen": "screen-game",
+    "y": 306,
+    "x": 254,
+    "w": 44,
+    "h": 12
+   },
+   {
+    "text": "Nordhold",
+    "cr": 2.52,
+    "color": "rgb(157, 189, 232)",
+    "bg": [
+     118,
+     113,
+     102
+    ],
+    "cls": "twho @ turnbox",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 169,
+    "x": 166,
+    "w": 58,
+    "h": 15
+   },
+   {
+    "text": "Ember Court techs",
+    "cr": 2.53,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     108,
+     103,
+     92
+    ],
+    "cls": "tname @ tside ember",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 225,
+    "x": 158,
+    "w": 117,
+    "h": 15
+   },
+   {
+    "text": "3",
+    "cr": 2.86,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     91,
+     110,
+     130
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 185,
+    "x": 70,
+    "w": 9,
+    "h": 18
+   }
+  ],
+  "rows": [
+   {
+    "text": "10",
+    "cr": 1.33,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     41,
+     60,
+     80
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 44,
+    "w": 18,
+    "h": 18
+   },
+   {
+    "text": "1",
+    "cr": 1.68,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     56,
+     75,
+     96
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 105,
+    "w": 9,
+    "h": 18
+   },
+   {
+    "text": "Frosthold",
+    "cr": 1.9,
+    "color": "rgb(14, 28, 43)",
+    "bg": [
+     58,
+     74,
+     92
+    ],
+    "cls": "capname @ side nord active",
+    "size": "10.88px",
+    "screen": "screen-game",
+    "y": 137,
+    "x": 22,
+    "w": 116,
+    "h": 12
+   },
+   {
+    "text": "\u2014 short",
+    "cr": 1.91,
+    "color": "rgb(178, 58, 38)",
+    "bg": [
+     65,
+     57,
+     46
+    ],
+    "cls": "short @ techbtn",
+    "size": "11.52px",
+    "screen": "screen-game",
+    "y": 350,
+    "x": 114,
+    "w": 44,
+    "h": 12
+   },
+   {
+    "text": "Turn",
+    "cr": 2.03,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     123,
+     118,
+     106
+    ],
+    "cls": "tlabel @ turnbox",
+    "size": "11.52px",
+    "screen": "screen-game",
+    "y": 131,
+    "x": 177,
+    "w": 36,
+    "h": 12
+   },
+   {
+    "text": "\u2014 short",
+    "cr": 2.06,
+    "color": "rgb(178, 58, 38)",
+    "bg": [
+     60,
+     52,
+     41
+    ],
+    "cls": "short @ techbtn",
+    "size": "11.52px",
+    "screen": "screen-game",
+    "y": 306,
+    "x": 254,
+    "w": 44,
+    "h": 12
+   },
+   {
+    "text": "Nordhold",
+    "cr": 2.52,
+    "color": "rgb(157, 189, 232)",
+    "bg": [
+     118,
+     113,
+     102
+    ],
+    "cls": "twho @ turnbox",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 169,
+    "x": 166,
+    "w": 58,
+    "h": 15
+   },
+   {
+    "text": "Ember Court techs",
+    "cr": 2.53,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     108,
+     103,
+     92
+    ],
+    "cls": "tname @ tside ember",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 225,
+    "x": 158,
+    "w": 117,
+    "h": 15
+   },
+   {
+    "text": "3",
+    "cr": 2.86,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     91,
+     110,
+     130
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 185,
+    "x": 70,
+    "w": 9,
+    "h": 18
+   },
+   {
+    "text": "Nordhold",
+    "cr": 3.12,
+    "color": "rgb(14, 28, 43)",
+    "bg": [
+     94,
+     106,
+     119
+    ],
+    "cls": " @ fhead",
+    "size": "16px",
+    "screen": "screen-game",
+    "y": 113,
+    "x": 53,
+    "w": 65,
+    "h": 18
+   },
+   {
+    "text": "any time in your turn",
+    "cr": 3.17,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     93,
+     88,
+     78
+    ],
+    "cls": "why @ tresearch",
+    "size": "12.8px",
+    "screen": "screen-game",
+    "y": 346,
+    "x": 177,
+    "w": 116,
+    "h": 15
+   },
+   {
+    "text": "none",
+    "cr": 3.52,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     87,
+     81,
+     72
+    ],
+    "cls": "techown none @ tside nord",
+    "size": "11.84px",
+    "screen": "screen-game",
+    "y": 226,
+    "x": 112,
+    "w": 28,
+    "h": 14
+   },
+   {
+    "text": "1",
+    "cr": 3.7,
+    "color": "rgb(240, 230, 210)",
+    "bg": [
+     122,
+     117,
+     106
+    ],
+    "cls": "tnum @ turnbox",
+    "size": "24px",
+    "screen": "screen-game",
+    "y": 143,
+    "x": 189,
+    "w": 12,
+    "h": 26
+   },
+   {
+    "text": "D3",
+    "cr": 3.83,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     119,
+     127,
+     119
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 532,
+    "x": 180,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "B3",
+    "cr": 3.99,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     116,
+     124,
+     119
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 532,
+    "x": 85,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "C2",
+    "cr": 4.64,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     103,
+     114,
+     109
+    ],
+    "cls": "coord @ tile hills",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 475,
+    "x": 132,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "F4",
+    "cr": 4.72,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     105,
+     112,
+     107
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 589,
+    "x": 275,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "none",
+    "cr": 4.89,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     66,
+     60,
+     52
+    ],
+    "cls": "techown none @ tside ember",
+    "size": "11.84px",
+    "screen": "screen-game",
+    "y": 226,
+    "x": 282,
+    "w": 28,
+    "h": 14
+   },
+   {
+    "text": "D2",
+    "cr": 4.95,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     91,
+     111,
+     109
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 475,
+    "x": 180,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "F3",
+    "cr": 5.01,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     96,
+     109,
+     105
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 532,
+    "x": 275,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "F2",
+    "cr": 5.09,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     107,
+     106,
+     88
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 475,
+    "x": 275,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "15g",
+    "cr": 5.5,
+    "color": "rgb(224, 182, 79)",
+    "bg": [
+     70,
+     62,
+     50
+    ],
+    "cls": "cost @ techbtn",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 302,
+    "x": 232,
+    "w": 23,
+    "h": 15
+   },
+   {
+    "text": "A4",
+    "cr": 5.87,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     88,
+     98,
+     94
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 589,
+    "x": 37,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "C4",
+    "cr": 5.88,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     87,
+     98,
+     94
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 589,
+    "x": 132,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "A2",
+    "cr": 6.21,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     86,
+     94,
+     89
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 475,
+    "x": 37,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "G3",
+    "cr": 6.22,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     95,
+     93,
+     67
+    ],
+    "cls": "coord @ tile hills",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 532,
+    "x": 322,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "G4",
+    "cr": 6.42,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     83,
+     92,
+     87
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 589,
+    "x": 322,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "15g",
+    "cr": 6.88,
+    "color": "rgb(224, 182, 79)",
+    "bg": [
+     55,
+     47,
+     37
+    ],
+    "cls": "cost @ techbtn",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 346,
+    "x": 92,
+    "w": 23,
+    "h": 15
+   },
+   {
+    "text": "Nordhold techs",
+    "cr": 6.98,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     41,
+     35,
+     27
+    ],
+    "cls": "tname @ tside nord",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 225,
+    "x": 10,
+    "w": 96,
+    "h": 15
+   },
+   {
+    "text": "B6",
+    "cr": 7.3,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     76,
+     82,
+     88
+    ],
+    "cls": "coord @ tile plains treasure",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 704,
+    "x": 86,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "G2",
+    "cr": 7.55,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     76,
+     80,
+     84
+    ],
+    "cls": "coord @ tile plains treasure",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 476,
+    "x": 323,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "A3",
+    "cr": 7.56,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     76,
+     80,
+     83
+    ],
+    "cls": "coord @ tile plains treasure",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 533,
+    "x": 38,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "D5",
+    "cr": 7.56,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     77,
+     81,
+     70
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 646,
+    "x": 180,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "10g",
+    "cr": 7.85,
+    "color": "rgb(224, 182, 79)",
+    "bg": [
+     47,
+     37,
+     24
+    ],
+    "cls": "cost @ techbtn",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 258,
+    "x": 236,
+    "w": 23,
+    "h": 15
+   },
+   {
+    "text": "10g",
+    "cr": 7.85,
+    "color": "rgb(224, 182, 79)",
+    "bg": [
+     47,
+     37,
+     24
+    ],
+    "cls": "cost @ techbtn",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 302,
+    "x": 116,
+    "w": 23,
+    "h": 15
+   },
+   {
+    "text": "E4",
+    "cr": 7.93,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     73,
+     78,
+     69
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 589,
+    "x": 227,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "Emberhold",
+    "cr": 7.96,
+    "color": "rgb(224, 168, 120)",
+    "bg": [
+     52,
+     21,
+     16
+    ],
+    "cls": "capname @ side ember",
+    "size": "10.88px",
+    "screen": "screen-game",
+    "y": 137,
+    "x": 252,
+    "w": 116,
+    "h": 12
+   },
+   {
+    "text": "E5",
+    "cr": 8.0,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     74,
+     77,
+     68
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 646,
+    "x": 227,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "F1",
+    "cr": 8.7,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     64,
+     73,
+     62
+    ],
+    "cls": "coord @ tile hills",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 418,
+    "x": 275,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "E1",
+    "cr": 8.72,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     67,
+     72,
+     63
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 418,
+    "x": 227,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "B4",
+    "cr": 9.04,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     60,
+     70,
+     65
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 589,
+    "x": 85,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "C3",
+    "cr": 9.16,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     58,
+     70,
+     65
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 532,
+    "x": 132,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "B1",
+    "cr": 9.43,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     60,
+     68,
+     58
+    ],
+    "cls": "coord @ tile hills",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 418,
+    "x": 85,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "\u2726",
+    "cr": 9.54,
+    "color": "rgb(224, 182, 79)",
+    "bg": [
+     26,
+     20,
+     13
+    ],
+    "cls": "tmark @ tlabel",
+    "size": "12.8px",
+    "screen": "screen-game",
+    "y": 258,
+    "x": 23,
+    "w": 11,
+    "h": 15
+   },
+   {
+    "text": "D4",
+    "cr": 10.02,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     54,
+     64,
+     55
+    ],
+    "cls": "coord @ tile hills",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 589,
+    "x": 180,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "C1",
+    "cr": 10.2,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     62,
+     61,
+     46
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 418,
+    "x": 132,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "3",
+    "cr": 10.26,
+    "color": "rgb(255, 243, 232)",
+    "bg": [
+     95,
+     45,
+     23
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 185,
+    "x": 300,
+    "w": 9,
+    "h": 18
+   },
+   {
+    "text": "A1",
+    "cr": 10.5,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     60,
+     59,
+     46
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 418,
+    "x": 37,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "C6",
+    "cr": 10.93,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     62,
+     55,
+     42
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 703,
+    "x": 132,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "Ember Court",
+    "cr": 11.19,
+    "color": "rgb(255, 199, 154)",
+    "bg": [
+     51,
+     19,
+     16
+    ],
+    "cls": " @ fhead",
+    "size": "16px",
+    "screen": "screen-game",
+    "y": 113,
+    "x": 283,
+    "w": 85,
+    "h": 18
+   },
+   {
+    "text": "E7",
+    "cr": 12.34,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     49,
+     48,
+     37
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 760,
+    "x": 227,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "E6",
+    "cr": 12.36,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     48,
+     48,
+     39
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 703,
+    "x": 227,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "E3",
+    "cr": 12.42,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     59,
+     44,
+     35
+    ],
+    "cls": "coord @ tile town owned-neutral",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 532,
+    "x": 227,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "B5",
+    "cr": 12.51,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     44,
+     48,
+     39
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 646,
+    "x": 85,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "C5",
+    "cr": 12.51,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     57,
+     44,
+     35
+    ],
+    "cls": "coord @ tile town owned-neutral",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 646,
+    "x": 132,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "F5",
+    "cr": 12.63,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     44,
+     47,
+     40
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 646,
+    "x": 275,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "D7",
+    "cr": 12.67,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     43,
+     47,
+     39
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 760,
+    "x": 180,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "G5",
+    "cr": 12.77,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     54,
+     43,
+     35
+    ],
+    "cls": "coord @ tile town owned-neutral",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 646,
+    "x": 322,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "D1",
+    "cr": 12.79,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     55,
+     42,
+     35
+    ],
+    "cls": "coord @ tile town owned-neutral",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 418,
+    "x": 180,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "G6",
+    "cr": 12.88,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     49,
+     44,
+     34
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 703,
+    "x": 322,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "A7",
+    "cr": 13.27,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     55,
+     39,
+     28
+    ],
+    "cls": "coord @ tile plains camp",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 760,
+    "x": 37,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "F6",
+    "cr": 13.29,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     59,
+     37,
+     28
+    ],
+    "cls": "coord @ tile cap-ember owned-ember",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 703,
+    "x": 275,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "E2",
+    "cr": 13.32,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     54,
+     39,
+     28
+    ],
+    "cls": "coord @ tile plains camp",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 475,
+    "x": 227,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "G7",
+    "cr": 13.35,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     44,
+     42,
+     33
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 760,
+    "x": 322,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "G1",
+    "cr": 13.38,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     54,
+     38,
+     28
+    ],
+    "cls": "coord @ tile plains camp",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 418,
+    "x": 322,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "F7",
+    "cr": 13.48,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     40,
+     42,
+     34
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 760,
+    "x": 275,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "10",
+    "cr": 13.81,
+    "color": "rgb(255, 243, 232)",
+    "bg": [
+     64,
+     28,
+     18
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 274,
+    "w": 18,
+    "h": 18
+   },
+   {
+    "text": "B2",
+    "cr": 13.82,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     43,
+     38,
+     40
+    ],
+    "cls": "coord @ tile cap-nord owned-nord",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 475,
+    "x": 85,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "B7",
+    "cr": 13.97,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     39,
+     39,
+     30
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 760,
+    "x": 85,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "A6",
+    "cr": 14.03,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     37,
+     39,
+     32
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 703,
+    "x": 37,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "C7",
+    "cr": 14.04,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     41,
+     38,
+     29
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 760,
+    "x": 132,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "D6",
+    "cr": 14.24,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     37,
+     38,
+     25
+    ],
+    "cls": "coord @ tile hills",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 703,
+    "x": 180,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "1",
+    "cr": 14.47,
+    "color": "rgb(255, 243, 232)",
+    "bg": [
+     57,
+     26,
+     17
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 335,
+    "w": 9,
+    "h": 18
+   },
+   {
+    "text": "A5",
+    "cr": 15.03,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     30,
+     34,
+     24
+    ],
+    "cls": "coord @ tile hills",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 646,
+    "x": 37,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "\u2302",
+    "cr": 15.16,
+    "color": "rgb(247, 238, 219)",
+    "bg": [
+     29,
+     25,
+     19
+    ],
+    "cls": " @ ",
+    "size": "12.8px",
+    "screen": "screen-game",
+    "y": 823,
+    "x": 168,
+    "w": 8,
+    "h": 15
+   },
+   {
+    "text": "\u25b2",
+    "cr": 16.09,
+    "color": "rgb(247, 238, 219)",
+    "bg": [
+     21,
+     19,
+     14
+    ],
+    "cls": " @ ",
+    "size": "12.8px",
+    "screen": "screen-game",
+    "y": 823,
+    "x": 27,
+    "w": 13,
+    "h": 15
+   },
+   {
+    "text": "+3 armies",
+    "cr": 16.49,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     29,
+     23,
+     16
+    ],
+    "cls": "tname @ tile plains treasure",
+    "size": "7.68px",
+    "screen": "screen-game",
+    "y": 513,
+    "x": 321,
+    "w": 41,
+    "h": 5
+   },
+   {
+    "text": "Gold +10",
+    "cr": 16.56,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     30,
+     22,
+     16
+    ],
+    "cls": "tname @ tile plains treasure",
+    "size": "7.68px",
+    "screen": "screen-game",
+    "y": 570,
+    "x": 37,
+    "w": 39,
+    "h": 5
+   },
+   {
+    "text": "+3 armies",
+    "cr": 16.56,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     30,
+     22,
+     16
+    ],
+    "cls": "tname @ tile plains treasure",
+    "size": "7.68px",
+    "screen": "screen-game",
+    "y": 741,
+    "x": 84,
+    "w": 41,
+    "h": 5
+   }
+  ]
+ },
+ {
+  "screen": "board",
+  "scheme": "dark",
+  "mode": "extended",
+  "boxes": 75,
+  "min": 1.33,
+  "below3": 8,
+  "scroll": [
+   390,
+   390
+  ],
+  "errors": [],
+  "res": {
+   "screen": "",
+   "tiles": 49
+  },
+  "worst": [
+   {
+    "text": "10",
+    "cr": 1.33,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     41,
+     60,
+     80
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 44,
+    "w": 18,
+    "h": 18
+   },
+   {
+    "text": "2",
+    "cr": 1.68,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     56,
+     75,
+     96
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 105,
+    "w": 9,
+    "h": 18
+   },
+   {
+    "text": "Frosthold",
+    "cr": 1.9,
+    "color": "rgb(14, 28, 43)",
+    "bg": [
+     58,
+     74,
+     92
+    ],
+    "cls": "capname @ side nord active",
+    "size": "10.88px",
+    "screen": "screen-game",
+    "y": 137,
+    "x": 22,
+    "w": 116,
+    "h": 12
+   },
+   {
+    "text": "\u2014 short",
+    "cr": 2.0,
+    "color": "rgb(178, 58, 38)",
+    "bg": [
+     62,
+     54,
+     43
+    ],
+    "cls": "short @ techbtn",
+    "size": "11.52px",
+    "screen": "screen-game",
+    "y": 330,
+    "x": 249,
+    "w": 44,
+    "h": 12
+   },
+   {
+    "text": "Turn",
+    "cr": 2.02,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     124,
+     118,
+     107
+    ],
+    "cls": "tlabel @ turnbox",
+    "size": "11.52px",
+    "screen": "screen-game",
+    "y": 131,
+    "x": 177,
+    "w": 36,
+    "h": 12
+   },
+   {
+    "text": "Nordhold",
+    "cr": 2.51,
+    "color": "rgb(157, 189, 232)",
+    "bg": [
+     119,
+     113,
+     102
+    ],
+    "cls": "twho @ turnbox",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 169,
+    "x": 166,
+    "w": 58,
+    "h": 15
+   },
+   {
+    "text": "7",
+    "cr": 2.86,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     91,
+     110,
+     130
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 185,
+    "x": 70,
+    "w": 9,
+    "h": 18
+   },
+   {
+    "text": "none",
+    "cr": 2.93,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     99,
+     93,
+     83
+    ],
+    "cls": "techown none @ tside ember",
+    "size": "11.84px",
+    "screen": "screen-game",
+    "y": 250,
+    "x": 133,
+    "w": 28,
+    "h": 14
+   },
+   {
+    "text": "Nordhold",
+    "cr": 3.12,
+    "color": "rgb(14, 28, 43)",
+    "bg": [
+     94,
+     106,
+     119
+    ],
+    "cls": " @ fhead",
+    "size": "16px",
+    "screen": "screen-game",
+    "y": 113,
+    "x": 53,
+    "w": 65,
+    "h": 18
+   },
+   {
+    "text": "E2",
+    "cr": 3.53,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     124,
+     133,
+     128
+    ],
+    "cls": "coord @ tile plains owned-nord selected",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 479,
+    "x": 227,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "5",
+    "cr": 3.69,
+    "color": "rgb(240, 230, 210)",
+    "bg": [
+     123,
+     117,
+     106
+    ],
+    "cls": "tnum @ turnbox",
+    "size": "24px",
+    "screen": "screen-game",
+    "y": 143,
+    "x": 189,
+    "w": 12,
+    "h": 26
+   },
+   {
+    "text": "\u2713",
+    "cr": 3.83,
+    "color": "rgb(157, 192, 110)",
+    "bg": [
+     86,
+     81,
+     72
+    ],
+    "cls": "tick @ techown",
+    "size": "12.8px",
+    "screen": "screen-game",
+    "y": 226,
+    "x": 119,
+    "w": 11,
+    "h": 15
+   }
+  ],
+  "all_below": [
+   {
+    "text": "10",
+    "cr": 1.33,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     41,
+     60,
+     80
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 44,
+    "w": 18,
+    "h": 18
+   },
+   {
+    "text": "2",
+    "cr": 1.68,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     56,
+     75,
+     96
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 105,
+    "w": 9,
+    "h": 18
+   },
+   {
+    "text": "Frosthold",
+    "cr": 1.9,
+    "color": "rgb(14, 28, 43)",
+    "bg": [
+     58,
+     74,
+     92
+    ],
+    "cls": "capname @ side nord active",
+    "size": "10.88px",
+    "screen": "screen-game",
+    "y": 137,
+    "x": 22,
+    "w": 116,
+    "h": 12
+   },
+   {
+    "text": "\u2014 short",
+    "cr": 2.0,
+    "color": "rgb(178, 58, 38)",
+    "bg": [
+     62,
+     54,
+     43
+    ],
+    "cls": "short @ techbtn",
+    "size": "11.52px",
+    "screen": "screen-game",
+    "y": 330,
+    "x": 249,
+    "w": 44,
+    "h": 12
+   },
+   {
+    "text": "Turn",
+    "cr": 2.02,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     124,
+     118,
+     107
+    ],
+    "cls": "tlabel @ turnbox",
+    "size": "11.52px",
+    "screen": "screen-game",
+    "y": 131,
+    "x": 177,
+    "w": 36,
+    "h": 12
+   },
+   {
+    "text": "Nordhold",
+    "cr": 2.51,
+    "color": "rgb(157, 189, 232)",
+    "bg": [
+     119,
+     113,
+     102
+    ],
+    "cls": "twho @ turnbox",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 169,
+    "x": 166,
+    "w": 58,
+    "h": 15
+   },
+   {
+    "text": "7",
+    "cr": 2.86,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     91,
+     110,
+     130
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 185,
+    "x": 70,
+    "w": 9,
+    "h": 18
+   },
+   {
+    "text": "none",
+    "cr": 2.93,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     99,
+     93,
+     83
+    ],
+    "cls": "techown none @ tside ember",
+    "size": "11.84px",
+    "screen": "screen-game",
+    "y": 250,
+    "x": 133,
+    "w": 28,
+    "h": 14
+   }
+  ],
+  "rows": [
+   {
+    "text": "10",
+    "cr": 1.33,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     41,
+     60,
+     80
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 44,
+    "w": 18,
+    "h": 18
+   },
+   {
+    "text": "2",
+    "cr": 1.68,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     56,
+     75,
+     96
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 105,
+    "w": 9,
+    "h": 18
+   },
+   {
+    "text": "Frosthold",
+    "cr": 1.9,
+    "color": "rgb(14, 28, 43)",
+    "bg": [
+     58,
+     74,
+     92
+    ],
+    "cls": "capname @ side nord active",
+    "size": "10.88px",
+    "screen": "screen-game",
+    "y": 137,
+    "x": 22,
+    "w": 116,
+    "h": 12
+   },
+   {
+    "text": "\u2014 short",
+    "cr": 2.0,
+    "color": "rgb(178, 58, 38)",
+    "bg": [
+     62,
+     54,
+     43
+    ],
+    "cls": "short @ techbtn",
+    "size": "11.52px",
+    "screen": "screen-game",
+    "y": 330,
+    "x": 249,
+    "w": 44,
+    "h": 12
+   },
+   {
+    "text": "Turn",
+    "cr": 2.02,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     124,
+     118,
+     107
+    ],
+    "cls": "tlabel @ turnbox",
+    "size": "11.52px",
+    "screen": "screen-game",
+    "y": 131,
+    "x": 177,
+    "w": 36,
+    "h": 12
+   },
+   {
+    "text": "Nordhold",
+    "cr": 2.51,
+    "color": "rgb(157, 189, 232)",
+    "bg": [
+     119,
+     113,
+     102
+    ],
+    "cls": "twho @ turnbox",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 169,
+    "x": 166,
+    "w": 58,
+    "h": 15
+   },
+   {
+    "text": "7",
+    "cr": 2.86,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     91,
+     110,
+     130
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 185,
+    "x": 70,
+    "w": 9,
+    "h": 18
+   },
+   {
+    "text": "none",
+    "cr": 2.93,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     99,
+     93,
+     83
+    ],
+    "cls": "techown none @ tside ember",
+    "size": "11.84px",
+    "screen": "screen-game",
+    "y": 250,
+    "x": 133,
+    "w": 28,
+    "h": 14
+   },
+   {
+    "text": "Nordhold",
+    "cr": 3.12,
+    "color": "rgb(14, 28, 43)",
+    "bg": [
+     94,
+     106,
+     119
+    ],
+    "cls": " @ fhead",
+    "size": "16px",
+    "screen": "screen-game",
+    "y": 113,
+    "x": 53,
+    "w": 65,
+    "h": 18
+   },
+   {
+    "text": "E2",
+    "cr": 3.53,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     124,
+     133,
+     128
+    ],
+    "cls": "coord @ tile plains owned-nord selected",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 479,
+    "x": 227,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "5",
+    "cr": 3.69,
+    "color": "rgb(240, 230, 210)",
+    "bg": [
+     123,
+     117,
+     106
+    ],
+    "cls": "tnum @ turnbox",
+    "size": "24px",
+    "screen": "screen-game",
+    "y": 143,
+    "x": 189,
+    "w": 12,
+    "h": 26
+   },
+   {
+    "text": "\u2713",
+    "cr": 3.83,
+    "color": "rgb(157, 192, 110)",
+    "bg": [
+     86,
+     81,
+     72
+    ],
+    "cls": "tick @ techown",
+    "size": "12.8px",
+    "screen": "screen-game",
+    "y": 226,
+    "x": 119,
+    "w": 11,
+    "h": 15
+   },
+   {
+    "text": "D3",
+    "cr": 3.83,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     119,
+     127,
+     119
+    ],
+    "cls": "coord @ tile plains reachable",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 536,
+    "x": 180,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "B3",
+    "cr": 3.99,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     116,
+     124,
+     119
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 536,
+    "x": 85,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "C2",
+    "cr": 4.64,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     103,
+     114,
+     109
+    ],
+    "cls": "coord @ tile hills reachable",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 479,
+    "x": 132,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "F4",
+    "cr": 4.72,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     105,
+     112,
+     107
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 593,
+    "x": 275,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "D2",
+    "cr": 4.95,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     91,
+     111,
+     109
+    ],
+    "cls": "coord @ tile plains reachable",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 479,
+    "x": 180,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "F3",
+    "cr": 5.01,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     96,
+     109,
+     105
+    ],
+    "cls": "coord @ tile plains reachable",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 536,
+    "x": 275,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "F2",
+    "cr": 5.09,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     107,
+     106,
+     88
+    ],
+    "cls": "coord @ tile plains reachable",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 479,
+    "x": 275,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "15g",
+    "cr": 5.49,
+    "color": "rgb(224, 182, 79)",
+    "bg": [
+     70,
+     62,
+     51
+    ],
+    "cls": "cost @ techbtn",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 328,
+    "x": 226,
+    "w": 23,
+    "h": 15
+   },
+   {
+    "text": "A4",
+    "cr": 5.87,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     88,
+     98,
+     94
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 593,
+    "x": 37,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "C4",
+    "cr": 5.88,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     87,
+     98,
+     94
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 593,
+    "x": 132,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "A2",
+    "cr": 6.21,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     86,
+     94,
+     89
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 479,
+    "x": 37,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "any time in your turn",
+    "cr": 6.22,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     49,
+     44,
+     36
+    ],
+    "cls": "why @ tresearch",
+    "size": "12.8px",
+    "screen": "screen-game",
+    "y": 361,
+    "x": 23,
+    "w": 116,
+    "h": 15
+   },
+   {
+    "text": "G3",
+    "cr": 6.22,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     95,
+     93,
+     67
+    ],
+    "cls": "coord @ tile hills",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 536,
+    "x": 322,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "A3",
+    "cr": 6.31,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     83,
+     94,
+     88
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 536,
+    "x": 37,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "Ember Court techs",
+    "cr": 6.37,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     48,
+     42,
+     34
+    ],
+    "cls": "tname @ tside ember",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 250,
+    "x": 10,
+    "w": 117,
+    "h": 15
+   },
+   {
+    "text": "G4",
+    "cr": 6.42,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     83,
+     92,
+     87
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 593,
+    "x": 322,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "Nordhold techs",
+    "cr": 6.98,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     41,
+     35,
+     27
+    ],
+    "cls": "tname @ tside nord",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 226,
+    "x": 10,
+    "w": 96,
+    "h": 15
+   },
+   {
+    "text": "D4",
+    "cr": 7.3,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     76,
+     82,
+     88
+    ],
+    "cls": "coord @ tile hills treasure",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 594,
+    "x": 181,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "D5",
+    "cr": 7.56,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     77,
+     81,
+     70
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 650,
+    "x": 180,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "G2",
+    "cr": 7.65,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     88,
+     78,
+     50
+    ],
+    "cls": "coord @ tile plains reachable",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 479,
+    "x": 322,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "10g",
+    "cr": 7.85,
+    "color": "rgb(224, 182, 79)",
+    "bg": [
+     47,
+     37,
+     24
+    ],
+    "cls": "cost @ techbtn",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 282,
+    "x": 236,
+    "w": 23,
+    "h": 15
+   },
+   {
+    "text": "10g",
+    "cr": 7.85,
+    "color": "rgb(224, 182, 79)",
+    "bg": [
+     47,
+     37,
+     24
+    ],
+    "cls": "cost @ techbtn",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 326,
+    "x": 116,
+    "w": 23,
+    "h": 15
+   },
+   {
+    "text": "E4",
+    "cr": 7.93,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     73,
+     78,
+     69
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 593,
+    "x": 227,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "Emberhold",
+    "cr": 7.96,
+    "color": "rgb(224, 168, 120)",
+    "bg": [
+     52,
+     21,
+     16
+    ],
+    "cls": "capname @ side ember",
+    "size": "10.88px",
+    "screen": "screen-game",
+    "y": 137,
+    "x": 252,
+    "w": 116,
+    "h": 12
+   },
+   {
+    "text": "E5",
+    "cr": 8.0,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     74,
+     77,
+     68
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 650,
+    "x": 227,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "F1",
+    "cr": 8.7,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     64,
+     73,
+     62
+    ],
+    "cls": "coord @ tile hills reachable",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 422,
+    "x": 275,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "E1",
+    "cr": 8.72,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     67,
+     72,
+     63
+    ],
+    "cls": "coord @ tile plains reachable",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 422,
+    "x": 227,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "B4",
+    "cr": 9.04,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     60,
+     70,
+     65
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 593,
+    "x": 85,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "C3",
+    "cr": 9.16,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     58,
+     70,
+     65
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 536,
+    "x": 132,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "B1",
+    "cr": 9.43,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     60,
+     68,
+     58
+    ],
+    "cls": "coord @ tile hills",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 422,
+    "x": 85,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "\u2726",
+    "cr": 9.61,
+    "color": "rgb(224, 182, 79)",
+    "bg": [
+     26,
+     19,
+     12
+    ],
+    "cls": "tmark @ tlabel",
+    "size": "12.8px",
+    "screen": "screen-game",
+    "y": 284,
+    "x": 23,
+    "w": 11,
+    "h": 15
+   },
+   {
+    "text": "A7",
+    "cr": 9.78,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     65,
+     64,
+     50
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 764,
+    "x": 37,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "C1",
+    "cr": 10.2,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     62,
+     61,
+     46
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 422,
+    "x": 132,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "5",
+    "cr": 10.26,
+    "color": "rgb(255, 243, 232)",
+    "bg": [
+     95,
+     45,
+     23
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 185,
+    "x": 300,
+    "w": 9,
+    "h": 18
+   },
+   {
+    "text": "A1",
+    "cr": 10.5,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     60,
+     59,
+     46
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 422,
+    "x": 37,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "C6",
+    "cr": 10.93,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     62,
+     55,
+     42
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 707,
+    "x": 132,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "Ember Court",
+    "cr": 11.19,
+    "color": "rgb(255, 199, 154)",
+    "bg": [
+     51,
+     19,
+     16
+    ],
+    "cls": " @ fhead",
+    "size": "16px",
+    "screen": "screen-game",
+    "y": 113,
+    "x": 283,
+    "w": 85,
+    "h": 18
+   },
+   {
+    "text": "C5",
+    "cr": 12.15,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     62,
+     45,
+     35
+    ],
+    "cls": "coord @ tile town owned-ember",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 650,
+    "x": 132,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "E7",
+    "cr": 12.34,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     49,
+     48,
+     37
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 764,
+    "x": 227,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "E6",
+    "cr": 12.36,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     48,
+     48,
+     39
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 707,
+    "x": 227,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "E3",
+    "cr": 12.42,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     59,
+     44,
+     35
+    ],
+    "cls": "coord @ tile town owned-neutral reachable",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 536,
+    "x": 227,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "B5",
+    "cr": 12.51,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     44,
+     48,
+     39
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 650,
+    "x": 85,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "F5",
+    "cr": 12.63,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     44,
+     47,
+     40
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 650,
+    "x": 275,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "D7",
+    "cr": 12.67,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     43,
+     47,
+     39
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 764,
+    "x": 180,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "G5",
+    "cr": 12.77,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     54,
+     43,
+     35
+    ],
+    "cls": "coord @ tile town owned-neutral",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 650,
+    "x": 322,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "D1",
+    "cr": 12.79,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     55,
+     42,
+     35
+    ],
+    "cls": "coord @ tile town owned-neutral",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 422,
+    "x": 180,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "G6",
+    "cr": 12.88,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     49,
+     44,
+     34
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 707,
+    "x": 322,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "B6",
+    "cr": 13.18,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     41,
+     44,
+     36
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 707,
+    "x": 85,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "A6",
+    "cr": 13.26,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     55,
+     39,
+     29
+    ],
+    "cls": "coord @ tile plains camp",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 707,
+    "x": 37,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "F6",
+    "cr": 13.29,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     59,
+     37,
+     28
+    ],
+    "cls": "coord @ tile cap-ember owned-ember",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 707,
+    "x": 275,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "G7",
+    "cr": 13.35,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     44,
+     42,
+     33
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 764,
+    "x": 322,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "G1",
+    "cr": 13.38,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     54,
+     38,
+     28
+    ],
+    "cls": "coord @ tile plains camp",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 422,
+    "x": 322,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "F7",
+    "cr": 13.48,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     40,
+     42,
+     34
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 764,
+    "x": 275,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "10",
+    "cr": 13.81,
+    "color": "rgb(255, 243, 232)",
+    "bg": [
+     64,
+     28,
+     18
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 274,
+    "w": 18,
+    "h": 18
+   },
+   {
+    "text": "B2",
+    "cr": 13.82,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     43,
+     38,
+     40
+    ],
+    "cls": "coord @ tile cap-nord owned-nord",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 479,
+    "x": 85,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "B7",
+    "cr": 13.97,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     39,
+     39,
+     31
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 764,
+    "x": 85,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "C7",
+    "cr": 14.04,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     41,
+     38,
+     29
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 764,
+    "x": 132,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "D6",
+    "cr": 14.24,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     37,
+     38,
+     25
+    ],
+    "cls": "coord @ tile hills",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 707,
+    "x": 180,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "2",
+    "cr": 14.47,
+    "color": "rgb(255, 243, 232)",
+    "bg": [
+     57,
+     26,
+     17
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 335,
+    "w": 9,
+    "h": 18
+   },
+   {
+    "text": "A5",
+    "cr": 15.03,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     30,
+     34,
+     24
+    ],
+    "cls": "coord @ tile hills",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 650,
+    "x": 37,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "\u2302",
+    "cr": 15.16,
+    "color": "rgb(247, 238, 219)",
+    "bg": [
+     29,
+     25,
+     19
+    ],
+    "cls": " @ ",
+    "size": "12.8px",
+    "screen": "screen-game",
+    "y": 827,
+    "x": 168,
+    "w": 8,
+    "h": 15
+   },
+   {
+    "text": "\u25b2",
+    "cr": 16.09,
+    "color": "rgb(247, 238, 219)",
+    "bg": [
+     21,
+     19,
+     14
+    ],
+    "cls": " @ ",
+    "size": "12.8px",
+    "screen": "screen-game",
+    "y": 827,
+    "x": 27,
+    "w": 13,
+    "h": 15
+   },
+   {
+    "text": "Gold +10",
+    "cr": 16.56,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     30,
+     22,
+     16
+    ],
+    "cls": "tname @ tile hills treasure",
+    "size": "7.68px",
+    "screen": "screen-game",
+    "y": 631,
+    "x": 180,
+    "w": 39,
+    "h": 5
+   }
+  ]
+ },
+ {
+  "screen": "fall-emberhold",
+  "scheme": "dark",
+  "mode": "extended",
+  "boxes": 77,
+  "min": 1.39,
+  "below3": 7,
+  "scroll": [
+   390,
+   390
+  ],
+  "errors": [],
+  "res": {
+   "title": "THE FALL OF FROSTHOLD",
+   "overlay": "fall side-ember lost",
+   "capital": "frosthold"
+  },
+  "worst": [
+   {
+    "text": "10",
+    "cr": 1.39,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     44,
+     63,
+     83
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 44,
+    "w": 18,
+    "h": 18
+   },
+   {
+    "text": "1",
+    "cr": 1.7,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     57,
+     76,
+     96
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 105,
+    "w": 9,
+    "h": 18
+   },
+   {
+    "text": "Frosthold",
+    "cr": 1.9,
+    "color": "rgb(14, 28, 43)",
+    "bg": [
+     58,
+     74,
+     92
+    ],
+    "cls": "capname @ side nord",
+    "size": "10.88px",
+    "screen": "screen-game",
+    "y": 137,
+    "x": 22,
+    "w": 116,
+    "h": 12
+   },
+   {
+    "text": "Turn",
+    "cr": 2.08,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     122,
+     116,
+     105
+    ],
+    "cls": "tlabel @ turnbox",
+    "size": "11.52px",
+    "screen": "screen-game",
+    "y": 131,
+    "x": 177,
+    "w": 36,
+    "h": 12
+   },
+   {
+    "text": "Finished",
+    "cr": 2.49,
+    "color": "rgb(235, 162, 140)",
+    "bg": [
+     111,
+     109,
+     102
+    ],
+    "cls": "twho @ turnbox",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 169,
+    "x": 168,
+    "w": 54,
+    "h": 15
+   },
+   {
+    "text": "3",
+    "cr": 2.9,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     90,
+     111,
+     133
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 185,
+    "x": 70,
+    "w": 9,
+    "h": 18
+   },
+   {
+    "text": "Ember Court techs",
+    "cr": 2.96,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     101,
+     91,
+     86
+    ],
+    "cls": "tname @ tside ember",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 225,
+    "x": 158,
+    "w": 117,
+    "h": 15
+   },
+   {
+    "text": "Nordhold",
+    "cr": 3.12,
+    "color": "rgb(14, 28, 43)",
+    "bg": [
+     94,
+     106,
+     119
+    ],
+    "cls": " @ fhead",
+    "size": "16px",
+    "screen": "screen-game",
+    "y": 113,
+    "x": 53,
+    "w": 65,
+    "h": 18
+   },
+   {
+    "text": "none",
+    "cr": 3.2,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     84,
+     88,
+     95
+    ],
+    "cls": "techown none @ tside nord",
+    "size": "11.84px",
+    "screen": "screen-game",
+    "y": 226,
+    "x": 112,
+    "w": 28,
+    "h": 14
+   },
+   {
+    "text": "6",
+    "cr": 3.86,
+    "color": "rgb(240, 230, 210)",
+    "bg": [
+     119,
+     114,
+     103
+    ],
+    "cls": "tnum @ turnbox",
+    "size": "24px",
+    "screen": "screen-game",
+    "y": 143,
+    "x": 189,
+    "w": 12,
+    "h": 26
+   },
+   {
+    "text": "C1",
+    "cr": 3.99,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     145,
+     116,
+     99
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 286,
+    "x": 132,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "none",
+    "cr": 5.16,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     72,
+     53,
+     49
+    ],
+    "cls": "techown none @ tside ember",
+    "size": "11.84px",
+    "screen": "screen-game",
+    "y": 226,
+    "x": 282,
+    "w": 28,
+    "h": 14
+   }
+  ],
+  "all_below": [
+   {
+    "text": "10",
+    "cr": 1.39,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     44,
+     63,
+     83
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 44,
+    "w": 18,
+    "h": 18
+   },
+   {
+    "text": "1",
+    "cr": 1.7,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     57,
+     76,
+     96
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 105,
+    "w": 9,
+    "h": 18
+   },
+   {
+    "text": "Frosthold",
+    "cr": 1.9,
+    "color": "rgb(14, 28, 43)",
+    "bg": [
+     58,
+     74,
+     92
+    ],
+    "cls": "capname @ side nord",
+    "size": "10.88px",
+    "screen": "screen-game",
+    "y": 137,
+    "x": 22,
+    "w": 116,
+    "h": 12
+   },
+   {
+    "text": "Turn",
+    "cr": 2.08,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     122,
+     116,
+     105
+    ],
+    "cls": "tlabel @ turnbox",
+    "size": "11.52px",
+    "screen": "screen-game",
+    "y": 131,
+    "x": 177,
+    "w": 36,
+    "h": 12
+   },
+   {
+    "text": "Finished",
+    "cr": 2.49,
+    "color": "rgb(235, 162, 140)",
+    "bg": [
+     111,
+     109,
+     102
+    ],
+    "cls": "twho @ turnbox",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 169,
+    "x": 168,
+    "w": 54,
+    "h": 15
+   },
+   {
+    "text": "3",
+    "cr": 2.9,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     90,
+     111,
+     133
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 185,
+    "x": 70,
+    "w": 9,
+    "h": 18
+   },
+   {
+    "text": "Ember Court techs",
+    "cr": 2.96,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     101,
+     91,
+     86
+    ],
+    "cls": "tname @ tside ember",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 225,
+    "x": 158,
+    "w": 117,
+    "h": 15
+   }
+  ],
+  "rows": [
+   {
+    "text": "10",
+    "cr": 1.39,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     44,
+     63,
+     83
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 44,
+    "w": 18,
+    "h": 18
+   },
+   {
+    "text": "1",
+    "cr": 1.7,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     57,
+     76,
+     96
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 105,
+    "w": 9,
+    "h": 18
+   },
+   {
+    "text": "Frosthold",
+    "cr": 1.9,
+    "color": "rgb(14, 28, 43)",
+    "bg": [
+     58,
+     74,
+     92
+    ],
+    "cls": "capname @ side nord",
+    "size": "10.88px",
+    "screen": "screen-game",
+    "y": 137,
+    "x": 22,
+    "w": 116,
+    "h": 12
+   },
+   {
+    "text": "Turn",
+    "cr": 2.08,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     122,
+     116,
+     105
+    ],
+    "cls": "tlabel @ turnbox",
+    "size": "11.52px",
+    "screen": "screen-game",
+    "y": 131,
+    "x": 177,
+    "w": 36,
+    "h": 12
+   },
+   {
+    "text": "Finished",
+    "cr": 2.49,
+    "color": "rgb(235, 162, 140)",
+    "bg": [
+     111,
+     109,
+     102
+    ],
+    "cls": "twho @ turnbox",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 169,
+    "x": 168,
+    "w": 54,
+    "h": 15
+   },
+   {
+    "text": "3",
+    "cr": 2.9,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     90,
+     111,
+     133
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 185,
+    "x": 70,
+    "w": 9,
+    "h": 18
+   },
+   {
+    "text": "Ember Court techs",
+    "cr": 2.96,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     101,
+     91,
+     86
+    ],
+    "cls": "tname @ tside ember",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 225,
+    "x": 158,
+    "w": 117,
+    "h": 15
+   },
+   {
+    "text": "Nordhold",
+    "cr": 3.12,
+    "color": "rgb(14, 28, 43)",
+    "bg": [
+     94,
+     106,
+     119
+    ],
+    "cls": " @ fhead",
+    "size": "16px",
+    "screen": "screen-game",
+    "y": 113,
+    "x": 53,
+    "w": 65,
+    "h": 18
+   },
+   {
+    "text": "none",
+    "cr": 3.2,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     84,
+     88,
+     95
+    ],
+    "cls": "techown none @ tside nord",
+    "size": "11.84px",
+    "screen": "screen-game",
+    "y": 226,
+    "x": 112,
+    "w": 28,
+    "h": 14
+   },
+   {
+    "text": "6",
+    "cr": 3.86,
+    "color": "rgb(240, 230, 210)",
+    "bg": [
+     119,
+     114,
+     103
+    ],
+    "cls": "tnum @ turnbox",
+    "size": "24px",
+    "screen": "screen-game",
+    "y": 143,
+    "x": 189,
+    "w": 12,
+    "h": 26
+   },
+   {
+    "text": "C1",
+    "cr": 3.99,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     145,
+     116,
+     99
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 286,
+    "x": 132,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "none",
+    "cr": 5.16,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     72,
+     53,
+     49
+    ],
+    "cls": "techown none @ tside ember",
+    "size": "11.84px",
+    "screen": "screen-game",
+    "y": 226,
+    "x": 282,
+    "w": 28,
+    "h": 14
+   },
+   {
+    "text": "Nordhold techs",
+    "cr": 5.47,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     46,
+     54,
+     62
+    ],
+    "cls": "tname @ tside nord",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 225,
+    "x": 10,
+    "w": 96,
+    "h": 15
+   },
+   {
+    "text": "D6",
+    "cr": 5.89,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     94,
+     95,
+     103
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 571,
+    "x": 180,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "G6",
+    "cr": 5.9,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     131,
+     85,
+     46
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 571,
+    "x": 322,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "A7",
+    "cr": 6.4,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     95,
+     88,
+     95
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 628,
+    "x": 37,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "E1",
+    "cr": 6.45,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     118,
+     80,
+     71
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 286,
+    "x": 227,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "The capital has fallen",
+    "cr": 7.69,
+    "color": "rgba(238, 220, 190, 0.72)",
+    "bg": [
+     15,
+     15,
+     18
+    ],
+    "cls": "fall-kicker @ fallcard",
+    "size": "10.24px",
+    "screen": "",
+    "y": 390,
+    "x": 37,
+    "w": 317,
+    "h": 11
+   },
+   {
+    "text": "C6",
+    "cr": 7.92,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     69,
+     77,
+     90
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 571,
+    "x": 132,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "Emberhold",
+    "cr": 7.96,
+    "color": "rgb(224, 168, 120)",
+    "bg": [
+     52,
+     21,
+     16
+    ],
+    "cls": "capname @ side ember",
+    "size": "10.88px",
+    "screen": "screen-game",
+    "y": 137,
+    "x": 252,
+    "w": 116,
+    "h": 12
+   },
+   {
+    "text": "B1",
+    "cr": 8.01,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     75,
+     75,
+     84
+    ],
+    "cls": "coord @ tile hills",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 286,
+    "x": 85,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "D2",
+    "cr": 8.27,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     111,
+     61,
+     26
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 343,
+    "x": 180,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "C7",
+    "cr": 9.01,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     75,
+     66,
+     69
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 628,
+    "x": 132,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "D7",
+    "cr": 9.29,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     68,
+     66,
+     68
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 628,
+    "x": 180,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "\u25c6",
+    "cr": 9.3,
+    "color": "rgb(244, 207, 122)",
+    "bg": [
+     36,
+     45,
+     58
+    ],
+    "cls": " @ ",
+    "size": "12.8px",
+    "screen": "screen-game",
+    "y": 733,
+    "x": 27,
+    "w": 10,
+    "h": 15
+   },
+   {
+    "text": "Ember Court triumphs",
+    "cr": 9.32,
+    "color": "rgb(255, 154, 92)",
+    "bg": [
+     12,
+     12,
+     16
+    ],
+    "cls": "fall-victor @ fallcard",
+    "size": "15.36px",
+    "screen": "",
+    "y": 440,
+    "x": 37,
+    "w": 317,
+    "h": 18
+   },
+   {
+    "text": "E7",
+    "cr": 9.37,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     108,
+     48,
+     33
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 628,
+    "x": 227,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "A1",
+    "cr": 9.58,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     49,
+     66,
+     83
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 286,
+    "x": 37,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "F6",
+    "cr": 10.01,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     84,
+     54,
+     48
+    ],
+    "cls": "coord @ tile cap-ember owned-ember fallflare",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 571,
+    "x": 275,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "F7",
+    "cr": 10.12,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     77,
+     55,
+     60
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 628,
+    "x": 275,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "3",
+    "cr": 10.29,
+    "color": "rgb(255, 243, 232)",
+    "bg": [
+     89,
+     48,
+     33
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 185,
+    "x": 300,
+    "w": 9,
+    "h": 18
+   },
+   {
+    "text": "\u2302",
+    "cr": 10.96,
+    "color": "rgb(247, 238, 219)",
+    "bg": [
+     53,
+     50,
+     54
+    ],
+    "cls": " @ ",
+    "size": "12.8px",
+    "screen": "screen-game",
+    "y": 691,
+    "x": 168,
+    "w": 8,
+    "h": 15
+   },
+   {
+    "text": "Ember Court",
+    "cr": 11.19,
+    "color": "rgb(255, 199, 154)",
+    "bg": [
+     51,
+     19,
+     16
+    ],
+    "cls": " @ fhead",
+    "size": "16px",
+    "screen": "screen-game",
+    "y": 113,
+    "x": 283,
+    "w": 85,
+    "h": 18
+   },
+   {
+    "text": "A6",
+    "cr": 11.62,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     59,
+     49,
+     54
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 571,
+    "x": 37,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "D1",
+    "cr": 11.76,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     55,
+     49,
+     56
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 286,
+    "x": 180,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "\u25b2",
+    "cr": 12.01,
+    "color": "rgb(247, 238, 219)",
+    "bg": [
+     57,
+     41,
+     36
+    ],
+    "cls": " @ ",
+    "size": "12.8px",
+    "screen": "screen-game",
+    "y": 691,
+    "x": 27,
+    "w": 13,
+    "h": 15
+   },
+   {
+    "text": "other tiles \u2014 2 gold",
+    "cr": 12.14,
+    "color": "rgb(221, 205, 173)",
+    "bg": [
+     15,
+     16,
+     20
+    ],
+    "cls": " @ legend",
+    "size": "12.8px",
+    "screen": "screen-game",
+    "y": 754,
+    "x": 27,
+    "w": 110,
+    "h": 15
+   },
+   {
+    "text": "F1",
+    "cr": 12.17,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     55,
+     46,
+     52
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 286,
+    "x": 275,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "G7",
+    "cr": 12.58,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     69,
+     38,
+     32
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 628,
+    "x": 322,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "\u2605",
+    "cr": 12.7,
+    "color": "rgb(247, 238, 219)",
+    "bg": [
+     33,
+     41,
+     53
+    ],
+    "cls": " @ ",
+    "size": "12.8px",
+    "screen": "screen-game",
+    "y": 712,
+    "x": 27,
+    "w": 11,
+    "h": 15
+   },
+   {
+    "text": "B7",
+    "cr": 12.81,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     53,
+     42,
+     46
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 628,
+    "x": 85,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "E6",
+    "cr": 13.04,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     51,
+     41,
+     45
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 571,
+    "x": 227,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "b2",
+    "cr": 13.17,
+    "color": "rgb(255, 208, 196)",
+    "bg": [
+     14,
+     21,
+     30
+    ],
+    "cls": " @ ",
+    "size": "12.8px",
+    "screen": "screen-game",
+    "y": 796,
+    "x": 27,
+    "w": 15,
+    "h": 15
+   },
+   {
+    "text": "G1",
+    "cr": 13.4,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     41,
+     41,
+     49
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 286,
+    "x": 322,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "?",
+    "cr": 13.52,
+    "color": "rgb(232, 220, 196)",
+    "bg": [
+     17,
+     20,
+     28
+    ],
+    "cls": " @ ",
+    "size": "12.8px",
+    "screen": "screen-game",
+    "y": 775,
+    "x": 27,
+    "w": 8,
+    "h": 15
+   },
+   {
+    "text": "1",
+    "cr": 13.56,
+    "color": "rgb(255, 243, 232)",
+    "bg": [
+     63,
+     31,
+     21
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 335,
+    "w": 9,
+    "h": 18
+   },
+   {
+    "text": "10",
+    "cr": 13.77,
+    "color": "rgb(255, 243, 232)",
+    "bg": [
+     63,
+     29,
+     20
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 274,
+    "w": 18,
+    "h": 18
+   },
+   {
+    "text": "B6",
+    "cr": 16.03,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     21,
+     27,
+     38
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 571,
+    "x": 85,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "THE FALL OF FROSTHOLD",
+    "cr": 17.04,
+    "color": "rgb(255, 238, 226)",
+    "bg": [
+     14,
+     14,
+     18
+    ],
+    "cls": "fall-title @ fallcard",
+    "size": "21.06px",
+    "screen": "",
+    "y": 407,
+    "x": 37,
+    "w": 317,
+    "h": 24
+   },
+   {
+    "text": "G2",
+    "cr": 17.12,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     22,
+     19,
+     22
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 343,
+    "x": 322,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "E2",
+    "cr": 17.32,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     23,
+     17,
+     19
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 343,
+    "x": 227,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "View the field",
+    "cr": 17.39,
+    "color": "rgb(255, 238, 226)",
+    "bg": [
+     11,
+     11,
+     14
+    ],
+    "cls": "btn fall-dismiss @ fallcard",
+    "size": "11.52px",
+    "screen": "",
+    "y": 472,
+    "x": 37,
+    "w": 317,
+    "h": 40
+   },
+   {
+    "text": "D3",
+    "cr": 17.44,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     19,
+     17,
+     20
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 400,
+    "x": 180,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "F2",
+    "cr": 17.57,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     18,
+     16,
+     20
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 343,
+    "x": 275,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "B2",
+    "cr": 17.6,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     17,
+     16,
+     20
+    ],
+    "cls": "coord @ tile cap-nord owned-nord",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 343,
+    "x": 85,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "A2",
+    "cr": 17.64,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     15,
+     16,
+     21
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 343,
+    "x": 37,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "B3",
+    "cr": 17.67,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     14,
+     16,
+     21
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 400,
+    "x": 85,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "E3",
+    "cr": 17.71,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     19,
+     14,
+     17
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 400,
+    "x": 227,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "C2",
+    "cr": 17.72,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     16,
+     15,
+     20
+    ],
+    "cls": "coord @ tile hills",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 343,
+    "x": 132,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "A3",
+    "cr": 17.79,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     14,
+     15,
+     19
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 400,
+    "x": 37,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "F3",
+    "cr": 17.84,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     16,
+     14,
+     17
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 400,
+    "x": 275,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "C3",
+    "cr": 17.91,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     13,
+     14,
+     18
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 400,
+    "x": 132,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "G3",
+    "cr": 17.99,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     14,
+     13,
+     16
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 400,
+    "x": 322,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "C4",
+    "cr": 18.01,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     13,
+     13,
+     17
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 457,
+    "x": 132,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "G4",
+    "cr": 18.01,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     13,
+     13,
+     17
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 457,
+    "x": 322,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "D4",
+    "cr": 18.14,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     12,
+     12,
+     15
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 457,
+    "x": 180,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "E4",
+    "cr": 18.14,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     12,
+     12,
+     15
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 457,
+    "x": 227,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "A4",
+    "cr": 18.15,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     11,
+     12,
+     16
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 457,
+    "x": 37,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "B4",
+    "cr": 18.15,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     11,
+     12,
+     16
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 457,
+    "x": 85,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "F4",
+    "cr": 18.23,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     12,
+     11,
+     14
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 457,
+    "x": 275,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "E5",
+    "cr": 18.25,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     11,
+     11,
+     14
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 514,
+    "x": 227,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "D5",
+    "cr": 18.34,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     11,
+     10,
+     13
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 514,
+    "x": 180,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "B5",
+    "cr": 18.36,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     10,
+     10,
+     13
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 514,
+    "x": 85,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "A5",
+    "cr": 18.38,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     9,
+     10,
+     13
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 514,
+    "x": 37,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "C5",
+    "cr": 18.47,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     9,
+     9,
+     12
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 514,
+    "x": 132,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "F5",
+    "cr": 18.47,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     9,
+     9,
+     12
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 514,
+    "x": 275,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "G5",
+    "cr": 18.47,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     9,
+     9,
+     12
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 514,
+    "x": 322,
+    "w": 13,
+    "h": 11
+   }
+  ]
+ },
+ {
+  "screen": "fall-frosthold",
+  "scheme": "dark",
+  "mode": "extended",
+  "boxes": 77,
+  "min": 1.33,
+  "below3": 5,
+  "scroll": [
+   390,
+   390
+  ],
+  "errors": [],
+  "res": {
+   "title": "THE FALL OF EMBERHOLD",
+   "overlay": "fall side-nord won",
+   "capital": "emberhold"
+  },
+  "worst": [
+   {
+    "text": "10",
+    "cr": 1.33,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     44,
+     60,
+     78
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 44,
+    "w": 18,
+    "h": 18
+   },
+   {
+    "text": "1",
+    "cr": 1.66,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     58,
+     74,
+     93
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 105,
+    "w": 9,
+    "h": 18
+   },
+   {
+    "text": "Frosthold",
+    "cr": 1.9,
+    "color": "rgb(14, 28, 43)",
+    "bg": [
+     58,
+     74,
+     92
+    ],
+    "cls": "capname @ side nord",
+    "size": "10.88px",
+    "screen": "screen-game",
+    "y": 137,
+    "x": 22,
+    "w": 116,
+    "h": 12
+   },
+   {
+    "text": "Turn",
+    "cr": 2.08,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     122,
+     116,
+     105
+    ],
+    "cls": "tlabel @ turnbox",
+    "size": "11.52px",
+    "screen": "screen-game",
+    "y": 131,
+    "x": 177,
+    "w": 36,
+    "h": 12
+   },
+   {
+    "text": "3",
+    "cr": 2.25,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     87,
+     92,
+     104
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 185,
+    "x": 70,
+    "w": 9,
+    "h": 18
+   },
+   {
+    "text": "Finished",
+    "cr": 3.07,
+    "color": "rgb(157, 189, 232)",
+    "bg": [
+     106,
+     99,
+     89
+    ],
+    "cls": "twho @ turnbox",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 169,
+    "x": 168,
+    "w": 54,
+    "h": 15
+   },
+   {
+    "text": "Nordhold",
+    "cr": 3.12,
+    "color": "rgb(14, 28, 43)",
+    "bg": [
+     94,
+     106,
+     119
+    ],
+    "cls": " @ fhead",
+    "size": "16px",
+    "screen": "screen-game",
+    "y": 113,
+    "x": 53,
+    "w": 65,
+    "h": 18
+   },
+   {
+    "text": "6",
+    "cr": 3.87,
+    "color": "rgb(240, 230, 210)",
+    "bg": [
+     119,
+     114,
+     102
+    ],
+    "cls": "tnum @ turnbox",
+    "size": "24px",
+    "screen": "screen-game",
+    "y": 143,
+    "x": 189,
+    "w": 12,
+    "h": 26
+   },
+   {
+    "text": "Ember Court techs",
+    "cr": 3.95,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     94,
+     69,
+     56
+    ],
+    "cls": "tname @ tside ember",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 225,
+    "x": 158,
+    "w": 117,
+    "h": 15
+   },
+   {
+    "text": "none",
+    "cr": 4.3,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     82,
+     66,
+     57
+    ],
+    "cls": "techown none @ tside nord",
+    "size": "11.84px",
+    "screen": "screen-game",
+    "y": 226,
+    "x": 112,
+    "w": 28,
+    "h": 14
+   },
+   {
+    "text": "A1",
+    "cr": 4.69,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     157,
+     95,
+     71
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 286,
+    "x": 37,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "Nordhold techs",
+    "cr": 5.19,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     79,
+     50,
+     39
+    ],
+    "cls": "tname @ tside nord",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 225,
+    "x": 10,
+    "w": 96,
+    "h": 15
+   }
+  ],
+  "all_below": [
+   {
+    "text": "10",
+    "cr": 1.33,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     44,
+     60,
+     78
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 44,
+    "w": 18,
+    "h": 18
+   },
+   {
+    "text": "1",
+    "cr": 1.66,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     58,
+     74,
+     93
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 105,
+    "w": 9,
+    "h": 18
+   },
+   {
+    "text": "Frosthold",
+    "cr": 1.9,
+    "color": "rgb(14, 28, 43)",
+    "bg": [
+     58,
+     74,
+     92
+    ],
+    "cls": "capname @ side nord",
+    "size": "10.88px",
+    "screen": "screen-game",
+    "y": 137,
+    "x": 22,
+    "w": 116,
+    "h": 12
+   },
+   {
+    "text": "Turn",
+    "cr": 2.08,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     122,
+     116,
+     105
+    ],
+    "cls": "tlabel @ turnbox",
+    "size": "11.52px",
+    "screen": "screen-game",
+    "y": 131,
+    "x": 177,
+    "w": 36,
+    "h": 12
+   },
+   {
+    "text": "3",
+    "cr": 2.25,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     87,
+     92,
+     104
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 185,
+    "x": 70,
+    "w": 9,
+    "h": 18
+   }
+  ],
+  "rows": [
+   {
+    "text": "10",
+    "cr": 1.33,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     44,
+     60,
+     78
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 44,
+    "w": 18,
+    "h": 18
+   },
+   {
+    "text": "1",
+    "cr": 1.66,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     58,
+     74,
+     93
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 105,
+    "w": 9,
+    "h": 18
+   },
+   {
+    "text": "Frosthold",
+    "cr": 1.9,
+    "color": "rgb(14, 28, 43)",
+    "bg": [
+     58,
+     74,
+     92
+    ],
+    "cls": "capname @ side nord",
+    "size": "10.88px",
+    "screen": "screen-game",
+    "y": 137,
+    "x": 22,
+    "w": 116,
+    "h": 12
+   },
+   {
+    "text": "Turn",
+    "cr": 2.08,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     122,
+     116,
+     105
+    ],
+    "cls": "tlabel @ turnbox",
+    "size": "11.52px",
+    "screen": "screen-game",
+    "y": 131,
+    "x": 177,
+    "w": 36,
+    "h": 12
+   },
+   {
+    "text": "3",
+    "cr": 2.25,
+    "color": "rgb(18, 40, 61)",
+    "bg": [
+     87,
+     92,
+     104
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 185,
+    "x": 70,
+    "w": 9,
+    "h": 18
+   },
+   {
+    "text": "Finished",
+    "cr": 3.07,
+    "color": "rgb(157, 189, 232)",
+    "bg": [
+     106,
+     99,
+     89
+    ],
+    "cls": "twho @ turnbox",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 169,
+    "x": 168,
+    "w": 54,
+    "h": 15
+   },
+   {
+    "text": "Nordhold",
+    "cr": 3.12,
+    "color": "rgb(14, 28, 43)",
+    "bg": [
+     94,
+     106,
+     119
+    ],
+    "cls": " @ fhead",
+    "size": "16px",
+    "screen": "screen-game",
+    "y": 113,
+    "x": 53,
+    "w": 65,
+    "h": 18
+   },
+   {
+    "text": "6",
+    "cr": 3.87,
+    "color": "rgb(240, 230, 210)",
+    "bg": [
+     119,
+     114,
+     102
+    ],
+    "cls": "tnum @ turnbox",
+    "size": "24px",
+    "screen": "screen-game",
+    "y": 143,
+    "x": 189,
+    "w": 12,
+    "h": 26
+   },
+   {
+    "text": "Ember Court techs",
+    "cr": 3.95,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     94,
+     69,
+     56
+    ],
+    "cls": "tname @ tside ember",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 225,
+    "x": 158,
+    "w": 117,
+    "h": 15
+   },
+   {
+    "text": "none",
+    "cr": 4.3,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     82,
+     66,
+     57
+    ],
+    "cls": "techown none @ tside nord",
+    "size": "11.84px",
+    "screen": "screen-game",
+    "y": 226,
+    "x": 112,
+    "w": 28,
+    "h": 14
+   },
+   {
+    "text": "A1",
+    "cr": 4.69,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     157,
+     95,
+     71
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 286,
+    "x": 37,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "Nordhold techs",
+    "cr": 5.19,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     79,
+     50,
+     39
+    ],
+    "cls": "tname @ tside nord",
+    "size": "13.12px",
+    "screen": "screen-game",
+    "y": 225,
+    "x": 10,
+    "w": 96,
+    "h": 15
+   },
+   {
+    "text": "none",
+    "cr": 6.12,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     64,
+     40,
+     29
+    ],
+    "cls": "techown none @ tside ember",
+    "size": "11.84px",
+    "screen": "screen-game",
+    "y": 226,
+    "x": 282,
+    "w": 28,
+    "h": 14
+   },
+   {
+    "text": "E7",
+    "cr": 6.9,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     137,
+     64,
+     39
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 628,
+    "x": 227,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "D6",
+    "cr": 7.21,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     127,
+     66,
+     35
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 571,
+    "x": 180,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "\u2302",
+    "cr": 7.4,
+    "color": "rgb(247, 238, 219)",
+    "bg": [
+     118,
+     60,
+     41
+    ],
+    "cls": " @ ",
+    "size": "12.8px",
+    "screen": "screen-game",
+    "y": 691,
+    "x": 168,
+    "w": 8,
+    "h": 15
+   },
+   {
+    "text": "G7",
+    "cr": 7.63,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     136,
+     52,
+     29
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 628,
+    "x": 322,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "The capital has fallen",
+    "cr": 7.71,
+    "color": "rgba(238, 220, 190, 0.72)",
+    "bg": [
+     16,
+     14,
+     16
+    ],
+    "cls": "fall-kicker @ fallcard",
+    "size": "10.24px",
+    "screen": "",
+    "y": 378,
+    "x": 37,
+    "w": 317,
+    "h": 11
+   },
+   {
+    "text": "Emberhold",
+    "cr": 7.96,
+    "color": "rgb(224, 168, 120)",
+    "bg": [
+     52,
+     21,
+     16
+    ],
+    "cls": "capname @ side ember",
+    "size": "10.88px",
+    "screen": "screen-game",
+    "y": 137,
+    "x": 252,
+    "w": 116,
+    "h": 12
+   },
+   {
+    "text": "D1",
+    "cr": 7.96,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     118,
+     60,
+     42
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 286,
+    "x": 180,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "\u2605",
+    "cr": 8.36,
+    "color": "rgb(247, 238, 219)",
+    "bg": [
+     118,
+     46,
+     19
+    ],
+    "cls": " @ ",
+    "size": "12.8px",
+    "screen": "screen-game",
+    "y": 712,
+    "x": 27,
+    "w": 11,
+    "h": 15
+   },
+   {
+    "text": "D2",
+    "cr": 9.1,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     53,
+     69,
+     88
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 343,
+    "x": 180,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "C1",
+    "cr": 10.16,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     100,
+     44,
+     28
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 286,
+    "x": 132,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "E1",
+    "cr": 10.47,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     75,
+     54,
+     43
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 286,
+    "x": 227,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "F7",
+    "cr": 11.17,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     84,
+     43,
+     34
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 628,
+    "x": 275,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "Ember Court",
+    "cr": 11.19,
+    "color": "rgb(255, 199, 154)",
+    "bg": [
+     51,
+     19,
+     16
+    ],
+    "cls": " @ fhead",
+    "size": "16px",
+    "screen": "screen-game",
+    "y": 113,
+    "x": 283,
+    "w": 85,
+    "h": 18
+   },
+   {
+    "text": "B1",
+    "cr": 11.42,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     72,
+     47,
+     36
+    ],
+    "cls": "coord @ tile hills",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 286,
+    "x": 85,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "3",
+    "cr": 11.73,
+    "color": "rgb(255, 243, 232)",
+    "bg": [
+     78,
+     40,
+     23
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 185,
+    "x": 300,
+    "w": 9,
+    "h": 18
+   },
+   {
+    "text": "other tiles \u2014 2 gold",
+    "cr": 11.98,
+    "color": "rgb(221, 205, 173)",
+    "bg": [
+     24,
+     16,
+     15
+    ],
+    "cls": " @ legend",
+    "size": "12.8px",
+    "screen": "screen-game",
+    "y": 754,
+    "x": 27,
+    "w": 110,
+    "h": 15
+   },
+   {
+    "text": "\u25c6",
+    "cr": 12.33,
+    "color": "rgb(244, 207, 122)",
+    "bg": [
+     26,
+     18,
+     19
+    ],
+    "cls": " @ ",
+    "size": "12.8px",
+    "screen": "screen-game",
+    "y": 733,
+    "x": 27,
+    "w": 10,
+    "h": 15
+   },
+   {
+    "text": "10",
+    "cr": 13.55,
+    "color": "rgb(255, 243, 232)",
+    "bg": [
+     65,
+     30,
+     19
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 274,
+    "w": 18,
+    "h": 18
+   },
+   {
+    "text": "B6",
+    "cr": 13.78,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     60,
+     32,
+     28
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 571,
+    "x": 85,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "G6",
+    "cr": 14.14,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     54,
+     32,
+     27
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 571,
+    "x": 322,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "F1",
+    "cr": 14.25,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     55,
+     31,
+     20
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 286,
+    "x": 275,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "b2",
+    "cr": 14.41,
+    "color": "rgb(255, 208, 196)",
+    "bg": [
+     16,
+     5,
+     5
+    ],
+    "cls": " @ ",
+    "size": "12.8px",
+    "screen": "screen-game",
+    "y": 796,
+    "x": 27,
+    "w": 15,
+    "h": 15
+   },
+   {
+    "text": "\u25b2",
+    "cr": 14.56,
+    "color": "rgb(247, 238, 219)",
+    "bg": [
+     53,
+     19,
+     14
+    ],
+    "cls": " @ ",
+    "size": "12.8px",
+    "screen": "screen-game",
+    "y": 691,
+    "x": 27,
+    "w": 13,
+    "h": 15
+   },
+   {
+    "text": "G1",
+    "cr": 14.69,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     49,
+     30,
+     22
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 286,
+    "x": 322,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "1",
+    "cr": 14.7,
+    "color": "rgb(255, 243, 232)",
+    "bg": [
+     55,
+     25,
+     16
+    ],
+    "cls": " @ ",
+    "size": "16.32px",
+    "screen": "screen-game",
+    "y": 154,
+    "x": 335,
+    "w": 9,
+    "h": 18
+   },
+   {
+    "text": "F6",
+    "cr": 14.89,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     63,
+     19,
+     12
+    ],
+    "cls": "coord @ tile cap-ember owned-ember",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 571,
+    "x": 275,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "Nordhold triumphs",
+    "cr": 14.9,
+    "color": "rgb(207, 227, 245)",
+    "bg": [
+     13,
+     11,
+     14
+    ],
+    "cls": "fall-victor @ fallcard",
+    "size": "15.36px",
+    "screen": "",
+    "y": 452,
+    "x": 37,
+    "w": 317,
+    "h": 18
+   },
+   {
+    "text": "E6",
+    "cr": 14.96,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     61,
+     20,
+     11
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 571,
+    "x": 227,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "?",
+    "cr": 15.08,
+    "color": "rgb(232, 220, 196)",
+    "bg": [
+     9,
+     3,
+     2
+    ],
+    "cls": " @ ",
+    "size": "12.8px",
+    "screen": "screen-game",
+    "y": 775,
+    "x": 27,
+    "w": 8,
+    "h": 15
+   },
+   {
+    "text": "D7",
+    "cr": 15.68,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     43,
+     24,
+     20
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 628,
+    "x": 180,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "C6",
+    "cr": 15.74,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     44,
+     23,
+     19
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 571,
+    "x": 132,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "C7",
+    "cr": 16.88,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     38,
+     15,
+     10
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 628,
+    "x": 132,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "A6",
+    "cr": 16.98,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     27,
+     19,
+     18
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 571,
+    "x": 37,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "A7",
+    "cr": 17.14,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     24,
+     18,
+     19
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 628,
+    "x": 37,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "G2",
+    "cr": 17.21,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     23,
+     18,
+     20
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 343,
+    "x": 322,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "C2",
+    "cr": 17.22,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     23,
+     18,
+     19
+    ],
+    "cls": "coord @ tile hills",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 343,
+    "x": 132,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "B7",
+    "cr": 17.37,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     32,
+     13,
+     8
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 628,
+    "x": 85,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "E2",
+    "cr": 17.44,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     19,
+     17,
+     20
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 343,
+    "x": 227,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "B2",
+    "cr": 17.58,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     18,
+     16,
+     19
+    ],
+    "cls": "coord @ tile cap-nord owned-nord fallflare",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 343,
+    "x": 85,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "D3",
+    "cr": 17.64,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     20,
+     15,
+     16
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 400,
+    "x": 180,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "E3",
+    "cr": 17.77,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     19,
+     14,
+     15
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 400,
+    "x": 227,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "F2",
+    "cr": 17.78,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     18,
+     14,
+     17
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 343,
+    "x": 275,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "A2",
+    "cr": 17.87,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     15,
+     14,
+     17
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 343,
+    "x": 37,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "A3",
+    "cr": 17.96,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     15,
+     13,
+     17
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 400,
+    "x": 37,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "C3",
+    "cr": 17.97,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     15,
+     13,
+     16
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 400,
+    "x": 132,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "G3",
+    "cr": 17.98,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     15,
+     13,
+     15
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 400,
+    "x": 322,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "F4",
+    "cr": 17.98,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     15,
+     13,
+     15
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 457,
+    "x": 275,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "F3",
+    "cr": 18.07,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     15,
+     12,
+     14
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 400,
+    "x": 275,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "B3",
+    "cr": 18.09,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     14,
+     12,
+     15
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 400,
+    "x": 85,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "G4",
+    "cr": 18.09,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     14,
+     12,
+     15
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 457,
+    "x": 322,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "THE FALL OF EMBERHOLD",
+    "cr": 18.11,
+    "color": "rgb(242, 248, 255)",
+    "bg": [
+     15,
+     13,
+     15
+    ],
+    "cls": "fall-title @ fallcard",
+    "size": "21.06px",
+    "screen": "",
+    "y": 395,
+    "x": 37,
+    "w": 317,
+    "h": 48
+   },
+   {
+    "text": "B4",
+    "cr": 18.19,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     14,
+     11,
+     13
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 457,
+    "x": 85,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "E4",
+    "cr": 18.2,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     13,
+     11,
+     14
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 457,
+    "x": 227,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "A4",
+    "cr": 18.21,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     13,
+     11,
+     13
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 457,
+    "x": 37,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "C4",
+    "cr": 18.21,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     13,
+     11,
+     13
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 457,
+    "x": 132,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "D4",
+    "cr": 18.24,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     12,
+     11,
+     13
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 457,
+    "x": 180,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "B5",
+    "cr": 18.3,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     13,
+     10,
+     12
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 514,
+    "x": 85,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "C5",
+    "cr": 18.32,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     12,
+     10,
+     12
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 514,
+    "x": 132,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "D5",
+    "cr": 18.43,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     11,
+     9,
+     11
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 514,
+    "x": 180,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "E5",
+    "cr": 18.44,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     10,
+     9,
+     12
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 514,
+    "x": 227,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "A5",
+    "cr": 18.45,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     10,
+     9,
+     11
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 514,
+    "x": 37,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "F5",
+    "cr": 18.45,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     10,
+     9,
+     11
+    ],
+    "cls": "coord @ tile plains",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 514,
+    "x": 275,
+    "w": 12,
+    "h": 11
+   },
+   {
+    "text": "G5",
+    "cr": 18.45,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     10,
+     9,
+     11
+    ],
+    "cls": "coord @ tile fog",
+    "size": "9.6px",
+    "screen": "screen-game",
+    "y": 514,
+    "x": 322,
+    "w": 13,
+    "h": 11
+   },
+   {
+    "text": "View the field",
+    "cr": 18.48,
+    "color": "rgb(242, 248, 255)",
+    "bg": [
+     11,
+     10,
+     12
+    ],
+    "cls": "btn fall-dismiss @ fallcard",
+    "size": "11.52px",
+    "screen": "",
+    "y": 484,
+    "x": 37,
+    "w": 317,
+    "h": 40
+   }
+  ]
+ }
+]

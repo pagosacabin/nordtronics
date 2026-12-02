@@ -1,0 +1,347 @@
+[
+ {
+  "route": "#/intro",
+  "screen": "screen-intro",
+  "boxes": 8,
+  "min": 3.71,
+  "below3": 0,
+  "worst": [
+   {
+    "text": "Nordtronics Presents",
+    "cr": 3.71,
+    "color": "rgba(250, 240, 220, 0.97)",
+    "bg": [
+     132,
+     119,
+     110
+    ],
+    "cls": "splash-studio @ splash-ui",
+    "screen": "screen-intro"
+   },
+   {
+    "text": "Pocket Conquest",
+    "cr": 4.87,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     118,
+     105,
+     107
+    ],
+    "cls": "splash-title @ splash-ui",
+    "screen": "screen-intro"
+   },
+   {
+    "text": "New Game",
+    "cr": 4.92,
+    "color": "rgb(28, 19, 10)",
+    "bg": [
+     167,
+     125,
+     61
+    ],
+    "cls": "splash-btn primary @ splash-menu",
+    "screen": "screen-intro"
+   },
+   {
+    "text": "Two kingdoms. One crown.",
+    "cr": 5.46,
+    "color": "rgba(246, 232, 208, 0.92)",
+    "bg": [
+     87,
+     85,
+     89
+    ],
+    "cls": "splash-tagline @ splash-ui",
+    "screen": "screen-intro"
+   },
+   {
+    "text": "Sound on",
+    "cr": 7.04,
+    "color": "rgba(236, 222, 198, 0.68)",
+    "bg": [
+     11,
+     15,
+     22
+    ],
+    "cls": "mute @ splash-foot",
+    "screen": "screen-intro"
+   }
+  ]
+ },
+ {
+  "route": "#/menu",
+  "screen": "screen-menu",
+  "boxes": 9,
+  "min": 4.86,
+  "below3": 0,
+  "worst": [
+   {
+    "text": "Choose an opponent and take th",
+    "cr": 4.86,
+    "color": "rgb(107, 84, 54)",
+    "bg": [
+     226,
+     212,
+     183
+    ],
+    "cls": " @ menu-card",
+    "screen": "screen-menu"
+   },
+   {
+    "text": "The Juno game URL and your own",
+    "cr": 4.86,
+    "color": "rgb(107, 84, 54)",
+    "bg": [
+     226,
+     212,
+     183
+    ],
+    "cls": " @ menu-card",
+    "screen": "screen-menu"
+   },
+   {
+    "text": "How to play \u2014 the whole rulebo",
+    "cr": 4.86,
+    "color": "rgb(107, 84, 54)",
+    "bg": [
+     226,
+     212,
+     183
+    ],
+    "cls": " @ menu-card",
+    "screen": "screen-menu"
+   },
+   {
+    "text": "Pocket Conquest v1.1 \u2014 take th",
+    "cr": 5.01,
+    "color": "rgb(107, 84, 54)",
+    "bg": [
+     230,
+     215,
+     182
+    ],
+    "cls": "sub @ screenhead",
+    "screen": "screen-menu"
+   },
+   {
+    "text": "Play",
+    "cr": 10.39,
+    "color": "rgb(51, 38, 26)",
+    "bg": [
+     228,
+     216,
+     192
+    ],
+    "cls": " @ menu-card",
+    "screen": "screen-menu"
+   }
+  ]
+ },
+ {
+  "route": "#/play",
+  "screen": "screen-play",
+  "boxes": 13,
+  "min": 4.87,
+  "below3": 0,
+  "worst": [
+   {
+    "text": "The built-in commander: builds",
+    "cr": 4.87,
+    "color": "rgb(107, 84, 54)",
+    "bg": [
+     226,
+     212,
+     184
+    ],
+    "cls": " @ opp-card",
+    "screen": "screen-play"
+   },
+   {
+    "text": "Async play: send your turn to ",
+    "cr": 4.87,
+    "color": "rgb(107, 84, 54)",
+    "bg": [
+     226,
+     212,
+     184
+    ],
+    "cls": " @ opp-card",
+    "screen": "screen-play"
+   },
+   {
+    "text": "Two phones, share codes \u2014 each",
+    "cr": 4.87,
+    "color": "rgb(107, 84, 54)",
+    "bg": [
+     226,
+     212,
+     184
+    ],
+    "cls": " @ opp-card",
+    "screen": "screen-play"
+   },
+   {
+    "text": "Your own endpoint answers each",
+    "cr": 4.87,
+    "color": "rgb(107, 84, 54)",
+    "bg": [
+     226,
+     212,
+     184
+    ],
+    "cls": " @ opp-card",
+    "screen": "screen-play"
+   },
+   {
+    "text": "Pick who commands the Ember Co",
+    "cr": 5.06,
+    "color": "rgb(107, 84, 54)",
+    "bg": [
+     231,
+     216,
+     184
+    ],
+    "cls": "sub @ screenhead",
+    "screen": "screen-play"
+   }
+  ]
+ },
+ {
+  "route": "#/settings",
+  "screen": "screen-settings",
+  "boxes": 17,
+  "min": 3.87,
+  "below3": 0,
+  "worst": [
+   {
+    "text": "Both addresses are kept for as",
+    "cr": 3.87,
+    "color": "rgb(107, 84, 54)",
+    "bg": [
+     212,
+     188,
+     147
+    ],
+    "cls": "lid-foot @ screen",
+    "screen": "screen-settings"
+   },
+   {
+    "text": "Endpoints only \u2014 the game itse",
+    "cr": 5.11,
+    "color": "rgb(107, 84, 54)",
+    "bg": [
+     232,
+     217,
+     185
+    ],
+    "cls": "sub @ screenhead",
+    "screen": "screen-settings"
+   },
+   {
+    "text": "https://home.tail2bff3f.ts.net",
+    "cr": 5.22,
+    "color": "rgb(107, 84, 54)",
+    "bg": [
+     236,
+     219,
+     182
+    ],
+    "cls": "juno-url @ ",
+    "screen": "screen-settings"
+   },
+   {
+    "text": "support",
+    "cr": 5.22,
+    "color": "rgb(107, 84, 54)",
+    "bg": [
+     236,
+     219,
+     182
+    ],
+    "cls": " @ ",
+    "screen": "screen-settings"
+   },
+   {
+    "text": "Async play: your finished turn",
+    "cr": 5.37,
+    "color": "rgb(107, 84, 54)",
+    "bg": [
+     238,
+     222,
+     188
+    ],
+    "cls": " @ panel",
+    "screen": "screen-settings"
+   }
+  ]
+ },
+ {
+  "route": "#/docs",
+  "screen": "screen-docs",
+  "boxes": 13,
+  "min": 5.16,
+  "below3": 0,
+  "worst": [
+   {
+    "text": "Pocket Conquest v1.1 \u2014 the who",
+    "cr": 5.16,
+    "color": "rgb(107, 84, 54)",
+    "bg": [
+     233,
+     218,
+     187
+    ],
+    "cls": "sub @ screenhead",
+    "screen": "screen-docs"
+   },
+   {
+    "text": "A 7\u00d77 grid, columns A\u2013G and ro",
+    "cr": 6.12,
+    "color": "rgb(107, 84, 54)",
+    "bg": [
+     247,
+     237,
+     213
+    ],
+    "cls": " @ panel docs",
+    "screen": "screen-docs"
+   },
+   {
+    "text": "A new game gives each side its",
+    "cr": 6.12,
+    "color": "rgb(107, 84, 54)",
+    "bg": [
+     247,
+     237,
+     213
+    ],
+    "cls": " @ panel docs",
+    "screen": "screen-docs"
+   },
+   {
+    "text": "How to play",
+    "cr": 10.69,
+    "color": "rgb(51, 38, 26)",
+    "bg": [
+     233,
+     219,
+     188
+    ],
+    "cls": " @ screenhead",
+    "screen": "screen-docs"
+   },
+   {
+    "text": "The board",
+    "cr": 12.58,
+    "color": "rgb(51, 38, 26)",
+    "bg": [
+     247,
+     237,
+     213
+    ],
+    "cls": " @ panel docs",
+    "screen": "screen-docs"
+   }
+  ]
+ }
+]

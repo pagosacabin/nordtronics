@@ -1,0 +1,48 @@
+BASE ad7ecefc DARK, 0310 selector set (alpha ignored):
+  splash          boxes=  8 min= 3.39 below3=0
+  hud             boxes= 62 min= 1.33 below3=4
+  board           boxes= 60 min= 1.33 below3=4
+  fall-emberhold  boxes= 63 min= 1.39 below3=4
+  fall-frosthold  boxes= 63 min= 1.33 below3=4
+
+BASE ad7ecefc DARK, extended set (alpha composited):
+  splash          boxes=  8 min=  2.7 below3=1
+  hud             boxes= 79 min= 1.33 below3=9
+  board           boxes= 75 min= 1.33 below3=8
+  fall-emberhold  boxes= 77 min= 1.39 below3=7
+  fall-frosthold  boxes= 77 min= 1.33 below3=5
+
+BASE ad7ecefc LIGHT, extended set:
+  splash          boxes=  8 min=  2.7 below3=1
+  hud             boxes= 79 min= 2.39 below3=5
+  board           boxes= 75 min= 2.39 below3=4
+  fall-emberhold  boxes= 77 min= 1.66 below3=4
+  fall-frosthold  boxes= 77 min= 1.39 below3=4
+
+FIXED DARK, extended set:
+  splash          boxes=  8 min= 3.71 below3=0
+  hud             boxes= 80 min= 3.52 below3=0
+  board           boxes= 73 min= 3.53 below3=0
+  fall-emberhold  boxes= 77 min= 5.87 below3=0
+  fall-frosthold  boxes= 77 min= 5.99 below3=0
+
+FIXED LIGHT, extended set:
+  splash          boxes=  8 min= 3.71 below3=0
+  hud             boxes= 80 min= 3.52 below3=0
+  board           boxes= 73 min= 3.53 below3=0
+  fall-emberhold  boxes= 77 min=  5.2 below3=0
+  fall-frosthold  boxes= 77 min= 5.45 below3=0
+
+FIXED LIGHT, 0310 selector set:
+  splash          boxes=  8 min= 3.83 below3=0
+  hud             boxes= 63 min= 3.52 below3=0
+  board           boxes= 60 min= 3.53 below3=0
+  fall-emberhold  boxes= 63 min= 5.87 below3=0
+  fall-frosthold  boxes= 63 min= 5.99 below3=0
+
+FIXED DARK, 0310 selector set:
+  splash          boxes=  8 min= 3.83 below3=0
+  hud             boxes= 63 min= 3.52 below3=0
+  board           boxes= 60 min= 3.53 below3=0
+  fall-emberhold  boxes= 63 min= 5.87 below3=0
+  fall-frosthold  boxes= 63 min= 5.99 below3=0

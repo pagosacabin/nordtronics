@@ -1,0 +1,347 @@
+[
+ {
+  "route": "#/intro",
+  "screen": "screen-intro",
+  "boxes": 8,
+  "min": 3.71,
+  "below3": 0,
+  "worst": [
+   {
+    "text": "Nordtronics Presents",
+    "cr": 3.71,
+    "color": "rgba(250, 240, 220, 0.97)",
+    "bg": [
+     132,
+     119,
+     110
+    ],
+    "cls": "splash-studio @ splash-ui",
+    "screen": "screen-intro"
+   },
+   {
+    "text": "Pocket Conquest",
+    "cr": 4.87,
+    "color": "rgb(253, 246, 230)",
+    "bg": [
+     118,
+     105,
+     107
+    ],
+    "cls": "splash-title @ splash-ui",
+    "screen": "screen-intro"
+   },
+   {
+    "text": "New Game",
+    "cr": 4.92,
+    "color": "rgb(28, 19, 10)",
+    "bg": [
+     167,
+     125,
+     61
+    ],
+    "cls": "splash-btn primary @ splash-menu",
+    "screen": "screen-intro"
+   },
+   {
+    "text": "Two kingdoms. One crown.",
+    "cr": 5.46,
+    "color": "rgba(246, 232, 208, 0.92)",
+    "bg": [
+     87,
+     85,
+     89
+    ],
+    "cls": "splash-tagline @ splash-ui",
+    "screen": "screen-intro"
+   },
+   {
+    "text": "Sound on",
+    "cr": 7.04,
+    "color": "rgba(236, 222, 198, 0.68)",
+    "bg": [
+     11,
+     15,
+     22
+    ],
+    "cls": "mute @ splash-foot",
+    "screen": "screen-intro"
+   }
+  ]
+ },
+ {
+  "route": "#/menu",
+  "screen": "screen-menu",
+  "boxes": 9,
+  "min": 6.83,
+  "below3": 0,
+  "worst": [
+   {
+    "text": "Choose an opponent and take th",
+    "cr": 6.83,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     45,
+     36,
+     27
+    ],
+    "cls": " @ menu-card",
+    "screen": "screen-menu"
+   },
+   {
+    "text": "The Juno game URL and your own",
+    "cr": 6.83,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     45,
+     36,
+     27
+    ],
+    "cls": " @ menu-card",
+    "screen": "screen-menu"
+   },
+   {
+    "text": "How to play \u2014 the whole rulebo",
+    "cr": 6.83,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     45,
+     36,
+     27
+    ],
+    "cls": " @ menu-card",
+    "screen": "screen-menu"
+   },
+   {
+    "text": "Pocket Conquest v1.1 \u2014 take th",
+    "cr": 8.22,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     25,
+     20,
+     13
+    ],
+    "cls": "sub @ screenhead",
+    "screen": "screen-menu"
+   },
+   {
+    "text": "Back to title",
+    "cr": 12.12,
+    "color": "rgb(240, 230, 210)",
+    "bg": [
+     47,
+     37,
+     24
+    ],
+    "cls": "btn @ row backrow",
+    "screen": "screen-menu"
+   }
+  ]
+ },
+ {
+  "route": "#/play",
+  "screen": "screen-play",
+  "boxes": 13,
+  "min": 6.83,
+  "below3": 0,
+  "worst": [
+   {
+    "text": "The built-in commander: builds",
+    "cr": 6.83,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     45,
+     36,
+     27
+    ],
+    "cls": " @ opp-card",
+    "screen": "screen-play"
+   },
+   {
+    "text": "Async play: send your turn to ",
+    "cr": 6.83,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     45,
+     36,
+     27
+    ],
+    "cls": " @ opp-card",
+    "screen": "screen-play"
+   },
+   {
+    "text": "Two phones, share codes \u2014 each",
+    "cr": 6.83,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     45,
+     36,
+     27
+    ],
+    "cls": " @ opp-card",
+    "screen": "screen-play"
+   },
+   {
+    "text": "Your own endpoint answers each",
+    "cr": 6.83,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     45,
+     36,
+     27
+    ],
+    "cls": " @ opp-card",
+    "screen": "screen-play"
+   },
+   {
+    "text": "The built-in Ember Court comma",
+    "cr": 6.93,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     44,
+     35,
+     23
+    ],
+    "cls": " @ panel modepane",
+    "screen": "screen-play"
+   }
+  ]
+ },
+ {
+  "route": "#/settings",
+  "screen": "screen-settings",
+  "boxes": 17,
+  "min": 6.62,
+  "below3": 0,
+  "worst": [
+   {
+    "text": "Play \u2192 vs Juno",
+    "cr": 6.62,
+    "color": "rgb(158, 158, 255)",
+    "bg": [
+     42,
+     33,
+     22
+    ],
+    "cls": " @ ",
+    "screen": "screen-settings"
+   },
+   {
+    "text": "https://home.tail2bff3f.ts.net",
+    "cr": 6.74,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     47,
+     37,
+     24
+    ],
+    "cls": "juno-url @ ",
+    "screen": "screen-settings"
+   },
+   {
+    "text": "support",
+    "cr": 6.74,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     47,
+     37,
+     24
+    ],
+    "cls": " @ ",
+    "screen": "screen-settings"
+   },
+   {
+    "text": "Async play: your finished turn",
+    "cr": 6.83,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     46,
+     36,
+     23
+    ],
+    "cls": " @ panel",
+    "screen": "screen-settings"
+   },
+   {
+    "text": "Agent endpoint URL",
+    "cr": 7.35,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     39,
+     30,
+     21
+    ],
+    "cls": "flabel @ panel",
+    "screen": "screen-settings"
+   }
+  ]
+ },
+ {
+  "route": "#/docs",
+  "screen": "screen-docs",
+  "boxes": 13,
+  "min": 7.62,
+  "below3": 0,
+  "worst": [
+   {
+    "text": "A 7\u00d77 grid, columns A\u2013G and ro",
+    "cr": 7.62,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     35,
+     27,
+     18
+    ],
+    "cls": " @ panel docs",
+    "screen": "screen-docs"
+   },
+   {
+    "text": "A new game gives each side its",
+    "cr": 7.62,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     35,
+     27,
+     18
+    ],
+    "cls": " @ panel docs",
+    "screen": "screen-docs"
+   },
+   {
+    "text": "Pocket Conquest v1.1 \u2014 the who",
+    "cr": 8.13,
+    "color": "rgb(192, 171, 137)",
+    "bg": [
+     27,
+     21,
+     14
+    ],
+    "cls": "sub @ screenhead",
+    "screen": "screen-docs"
+   },
+   {
+    "text": "The board",
+    "cr": 13.71,
+    "color": "rgb(240, 230, 210)",
+    "bg": [
+     35,
+     27,
+     18
+    ],
+    "cls": " @ panel docs",
+    "screen": "screen-docs"
+   },
+   {
+    "text": "Capitals",
+    "cr": 13.71,
+    "color": "rgb(240, 230, 210)",
+    "bg": [
+     35,
+     27,
+     18
+    ],
+    "cls": " @ ",
+    "screen": "screen-docs"
+   }
+  ]
+ }
+]

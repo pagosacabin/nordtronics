@@ -1,0 +1,87 @@
+0313 — dark-theme contrast: the numbers behind the staged reply
+branch hermes/0313-dark-contrast @ 8550a7e3a6d7967cb42669a5339a054c03029de3
+base   hermes/0310-painted-art @ ad7ecefc455e599710e9a2f87c9a56ece42a9b07
+
+== Method (the 0310 harness, reproduced and validated)
+For every text box: screenshot the frame at 390x844 @2x, then the SAME frame with every
+glyph made transparent (color:transparent, text-shadow:none), and take the median background
+pixel inside the box from that second image. WCAG contrast between the element's computed
+colour (alpha-composited over that background) and the background.
+
+Two box sets are reported:
+  - "0310 selector set": '.splash-ui *, .board-frame .tile .tname, .board-frame .tile .coord,
+    .side *, .fallcard *', alpha IGNORED (the way 0310's numbers were taken).
+  - "extended": 0310's set plus the techs bar, the turn box, the board legend and the log,
+    alpha COMPOSITED (stricter). The HUD state (turn 1, both panels, techs line, research
+    buttons) is measured as its own screen; 0310 had no HUD screen.
+
+Harness validation: run against the base revision (ad7ecefc, untouched) with the 0310
+selector set and alpha ignored, it reproduces 0310's published numbers exactly --
+splash 3.39, board 3.53, fall-frosthold 4.69 (+0.04 on the emberhold fall, sub-pixel
+sampling). It is the same measurement, not a lookalike.
+
+== Baseline (base revision ad7ecefc)
+DARK, 0310 selector set:
+  splash          8 boxes  min 3.39  0 below 3:1
+  hud            62 boxes  min 1.33  4 below      <- the measurement 0310 declared missing
+  board          60 boxes  min 1.33  4 below
+  fall-emberhold 63 boxes  min 1.39  4 below
+  fall-frosthold 63 boxes  min 1.33  4 below
+
+DARK, extended set (alpha composited): hud min 1.33 / 9 below; board 1.33 / 8; falls
+1.39 and 1.33; splash 2.70 / 1 (the splash credit at .78 alpha over the painting).
+
+LIGHT, extended set: hud 2.39 / 5, board 2.39 / 4, falls 1.66 and 1.39, splash 2.70 / 1.
+(Those light-scheme failures are pre-existing and outside 0310's box set: gold text on the
+paper panels, and the techs line over the fall painting.)
+
+What the failures were, by root cause:
+  1. Dark .side.nord kept its LIGHT steel gradient (--steel-hi/--ice are dark, but the
+     gradient ran to #b6c9da) while the dark scheme had already switched that panel's ink
+     to navy (#12283d counters, #0e1c2b capital name): 1.33:1 on the army counters --
+     Stephen's "armies 3 nearly invisible".
+  2. The page's paper halo (a 55% white radial at the top of body) was never re-tinted for
+     dark, leaving a grey wash behind the scoreboard's middle column (Turn / Frosthold at
+     1.90-2.03:1 in dark).
+  3. The techs line had no ground of its own: on the game screen it sat on the painted
+     field and on the fall screens it sat UNDER the fall painting (light scheme 1.66:1) --
+     Stephen's "techs line is dim".
+  4. --gold as small text on the paper panels: 2.39-2.78:1 (the research cost chips and the
+     research star). --danger on the dark panel: 1.91:1 ("-- short").
+
+== After the fix
+DARK, extended set:
+  splash          8 boxes  min 3.71  0 below 3:1
+  hud            80 boxes  min 3.52  0 below 3:1
+  board          73 boxes  min 3.53  0 below 3:1
+  fall-emberhold 77 boxes  min 5.87  0 below 3:1
+  fall-frosthold 77 boxes  min 5.99  0 below 3:1
+
+LIGHT, extended set:
+  splash 3.71 | hud 3.52 | board 3.53 | fall-emberhold 5.20 | fall-frosthold 5.45
+  0 boxes below 3:1 on every screen.
+
+LIGHT, 0310 selector set (the like-for-like regression comparison with 0310):
+  splash 3.83 (0310: 3.39) | hud 3.52 | board 3.53 (0310: 3.53) |
+  fall-emberhold 5.87 (0310: 4.03) | fall-frosthold 5.99 (0310: 4.69)
+  -> no screen's minimum is worse than 0310's; three are better.
+DARK, 0310 selector set: splash 3.83 | hud 3.52 | board 3.53 | falls 5.87 / 5.99.
+
+== Other screens (not in the card's four, measured anyway)
+menu 6.83 dark / 4.86 light, play 6.83 / 4.87, settings 6.62 / 3.87, docs 7.62 / 5.16 --
+0 boxes below 3:1 in either scheme. The splash (#/intro) is the same art in both schemes.
+
+== Regression
+verify_taps 42 PASS, verify_moved 42 PASS, verify_personality 43 PASS = 127 assertions,
+exit 0 on all three, no JS page errors (logs: verify_*.log).
+scrollWidth == innerWidth on every screen at 390 px AND 320 px, both schemes.
+Layout: the techs strip sits at y 225-390 with the board starting at 390 (390 px viewport),
+and at 256-511 with the board at 511 (320 px) -- adjacent, never overlapping. On the fall
+screens the strip is at 225-258 and the fall card at 313-531: no overlap.
+
+== Caveats stated plainly
+- "0 boxes below 3:1" is a measurement, not a verdict on taste. Stephen's eye at the
+  playtest is the aesthetic gate.
+- text-shadow is not part of the WCAG ratio; several boxes also carry shadows that help.
+- The reviewer is the NVIDIA substitute (Copilot pane t17 answered "You have exceeded your
+  monthly quota"); it is named in the reply.
