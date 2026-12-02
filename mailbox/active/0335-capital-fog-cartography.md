@@ -1,10 +1,13 @@
 ---
 task_id: "0335"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-02 ~15:05 MST on Stephen's word. His two ideas, same conversation: (1) fog covers the enemy capital too — neither side knows where the other's capital is until scouted; (2) a new tech (his words: diplomacy or map making) that reveals the other side. Juno's vetting: Cartography, 10g, reveals the enemy capital + fixed terrain (towns/camps/treasures) for the buyer; enemy armies stay fogged ('a map, not spies'). Ships only if the paired audit says discovery luck doesn't coin-flip games; Stephen playtests on preview before it joins the 0.9 train."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-02T22:15:46+00:00"
+lease_until: "2026-12-02T23:45:46+00:00"
 ---
 
 # 0335 — Capital fog + Cartography: neither side starts knowing where the enemy capital is
