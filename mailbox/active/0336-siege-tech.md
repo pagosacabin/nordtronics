@@ -1,10 +1,13 @@
 ---
 task_id: "0336"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-02 ~15:35 MST on Stephen's word ('Yeah, I like it. Let's give that a try.'). Origin: Stephen beat Advanced-Conqueror turn 22 (429g/161 armies vs 9g/0) and reasoned that Smithing/Fortification first never makes sense — contact is many rounds away, so combat techs sit idle while Banking compounds. Stephen floated Logistics-first for Conqueror or a new tech; Juno recommended Siege (Logistics is Explorer's identity; Siege pays against the targets that exist early — towns). Sequenced after 0335 (both touch archetype research orders)."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-02T23:08:32+00:00"
+lease_until: "2026-12-03T00:38:32+00:00"
 ---
 
 # 0336 — Siege tech: the Conqueror's opener pays against towns, not idle armies
