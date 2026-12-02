@@ -1,10 +1,13 @@
 ---
 task_id: "0319"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-02 01:2x MST from Juno's vetting of Claude's repo review (Stephen forwarded). Two fog-honesty leaks confirmed in code: (1) the custom-agent POST sends statePayload with full tile contents (treasure/camp/barbarians on face-down tiles); (2) the built-in bot's movement funnel avoids unrevealed defenders (isAttackTarget without an isRevealed gate). The Juno bridge path is safe (bridge masks server-side) and must stay unchanged. Base: hermes/0315-splash-home @ 2b1617d1. 0320 (difficulty) builds on this branch."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-02T10:31:01+00:00"
+lease_until: "2026-12-02T12:01:01+00:00"
 ---
 
 # 0319 — Fog honesty: mask the custom-agent payload, gate the bot's movement on revealed info
