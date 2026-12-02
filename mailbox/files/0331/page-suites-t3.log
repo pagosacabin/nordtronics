@@ -1,0 +1,30 @@
+# page suites re-run by cron tick 2026-12-02 at wt/0331 @ 063dd44
+== verify_taps.py
+== 9. Own militia town: the page reinforces (engine divergence, see the engine proof)
+PASS  own militia town is a range-2 destination on the page  [['A2', 'A3', 'B1', 'B2', 'C1']]
+PASS  the page reinforces rather than assaulting its own militia  [A3={'owner': 'nord', 'armies': 2, 'terrain': 'town', 'barbarians': 0, 'militia': 2}, A1=0]
+PASS  no attack panel against an own town  [None]
+
+RESULT: ALL PASS
+== verify_splash.py
+PASS  10b every live home-flow control has a real touch target  [['introPlayBtn', 'introContinueBtn', 'introSettingsBtn', 'introDocsBtn']]
+PASS  9c New Game opens Play  [['play']]
+PASS  9d picking a card opens the board  [['game']]
+PASS  no JS page errors anywhere in the run
+
+wt0331: 0 failure(s)
+== verify_moved.py
+PASS  the scripted AI-vs-AI game ran to a winner or the ply cap without a JS error  [{'plies': 24, 'winner': 'ember', 'moves': 9, 'dup': [], 'armiesOnBoard': 73}]
+PASS  no stack on either side moved twice in one ply over the whole game  [[]]
+PASS  the scripted mover actually moved stacks  [9]
+PASS  no JS page errors  [[]]
+
+RESULT: ALL PASS
+== verify_personality.py
+PASS  the losing direction plays its own variant  [THE FALL OF FROSTHOLD / Ember Court triumphs / fall side-ember lost]
+PASS  a muted page plays no cue  [['victory']]
+PASS  unmuting restores the cue  [['victory', 'defeat']]
+PASS  no JS page errors  [[]]
+
+RESULT: ALL PASS
+DONE
