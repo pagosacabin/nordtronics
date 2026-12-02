@@ -1,0 +1,13 @@
+fog of war + barbarians proof (pocket_conquest pocket_conquest)
+PASS: setup fog: capital rings revealed, towns hidden, v1.0 open
+PASS: view_for never leaks hidden contents
+PASS: reveal on adjacency, revealed tiles stay revealed
+PASS: a camp flips when a stack moves adjacent
+PASS: revealed barbarians march 1 tile, ties to the lower name
+PASS: a cleared camp becomes an ordinary plain
+PASS: barbarians occupy a town; a player stack retakes it
+PASS: the AI prompt hides contents and carries both rules
+PASS: v1.0 games are unchanged
+      rules.md 8916 bytes, prompt 3686 bytes: both carry all rule systems
+PASS: rules.md and the AI prompt carry every rule system
+proof total failures: 0

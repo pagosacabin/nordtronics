@@ -1,0 +1,8 @@
+=== verify_taps.py
+RESULT: ALL PASS
+=== verify_splash.py
+branch: 0 failure(s)
+=== verify_moved.py
+RESULT: ALL PASS
+=== verify_personality.py
+RESULT: ALL PASS

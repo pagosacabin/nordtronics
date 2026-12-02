@@ -1,0 +1,59 @@
+Copilot review of hermes/0327-version-0-8 in pane t17 (copilot-main), captured with `hc read t17`.
+The pane keeps only its current screen of scrollback, so the pane capture below is pass 2 and the
+pass-1 block is quoted verbatim from the pane at the time it answered.
+
+PASS 1 (tip 89b8fb9) -- quoted verbatim:
+  "1. MINOR -- pocket-conquest-page/index.html:1461 hardcodes "7x7 game," so a resumed 6x5 legacy
+   game is mislabeled. Confirmed the loaded state is 6x5 while the header still says 7x7. The proof
+   misses this: proof_0327.py:265 calls boardShape() on global S, not the decoded state st.
+   The product-version display, contrast, layout measurements, prompt length, and share-code state
+   checks otherwise passed. The header should reflect the loaded board size.
+   Verdict: FIX"
+
+PASS 2 (tip 515ebb3, the fix commit) -- pane capture follows.
+Copilot review of hermes/0327-version-0-8 in pane t17 (copilot-main), captured with `hc read t17`.
+Pass 1 (tip 89b8fb9): one MINOR finding -> Verdict: FIX.  Pass 2 (tip 515ebb3): no findings -> Verdict: SHIP.
+Both verdict blocks are in this capture; the pane keeps only its current screen of scrollback.
+
+  Current   Sessions   Issues   Pull requests   Gists
+    -        return { cols: boardShape().cols, rows: boardShape().rows, ply: st.ply,
+    -                 turn: st.turn, tiles: Object.keys(st.tiles).length,
+    +        var sh = st.layout && st.layout.shape ? st.layout.shape : shapeFromTiles(st.tiles);
+    +        return { cols: sh.cols, rows: sh.rows, tileShape: shapeFromTiles(st.tiles),
+    +                 ply: st.ply, turn: st.turn, tiles: Object.keys(st.tiles).length,
+                      a1: st.tiles['A1'].armies, a1spent: st.tiles['A1'].spent,
+                      a2: st.tiles['A2'].armies, a2spent: st.tiles['A2'].spent }; }"""
+         # The PC1 decoder is state-sensitive on a page that has already loaded a 7x7
+    @@ -283,6 +288,21 @@ with sync_playwright() as pw:
+               rt6["a1"] == old6["a1"] == 2 and rt6["a1spent"] == old6["a1spent"] == 0
+               and rt6["a2"] == old6["a2"] == 1 and rt6["a2spent"] == old6["a2spent"] == 1,
+               str(rt6))
+    +    check("the pre-0327 legacy code still describes a 6x5 board",
+    +          rt6["cols"] == 6 and rt6["rows"] == 5, "%sx%s" % (rt6["cols"], rt6["rows"]))
+    +
+    +    # The header must name the board in play: a resumed 6x5 game is not a 7x7 one.
+    +    # (Copilot review pass 1, finding 1: the label was hardcoded.)
+    +    VERLINE = """(c) => { S = decodeState(c); showScreen('game'); render();
+    +        return document.getElementById('verLine').innerText; }"""
+    +    v6 = page.evaluate(VERLINE, old6["code"])
+    +    v7 = page.evaluate(VERLINE, old7["code"])
+    +    print("   verLine 6x5: %s" % v6)
+    +    print("   verLine 7x7: %s" % v7)
+    +    check("the game header names a 6x5 board for a loaded 6x5 game",
+    +          "6×5 game" in v6 and "7×7" not in v6, v6)
+    +    check("the game header names a 7x7 board for a loaded 7x7 game",
+    +          "7×7 game" in v7 and "6×5" not in v7, v7)
+         # A pre-0327 code stored as the save must resume from Continue on the branch.
+         page.evaluate("""(c) => { localStorage.setItem('pc-save-v1', c); }""", old7["code"])), re-run the proof if useful at http://127.0.0.1:8997/pocket-conquest-page/index.html, and reply
+    with numbered findings plus a final 'Verdict: SHIP' or 'Verdict: FIX' line.
+ ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ $ Shell Verify task 0327 label fix 63 lines…                                                                                                                                                      13s
+   git -C /home/astroboy/wt/0327 log -1 --oneline && git -C /home/astroboy/wt/0327 status --short --branch && git -C /home/astroboy/wt/0327 diff --stat 89b8fb9..515ebb3 && git -C /home/astroboy/wt/…
+ ❯ Thought for 3s
+ ● 1. None.  renderVerLine()  now reflects the loaded board size, and the proof checks the decoded legacy state. The updated 0327 proof passed, including 6×5/7×7 headers, share-code resume, layout,
+      and prompt checks.
+   Verdict: SHIP
+ ~ [⎇ fix-shell-env]                                                                                                                                                           Session: 171.59 AIC used
+╻▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+╹▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ← open sidebar · Interactive · Manual Approval · / commands · ? help · tab next tab                                                                                        Copilot Fusion → gpt-6-luna
