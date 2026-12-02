@@ -1,0 +1,53 @@
+Processing n16r8-photo-storage-fault (platform: espressif32@6.12.0; board: esp32-s3-devkitc-1; framework: espidf)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32-s3-devkitc-1.html
+PLATFORM: Espressif 32 (6.12.0) > Espressif ESP32-S3-DevKitC-1-N8 (8 MB QD, No PSRAM)
+HARDWARE: ESP32S3 240MHz, 320KB RAM, 8MB Flash
+DEBUG: Current (esp-builtin) On-board (esp-builtin) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-espidf @ 3.50500.0 (5.5.0) 
+ - tool-cmake @ 3.30.2 
+ - tool-esp-rom-elfs @ 0.0.1+20241011 
+ - tool-esptoolpy @ 2.40900.250804 (4.9.0) 
+ - tool-ninja @ 1.7.1 
+ - tool-riscv32-esp-elf-gdb @ 12.1.0+20221002 
+ - tool-xtensa-esp-elf-gdb @ 12.1.0+20221002 
+ - toolchain-esp32ulp @ 1.23800.240113 (2.38.0) 
+ - toolchain-riscv32-esp @ 14.2.0+20241119 
+ - toolchain-xtensa-esp-elf @ 14.2.0+20241119
+Reading CMake configuration...
+Warning! Flash memory size mismatch detected. Expected 8MB, found 16MB!
+Please select a proper value in your `sdkconfig.defaults` or via the `menuconfig` target!
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 1 compatible libraries
+Scanning dependencies...
+No dependencies
+Building in release mode
+Compiling .pio/build/n16r8-photo-storage-fault/src/live.c.o
+src/live.c:243:20: warning: 'g_cmd_tag' defined but not used [-Wunused-variable]
+  243 | static const char *g_cmd_tag = "";
+      |                    ^~~~~~~~~
+src/live.c:160:13: warning: 'sha_hex' defined but not used [-Wunused-function]
+  160 | static void sha_hex(const uint8_t *d, size_t n, char out[65])
+      |             ^~~~~~~
+Linking .pio/build/n16r8-photo-storage-fault/firmware.elf
+Retrieving maximum program size .pio/build/n16r8-photo-storage-fault/firmware.elf
+Checking size .pio/build/n16r8-photo-storage-fault/firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=         ]  13.0% (used 42600 bytes from 327680 bytes)
+Flash: [=====     ]  52.6% (used 1654489 bytes from 3145728 bytes)
+Building .pio/build/n16r8-photo-storage-fault/firmware.bin with action:
+  "$PYTHONEXE" "$OBJCOPY" --chip esp32s3 elf2image --flash_mode ${__get_board_flash_mode(__env__)} --flash_freq ${__get_board_f_image(__env__)} --flash_size 8MB --elf-sha256-offset 0xb0 -o $TARGET $SOURCES
+Building .pio/build/n16r8-photo-storage-fault/firmware.bin
+esptool.py v4.9.0
+Creating esp32s3 image...
+Merged 2 ELF sections
+Successfully created esp32s3 image.
+========================= [SUCCESS] Took 7.02 seconds =========================
+
+Environment                Status    Duration
+-------------------------  --------  ------------
+n16r8-photo-storage-fault  SUCCESS   00:00:07.016
+========================= 1 succeeded in 00:00:07.016 =========================

@@ -1,0 +1,24 @@
+======================================================================
+PROMPT: review pass 3 (verify)
+======================================================================
+review pass 3 (verify): all three pass-2 findings fixed in 997e854 (/home/astroboy/wt/0334, diff 84e9083..997e854): order_build now sets s_order_dead when the mounted card's dir     15:05   ┃
+    will not open; a failed stat inside order_build sets s_storage_fault; and with zero usable frames the main loop re-lists LIVE_DIR every 3 s and clears the notice when frames come back.           ┃
+    Confirm each is resolved and whether anything new is introduced. Same format: numbered findings with severity, then one line 'Verdict: SHIP' or 'Verdict: FIX'.                                    ┃
+ ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀ ┃
+ $ Shell Read the 0334 pass-three fixes 59 lines…                                                                                                                                                      ┃
+   git -C /home/astroboy/wt/0334 --no-pager diff 84e9083..997e854 -- living-frame/firmware/n16r8-live/src/live.c                                                                                       ┃
+                                                                                                                                                                                                       ┃
+ ❯ Thought for 3s                                                                                                                                                                                      ┃
+ ❯ Thought for 6s                                                                                                                                                                                      ┃
+ ❯ Thought for 8s                                                                                                                                                                                      ┃
+                                                                                                                                                                                                       ┃
+ ● 1. [MINOR] The opendir fixes, size filtering, and scan-time stat handling are resolved. But if every file is skipped after a failed stat in  order_build() , it returns false without setting       ┃
+       s_order_dead ;  show_next_shuffled()  then returns before the notice path, so the fault retries every 3 seconds without displaying “Storage failure.”                                           ┃
+                                                                                                                                                                                                       ┃
+   Verdict: FIX                                                                                                                                                                                        ┃
+                                                                                                                                                                                                       ┃
+ ~ [⎇ fix-shell-env]                                                                                                                                                           Session: 189.57 AIC used
+╻▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+┃
+╹▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ● Working · 1.9 KiB ctrl+c interrupt                                                                                                                                       Copilot Fusion → gpt-6-luna

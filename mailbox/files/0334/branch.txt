@@ -1,0 +1,20 @@
+# 0334 branch 2026-12-02T15:07:14-07:00
+base: 7f79ad685a04f9f115bd4bfefda2c5395e241142 (= hermes/0282-empty-card-no-photos tip)
+tip:  4ad83fccbd67bc35efdcc396b05b6914ffb17422
+
+## origin
+4ad83fccbd67bc35efdcc396b05b6914ffb17422	refs/heads/hermes/0334-storage-notice
+
+## commits
+4ad83fc 0334 review pass 3: a cycle emptied by failed stats is a dead cycle and says so
+997e854 0334 review pass 2: a dead order, a failed stat in the order, and the mounted-fault retry
+84e9083 0334 review pass 1: a failing library is not an empty one, and never delete on a failed stat
+ba7aa34 0334: a mounted card that fails mid-run says so, and a broken LIVE file is not a frame
+
+## stat
+ living-frame/firmware/n16r8-live/README.md         |   23 +
+ living-frame/firmware/n16r8-live/platformio.ini    |    9 +
+ .../n16r8-live/sdkconfig.n16r8-photo-storage-fault | 2467 +++++++++++++++++
+ living-frame/firmware/n16r8-live/src/live.c        |  205 +-
+ .../firmware/n16r8-live/src/notice_storage.h       | 2807 ++++++++++++++++++++
+ 5 files changed, 5499 insertions(+), 12 deletions(-)
