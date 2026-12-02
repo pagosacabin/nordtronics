@@ -1,0 +1,87 @@
+
+== LIGHT scheme (390 px)
+PASS  [light] before a game is started the badge is not on screen  [hidden=True {'text': 'vs Computer · Normal', 'mode': 'computer', 'display': 'inline-block', 'color': 'rgb(51, 38, 26)', 'bg': 'rgb(248, 238, 215)', 'box': [0, 0, 0, 0]}]
+PASS  [light] no game state -> empty badge with display:none (takes no room)  [['', 'none', 0, 0]]
+PASS  [light] vs Computer default reads 'vs Computer · Normal'  [{'text': 'vs Computer · Normal', 'mode': 'computer', 'display': 'inline-block', 'color': 'rgb(51, 38, 26)', 'bg': 'rgb(248, 238, 215)', 'box': [10, 97, 165.375, 23]}]
+PASS  [light] a Settings tap moves the badge to Advanced without a reload  [{'text': 'vs Computer · Advanced', 'mode': 'computer', 'display': 'inline-block', 'color': 'rgb(51, 38, 26)', 'bg': 'rgb(248, 238, 215)', 'box': [10, 97, 182.734375, 23]}]
+PASS  [light] the same trip did not reset or alter the game  [ply=1/1 turn=nord/nord]
+PASS  [light] botDifficulty() agrees with the badge
+PASS  [light] difficulty noob shown as 'Noob'  [{'text': 'vs Computer · Noob', 'mode': 'computer', 'display': 'inline-block', 'color': 'rgb(51, 38, 26)', 'bg': 'rgb(248, 238, 215)', 'box': [10, 97, 153.203125, 23]}]
+PASS  [light] difficulty normal shown as 'Normal'  [{'text': 'vs Computer · Normal', 'mode': 'computer', 'display': 'inline-block', 'color': 'rgb(51, 38, 26)', 'bg': 'rgb(248, 238, 215)', 'box': [10, 97, 165.375, 23]}]
+PASS  [light] difficulty advanced shown as 'Advanced'  [{'text': 'vs Computer · Advanced', 'mode': 'computer', 'display': 'inline-block', 'color': 'rgb(51, 38, 26)', 'bg': 'rgb(248, 238, 215)', 'box': [10, 97, 182.734375, 23]}]
+PASS  [light] juno shows 'vs Juno'  [{'text': 'vs Juno', 'mode': 'juno', 'display': 'inline-block', 'color': 'rgb(51, 38, 26)', 'bg': 'rgb(248, 238, 215)', 'box': [10, 97, 75.046875, 23]}]
+PASS  [light] agent shows 'vs Agent'  [{'text': 'vs Agent', 'mode': 'agent', 'display': 'inline-block', 'color': 'rgb(51, 38, 26)', 'bg': 'rgb(248, 238, 215)', 'box': [10, 97, 80.640625, 23]}]
+PASS  [light] friend shows 'vs Friend'  [{'text': 'vs Friend', 'mode': 'friend', 'display': 'inline-block', 'color': 'rgb(51, 38, 26)', 'bg': 'rgb(248, 238, 215)', 'box': [10, 97, 84.359375, 23]}]
+PASS  [light] within each mode, board/score/tech/turn boxes never move when the badge text changes
+PASS  [light] the board sits at the same place in every mode  [computer=[10, 422, 370, 588]; juno=[10, 422, 370, 588]; agent=[10, 422, 370, 588]; friend=[10, 422, 370, 588]]
+PASS  [light] reload resumes the saved game with the badge intact  [game=True {'text': 'vs Computer · Advanced', 'mode': 'computer', 'display': 'inline-block', 'color': 'rgb(51, 38, 26)', 'bg': 'rgb(248, 238, 215)', 'box': [10, 97, 182.734375, 23]}]
+   pixels plate=(248, 238, 215) ink=(51, 38, 26)  (CSS color=rgb(51, 38, 26) bg=rgb(248, 238, 215))
+PASS  [light] badge ink on plate clears 4.5:1 (12.70:1)  [12.70]
+   CONTRAST_LIGHT badge_ink/plate=12.70
+   CONTRAST_LIGHT badge_ink/shell=9.96 plate/shell=1.28
+PASS  [light] badge ink also clears 4.5:1 against the shell behind it (9.96:1)  [9.96]
+PASS  [light] badge box is inside the viewport and has a real height  [[10, 97, 182.734375, 23]]
+PASS  [light] a share code opens on the board badged 'vs Friend'  [game=True {'text': 'vs Friend', 'mode': 'friend', 'display': 'inline-block', 'color': 'rgb(51, 38, 26)', 'bg': 'rgb(248, 238, 215)', 'box': [10, 97, 84.359375, 23]}]
+PASS  [light] Noob screenshot was taken with the Noob badge on screen  [{'text': 'vs Computer · Noob', 'mode': 'computer', 'display': 'inline-block', 'color': 'rgb(51, 38, 26)', 'bg': 'rgb(248, 238, 215)', 'box': [10, 97, 153.203125, 23]}]
+PASS  [light] no console or page errors across the run
+
+== DARK scheme (390 px)
+PASS  [dark] before a game is started the badge is not on screen  [hidden=True {'text': 'vs Computer · Normal', 'mode': 'computer', 'display': 'inline-block', 'color': 'rgb(240, 230, 210)', 'bg': 'rgb(36, 28, 19)', 'box': [0, 0, 0, 0]}]
+PASS  [dark] no game state -> empty badge with display:none (takes no room)  [['', 'none', 0, 0]]
+PASS  [dark] vs Computer default reads 'vs Computer · Normal'  [{'text': 'vs Computer · Normal', 'mode': 'computer', 'display': 'inline-block', 'color': 'rgb(240, 230, 210)', 'bg': 'rgb(36, 28, 19)', 'box': [10, 97, 165.375, 23]}]
+PASS  [dark] a Settings tap moves the badge to Advanced without a reload  [{'text': 'vs Computer · Advanced', 'mode': 'computer', 'display': 'inline-block', 'color': 'rgb(240, 230, 210)', 'bg': 'rgb(36, 28, 19)', 'box': [10, 97, 182.734375, 23]}]
+PASS  [dark] the same trip did not reset or alter the game  [ply=1/1 turn=nord/nord]
+PASS  [dark] botDifficulty() agrees with the badge
+PASS  [dark] difficulty noob shown as 'Noob'  [{'text': 'vs Computer · Noob', 'mode': 'computer', 'display': 'inline-block', 'color': 'rgb(240, 230, 210)', 'bg': 'rgb(36, 28, 19)', 'box': [10, 97, 153.203125, 23]}]
+PASS  [dark] difficulty normal shown as 'Normal'  [{'text': 'vs Computer · Normal', 'mode': 'computer', 'display': 'inline-block', 'color': 'rgb(240, 230, 210)', 'bg': 'rgb(36, 28, 19)', 'box': [10, 97, 165.375, 23]}]
+PASS  [dark] difficulty advanced shown as 'Advanced'  [{'text': 'vs Computer · Advanced', 'mode': 'computer', 'display': 'inline-block', 'color': 'rgb(240, 230, 210)', 'bg': 'rgb(36, 28, 19)', 'box': [10, 97, 182.734375, 23]}]
+PASS  [dark] juno shows 'vs Juno'  [{'text': 'vs Juno', 'mode': 'juno', 'display': 'inline-block', 'color': 'rgb(240, 230, 210)', 'bg': 'rgb(36, 28, 19)', 'box': [10, 97, 75.046875, 23]}]
+PASS  [dark] agent shows 'vs Agent'  [{'text': 'vs Agent', 'mode': 'agent', 'display': 'inline-block', 'color': 'rgb(240, 230, 210)', 'bg': 'rgb(36, 28, 19)', 'box': [10, 97, 80.640625, 23]}]
+PASS  [dark] friend shows 'vs Friend'  [{'text': 'vs Friend', 'mode': 'friend', 'display': 'inline-block', 'color': 'rgb(240, 230, 210)', 'bg': 'rgb(36, 28, 19)', 'box': [10, 97, 84.359375, 23]}]
+PASS  [dark] within each mode, board/score/tech/turn boxes never move when the badge text changes
+PASS  [dark] the board sits at the same place in every mode  [computer=[10, 422, 370, 588]; juno=[10, 422, 370, 588]; agent=[10, 422, 370, 588]; friend=[10, 422, 370, 588]]
+PASS  [dark] reload resumes the saved game with the badge intact  [game=True {'text': 'vs Computer · Advanced', 'mode': 'computer', 'display': 'inline-block', 'color': 'rgb(240, 230, 210)', 'bg': 'rgb(36, 28, 19)', 'box': [10, 97, 182.734375, 23]}]
+   pixels plate=(36, 28, 19) ink=(240, 230, 210)  (CSS color=rgb(240, 230, 210) bg=rgb(36, 28, 19))
+PASS  [dark] badge ink on plate clears 4.5:1 (13.56:1)  [13.56]
+   CONTRAST_DARK badge_ink/plate=13.56
+   CONTRAST_DARK badge_ink/shell=15.15 plate/shell=1.12
+PASS  [dark] badge ink also clears 4.5:1 against the shell behind it (15.15:1)  [15.15]
+PASS  [dark] badge box is inside the viewport and has a real height  [[10, 97, 182.734375, 23]]
+PASS  [dark] a share code opens on the board badged 'vs Friend'  [game=True {'text': 'vs Friend', 'mode': 'friend', 'display': 'inline-block', 'color': 'rgb(240, 230, 210)', 'bg': 'rgb(36, 28, 19)', 'box': [10, 97, 84.359375, 23]}]
+PASS  [dark] Noob screenshot was taken with the Noob badge on screen  [{'text': 'vs Computer · Noob', 'mode': 'computer', 'display': 'inline-block', 'color': 'rgb(240, 230, 210)', 'bg': 'rgb(36, 28, 19)', 'box': [10, 97, 153.203125, 23]}]
+PASS  [dark] no console or page errors across the run
+
+== responsive sweep
+PASS  320px/light no horizontal overflow (scrollWidth 320 <= 320)  [[320, 320, 1667, 900]]
+PASS  320px/light badge is fully inside the viewport  [[10, 97, 165.375, 23]]
+PASS  320px/light board frame fits the viewport  [[10, 543, 300, 618]]
+PASS  320px/light board box unchanged when the badge text grows  [[10, 543, 300, 618] -> [10, 543, 300, 618]]
+PASS  320px/dark no horizontal overflow (scrollWidth 320 <= 320)  [[320, 320, 1667, 900]]
+PASS  320px/dark badge is fully inside the viewport  [[10, 97, 165.375, 23]]
+PASS  320px/dark board frame fits the viewport  [[10, 543, 300, 618]]
+PASS  320px/dark board box unchanged when the badge text grows  [[10, 543, 300, 618] -> [10, 543, 300, 618]]
+PASS  390px/light no horizontal overflow (scrollWidth 390 <= 390)  [[390, 390, 1500, 900]]
+PASS  390px/light badge is fully inside the viewport  [[10, 97, 165.375, 23]]
+PASS  390px/light board frame fits the viewport  [[10, 422, 370, 588]]
+PASS  390px/light board box unchanged when the badge text grows  [[10, 422, 370, 588] -> [10, 422, 370, 588]]
+PASS  390px/dark no horizontal overflow (scrollWidth 390 <= 390)  [[390, 390, 1500, 900]]
+PASS  390px/dark badge is fully inside the viewport  [[10, 97, 165.375, 23]]
+PASS  390px/dark board frame fits the viewport  [[10, 422, 370, 588]]
+PASS  390px/dark board box unchanged when the badge text grows  [[10, 422, 370, 588] -> [10, 422, 370, 588]]
+PASS  480px/light no horizontal overflow (scrollWidth 480 <= 480)  [[480, 480, 1441, 900]]
+PASS  480px/light badge is fully inside the viewport  [[12, 84, 165.375, 23]]
+PASS  480px/light board frame fits the viewport  [[12, 388, 456, 573.671875]]
+PASS  480px/light board box unchanged when the badge text grows  [[12, 388, 456, 573.671875] -> [12, 388, 456, 573.671875]]
+PASS  480px/dark no horizontal overflow (scrollWidth 480 <= 480)  [[480, 480, 1441, 900]]
+PASS  480px/dark badge is fully inside the viewport  [[12, 84, 165.375, 23]]
+PASS  480px/dark board frame fits the viewport  [[12, 388, 456, 573.671875]]
+PASS  480px/dark board box unchanged when the badge text grows  [[12, 388, 456, 573.671875] -> [12, 388, 456, 573.671875]]
+
+== vs base 0323 (declared, not a pass/fail criterion)
+   board-frame top: 0323=390.0  0325=422.0  delta=32.0 px
+   score top:       0323=100.0  0325=132.0
+   badge box 0325:  [10, 97, 165.375, 23]
+   page height:     0323=1468  0325=1500
+
+0 checks failed
+ALL PASS

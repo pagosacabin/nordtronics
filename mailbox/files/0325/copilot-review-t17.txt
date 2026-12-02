@@ -1,0 +1,18 @@
+Copilot peer review -- pane t17 (copilot-main), turn 407 -> 408, 2026-12-02T17:08:40Z
+Repo /home/astroboy/wt/0325, branch hermes/0325-mode-badge, reviewed commit 10e28a6.
+The reviewer read the diff itself (git show HEAD), the game-screen header markup, the
+difficulty state functions, the renderModeBadge call sites and the resume/share-code paths
+before answering.
+
+--- pane excerpt (box characters stripped) ---
+
+1. None. The badge updates on render, mode changes, and difficulty changes; save resume and
+   share-code loading also render the active mode. The plaque's text contrast and compact,
+   single-line labels meet the stated visibility and layout requirements at the requested widths.
+
+Verdict: SHIP
+
+--- end excerpt ---
+
+Zero findings across BLOCKER/MAJOR/NIT. The review record is this pane transcript: cabin-play
+has no PR for this branch and no CI workflows (see ci-enumeration.log), matching 0320/0322/0323.
