@@ -1,0 +1,23 @@
+game payload: 49 tiles, ply=1 turn=1
+== create two games on the live bridge
+PASS  1 live game A created  [200 {'id': '8515c7c79091bd91', 'game': 'pocket-conquest', 'state': {'game': 'pocket-conquest', 'turn': 'nord', 'ply': 1, 'gold': {'nord': 10, 'ember': 10}, 'techs':]
+PASS  2 live game B created (the pre-restart game Juno polls)  [200 {'id': 'f9efa44e20de4407', 'game': 'pocket-conquest', 'state': {'game': 'pocket-conquest', 'turn': 'nord', 'ply': 1, 'gold': {'nord': 10, 'ember': 10}, 'techs':]
+PASS  2b A and B are distinct  [8515c7c79091bd91 / f9efa44e20de4407]
+PASS  3 first move on A succeeds  [200 {'id': '8515c7c79091bd91', 'move': 'M F6 F5 4', 'state': {'game': 'pocket-conquest', 'turn': 'nord', 'ply': 3, 'gold': {'nord': 10, 'ember': 17}, 'techs': {'nord': [], 'ember': []}, 'winner': None, 't]
+   A after move: ply=3 turn=nord
+PASS  4 game B readable before the restart  [200]
+== restarting live unit (MainPID 2595930)
+PASS  5a the live unit restarts
+PASS  5b /health ok after the restart
+PASS  5c the restarted service is a new process  [2595930 -> 2596104]
+PASS  6a game A still there after the restart (GET 200, identical state)  [GET 200]
+PASS  6b the next move on A after the restart succeeds  [200 {'id': '8515c7c79091bd91', 'move': 'M F5 G5 1', 'state': {'game': 'pocket-conquest', 'turn': 'nord', 'ply': 5, 'gold': {'nord': 10, 'ember': 24}, 'techs': {'nord': [], 'ember': []}, 'winner': None, 't]
+PASS  6c A advanced rather than restarting from scratch  [ply 3 -> 5]
+PASS  7 game B (created before the final restart) survived identically  [GET 200]
+PASS  7b game B accepts a move after the restart (still playable for Juno)  [200 {'id': 'f9efa44e20de4407', 'move': 'M F6 F5 3', 'state': {'game': 'pocket-conquest', 'turn': 'nord', 'ply': 3, 'gold': {'nord': 10, 'ember': 17}, 'techs': {'nord': [], 'ember': []}, 'winner': None, 't]
+== state file
+PASS  8a state file exists in the unit's StateDirectory  [/home/astroboy/.local/state/pocket-conquest-bridge/games.json]
+PASS  8b state file is mode 600  [0o600]
+PASS  8c the file holds both live games with their capital maps  [games=2]
+GAME_IDS A=8515c7c79091bd91 B=f9efa44e20de4407
+FAILS=0 []

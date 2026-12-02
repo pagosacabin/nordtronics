@@ -1,0 +1,22 @@
+# 0333 pre-restart in-flight check 2026-12-02T14:49:07-07:00
+## window: 6 h BEFORE the deploy (--until '2026-12-02 14:46:53'), so this run's own proof games are excluded
+## live bridge (pocket-conquest-bridge) game events
+Dec 02 09:40:20 home run.sh[2442597]: pocket-conquest-move method=POST path=/games/28a309833b2165e0/move status=200 source=model elapsed_ms=734 event=game_move game=28a309833b2165e0 adopted=False move=T_smithing usage=...
+Dec 02 09:40:26 home run.sh[2442660]: pocket-conquest-move method=POST path=/games/e92aa65a1be6cddf/move status=200 source=model elapsed_ms=659 event=game_move game=e92aa65a1be6cddf adopted=False move=T_smithing usage=...
+count over that 6 h: 2
+count in the 45 min before the deploy: 0
+
+## preview bridge, same window
+Dec 02 13:02:58 home run.sh[2417000]: pocket-conquest-move method=POST path=/pocket-conquest-preview/games/2df5711edb2c015e/move status=200 source=model elapsed_ms=917 event=game_move game=2df5711edb2c015e adopted=False move=B_B6_2 usage=...
+Dec 02 13:03:30 home run.sh[2417000]: pocket-conquest-move method=POST path=/pocket-conquest-preview/games/2df5711edb2c015e/move status=200 source=model elapsed_ms=621 event=game_move game=2df5711edb2c015e adopted=False move=M_B6_B5_6 usage=...
+Dec 02 13:04:21 home run.sh[2417000]: pocket-conquest-move method=POST path=/pocket-conquest-preview/games/fc0279bfe63c63ad/move status=200 source=model elapsed_ms=556 event=game_move game=fc0279bfe63c63ad adopted=False move=M_F2_F1_3 usage=...
+Dec 02 13:04:53 home run.sh[2417000]: pocket-conquest-move method=POST path=/pocket-conquest-preview/games/fc0279bfe63c63ad/move status=200 source=model elapsed_ms=721 event=game_move game=fc0279bfe63c63ad adopted=False move=T_banking usage=...
+count in the 45 min before the deploy: 0
+
+## interpretation
+Last live-bridge game event before the deploy: 09:40:26 MST, 5 h 6 min earlier (the two moves at 09:40:20/09:40:26
+were the service's post-09:40 smoke plays). 0 game events in the 45 minutes before the restart: no game was in flight.
+Last preview game event before the deploy: 13:04:53 MST, 1 h 42 min earlier; 0 in the 45-minute window.
+NOTE (declared, not hidden): the OLD deployed code kept its game table in memory only, so restarting it
+necessarily dropped everything it held: live ids 28a309833b2165e0 and e92aa65a1be6cddf (last moved 09:40),
+and the preview games last moved at 13:04. That is exactly the pre-0328 behaviour this deploy replaces.

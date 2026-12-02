@@ -1,0 +1,53 @@
+# 0333 unit diffs: deployed .bak-0333 -> installed from main@ea89841   2026-12-02T14:46:37-07:00
+## live unit
+--- /home/astroboy/.config/systemd/user/pocket-conquest-bridge.service.bak-0333	2026-11-27 13:23:52.988207157 -0700
++++ /home/astroboy/.config/systemd/user/pocket-conquest-bridge.service	2026-12-02 14:46:37.320154710 -0700
+@@ -7,7 +7,8 @@
+ [Service]
+ Type=simple
+ # Deployed copy; the source of truth is cabin-play:pocket-conquest-bridge/ on
+-# branch hermes/0275-pocket-conquest.
++# main (the v1.1 release). Copy the bridge files from a main worktree into this
++# directory and restart this unit, as mailbox task 0324 did.
+ WorkingDirectory=/home/astroboy/.local/share/pocket-conquest-bridge/app
+ ExecStart=/home/astroboy/.local/share/pocket-conquest-bridge/app/run.sh
+ Restart=on-failure
+@@ -24,6 +25,11 @@
+ PrivateDevices=yes
+ ProtectSystem=strict
+ ProtectHome=read-only
++# 0328: per-instance writable state dir for the persisted game table. systemd
++# creates ~/.local/state/pocket-conquest-bridge, exports it as STATE_DIRECTORY
++# (server.py writes games.json there) and adds it to the writable paths, which is
++# the only filesystem write this unit gets -- ProtectHome=read-only stays.
++StateDirectory=pocket-conquest-bridge
+ ProtectKernelTunables=yes
+ ProtectKernelModules=yes
+ ProtectControlGroups=yes
+
+## preview unit
+--- /home/astroboy/.config/systemd/user/pocket-conquest-preview.service.bak-0333	2026-12-01 15:52:11.956642257 -0700
++++ /home/astroboy/.config/systemd/user/pocket-conquest-preview.service	2026-12-02 14:46:37.321154702 -0700
+@@ -2,6 +2,8 @@
+ # Mirrors pocket-conquest-bridge.service (same hardening, same key source via
+ # run.sh -> ~/.hermes/.env) and differs only in the port, the deployed copy and
+ # the mount prefixes it accepts.
++# 0328: added to the repo so both instances' state dirs are reviewable together;
++# the host copy in ~/.config/systemd/user/ is the deployed one.
+ [Unit]
+ Description=pocket-conquest-preview-bridge — v1.1 DeepSeek opponent endpoint for the Pocket Conquest preview
+ Documentation=file:///home/astroboy/.local/share/pocket-conquest-preview/app/README.md
+@@ -32,6 +34,9 @@
+ ProtectKernelTunables=yes
+ ProtectKernelModules=yes
+ ProtectControlGroups=yes
++# 0328: its own writable state dir, so the preview never reads the live games
++# (and vice versa).
++StateDirectory=pocket-conquest-preview
+ 
+ [Install]
+ WantedBy=default.target
+
+## sha256 of installed units
+4414cb4ebb872377801f1adf614d8b769b819d563eb9ca59012602dc9d5ed360  /home/astroboy/.config/systemd/user/pocket-conquest-bridge.service
+7cf3149f2e87b66de956ca2a300f99cda9470b674aa0c9f43531c81290d9f348  /home/astroboy/.config/systemd/user/pocket-conquest-preview.service

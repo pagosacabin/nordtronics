@@ -1,0 +1,10 @@
+PASS  1 preview /health 200 ok  [200 {'ok': True, 'version': '1.1'}]
+PASS  2 preview create via its mount prefix  [200 {'id': 'a0f3ce7f11becda1', 'game': 'pocket-conquest', 'state': {'game': 'pocket-conquest', 'turn': 'nord', 'ply': 1, 'gold': {'nord': 10, 'ember': 10}, 'techs':]
+PASS  3 preview move succeeds  [200 {'id': 'a0f3ce7f11becda1', 'move': 'M F6 F5 4', 'state': {'game': 'pocket-conquest', 'turn': 'nord', 'ply': 3, 'gold': {'nord': 10, 'ember': 17}, 'techs': {'nord': [], 'ember': []}, 'winner': None, 't]
+PASS  4 preview GET after the move  [GET 200]
+PASS  5 preview state file exists  [/home/astroboy/.local/state/pocket-conquest-preview/games.json]
+PASS  6 preview state file is mode 600  [0o600]
+PASS  7 preview file holds only its own game (live isolation)  [games=1]
+PASS  8 the live file does not contain the preview game  [live games=2 preview games=1]
+PREVIEW_GAME_ID=a0f3ce7f11becda1
+FAILS=0 []

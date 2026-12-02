@@ -1,0 +1,18 @@
+# 0333 merge evidence  2026-12-02T14:46:31-07:00
+## branch tip (ls-remote)
+9237f4029577f91d69a552066126616369ec2411	refs/heads/hermes/0328-bridge-persistence
+## main tip before merge
+6d0865f25e2b510b2fc90aff66671a09a04e9d31
+## merge commit
+ea898418e8928af89f8c0462aaa662b819566df4
+## parents
+ea898418e8928af89f8c0462aaa662b819566df4 6d0865f25e2b510b2fc90aff66671a09a04e9d31 9237f4029577f91d69a552066126616369ec2411
+## tree identity
+merge tree  a16f2502b5c6a894469248b408278cf67cbe0e6d
+branch tree a16f2502b5c6a894469248b408278cf67cbe0e6d
+## diff 9237f40..ea89841 (must be empty above tree-identity match)
+## rev-list count 9237f40..ea89841 = 1
+## bridge file diff vs branch tip
+0
+## origin/main after push
+ea898418e8928af89f8c0462aaa662b819566df4	refs/heads/main
