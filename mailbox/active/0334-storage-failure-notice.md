@@ -69,7 +69,7 @@ notes: |
      answers `ESP32-S3 (QFN56) rev v0.2, Embedded PSRAM 8MB, 16MB flash`, MAC
      c4:9e:7e:08:6d:f4 -- exactly the N16R8 frame, on the FT232R console adapter this
      firmware's README names. Read-only probe; its DTR/RTS resets rebooted the frame
-     twice (declared). Nothing was flashed.
+     three times (flash_id, read_flash, flash_id -- declared). Nothing was flashed.
    - NO READABLE CARD IN THE FRAME. Reading the report partition (0x310000, 64 KiB) gives
      six `SD mount failed` attempts and then `no card at boot -- error on panel, retrying
      every 10 s`, `no-SD library holds 0 frames`. A present-but-failing card looks the same
