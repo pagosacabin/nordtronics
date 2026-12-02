@@ -1,0 +1,11 @@
+# Copilot pane t17 (copilot-main) scrollback re-read 2026-12-02 12:56 MST by the 12:45 tick
+# Verdict on the 93ddd04..2426580 diff (the branch tip). Box glyphs stripped.
+
+ $ Shell Verify task 0330 single-source title fix 40 lines…
+   git -C /home/astroboy/wt/0330 status --short --branch && git -C /home/astroboy/wt/0330 --no-pager diff --stat 93ddd04..2426580 -- pocket-conquest-page/index.html && git -C /home/astroboy/wt/0330…
+
+ ● 1. None. The diff changes only the static title to  Pocket Conquest  and adds an explanatory comment. The served page has a single  0.8  literal, in  PRODUCT_VERSION .
+
+   Verdict: SHIP
+
+ ~ [⎇ fix-shell-env]                                                                                                                                                           Session: 181.66 AIC used

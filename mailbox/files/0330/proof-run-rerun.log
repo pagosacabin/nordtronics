@@ -1,0 +1,29 @@
+# 0330 proof_0330.py -- re-run by the 12:45 MST tick (2026-12-02 12:53 MST)
+# page: wt/0330 @ 2426580 served at 127.0.0.1:8995
+# base: wt/0327 @ 515ebb3 served at 127.0.0.1:8996
+PASS  A the menu shows the product version  [Pocket Conquest 0.8]
+PASS  A it is visible on the intro screen
+PASS  A the tab title agrees  [Pocket Conquest 0.8]
+PASS  B changing the constant changes the menu  [Pocket Conquest 9.9-test]
+PASS  B ... and the How to Play header  [Pocket Conquest 9.9-test — the whole rulebook. Everything here works with dice, tokens and simple arithmetic, so the same game plays on paper.]
+PASS  B ... and the tab title  [Pocket Conquest 9.9-test]
+PASS  B a fresh load is back to the real version  [Pocket Conquest 0.8]
+PASS  B no second product-version literal in the page body
+PASS  B the served HTML holds exactly one 0.8 literal  [1 occurrence(s)]
+PASS  B the static title no longer names a version
+/home/astroboy/nordtronics/mailbox/files/0330/proof_0330.py:59: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px = list(im.getdata())
+PASS  C dark: the version text reaches 4.5:1  [11.32 bg=(3, 5, 10) text=(202, 192, 174)]
+PASS  C light: the version text reaches 4.5:1  [11.32 bg=(3, 5, 10) text=(202, 192, 174)]
+PASS  D 320px: the menu buttons did not move  [[['New Game', 29, 363, 262, 48], ['Settings', 29, 419, 262, 48], ['How to Play', 29, 475, 262, 48]] vs [['New Game', 29, 363, 262, 48], ['Settings', 29, 419, 262, 48], ['How to Play', 29, 475, 262, 48]]]
+PASS  E 320px: no horizontal overflow
+PASS  E 320px: the version is still on one line  [Pocket Conquest 0.8]
+PASS  D 390px: the menu buttons did not move  [[['New Game', 45, 363, 300, 48], ['Settings', 45, 419, 300, 48], ['How to Play', 45, 475, 300, 48]] vs [['New Game', 45, 363, 300, 48], ['Settings', 45, 419, 300, 48], ['How to Play', 45, 475, 300, 48]]]
+PASS  E 390px: no horizontal overflow
+PASS  E 390px: the version is still on one line  [Pocket Conquest 0.8]
+PASS  D 480px: the menu buttons did not move  [[['New Game', 90, 365, 300, 48], ['Settings', 90, 421, 300, 48], ['How to Play', 90, 477, 300, 48]] vs [['New Game', 90, 365, 300, 48], ['Settings', 90, 421, 300, 48], ['How to Play', 90, 477, 300, 48]]]
+PASS  E 480px: no horizontal overflow
+PASS  E 480px: the version is still on one line  [Pocket Conquest 0.8]
+PASS  F no page errors
+
+RESULT: ALL PASS

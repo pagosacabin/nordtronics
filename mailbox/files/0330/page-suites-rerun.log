@@ -1,0 +1,10 @@
+# 0330 page suites -- re-run by the 12:45 MST tick against wt/0330 @ 2426580
+# (served at 127.0.0.1:8977/8985/8979/8993 -- the suites' own default ports)
+=== verify_taps.py
+RESULT: ALL PASS
+=== verify_splash.py
+page: 0 failure(s)
+=== verify_moved.py
+RESULT: ALL PASS
+=== verify_personality.py
+RESULT: ALL PASS
