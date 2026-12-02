@@ -1,0 +1,23 @@
+PASS  POST /friends -> 201
+PASS  create returns a game id and two distinct side tokens
+PASS  create says it is nord's move at ply 1
+PASS  GET /friends/{id} -> 200 with a board and the turn
+PASS  A's move -> 200
+PASS  B's poll sees A's move (ply 2, ember to move, the delivered board)
+PASS  out-of-turn post (nord twice) -> 409
+PASS  wrong token -> 403
+PASS  skipped ply -> 409
+PASS  malformed state -> 400
+PASS  every rejection left the stored state byte-identical
+PASS  B's move -> 200
+PASS  A's poll sees B's move (ply 3, nord to move)
+PASS  neither plaintext token is in the state file
+PASS  state file is 0600
+PASS  after a restart both clients read the same session (ply 3)
+PASS  play continues after the restart (ply 4 accepted)
+PASS  a 24-ply alternating game stays consistent (ply 28)
+PASS  100 friend sessions stored and readable
+SCALE create 31.7 ms/session, get 1.1 ms, post 57.2 ms, store 1050622 B total, 10506 B/session
+PASS  store stays a single file under 2 MB at 100 sessions
+
+all checks passed
