@@ -1,0 +1,30 @@
+Copilot (t17 copilot-main, gpt-6-luna), Herdr pane review of task 0331.
+
+Pass 1 -- diff 2426580..653c7f8 (initial implementation)
+  1. MINOR  renderFogControl() sets aria-pressed from the saved preference
+            (fogOnPref) while its blurb reports the active game's S.fogOn.
+            Loading a share code or save whose fog setting differs from this
+            device's preference can show "Fog on" selected while the game is
+            actually off. For an active 7x7 game the control state should
+            reflect S.fogOn.
+  2. No other findings. With fog off isRevealed() exposes the same full board
+     to both sides, the bot and payload readers. The flip logic snapshots and
+     restores reveals, codes preserve fogOn/fogSnap, and the barbarian phase
+     still runs in fog-off 7x7 games. The selected style matches the
+     difficulty ring.
+  Verdict: FIX
+
+Pass 2 -- diff 653c7f8..c0f3ab1 (fix for finding 1)
+  1. MAJOR  renderFogControl() treats any initialised 7x7 S as a live game
+            (S is initialised before the player starts). Before a game setFog()
+            updates the preference but skips changing S, so the control keeps
+            showing the old state; the same predicate makes the 6x5 blurb
+            unreachable. Gate on ui.started.
+  2. MINOR  decodeState() writes pc-fog, but hasSavedGame() calls it just to
+            validate a save, so merely checking for a Continue can overwrite the
+            preference for future games. Apply the update only on real load paths.
+  Verdict: FIX
+
+Pass 3 -- diff c0f3ab1..063dd44 (fixes for findings 1 and 2)
+  1. No findings.
+  Verdict: SHIP
