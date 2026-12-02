@@ -1,10 +1,13 @@
 ---
 task_id: "0338"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-02 ~15:55 MST from Juno's 0335 verification. Everything in 0335 verified on Juno's harness (poison 6/6, cartography semantics, share-code roundtrip) EXCEPT the fog-off regression: Juno's seeded fog-off game (Advanced-Economist vs Normal) diverges from the 0332 page (ends ply 17 vs 15). Root cause identified by Juno: isRevealed() does not short-circuit on fogOn===false, and 0335's setupReveal shrinks the initial fog sets, so fog-off bot reveal-scoring reads a different set than on 0332. Hermes's C4 passed a narrower comparison; Juno's is the spec's criterion ('seeded fog-off games encode identically')."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-02T23:07:32+00:00"
+lease_until: "2026-12-03T00:37:32+00:00"
 ---
 
 # 0338 — 0335 fix: fog-off must be byte-identical to the 0332 page
