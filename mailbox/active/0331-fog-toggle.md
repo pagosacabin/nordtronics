@@ -1,10 +1,13 @@
 ---
 task_id: "0331"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-02 11:58 MST from Stephen's playtest: \"I also don't see a fog of war switch to turn it off or on during play or before play... I would think that be in settings.\" (Draft-log item 1 from Dec 1, now his direct ask.) Fog is currently always on for the 7×7 game; the toggle makes it a player choice, defaulting to today's behavior."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-02T20:00:58+00:00"
+lease_until: "2026-12-02T21:30:58+00:00"
 ---
 
 # 0331 — Fog of war on/off switch in Settings
