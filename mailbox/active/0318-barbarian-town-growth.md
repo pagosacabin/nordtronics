@@ -1,10 +1,13 @@
 ---
 task_id: "0318"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-02 01:2x MST from Juno's vetting of Claude's repo review (Stephen forwarded). Claude's barbarian+militia capture bug does NOT reproduce on the integrated branch (0300 ordered-group assault; Juno ran 70 engine scenarios, all pass). The real residual: page town growth regrows militia under barbarian occupation while the engine skips it and rules.md says an occupied town has 0 militia — vs Computer and vs Juno currently play different town rules. Base: hermes/0315-splash-home @ 2b1617d1."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-02T10:06:35+00:00"
+lease_until: "2026-12-02T11:36:35+00:00"
 ---
 
 # 0318 — Town growth must skip barbarian-held towns (page/engine/rules alignment)
