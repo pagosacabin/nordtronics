@@ -1,10 +1,13 @@
 ---
 task_id: "0322"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-02 07:2x MST on Stephen's word. Juno's paired-seed audit on the merged page (250 layouts x 2 move orders) measured a 58.3% first-mover win rate, confirming ChatGPT's tourney (58.2%). Stephen chose the +1-army compensation knowing it overshoots bot-vs-bot (measured 45.2% first mover). Stacks on the 0321 release line; merge to main still awaits Stephen's final-playtest word."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-02T14:30:28+00:00"
+lease_until: "2026-12-02T16:00:28+00:00"
 ---
 
 # 0322 — Second-player compensation: Emberhold starts with 4 armies (v1.1 only)
