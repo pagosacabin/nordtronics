@@ -1,10 +1,13 @@
 ---
 task_id: "0340"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-02 ~16:45 MST on Stephen's direction. He played vs Friend, hit the 2,358-char PC3 code, and called the code-per-turn mechanic lame: 'create a code initially, create the session, then just keep that session going — we're on a VPS, we can keep this thing going, even if we scaled it we could scale it significantly.' Design: bridge-backed friend sessions; codes stay as the no-server fallback."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-02T23:54:47+00:00"
+lease_until: "2026-12-03T01:24:47+00:00"
 ---
 
 # 0340 — Bridge-backed friend sessions: one link, no code-per-turn
