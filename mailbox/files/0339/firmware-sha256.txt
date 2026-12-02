@@ -1,0 +1,2 @@
+acbe51669638fc53b9e13ad7a714a23f92edfb993ebc3da1faa92d57df31a25e  .pio/build/n16r8-photo/firmware.bin
+4fec2a0d99692fb00c94e3539c210dbd4822e1682e8b4ea6b44312a16eba4c6e  .pio/build/n16r8-photo-bench/firmware.bin

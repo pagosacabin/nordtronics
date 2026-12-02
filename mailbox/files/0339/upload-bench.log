@@ -1,0 +1,124 @@
+********************************************************************************
+Obsolete PIO Core v6.1.19 is used (previous was 6.2.0)
+Please remove multiple PIO Cores from a system:
+https://docs.platformio.org/en/latest/core/installation/troubleshooting.html
+********************************************************************************
+Processing n16r8-photo-bench (platform: espressif32@6.12.0; board: esp32-s3-devkitc-1; framework: espidf)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32-s3-devkitc-1.html
+PLATFORM: Espressif 32 (6.12.0) > Espressif ESP32-S3-DevKitC-1-N8 (8 MB QD, No PSRAM)
+HARDWARE: ESP32S3 240MHz, 320KB RAM, 8MB Flash
+DEBUG: Current (esp-builtin) On-board (esp-builtin) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-espidf @ 3.50500.0 (5.5.0) 
+ - tool-cmake @ 3.30.2 
+ - tool-esp-rom-elfs @ 0.0.1+20241011 
+ - tool-esptoolpy @ 2.40900.250804 (4.9.0) 
+ - tool-mkfatfs @ 2.0.1 
+ - tool-mklittlefs @ 1.203.210628 (2.3) 
+ - tool-mkspiffs @ 2.230.0 (2.30) 
+ - tool-ninja @ 1.7.1 
+ - tool-riscv32-esp-elf-gdb @ 12.1.0+20221002 
+ - tool-xtensa-esp-elf-gdb @ 12.1.0+20221002 
+ - toolchain-esp32ulp @ 1.23800.240113 (2.38.0) 
+ - toolchain-riscv32-esp @ 14.2.0+20241119 
+ - toolchain-xtensa-esp-elf @ 14.2.0+20241119
+Reading CMake configuration...
+Warning! Flash memory size mismatch detected. Expected 8MB, found 16MB!
+Please select a proper value in your `sdkconfig.defaults` or via the `menuconfig` target!
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 1 compatible libraries
+Scanning dependencies...
+No dependencies
+Building in release mode
+Retrieving maximum program size .pio/build/n16r8-photo-bench/firmware.elf
+Checking size .pio/build/n16r8-photo-bench/firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=         ]  14.3% (used 46696 bytes from 327680 bytes)
+Flash: [=====     ]  53.3% (used 1677509 bytes from 3145728 bytes)
+Configuring upload protocol...
+AVAILABLE: cmsis-dap, esp-bridge, esp-builtin, esp-prog, espota, esptool, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa
+CURRENT: upload_protocol = esptool
+Looking for upload port...
+Using manually specified: /dev/ttyUSB0
+Uploading .pio/build/n16r8-photo-bench/firmware.bin
+esptool.py v4.9.0
+Serial port /dev/ttyUSB0
+Connecting....
+Chip is ESP32-S3 (QFN56) (revision v0.2)
+Features: WiFi, BLE, Embedded PSRAM 8MB (AP_3v3)
+Crystal is 40MHz
+MAC: c4:9e:7e:08:6d:f4
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 460800
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00000000 to 0x00005fff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+Flash will be erased from 0x00010000 to 0x001a9fff...
+SHA digest in image updated
+Compressed 21088 bytes to 13414...
+Writing at 0x00000000... (100 %)
+Wrote 21088 bytes (13414 compressed) at 0x00000000 in 0.6 seconds (effective 306.3 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 118...
+Writing at 0x00008000... (100 %)
+Wrote 3072 bytes (118 compressed) at 0x00008000 in 0.0 seconds (effective 576.3 kbit/s)...
+Hash of data verified.
+Compressed 1677920 bytes to 661865...
+Writing at 0x00010000... (2 %)
+Writing at 0x0001c7c1... (4 %)
+Writing at 0x0002935c... (7 %)
+Writing at 0x00036bc8... (9 %)
+Writing at 0x0004315a... (12 %)
+Writing at 0x0004ee62... (14 %)
+Writing at 0x0005b756... (17 %)
+Writing at 0x000690a0... (19 %)
+Writing at 0x000c3f0b... (21 %)
+Writing at 0x000e8e36... (24 %)
+Writing at 0x000f1ca8... (26 %)
+Writing at 0x000f7932... (29 %)
+Writing at 0x000fd8cf... (31 %)
+Writing at 0x001037d4... (34 %)
+Writing at 0x0010961d... (36 %)
+Writing at 0x0010f13e... (39 %)
+Writing at 0x00114e79... (41 %)
+Writing at 0x0011aca3... (43 %)
+Writing at 0x001211d3... (46 %)
+Writing at 0x00126c82... (48 %)
+Writing at 0x0012caf8... (51 %)
+Writing at 0x001328eb... (53 %)
+Writing at 0x00138968... (56 %)
+Writing at 0x0013e773... (58 %)
+Writing at 0x00143a1d... (60 %)
+Writing at 0x00148ba1... (63 %)
+Writing at 0x0014e04e... (65 %)
+Writing at 0x00153992... (68 %)
+Writing at 0x00158edf... (70 %)
+Writing at 0x0015e5a6... (73 %)
+Writing at 0x001641a7... (75 %)
+Writing at 0x0016af10... (78 %)
+Writing at 0x001741db... (80 %)
+Writing at 0x0017ab56... (82 %)
+Writing at 0x00180966... (85 %)
+Writing at 0x00186a18... (87 %)
+Writing at 0x0018f17f... (90 %)
+Writing at 0x001953e2... (92 %)
+Writing at 0x0019b433... (95 %)
+Writing at 0x001a1e27... (97 %)
+Writing at 0x001a6e9f... (100 %)
+Wrote 1677920 bytes (661865 compressed) at 0x00010000 in 18.1 seconds (effective 740.0 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
+========================= [SUCCESS] Took 26.71 seconds =========================
+
+Environment        Status    Duration
+-----------------  --------  ------------
+n16r8-photo-bench  SUCCESS   00:00:26.711
+========================= 1 succeeded in 00:00:26.711 =========================
