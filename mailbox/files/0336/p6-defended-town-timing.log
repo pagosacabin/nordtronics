@@ -1,0 +1,4 @@
+economist siege(defended n,med,any-med): (34, 5.0, 5.0)  base: (35, 5, 5)
+explorer siege(defended n,med,any-med): (30, 10.0, 10.0)  base: (30, 10.0, 10.0)
+conqueror siege(defended n,med,any-med): (36, 5.0, 5.0)  base: (29, 9, 9)
+balanced siege(defended n,med,any-med): (33, 11, 11)  base: (33, 11, 11)

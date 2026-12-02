@@ -1,0 +1,42 @@
+0336 Copilot peer review -- pass 2 (after fix commit 3b8e516)
+Driven via the herdr-core pane t17 (copilot-main), manual approval, same session as pass 1.
+Prompt asked for numbered findings and a final 'Verdict:' line; no GitHub post (no PR in cabin-play).
+
+Second review pass for task 0336 on branch hermes/0336-siege-tech in /home/astroboy/wt/0336. Fix commit 3b8e516 addresses your three findings: (1) Siege no longer applies when barbarians 16:37
+    hold a town -- page siegeBonus() returns 0 on t.barbarians>0 and the bridge apply_move adds 'and not dst.get("barbarians", 0)'; (2) the bridge Cartography gate now requires a 7-wide
+    board (pc._is_seven_board) as well as fog; (3) pocket-conquest-bridge/agent_core.py now says '6 flat techs', documents siege and cartography, accepts 'T siege' and 'T cartography' in the
+    reply regex, and _tactics adds the smithing/siege bonus to its attack hints with the same barbarian exclusion. Please run: cd /home/astroboy/wt/0336 && git diff ded078d..3b8e516 ; then
+    reply with numbered findings (with severity) if any remain, or state 'no findings', and end with a line 'Verdict: SHIP' or 'Verdict: FIX'. Do not post to GitHub -- there is no PR for
+    this repo.
+ ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ● Compacting conversation history...
+
+ ❯ Thought for 1s
+
+ $ Shell Read the 0336 follow-up fixes 160 lines…
+   git -C /home/astroboy/wt/0336 --no-pager diff ded078d..3b8e516
+
+ ● Compaction completed
+    A new checkpoint has been added to your session.
+   └ Use /session checkpoints 10 to view the compaction summary.
+
+ ❯ Thought for 4s
+ ❯ Thought for 1s
+
+ / Search "_is_seven_board|def can_research|barbarians.*town|TECH_SIEGE_BONUS|siegeBonus" in *.py (wt/0336/pocket-conquest-bridge) 20 lines found
+ / Search "proof_techs|pytest|unittest" in *.py (wt/0336/pocket-conquest-bridge) 1 file found
+
+ ❯ Thought for 3s
+
+ PY Read proof_techs.py 312 lines read
+ PY Read pocket_conquest.py L730:860 (131 lines read)
+ PY Read agent_core.py L1:130 (130 lines read)
+
+ ● No findings
+
+   Verdict: SHIP
+
+ ~ [⎇ fix-shell-env]                                                                                                                                                           Session: 197.61 AIC used
+╻▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+
+╹▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀

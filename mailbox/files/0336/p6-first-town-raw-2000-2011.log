@@ -1,0 +1,4 @@
+siege [None, 1, 1, 11, 1, 1, 1, 5, 3, 1, 5, 3]
+   details: [(None, None, None, 1), (1, 'B6', 0, 1), (1, 'F3', 0, 1), (11, 'F4', 0, 1), (1, 'A2', 0, 1), (1, 'E5', 0, 1)]
+base [None, 1, 1, 17, 11, 1, 1, 5, 3, 1, 17, None]
+   details: [(None, None, None, None), (1, 'B6', 0, None), (1, 'F3', 0, None), (17, 'E2', 0, None), (11, 'A2', 0, None), (1, 'E5', 0, None)]

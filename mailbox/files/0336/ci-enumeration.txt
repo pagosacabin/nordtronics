@@ -1,0 +1,13 @@
+0336 CI enumeration -- pagosacabin/cabin-play (run at branch tip 3b8e516):
+
+$ ls -a .github
+ls: cannot access '.github': No such file or directory
+
+$ git ls-tree -r --name-only HEAD | grep -c "^\.github/"
+0
+
+$ gh run list --branch hermes/0336-siege-tech -R pagosacabin/cabin-play
+
+No workflow exists, so no run can trigger on the branch. The proof is the branch tip plus
+the local proof_0336.py run, the four page verify suites, the 0335 regression rerun, and
+the bridge proof_techs.py run. No ntfy receipt applies (no compiled artifact, no workflow).
