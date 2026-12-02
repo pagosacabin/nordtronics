@@ -1,10 +1,13 @@
 ---
 task_id: "0315"
-status: filed
-iteration: 2
+status: in_progress
+iteration: 3
 proof: []
 notes: "Filed 2026-12-01 from Stephen's playtest (Menu screenshot 18:56 MST); amended 19:00 MST with his terminology correction and splash design. Terminology (Stephen's): the screen with New Game/Continue/Settings/How to Play buttons is the MENU (title screen) — Juno had been calling it the splash. A splash is a momentary thing: the full painted picture fades in, holds briefly, then the menu fades into existence over it. His direction: (1) back-to-menu lands on the menu (title) screen, not the flat #/menu screen; (2) add a real splash sequence using the existing full splash art — picture fades in, menu fades in over it slowly; (3) the flat #/menu screen and the flat Play/Settings/Docs cards look like the old design next to the painted art. Base: hermes/0310-painted-art @ ad7ecefc. 0312/0313/0314 fork from the same tip; integrate by merge. 0313 owns dark-scheme contrast measurement — this task's restyle must keep text at or above 3:1 in both schemes, measured with the same harness."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-02T05:01:54+00:00"
+lease_until: "2026-12-02T06:31:54+00:00"
 ---
 
 # 0315 — A real splash, then the menu: title screen as home, home-flow screens in the painted register
