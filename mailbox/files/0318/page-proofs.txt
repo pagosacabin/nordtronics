@@ -1,0 +1,42 @@
+== page served from /home/astroboy/wt/0318/pocket-conquest-page at http://127.0.0.1:8985/index.html
+
+== 0318 page regression proof
+== A/B growth on a barbarian-held town vs a free town (C5, D1)
+PASS  ply 3: held town stays 0 militia, free town grows to 2  [{"held": 0, "free": 2, "heldBarb": 2}]
+PASS  ply 6: held town still 0, free town 3  [{"held": 0, "free": 3, "heldBarb": 2}]
+PASS  ply 9: held town still 0, free town capped at 4  [{"held": 0, "free": 4, "heldBarb": 2}]
+PASS  after liberation the town regrows (0 -> 1)  [{"held": 1, "free": 4, "heldBarb": 0}]
+PASS  and keeps growing (1 -> 2)  [{"held": 2, "free": 4, "heldBarb": 0}]
+
+== C co-occupied assault on the page
+   strong attacker: {"ok": true, "from": "D5", "target": "C5", "owner": "nord", "armies": 20, "militia": 0, "barbarians": 0, "ownedWithBarb": []}
+PASS  strong attacker takes the town  [{"ok": true, "from": "D5", "target": "C5", "owner": "nord", "armies": 20, "militia": 0, "barbarians": 0, "ownedWithBarb": []}]
+PASS  the captured tile has 0 militia and 0 barbarians  [{"ok": true, "from": "D5", "target": "C5", "owner": "nord", "armies": 20, "militia": 0, "barbarians": 0, "ownedWithBarb": []}]
+PASS  no owned tile carries barbarians  [[]]
+PASS  60 one-army assaults: every capture cleared both groups, no owned tile carried barbarians  [0 captures in 60; 0 violations]
+
+== D the sentence is on the Docs screen and in the bridge rules string
+PASS  Docs screen carries the both-defenders sentence  [docs chars 8641]
+PASS  Docs town-growth paragraph says an occupied town does not regrow
+PASS  bridge-prompt rules string carries the sentence  [2851 chars]
+PASS  no JS page errors  [[]]
+
+RESULT: ALL PASS
+
+== page suites
+--- verify_taps.py
+PASS  no attack panel against an own town  [None]
+
+RESULT: ALL PASS
+--- verify_moved.py
+PASS  no JS page errors  [[]]
+
+RESULT: ALL PASS
+--- verify_personality.py
+PASS  no JS page errors  [[]]
+
+RESULT: ALL PASS
+--- verify_splash.py
+PASS  no JS page errors anywhere in the run
+
+page: 0 failure(s)

@@ -1,0 +1,44 @@
+== branch: hermes/0318-barbarian-town-growth  tip: 6ad8f6dda28a279d0d23675ae9a94c21da87a045  base: 2b1617d1e5d0314488ce28658002be2c5875c5c8
+
+== engine selftests
+agent_core selftest total failures: 0
+pocket_conquest selftest total failures: 0
+agent_core selftest total failures: 0
+
+== 0318 engine regression proof
+== setup
+PASS  co-occupied tile is a town with militia 2 and barbarians 2  [militia 2 barbarians 2]
+
+== strong attacker (20) x 300 seeded runs
+PASS  every capture cleared both groups and no owned tile carried barbarians  [300 captures in 300 runs; 0 violations]
+PASS  a strong attacker captures in most runs  [300/300]
+
+== weak attacker (1) x 300 seeded runs
+PASS  every weak-attacker capture cleared both groups  [3 captures in 300 runs; 0 violations]
+
+== the occupied town does not grow militia in the engine
+PASS  engine growth leaves an occupied town's militia unchanged  [[2, 2, 2]]
+
+RESULT: ALL PASS
+
+== existing engine proofs
+--- proof_techs.py
+PASS bridge_agent_researches_in_a_probe_game -- local bridge on :8799 with a loopback stub -> move 'T banking' (prompt carried TECH: rules and offered T banking); engine applies it: techs ['banking'], gold 25
+
+proof_techs total failures: 0
+--- proof_v11_fog.py
+      rules.md 8387 bytes, prompt 3720 bytes: both carry all rule systems
+PASS: rules.md and the AI prompt carry every rule system
+proof total failures: 0
+--- proof_v11_board.py
+PASS growth_caps_and_repeats -- militia by turn 10 (growth on 3, 6, 9): {'D1': 4, 'E3': 4, 'C5': 4, 'G5': 4}
+PASS prompt_names_the_new_board -- prompt says 7x7 (A-G,1-7) for a v1.1 board and 6x5 (A-F,1-5) for a v1.0 one
+proof_v11_board total failures: 0
+--- proof_split_stacks.py
+PASS  the game terminated (winner or frame cap) without an exception  [frames=600, winner=None]
+
+RESULT: ALL PASS
+--- proof_treasures.py
+PASS the old engine carries no treasure field at all
+
+FAILURES: 0

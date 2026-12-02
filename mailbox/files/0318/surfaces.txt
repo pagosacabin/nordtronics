@@ -1,0 +1,24 @@
+== canonical sentence, as written on each surface (branch 6ad8f6d)
+
+--- 1. rules.md (Barbarians)
+- If barbarians wipe out a town's militia they **occupy** the town: it pays no
+  income to anyone until a player stack destroys the occupying barbarians. Then
+  the town is normal again with 0 militia and regrows. An occupied town has 0
+  militia and never holds a stack, so the only thing defending it is the
+  barbarian stack itself. If militia and barbarians are ever both present on one
+  town, an attacker must clear both groups to take it.
+- Attacking an occupied town with a stack means fighting the barbarians that
+  hold it, and you take the town only if you destroy them. If your stack breaks
+  off, the barbarians keep the town.
+
+--- 2. bridge prompt (agent_core._RULES_CONDENSED, built prompt)
+initial-position prompt: 3901 chars
+Barbarians that beat a town's militia occupy it: no income until a stack of yours destroys them; an occupied town has 0 militia and does not regrow, and if militia and barbarians are both present, both must be cleared to take it (then it regrows from 0). TOWN GROWTH: at the start of every third turn (3, 6, 9, ...) every town on 
+
+--- 3. page Docs screen (Barbarians list + Town growth paragraph)
+            <li>If barbarians wipe out a town's militia they <b>occupy</b> the town: it pays no income to anyone until a player stack destroys the occupying barbarians. Then the town is normal again with 0 militia and regrows. An occupied town has 0 militia and does not regrow until the barbarians are destroyed; if militia and barbarians are ever both present, an attacker must clear both groups to take the town.</li>
+          <p>At the start of every third turn (turns 3, 6, 9 &hellip;) each town on the board gains 1 militia, up to a maximum of 4 &mdash; owned or neutral, but never a town occupied by barbarians: it has 0 militia and does not regrow until the occupying barbarians are destroyed. <span class="paper">On paper: add a token, or turn a die to show the militia, and skip a town with a barbarian token on it.</span></p>
+
+--- 4. page statePayload rules string (sent to the bridge)
+source literal: 2754 chars (plus the 2-char capital id at runtime)
+An occupied town has 0 militia and does not regrow until the barbarians are destroyed; if militia and barbarians are ever both present, an attacker must clear both groups to take the town. Win by occupying the enemy capi
