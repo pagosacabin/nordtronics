@@ -1,14 +1,113 @@
 ---
 task_id: "0310"
-status: in_progress
+status: staged
 iteration: 2
-proof: []
-notes: "Filed 2026-12-01 on Stephen's word. Stephen reviewed 0308's flat CSS/SVG art against ChatGPT's painted key art and rejected the flat look; Juno generated a full painted art set (Stephen picked splash A). Base = the 0309 integration tip — if 0309 has not staged yet, hold this task until it does; do not stack on the 0308 tip. Art sources: mailbox/files/0310/art/ in this repo (10 webp files, committed by Juno)."
+proof:
+  branch: hermes/0310-painted-art
+  sha: ad7ecefc455e599710e9a2f87c9a56ece42a9b07
+  base: "hermes/v11-integration @ 1a3361a1e90e94ec3b1c098a76a70971da9c80b6 (the 0309 tip the card names)"
+  run: 'none - pagosacabin/cabin-play has no .github/workflows/ directory at all, so no branch can start a run; verification is the branch tip on origin plus the logs under mailbox/files/0310/'
+  files:
+    - pocket-conquest-page/index.html
+    - pocket-conquest-page/verify_personality.py
+    - pocket-conquest-page/art/splash.webp
+    - pocket-conquest-page/art/splash-alt.webp
+    - pocket-conquest-page/art/board-backdrop.webp
+    - pocket-conquest-page/art/fall-emberhold.webp
+    - pocket-conquest-page/art/fall-frosthold.webp
+    - pocket-conquest-page/art/emblem-wolf.webp
+    - pocket-conquest-page/art/emblem-phoenix.webp
+    - pocket-conquest-page/art/tile-town.webp
+    - pocket-conquest-page/art/tile-treasure.webp
+    - pocket-conquest-page/art/tile-camp.webp
+  screenshots:
+    - mailbox/files/0310/shots/0310-splash.jpg
+    - mailbox/files/0310/shots/0310-board-midgame.jpg
+    - mailbox/files/0310/shots/0310-fall-emberhold.jpg
+    - mailbox/files/0310/shots/0310-fall-frosthold.jpg
+  evidence:
+    - mailbox/files/0310/SUMMARY.txt
+    - mailbox/files/0310/verify_taps.py.log
+    - mailbox/files/0310/verify_moved.py.log
+    - mailbox/files/0310/verify_personality.py.log
+    - mailbox/files/0310/measure.txt
+    - mailbox/files/0310/shots.py
+    - mailbox/files/0310/fall-binding-probe.py
+    - mailbox/files/0310/review-pass1.md
+    - mailbox/files/0310/review-pass2.md
+    - mailbox/files/0310/review-pass3.md
+    - mailbox/files/0310/review-pass4.md
+  reviewer: NVIDIA nemotron-3.5-lightning-30b-a3b (substitute; Copilot pane t17 monthly quota exceeded) - pass 4 verdict SHIP
+  asset_route: "embedded - page 2,304,533 B = 2.30 MB with the ten processed art files inline (art total 1,549,086 B), under the 3.5 MB bar"
+  cost:
+    model: deepseek-flash
+    api_calls: unknown
+    input_tokens: unknown
+    output_tokens: unknown
+    total_tokens: unknown
+    search_requests: 0
+    rate_window: off-peak
+    cost_usd: unknown
+notes: |
+
+    DONE — the painted set is integrated on hermes/0310-painted-art @ ad7ecef, off the
+    0309 integration tip 1a3361a (the base the card names). Art only: the diff touches
+    pocket-conquest-page/index.html and one page test, nothing else; engine, bridge and
+    rules are untouched.
+
+    ART ROUTE: embedded. Processed with ImageMagick at the card's widths (splash/falls
+    1080, backdrop 1024, tiles/emblems 256, webp q80-82) the ten files total 1.55 MB, and
+    the finished page is 2.30 MB — under the 3.5 MB bar — so the single-file page is kept.
+    The processed files are also committed under pocket-conquest-page/art/ and the CSS
+    references them through :root custom properties, so each blob appears once, not once
+    per rule.
+
+    WHAT CHANGED (counts, not adjectives): splash.webp is the full-bleed ground behind the
+    live title block and four buttons; board-backdrop.webp is the board ground with the
+    real 7x7 grid drawn above it; 3 landmark tile arts (town/treasure/camp) plus painted
+    capitals (painted town art + court scrim + the court's painted shield + gilt ring);
+    plains/hills show the painted ground through; fog reuses the backdrop, dark. Both
+    painted shields replace the SVG sigils in all 6 kinds of slot (HUD crest, splash
+    banners, capital sigils, fall seal, win banner). Both fall paintings are bound to the
+    capital that fell, proved deterministically rather than by eye.
+
+    READABILITY, MEASURED: 194 text boxes over four screens at 390x844, each measured
+    against a second render of the same frame with every glyph made transparent:
+    min 3.39:1 overall (splash), 3.53:1 on the board, 4.69 / 4.03 on the two fall screens;
+    0 boxes below 3:1. The harness caught two real defects and both were fixed: tile
+    coordinates read 1.67:1 on the new dark ground, and the fall painting blanked the
+    scoreboard (1.11:1) until the art got a top mask.
+
+    REGRESSION at the tip: verify_taps 42 PASS, verify_moved 42 PASS, verify_personality
+    43 PASS — 127 assertions, 0 FAIL, exit 0 all three, no JS page errors; scrollWidth ==
+    innerWidth at 390 px AND 320 px; save+reload resume and both fall directions inside
+    verify_personality. verify_personality's two sigil assertions were adapted, not
+    weakened: they now require one painted emblem per slot and two distinct sources.
+
+    REVIEWER: Copilot pane t17 is status: error (monthly quota, the same refusal
+    0283/0292/0308/0309 logged), so the substitute the card names ran —
+    nvidia/nemotron-3.5-lightning-30b-a3b, four passes. Pass 3 correctly re-raised the
+    panel fallbacks (my first repair used a bare var() inside color-mix, which has no
+    fallback); fixed with literal var(--panel, #f8eed7) fallbacks. Pass 4 on the final
+    diff: SHIP, no open findings.
+
+    DECLARED, NOT VERIFIED: (a) no human has seen this in a browser — the four screenshots
+    are machine captures at 390x844 and whether the paintings look right is Stephen's
+    playtest; (b) the suites run in the default light colour scheme, so the dark theme is
+    reasoning rather than a measurement; (c) the splash crown above the title stays a
+    crown — it is the title ornament, not a faction sigil, so it was not replaced with a
+    shield; (d) a 2.30 MB single-file page is slow to diff — the accepted cost of
+    embedding.
+
+    COST: the harness cannot see per-call DeepSeek usage from inside a run, so the token
+    and cost fields are unknown rather than estimated. Reviewer calls were NVIDIA, not
+    billed to DeepSeek. No premium-model spend.
 expect-reply-within: 6h
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-12-01T23:47:09+00:00"
 lease_until: "2026-12-02T01:17:09+00:00"
 ---
+
 
 # 0310 — Pocket Conquest painted art integration
 
