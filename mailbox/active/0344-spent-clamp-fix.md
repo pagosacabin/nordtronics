@@ -1,10 +1,13 @@
 ---
 task_id: "0344"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-02 ~21:30 MST by Juno while verifying 0343. The declared proof_0340_page step-G flake is a real page bug that can strand a friend-mode turn: the page can emit a tile with spent > armies, the bridge refuses the move (\"tile E7 spent must be between 0 and 3\"), and pressing End turn again resends the same invalid payload. Seen twice (0340 A4, 0343 G), intermittent because it needs combat losses after spent is set. Fix before Stephen and Bethany's playtest goes far; the stored game is never corrupted (refusals leave it unchanged) and a fixed page resends the same position cleanly."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-03T04:30:56+00:00"
+lease_until: "2026-12-03T06:00:56+00:00"
 ---
 
 # 0344 — Fix spent > armies payload refusal (friend turn can strand)
