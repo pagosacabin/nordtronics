@@ -1,10 +1,13 @@
 ---
 task_id: "0349"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-03 ~07:50 MST by Juno on Stephen's yes to the daily-learning finding: Hermes Mixture of Agents presets (docs: https://hermes-agent.nousresearch.com/docs/user-guide/features/mixture-of-agents). Stephen approved: list presets, build a DeepSeek-only preset, prove it A/B on one hard task vs plain Flash. Note Hermes runs v0.23.2 (updates parked); the docs describe the current release, so MoA availability on the installed version is part of what this task establishes."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-03T15:00:33+00:00"
+lease_until: "2026-12-03T16:30:33+00:00"
 ---
 
 # 0349 — MoA preset: DeepSeek-only build + A/B proof vs plain Flash
