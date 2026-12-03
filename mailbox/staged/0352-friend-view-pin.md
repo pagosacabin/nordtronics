@@ -114,7 +114,7 @@ notes: |
   DECLARED: (a) the base moved during the run: 88de47c (91b29be) -> rebased to 98c02ea while 0351
   was still unverified -> rebased back to 91b29be when Juno's archive landed, each push
   `--force-with-lease` and never to main. The tree shipped is 91b29be + the 0352 hunks. (b) A stale `python3 -m http.server` from an earlier task's harness was found on port
-  8994 serving a DIFFERENT page (md5 cd2b821a -- the preview page); that would have made a 0340
+  8994 serving a DIFFERENT page (md5 cd2b821a -- the page the preview served before 0351); that would have made a 0340
   run test the wrong tree. It was killed, and the new harness now picks a free port and refuses
   to run unless the served bytes match the local file; the first run of the new harness was
   discarded for exactly that reason. (c) An intermediate harness version asserted a "Your turn is
