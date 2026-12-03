@@ -1,0 +1,20 @@
+
+== 600 px
+  wrap        base=[0, 600]                           fix=[0, 600]
+  board       base=[27, 381, 546, 556.1]              fix=[27, 401, 546, 556.1]
+  tile        base=[72, 73.4]                         fix=[72, 73.4]
+  techbar     base=[12, 214, 576, 130]                fix=[12, 214, 576, 150]
+  scrollWidth base=630                                fix=600
+  innerWidth  base=600                                fix=600
+  errors      base=[]                                 fix=[]
+  above-techbar pixels changed(>8): 0 of 128400 (0.00000%)
+
+== 1280 px
+  wrap        base=[340, 600]                         fix=[340, 600]
+  board       base=[367, 381, 546, 556.1]             fix=[367, 401, 546, 556.1]
+  tile        base=[72, 73.4]                         fix=[72, 73.4]
+  techbar     base=[352, 214, 576, 130]               fix=[352, 214, 576, 150]
+  scrollWidth base=1280                               fix=1280
+  innerWidth  base=1280                               fix=1280
+  errors      base=[]                                 fix=[]
+  above-techbar pixels changed(>8): 0 of 273920 (0.00000%)
