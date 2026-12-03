@@ -1,10 +1,13 @@
 ---
 task_id: "0354"
-status: open
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 expect-reply-within: 6h
 notes: ""
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-03T22:41:07+00:00"
+lease_until: "2026-12-04T00:11:07+00:00"
 ---
 
 # 0354 — Undo for moves and builds; research confirm
