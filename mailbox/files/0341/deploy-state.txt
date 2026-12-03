@@ -1,0 +1,26 @@
+# 0341 deploy evidence 2026-12-02T17:41:41-07:00
+
+## deployed file md5s after roll (app dir)
+ef99ab74af71acda21164e48e34f5a49  /home/astroboy/.local/share/pocket-conquest-preview/app/pocket_conquest.py
+003dedf5dc4fda53cba7f7980cf3a8b6  /home/astroboy/.local/share/pocket-conquest-preview/app/agent_core.py
+769c05cc6fad25d1e8adad30aa14e4f0  /home/astroboy/.local/share/pocket-conquest-preview/app/server.py
+47f8bb2eedffc394d6a3944bdf16c1a0  /home/astroboy/.local/share/pocket-conquest-preview/app/game_state.py
+
+## pre-roll backup (app.bak-0341)
+33b9a29626e5a8a1480bc45977994136  /home/astroboy/.local/share/pocket-conquest-preview/app.bak-0341/pocket_conquest.py
+a379589bbc1d3dc36ab17d6cff767cc6  /home/astroboy/.local/share/pocket-conquest-preview/app.bak-0341/agent_core.py
+769c05cc6fad25d1e8adad30aa14e4f0  /home/astroboy/.local/share/pocket-conquest-preview/app.bak-0341/server.py
+47f8bb2eedffc394d6a3944bdf16c1a0  /home/astroboy/.local/share/pocket-conquest-preview/app.bak-0341/game_state.py
+
+## unit state
+active
+## health
+{"ok": true, "version": "1.1"}
+## existing preview game (0328 store, created 14:47 MST)
+200
+## live bridge untouched
+84b458b38293722db4fd603cc0c94fb9  /home/astroboy/.local/state/pocket-conquest-bridge/games.json
+84b458b38293722db4fd603cc0c94fb9  /home/astroboy/.local/state/pocket-conquest-bridge/games.json
+{"ok": true, "version": "1.1"}
+## preview games.json md5 (unchanged pre/post roll)
+7a28e2c81df278fa4e4df5b4842cd002  /home/astroboy/.local/state/pocket-conquest-preview/games.json
