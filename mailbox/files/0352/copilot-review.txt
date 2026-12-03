@@ -1,0 +1,21 @@
+Copilot peer review (Herdr pane t17, Copilot Fusion -> gpt-6-luna), read-only pass over the
+0352 diff. Prompt asked for at most 8 numbered findings tagged BLOCKER/MAJOR/NIT plus a final
+verdict line, and forbade edits.
+
+It reviewed commit 88de47c (the pre-rebase tip). c8add41 is the same tree rebased onto
+98c02ea -- the commit diff and the page bytes it covers are identical (git diff 98c02ea..c8add41
+== git diff 91b29be..88de47c), so the review applies unchanged.
+
+--- findings, verbatim ---
+
+1. [NIT]  pocket-conquest-page/index.html:2901-2903  — A resumed pre-0352 friend save without
+   a matching side record still follows  S.turn  until a share code is loaded; this is the
+   documented legacy fallback.
+
+   Verdict: SHIP
+
+--- end ---
+
+No BLOCKER, no MAJOR. The single NIT is the fallback the task itself specifies ("Legacy saves
+without it fall back to S.turn ... until the next code load"), and the harness pins that
+behaviour as check F2.
