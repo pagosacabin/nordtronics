@@ -1,0 +1,19 @@
+tagline text: Build your kingdom. Discover hidden treasures. Command your armies. Conquer the crown.
+tagline box: {'x': 89.34375, 'y': 527.9375, 'width': 233.296875, 'height': 59.0625} menu box: {'x': 56, 'y': 357.9375, 'width': 300, 'height': 160} last button bottom: 517.9375
+doc scrollHeight/innerHeight: [915, 915]
+shot 0350-intro-412
+quickstart open: True
+tier order: ['tier-quickstart', 'tier-basic', 'tier-advanced', 'tier-complete']
+quickstart words: 143 non-empty lines: 9
+shot 0350-docs-quickstart-412
+shot 0350-docs-basic-412
+shot 0350-docs-advanced-412
+shot 0350-docs-complete-412
+complete tier first para: A 7×7 grid, columns A–G and rows 1–7, 49 tiles. Every tile is orthogonal to its neighbours
+card order/desc/height: [['computer', 'Play immediately.', 82], ['friend', 'Play a friend by link or share code.', 70], ['juno', 'Play against your online AI opponent.', 69], ['agent', 'Connect your own AI.', 67]]
+shot 0350-play-cards-412
+agent pane visible: True details open: False
+shot 0350-agent-closed-412
+details open after tap: True
+shot 0350-agent-open-412
+page errors: []

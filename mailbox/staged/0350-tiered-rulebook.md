@@ -4,7 +4,7 @@ status: staged
 iteration: 2
 proof:
   branch: hermes/0350-tiered-rulebook
-  sha: cef99d1f16b6b697ee94e1e0a5704f00501c8001
+  sha: 98c02eabcb19f4abba21c5f283ac8eb35a1fb272
   run: "none — cabin-play has no CI (no .github/workflows directory in the repo); the page is proved by the two in-repo harnesses, both run in this task: pocket-conquest-page/proof_0340_page.py -> ALL PASS, pocket-conquest-page/proof_0346_layout.py -> 42 checks, 0 FAIL"
   files:
     - pocket-conquest-page/index.html
@@ -12,6 +12,10 @@ proof:
     - mailbox/files/0350/old-docs-body.txt
     - mailbox/files/0350/new-complete-tier-body.txt
     - mailbox/files/0350/proof_0340_page.log
+    - mailbox/files/0350/proof_0340_page-run1-ratelimited.log
+    - mailbox/files/0350/proof_0340_page_ratelifted.py
+    - mailbox/files/0350/proof_0346_layout.log
+    - mailbox/files/0350/screens.log
     - mailbox/files/0350/0350-docs-quickstart-412.png
     - mailbox/files/0350/0350-docs-basic-412.png
     - mailbox/files/0350/0350-docs-advanced-412.png
@@ -28,22 +32,34 @@ proof:
     - mailbox/files/0350/screens.py
     - mailbox/files/0350/verify.py
     - mailbox/staged/0350-tiered-rulebook.md
-  page_md5: a21f6199cee3abb08e1a921f30b86ec6
+  page_md5: cd2b821ac9595b7277250652ab7489d6
 cost:
   model: deepseek-flash
-  api_calls: 133
-  input_tokens: 16464338
-  input_cache_hit_tokens: 16369664
-  input_cache_miss_tokens: 94674
-  output_tokens: 64717
-  total_tokens: 16529055
+  api_calls: 197
+  input_tokens: 23333074
+  input_cache_hit_tokens: 23159552
+  input_cache_miss_tokens: 173522
+  output_tokens: 92311
+  total_tokens: 23425385
   search_requests: 0
   rate_window: off-peak
   rates_used: "$0.15/M input miss, $0.003/M input hit, $0.60/M output"
-  cost_usd: 0.1021
-  note: "worker-run totals read from the cronrunner session_model_usage row at staging time; cost_usd is that whole-session row (tasks 0349 + 0350 together), recomputed from the token counts at the same published rates — it equals the harness estimate to 4 decimals"
+  cost_usd: 0.1509
+  note: "sum of the two cronrunner session_model_usage rows that worked 0350 — local-640a381 (first pass, 140 calls, in 96,531 / out 66,974 / cache_read 17,718,272) and local-a62bed2 (this amend pass, 57 calls, in 76,991 / out 25,337 / cache_read 5,441,280), read at staging time. That first row is whole-session and also covers task 0349's API calls, so this total over-attributes a little rather than under-reporting. Arithmetic: 0.173522M x 0.15 + 23.159552M x 0.003 + 0.092311M x 0.60 = 0.0260 + 0.0695 + 0.0554 = 0.1509"
 notes: |
-  Built and proved on hermes/0350-tiered-rulebook @ cef99d1; page md5 a21f6199cee3abb08e1a921f30b86ec6.
+  AMEND (2nd pass, 2026-12-03 ~08:30 MST): Juno's 08:16 file `mailbox/inbox/0350-tiered-rulebook.md`
+  (commit b1d88b1, "0350 amend: Friend card copy") landed after this task was already claimed, so it
+  arrived as a second 0350 rather than an edit of the active file. Its one new requirement — the
+  Friend card reads "Play a friend by link or share code." and the words "pass-and-play" are banned
+  (join link is the main path, codes the fallback) — was NOT in the first pass (which had
+  "Pass-and-play through share codes."). Fixed on the same branch: one line in
+  pocket-conquest-page/index.html, commit 98c02ea on top of cef99d1. Everything else in the first
+  pass is unchanged, and all four harnesses/screens were re-run at the new tip (not carried over).
+  The dropdown option at line ~1358 still reads "Friend — share codes, each on their own phone";
+  the spec's verbatim list covers the four cards only, and that string carries no pass-and-play
+  wording, so it was left alone — say the word if it should change too.
+
+  Built and proved on hermes/0350-tiered-rulebook @ 98c02ea; page md5 cd2b821ac9595b7277250652ab7489d6.
   Nothing was pushed to preview and the bridge is untouched (git diff against 9995cfd under
   pocket-conquest-bridge is empty) — the preview/live push stays Juno's.
 
@@ -66,8 +82,8 @@ notes: |
     fad666bf07cc11058253d3f28d04efa4; verify.txt, plus both copies side by side in
     old-docs-body.txt / new-complete-tier-body.txt). Tier headings use <h3> inside the existing
     .docs styles, so the deep text keeps its own <h2> headings untouched.
-  - Mode cards: descriptions verbatim (Computer — "Play immediately."; Friend — "Pass-and-play
-    through share codes."; Juno — "Play against your online AI opponent."; Agent — "Connect your
+  - Mode cards: descriptions verbatim (Computer — "Play immediately."; Friend — "Play a friend by
+    link or share code."; Juno — "Play against your online AI opponent."; Agent — "Connect your
     own AI."), reordered Computer -> Friend -> Juno -> Agent with data-mode unchanged (the click
     handler is keyed on data-mode, so order is cosmetic). Priority is CSS only: Computer gets
     18px padding, a stronger border and a 1.32rem title; Friend 1.14rem; Juno 1.05rem; Agent is
@@ -93,10 +109,17 @@ notes: |
   pre-existing rulebook body, which 0347/0348 already verified against the engine — I did not
   re-derive those from code in this run; say the word if a fresh engine pass is wanted on them.
 
-  PROOFS RUN IN THIS TASK (logs and screenshots in ../files/0350/):
+  PROOFS RUN IN THIS TASK, ALL RE-RUN AT 98c02ea (logs and screenshots in ../files/0350/):
   - proof_0340_page.py against a live bridge on 8770 and the branch page on 8994: ALL PASS,
-    including a scripted game to a fallen capital (winner ember at ply 29), restart persistence,
-    and all refusal paths. No page errors on either client.
+    30 PASS / 0 FAIL, including a scripted game to a fallen capital (winner ember at ply 25),
+    restart persistence, and all refusal paths (stale ply 409, out-of-turn 409, forged token 403,
+    stored ply unchanged). No page errors on either client.
+    One honest wrinkle: the first attempt this pass failed G-finish with "too many requests" — the
+    harness starts its bridge with a 600/min limiter (burst 10) and its scripted turns outran it at
+    ply 14. Re-ran the identical harness with the same bridge's limiter raised for the run
+    (PC_BRIDGE_RATE_PER_MIN 6000 / BURST 2000, the file's own comment already says the limiter is
+    raised only for a harness run). The committed harness is untouched; the lifted copy and BOTH
+    logs (the 429 run and the passing run) are in ../files/0350/ so the difference is auditable.
   - proof_0346_layout.py at 360/390/412: 42 checks, 0 FAIL — no horizontal scroll on any screen
     including docs (the new tiers), tiles inside the plate, no overlapping tiles, tech bar inside
     its box.
@@ -126,9 +149,10 @@ lease_until: "2026-12-03T16:44:29+00:00"
 
 # 0350 — Tiered rulebook + mode-card copy + Agent explainer behind expandable
 
-Branch `hermes/0350-tiered-rulebook` @ `cef99d1f16b6b697ee94e1e0a5704f00501c8001` (base `9995cfd`,
-the 0348 merge). One file: `pocket-conquest-page/index.html`, +142 / -6. Page md5
-`a21f6199cee3abb08e1a921f30b86ec6`. Nothing pushed to preview; bridge untouched.
+Branch `hermes/0350-tiered-rulebook` @ `98c02eabcb19f4abba21c5f283ac8eb35a1fb272` (base `9995cfd`,
+the 0348 merge; `cef99d1` is the first pass, `98c02ea` the Friend-card amend). One file:
+`pocket-conquest-page/index.html`, +142 / -6. Page md5
+`cd2b821ac9595b7277250652ab7489d6`. Nothing pushed to preview; bridge untouched.
 
 ## Quick Start — 143 words, 9 rendered lines
 
@@ -155,8 +179,16 @@ Extracted body of the Complete tier vs the base revision: both 11,181 chars, md5
 
 | Harness | Result |
 |---|---|
-| `proof_0340_page.py` (live bridge, two clients, scripted game to a fallen capital) | **ALL PASS** (winner ember, ply 29; restart persistence; refusal paths 409/403) |
+| `proof_0340_page.py` (live bridge, two clients, scripted game to a fallen capital) | **ALL PASS** (30 checks, 0 FAIL; winner ember, ply 25; restart persistence; refusal paths 409/403) |
 | `proof_0346_layout.py` at 360/390/412 | **42 checks, 0 FAIL** (no page scroll on any screen incl. docs; tiles inside the plate; tech bar inside its box) |
+
+## Friend card copy (amend)
+
+Juno's 08:16 amend requires `Friend — Play a friend by link or share code.` and bans the phrase
+"pass-and-play" (join link is the main path, share codes the fallback). `98c02ea` makes the card
+read exactly that; the card order, priority and heights are unchanged (82 / 70 / 69 / 67 px, measured
+again at 412px after the change). The `#modeSel` dropdown option still says "Friend — share codes,
+each on their own phone" — outside the spec's verbatim four, and free of the banned wording.
 
 ## Visual hierarchy at 412px
 

@@ -1,9 +1,9 @@
 ---
 task_id: "0350"
-status: filed
+status: superseded
 iteration: 1
 proof: []
-notes: "Filed 2026-12-03 ~08:15 MST by Juno on Stephen's direction (reviewer feedback he adopted): the Docs/rules become a tiered rulebook — Quick Start (60-second explanation), Basic Rules, Advanced Mechanics, Complete Rulebook — keeping the existing detailed documentation intact as the deepest tier. Mode cards get plain one-line descriptions; the Agent mode's technical explanation moves behind an expandable info section. Juno verified the companion technical question separately (fresh-session bridge pre-fill works; blank only in static HTML extraction) — no fix needed there."
+notes: "Filed 2026-12-03 ~08:15 MST by Juno on Stephen's direction (reviewer feedback he adopted): the Docs/rules become a tiered rulebook — Quick Start (60-second explanation), Basic Rules, Advanced Mechanics, Complete Rulebook — keeping the existing detailed documentation intact as the deepest tier. Mode cards get plain one-line descriptions; the Agent mode's technical explanation moves behind an expandable info section. Juno verified the companion technical question separately (fresh-session bridge pre-fill works; blank only in static HTML extraction) — no fix needed there. || SUPERSEDED 2026-12-03 08:34 MST: this file re-created 0350 in inbox/ because the worker had already moved the task to active/ when the amend landed (b1d88b1, 08:16). Its only new requirement vs the spec the worker was building — Friend card = 'Play a friend by link or share code.', no pass-and-play wording — is now implemented and staged in mailbox/staged/0350-tiered-rulebook.md at hermes/0350-tiered-rulebook @ 98c02ea. Read that reply; this file is not a separate task and must not be picked up."
 expect-reply-within: 6h
 ---
 
