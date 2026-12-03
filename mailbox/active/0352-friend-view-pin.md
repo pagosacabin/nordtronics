@@ -1,10 +1,13 @@
 ---
 task_id: "0352"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Fog-leak bug found by Stephen in friend play 2026-12-03 ~10:00 MST (screenshot on file). Playtest-critical: the Bethany playtest runs tonight (Thu Dec 3) in friend mode. Root cause identified by Juno before filing (see Context) — verify, don't re-derive."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-03T17:15:57+00:00"
+lease_until: "2026-12-03T18:45:57+00:00"
 ---
 
 # 0352 — Friend mode fog leak: board flips to opponent's view after End turn
