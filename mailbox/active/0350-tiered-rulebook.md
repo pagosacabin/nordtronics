@@ -1,10 +1,13 @@
 ---
 task_id: "0350"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-03 ~08:15 MST by Juno on Stephen's direction (reviewer feedback he adopted): the Docs/rules become a tiered rulebook — Quick Start (60-second explanation), Basic Rules, Advanced Mechanics, Complete Rulebook — keeping the existing detailed documentation intact as the deepest tier. Mode cards get plain one-line descriptions; the Agent mode's technical explanation moves behind an expandable info section. Juno verified the companion technical question separately (fresh-session bridge pre-fill works; blank only in static HTML extraction) — no fix needed there."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-03T15:14:29+00:00"
+lease_until: "2026-12-03T16:44:29+00:00"
 ---
 
 # 0350 — Tiered rulebook + mode-card copy + Agent explainer behind expandable
