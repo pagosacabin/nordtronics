@@ -1,0 +1,98 @@
+{
+ "page": "/home/astroboy/cabin-play/pocket-conquest-page/index.html",
+ "label": "after",
+ "checks": [
+  {
+   "name": "A boot board is untouched (boardTouched() false)",
+   "ok": true,
+   "detail": "{\"ply\": 1, \"gold\": \"10/10\", \"winner\": null, \"techs\": 0, \"spent\": 0, \"immobile\": 0, \"touched\": false, \"caps\": \"D7/C1\", \"layout\": \"{\\\"shape\\\":{\\\"cols\\\":7,\\\"rows\\\":7},\\\"capitals\\\":{\\\"ember\\\":\\\"C1\\\",\\\"nord\\\":\\\"D7\\\"},\\\"towns\\\":{\\\"G7\\\":{\\\"name\\\":\\\"Southmere\\\",\\\"militia\\\":1},\\\"B2\\\":{\\\"name\\\":\\\"Millbrook\\\",\\\"militia\\\":1},\\\"E6\\\":{\\\"name\\\":\\\"Northford\\\",\\\"militia\\\":1},\\\"A4\\\":{\\\"name\\\":\\\"Crossroads\\\",\\\"militia\\\":2}}}\"}"
+  },
+  {
+   "name": "A boot board is a full deal (ply 1, 10/10 gold, no techs)",
+   "ok": true,
+   "detail": "{\"ply\": 1, \"gold\": \"10/10\", \"winner\": null, \"techs\": 0, \"spent\": 0, \"immobile\": 0, \"touched\": false, \"caps\": \"D7/C1\", \"layout\": \"{\\\"shape\\\":{\\\"cols\\\":7,\\\"rows\\\":7},\\\"capitals\\\":{\\\"ember\\\":\\\"C1\\\",\\\"nord\\\":\\\"D7\\\"},\\\"towns\\\":{\\\"G7\\\":{\\\"name\\\":\\\"Southmere\\\",\\\"militia\\\":1},\\\"B2\\\":{\\\"name\\\":\\\"Millbrook\\\",\\\"militia\\\":1},\\\"E6\\\":{\\\"name\\\":\\\"Northford\\\",\\\"militia\\\":1},\\\"A4\\\":{\\\"name\\\":\\\"Crossroads\\\",\\\"militia\\\":2}}}\"}"
+  },
+  {
+   "name": "B New Game tap opens the opponent screen",
+   "ok": true,
+   "detail": "#/play"
+  },
+  {
+   "name": "B New Game tap alone does not deal",
+   "ok": true,
+   "detail": "deals 0->0 caps D7/C1->D7/C1"
+  },
+  {
+   "name": "C each untouched opponent-card start ran the dealer",
+   "ok": true,
+   "detail": "[{\"deals\": 1, \"caps\": \"F2/B7\", \"ply\": 1, \"touched\": false}, {\"deals\": 1, \"caps\": \"D7/B2\", \"ply\": 1, \"touched\": false}, {\"deals\": 1, \"caps\": \"F2/G7\", \"ply\": 1, \"touched\": false}]"
+  },
+  {
+   "name": "C the three deals are not all the same capitals",
+   "ok": true,
+   "detail": "[\"F2/B7\", \"D7/B2\", \"F2/G7\"]"
+  },
+  {
+   "name": "C each start landed on a fresh untouched board",
+   "ok": true,
+   "detail": "[{\"deals\": 1, \"caps\": \"F2/B7\", \"ply\": 1, \"touched\": false}, {\"deals\": 1, \"caps\": \"D7/B2\", \"ply\": 1, \"touched\": false}, {\"deals\": 1, \"caps\": \"F2/G7\", \"ply\": 1, \"touched\": false}]"
+  },
+  {
+   "name": "D online start 1 POSTed exactly one state",
+   "ok": true,
+   "detail": "n=1"
+  },
+  {
+   "name": "D online start 2 POSTed exactly one state",
+   "ok": true,
+   "detail": "n=1"
+  },
+  {
+   "name": "D online start 3 POSTed exactly one state",
+   "ok": true,
+   "detail": "n=1"
+  },
+  {
+   "name": "D each untouched online start ran the dealer",
+   "ok": true,
+   "detail": "[{\"deals\": 1, \"caps\": \"E2/B7\"}, {\"deals\": 1, \"caps\": \"F7/E2\"}, {\"deals\": 1, \"caps\": \"D1/D7\"}]"
+  },
+  {
+   "name": "D the three POSTed layouts are not all identical",
+   "ok": true,
+   "detail": "[\"E2/B7\", \"F7/E2\", \"D1/D7\"]"
+  },
+  {
+   "name": "E the move left a touched, in-progress board",
+   "ok": true,
+   "detail": "{\"ply\": 2, \"gold\": \"17/10\", \"winner\": null, \"techs\": 0, \"spent\": 1, \"immobile\": 0, \"touched\": true, \"caps\": \"A7/F2\", \"layout\": \"{\\\"shape\\\":{\\\"cols\\\":7,\\\"rows\\\":7},\\\"capitals\\\":{\\\"ember\\\":\\\"F2\\\",\\\"nord\\\":\\\"A7\\\"},\\\"towns\\\":{\\\"D7\\\":{\\\"name\\\":\\\"Northford\\\",\\\"militia\\\":1},\\\"C6\\\":{\\\"name\\\":\\\"Millbrook\\\",\\\"militia\\\":1},\\\"F6\\\":{\\\"name\\\":\\\"Southmere\\\",\\\"militia\\\":1},\\\"F3\\\":{\\\"name\\\":\\\"Crossroads\\\",\\\"militia\\\":2}}}\"}"
+  },
+  {
+   "name": "E an in-progress online start does not deal",
+   "ok": true,
+   "detail": "deals 7->7"
+  },
+  {
+   "name": "E the POSTed state is the board's own statePayload, byte-equal",
+   "ok": true,
+   "detail": "moved {'from': 'A7', 'to': 'A6'}, caps A7/F2"
+  },
+  {
+   "name": "F a finished board deals fresh on an opponent-card start",
+   "ok": true,
+   "detail": "{\"ply\": 1, \"gold\": \"10/10\", \"winner\": null, \"techs\": 0, \"spent\": 0, \"immobile\": 0, \"touched\": false, \"caps\": \"D1/E7\", \"layout\": \"{\\\"shape\\\":{\\\"cols\\\":7,\\\"rows\\\":7},\\\"capitals\\\":{\\\"nord\\\":\\\"D1\\\",\\\"ember\\\":\\\"E7\\\"},\\\"towns\\\":{\\\"F2\\\":{\\\"name\\\":\\\"Southmere\\\",\\\"militia\\\":1},\\\"B4\\\":{\\\"name\\\":\\\"Northford\\\",\\\"militia\\\":1},\\\"G4\\\":{\\\"name\\\":\\\"Crossroads\\\",\\\"militia\\\":2},\\\"G5\\\":{\\\"name\\\":\\\"Millbrook\\\",\\\"militia\\\":1}}}\"}"
+  },
+  {
+   "name": "G the New game button deals fresh",
+   "ok": true,
+   "detail": "deals 9->10"
+  },
+  {
+   "name": "H no page errors",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "fails": [],
+ "postings": 1
+}
