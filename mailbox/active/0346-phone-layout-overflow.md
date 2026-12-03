@@ -1,10 +1,13 @@
 ---
 task_id: "0346"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-03 ~04:25 MST by Juno from Stephen's screenshot (04:17): on his phone the board sits half off-screen to the left and the tech-badge rows run off the right edge — the page scrolls horizontally. Juno's CSS read: .techbar wraps, but .techbar .tside is display:flex WITHOUT flex-wrap, so a side owning 4-5 techs (late game, exactly Stephen's screenshot: Siege/Logistics/Cartography/Fortification/Banking) overflows the bar and widens the page. Other no-wrap flex rows may contribute; find every horizontal-overflow source at phone widths."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-03T11:31:05+00:00"
+lease_until: "2026-12-03T13:01:05+00:00"
 ---
 
 # 0346 — Phone layout: kill horizontal overflow (board half off-screen)
