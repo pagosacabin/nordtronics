@@ -1,0 +1,9 @@
+PASS  code identical {"armies": 3, "spent": 0, "immobile": 0}  [len 1854/1854, fixed tile {"armies": 3, "spent": 0, "immobile": 0}]
+PASS  code identical {"armies": 3, "spent": 3, "immobile": 0}  [len 1862/1862, fixed tile {"armies": 3, "spent": 3, "immobile": 0}]
+PASS  code identical {"armies": 5, "spent": 2, "immobile": 1}  [len 1862/1862, fixed tile {"armies": 5, "spent": 2, "immobile": 1}]
+PASS  code identical {"armies": 4, "spent": 4, "immobile": 0}  [len 1862/1862, fixed tile {"armies": 4, "spent": 4, "immobile": 0}]
+PASS  code identical {"armies": 3, "spent": 0, "immobile": 3}  [len 1854/1854, fixed tile {"armies": 3, "spent": 0, "immobile": 3}]
+PASS  fixed page decodes the base code  [{"ok": true, "spent": 2, "armies": 5}]
+PASS  no page errors on either page
+
+RESULT: ALL PASS

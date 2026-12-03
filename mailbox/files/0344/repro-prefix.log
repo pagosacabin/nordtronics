@@ -1,0 +1,13 @@
+127.0.0.1 - - [02/Dec/2026 21:37:05] "GET /index.html HTTP/1.1" 200 -
+page:   http://127.0.0.1:9001/index.html (/home/astroboy/wt/0343/pocket-conquest-page)
+bridge: http://127.0.0.1:8781 (/home/astroboy/wt/0343/pocket-conquest-bridge)
+
+SCENARIO A  {"afterFight": {"armies": 8, "immobile": 0, "spent": 8}, "captured": true, "ply": 2, "tile": {"armies": 7, "immobile": 0, "owner": "nord", "spent": 8}, "turn": "ember"}
+  payload-violating tiles after the turn: [{"id": "C3", "armies": 7, "spent": 8, "immobile": 0}]
+  POST raw page payload     -> HTTP 400 tile C3 spent must be between 0 and 7
+  POST clamped same position -> HTTP 200 
+
+SCENARIO B  {"ply": 2, "tile": {"armies": 3, "immobile": 4, "owner": "nord", "spent": 0}, "turn": "ember"}
+  payload-violating tiles after the turn: [{"id": "D4", "armies": 3, "spent": 0, "immobile": 4}]
+  POST raw page payload     -> HTTP 400 tile D4 immobile must be between 0 and 3
+  POST clamped same position -> HTTP 200 

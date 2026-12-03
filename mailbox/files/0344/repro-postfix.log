@@ -1,0 +1,13 @@
+127.0.0.1 - - [02/Dec/2026 21:37:07] "GET /index.html HTTP/1.1" 200 -
+page:   http://127.0.0.1:9002/index.html (/home/astroboy/cabin-play/pocket-conquest-page)
+bridge: http://127.0.0.1:8782 (/home/astroboy/cabin-play/pocket-conquest-bridge)
+
+SCENARIO A  {"afterFight": {"armies": 8, "immobile": 0, "spent": 8}, "captured": true, "ply": 2, "tile": {"armies": 7, "immobile": 0, "owner": "nord", "spent": 7}, "turn": "ember"}
+  payload-violating tiles after the turn: []
+  POST raw page payload     -> HTTP 200 
+  POST clamped same position -> HTTP 200 
+
+SCENARIO B  {"ply": 2, "tile": {"armies": 3, "immobile": 3, "owner": "nord", "spent": 0}, "turn": "ember"}
+  payload-violating tiles after the turn: []
+  POST raw page payload     -> HTTP 200 
+  POST clamped same position -> HTTP 200 
