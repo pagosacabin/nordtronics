@@ -1,10 +1,13 @@
 ---
 task_id: "0353"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Stephen's call 2026-12-03 ~10:52 MST: share codes come OUT of the game entirely (not kept as a backup — 'cumbersome, clumsy, I don't like it at all'), and he wants multiple saved games he can park and resume (online friend games and computer games), Island-Empire style. Two halves with a gate: Part A (games shelf) lands first; Part B (code removal) stages only after Juno confirms the join-link playtest worked on Bethany's phone — codes are tonight's fallback until the link path is proven on her device."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-03T18:01:05+00:00"
+lease_until: "2026-12-03T19:31:05+00:00"
 ---
 
 # 0353 — Games shelf: park and resume multiple games; share codes removed
