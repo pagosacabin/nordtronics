@@ -1,0 +1,14 @@
+Implemented `lora_codec.py` in the working directory per SPEC.md: symlink framing (0xCA 0xFE), little-endian SEQ/LEN, table-driven CRC-16/CCITT-FALSE over header+payload, strict bounds/length/CRC validation in `decode` (bytes, bytearray, memoryview accepted; always CodecError on bad input), wrapping `SeqCounter`, and a buffering `StreamDecoder` that handles any split point and multiple frames per chunk. No test or spec files were touched.
+
+22 passed in 0.02s
+
+=== DRIVER: rc=0 wall_seconds=99 model=moa:deepseek-review ===
+=== pytest after run ===
+......................                                                   [100%]
+22 passed in 0.01s
+=== files ===
+total 20
+-rw-r--r--. 1 astroboy astroboy 6574 Dec  3 08:08 lora_codec.py
+drwxr-xr-x. 1 astroboy astroboy  140 Dec  3 08:08 __pycache__
+-rw-r--r--. 1 astroboy astroboy 2873 Dec  3 08:02 SPEC.md
+-rw-r--r--. 1 astroboy astroboy 4957 Dec  3 08:02 test_lora_codec.py

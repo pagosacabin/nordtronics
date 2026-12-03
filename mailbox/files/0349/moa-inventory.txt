@@ -1,0 +1,38 @@
+$ hermes --version
+Hermes Agent v0.23.5 (2026.9.24) · stable · local a428f5344f77
+Install directory: /home/astroboy/.hermes/hermes-agent
+Install method: git
+Python: 3.14.9
+OpenAI SDK: 2.54.0
+Update available — run 'hermes update'
+
+$ hermes moa --help
+usage: hermes moa [-h] {list,ls,configure,config,delete,rm} ...
+
+Configure the provider/model set used by /moa <prompt>.
+
+positional arguments:
+  {list,ls,configure,config,delete,rm}
+    list (ls)           Show current MoA model slots
+    configure (config)  Interactively pick MoA models
+    delete (rm)         Delete a MoA preset
+
+options:
+  -h, --help            show this help message and exit
+
+$ hermes moa list
+Mixture of Agents presets
+Default: default
+Active in config: (off)
+
+  deepseek-review
+  Reference models (advise once per user turn by default):
+    1. deepseek:deepseek-v4-pro [reasoning=high]
+  Aggregator: deepseek:deepseek-flash (acting model — runs every step and carries almost all of the cost)
+
+* default
+  Reference models (advise once per user turn by default):
+    1. openai-codex:gpt-5.5
+    2. openrouter:deepseek/deepseek-v4-pro
+  Aggregator: openrouter:anthropic/claude-opus-4.8 (acting model — runs every step and carries almost all of the cost)
+    note: Aggregator is on openrouter; the whole tool loop will be billed there, not to deepseek.

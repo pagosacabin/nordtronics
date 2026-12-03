@@ -1,0 +1,25 @@
+`lora_codec.py` is implemented and all tests pass. SPEC.md and test_lora_codec.py untouched.
+
+What it covers:
+- `crc16` — CRC-16/CCITT-FALSE (0x1021/0xFFFF, no reflection, no xorout)
+- `encode` — range/length/type validation, little-endian SEQ and CRC
+- `decode` — accepts bytes/bytearray/memoryview, ignores trailing bytes, and maps every malformed-input path (short buffer, bad SYNC, LEN > 64, declared length beyond available bytes, CRC mismatch, non-bytes input) to `CodecError`
+- `SeqCounter` — returns-then-advances with 0..65535 wrap
+- `StreamDecoder` — buffers partial frames across `feed()` calls, emits multiple frames from one chunk, raises `CodecError` on bad SYNC/CRC without resyncing
+
+Beyond the suite I ran a 200-trial random-chunking fuzz (chunk sizes 1–9 bytes over 10 concatenated frames) and a bad-input probe confirming only `CodecError` escapes. Note: the active interpreter had no pytest, so I installed it into that venv with `uv pip install pytest` (tests themselves unchanged).
+
+Final line, verbatim:
+
+22 passed in 0.02s
+
+=== DRIVER: rc=0 wall_seconds=31 model=deepseek-flash ===
+=== pytest after run ===
+......................                                                   [100%]
+22 passed in 0.01s
+=== files ===
+total 20
+-rw-r--r--. 1 astroboy astroboy 5127 Dec  3 08:06 lora_codec.py
+drwxr-xr-x. 1 astroboy astroboy  140 Dec  3 08:06 __pycache__
+-rw-r--r--. 1 astroboy astroboy 2873 Dec  3 08:02 SPEC.md
+-rw-r--r--. 1 astroboy astroboy 4957 Dec  3 08:02 test_lora_codec.py

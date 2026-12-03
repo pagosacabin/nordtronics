@@ -1,0 +1,1 @@
+Read SPEC.md in the current directory and implement lora_codec.py so that the test suite in test_lora_codec.py passes. Run 'python -m pytest -q' and iterate until every test passes. Do not modify SPEC.md or test_lora_codec.py. Finish by printing the final pytest summary line verbatim.

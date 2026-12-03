@@ -1,0 +1,36 @@
+default_preset: default
+active_preset: ''
+presets:
+  deepseek-review:
+    enabled: true
+    reference_models:
+    - provider: deepseek
+      model: deepseek-v4-pro
+      reasoning_effort: high
+      enabled: true
+    aggregator:
+      provider: deepseek
+      model: deepseek-flash
+    reference_temperature: null
+    aggregator_temperature: null
+    reference_timeout: null
+    degraded_reference_policy: loud
+    fanout: every_n:3
+  default:
+    enabled: true
+    reference_models:
+    - provider: openai-codex
+      model: gpt-5.5
+      enabled: true
+    - provider: openrouter
+      model: deepseek/deepseek-v4-pro
+      enabled: true
+    aggregator:
+      provider: openrouter
+      model: anthropic/claude-opus-4.8
+    reference_temperature: null
+    aggregator_temperature: null
+    reference_timeout: null
+    degraded_reference_policy: loud
+    fanout: user_turn
+
