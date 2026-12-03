@@ -1,0 +1,10 @@
+function byte-identity vs 130c6e2 (sha256 of the extracted function body, char-exact)
+
+encodeState    base=3d30bc04612faadb merged=3d30bc04612faadb len=2565/2565 IDENTICAL
+decodeState    base=863570ada3c04724 merged=863570ada3c04724 len=5499/5499 IDENTICAL
+aiTakeTurn     base=fb8d67d93431a1c0 merged=fb8d67d93431a1c0 len=428/428 IDENTICAL
+randomLayout   base=a87b245b4932dd3b merged=a87b245b4932dd3b len=1953/1953 IDENTICAL
+newState       base=e4a1e7c3fb35c7c7 merged=e4a1e7c3fb35c7c7 len=3748/3748 IDENTICAL
+statePayload   base=1954f8fe8ccb4bea merged=1954f8fe8ccb4bea len=4834/4834 IDENTICAL
+pickMode       base=75323a92a97c4c29 merged=a7c862d940de7d6a len=552/803 CHANGED
+boardTouched   base=- merged=147a54a185644ca4 len=-/534 NEW/ABSENT

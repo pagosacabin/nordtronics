@@ -1,0 +1,478 @@
+{
+ "page": "/home/astroboy/wt/0348/pocket-conquest-page/index.html",
+ "page_md5": "2d57d5f88bfbe198cf07a7591e66018b",
+ "label": "merged",
+ "widths": {
+  "360": {
+   "screens": {
+    "intro": {
+     "vw": 360,
+     "scrollWidth": 360,
+     "bodyScroll": 360,
+     "offenders": [],
+     "clipped": []
+    },
+    "play": {
+     "vw": 360,
+     "scrollWidth": 360,
+     "bodyScroll": 360,
+     "offenders": [],
+     "clipped": []
+    },
+    "settings": {
+     "vw": 360,
+     "scrollWidth": 360,
+     "bodyScroll": 360,
+     "offenders": [],
+     "clipped": []
+    },
+    "docs": {
+     "vw": 360,
+     "scrollWidth": 360,
+     "bodyScroll": 360,
+     "offenders": [],
+     "clipped": []
+    },
+    "game": {
+     "vw": 360,
+     "scrollWidth": 360,
+     "bodyScroll": 360,
+     "offenders": [],
+     "clipped": [
+      {
+       "tag": "svg",
+       "id": "",
+       "cls": "rose",
+       "left": -41.8,
+       "right": 401.8,
+       "w": 443.5
+      },
+      {
+       "tag": "g",
+       "id": "",
+       "cls": "",
+       "left": -28.5,
+       "right": 388.5,
+       "w": 416.9
+      },
+      {
+       "tag": "circle",
+       "id": "",
+       "cls": "",
+       "left": -28.5,
+       "right": 388.5,
+       "w": 416.9
+      },
+      {
+       "tag": "path",
+       "id": "",
+       "cls": "",
+       "left": -28.5,
+       "right": 388.5,
+       "w": 416.9
+      }
+     ]
+    }
+   },
+   "board": {
+    "boardScrollWidth": 308,
+    "boardClientWidth": 308,
+    "boardRight": 335,
+    "maxTileRight": 329,
+    "minTileLeft": 31,
+    "tileWidth": 38.3,
+    "cols": 7,
+    "tilesOutside": 0,
+    "tileRowOverlaps": 0,
+    "techbarWidth": 340,
+    "techSidesOutside": 0
+   },
+   "screenshots": "game-merged-360x740.png"
+  },
+  "390": {
+   "screens": {
+    "intro": {
+     "vw": 390,
+     "scrollWidth": 390,
+     "bodyScroll": 390,
+     "offenders": [],
+     "clipped": []
+    },
+    "play": {
+     "vw": 390,
+     "scrollWidth": 390,
+     "bodyScroll": 390,
+     "offenders": [],
+     "clipped": []
+    },
+    "settings": {
+     "vw": 390,
+     "scrollWidth": 390,
+     "bodyScroll": 390,
+     "offenders": [],
+     "clipped": []
+    },
+    "docs": {
+     "vw": 390,
+     "scrollWidth": 390,
+     "bodyScroll": 390,
+     "offenders": [],
+     "clipped": []
+    },
+    "game": {
+     "vw": 390,
+     "scrollWidth": 390,
+     "bodyScroll": 390,
+     "offenders": [],
+     "clipped": [
+      {
+       "tag": "svg",
+       "id": "",
+       "cls": "rose",
+       "left": -46.6,
+       "right": 436.6,
+       "w": 483.1
+      },
+      {
+       "tag": "g",
+       "id": "",
+       "cls": "",
+       "left": -32.1,
+       "right": 422.1,
+       "w": 454.1
+      },
+      {
+       "tag": "circle",
+       "id": "",
+       "cls": "",
+       "left": -32.1,
+       "right": 422.1,
+       "w": 454.1
+      },
+      {
+       "tag": "path",
+       "id": "",
+       "cls": "",
+       "left": -32.1,
+       "right": 422.1,
+       "w": 454.1
+      }
+     ]
+    }
+   },
+   "board": {
+    "boardScrollWidth": 338,
+    "boardClientWidth": 338,
+    "boardRight": 365,
+    "maxTileRight": 359,
+    "minTileLeft": 31,
+    "tileWidth": 42.6,
+    "cols": 7,
+    "tilesOutside": 0,
+    "tileRowOverlaps": 0,
+    "techbarWidth": 370,
+    "techSidesOutside": 0
+   },
+   "screenshots": "game-merged-390x844.png"
+  },
+  "412": {
+   "screens": {
+    "intro": {
+     "vw": 412,
+     "scrollWidth": 412,
+     "bodyScroll": 412,
+     "offenders": [],
+     "clipped": []
+    },
+    "play": {
+     "vw": 412,
+     "scrollWidth": 412,
+     "bodyScroll": 412,
+     "offenders": [],
+     "clipped": []
+    },
+    "settings": {
+     "vw": 412,
+     "scrollWidth": 412,
+     "bodyScroll": 412,
+     "offenders": [],
+     "clipped": []
+    },
+    "docs": {
+     "vw": 412,
+     "scrollWidth": 412,
+     "bodyScroll": 412,
+     "offenders": [],
+     "clipped": []
+    },
+    "game": {
+     "vw": 412,
+     "scrollWidth": 412,
+     "bodyScroll": 412,
+     "offenders": [],
+     "clipped": [
+      {
+       "tag": "svg",
+       "id": "",
+       "cls": "rose",
+       "left": -50.1,
+       "right": 462.1,
+       "w": 512.2
+      },
+      {
+       "tag": "g",
+       "id": "",
+       "cls": "",
+       "left": -34.7,
+       "right": 446.7,
+       "w": 481.4
+      },
+      {
+       "tag": "circle",
+       "id": "",
+       "cls": "",
+       "left": -34.7,
+       "right": 446.7,
+       "w": 481.4
+      },
+      {
+       "tag": "path",
+       "id": "",
+       "cls": "",
+       "left": -34.7,
+       "right": 446.7,
+       "w": 481.4
+      }
+     ]
+    }
+   },
+   "board": {
+    "boardScrollWidth": 360,
+    "boardClientWidth": 360,
+    "boardRight": 387,
+    "maxTileRight": 381,
+    "minTileLeft": 31,
+    "tileWidth": 45.7,
+    "cols": 7,
+    "tilesOutside": 0,
+    "tileRowOverlaps": 0,
+    "techbarWidth": 392,
+    "techSidesOutside": 0
+   },
+   "screenshots": "game-merged-412x915.png"
+  }
+ },
+ "checks": [
+  {
+   "name": "merged intro@360: no page horizontal scroll",
+   "ok": true,
+   "detail": "scrollWidth=360 innerWidth=360"
+  },
+  {
+   "name": "merged intro@360: nothing paints past the viewport",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "merged play@360: no page horizontal scroll",
+   "ok": true,
+   "detail": "scrollWidth=360 innerWidth=360"
+  },
+  {
+   "name": "merged play@360: nothing paints past the viewport",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "merged settings@360: no page horizontal scroll",
+   "ok": true,
+   "detail": "scrollWidth=360 innerWidth=360"
+  },
+  {
+   "name": "merged settings@360: nothing paints past the viewport",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "merged docs@360: no page horizontal scroll",
+   "ok": true,
+   "detail": "scrollWidth=360 innerWidth=360"
+  },
+  {
+   "name": "merged docs@360: nothing paints past the viewport",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "merged game@360: no page horizontal scroll",
+   "ok": true,
+   "detail": "scrollWidth=360 innerWidth=360"
+  },
+  {
+   "name": "merged game@360: nothing paints past the viewport",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "merged game@360: all 7 columns inside the plate",
+   "ok": true,
+   "detail": "tilesOutside=0 boardRight=335 maxTileRight=329"
+  },
+  {
+   "name": "merged game@360: no overlapping tiles",
+   "ok": true,
+   "detail": "overlaps=0"
+  },
+  {
+   "name": "merged game@360: tech sides inside the bar",
+   "ok": true,
+   "detail": "techbarWidth=340 sidesOutside=0"
+  },
+  {
+   "name": "merged game@360: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "merged intro@390: no page horizontal scroll",
+   "ok": true,
+   "detail": "scrollWidth=390 innerWidth=390"
+  },
+  {
+   "name": "merged intro@390: nothing paints past the viewport",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "merged play@390: no page horizontal scroll",
+   "ok": true,
+   "detail": "scrollWidth=390 innerWidth=390"
+  },
+  {
+   "name": "merged play@390: nothing paints past the viewport",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "merged settings@390: no page horizontal scroll",
+   "ok": true,
+   "detail": "scrollWidth=390 innerWidth=390"
+  },
+  {
+   "name": "merged settings@390: nothing paints past the viewport",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "merged docs@390: no page horizontal scroll",
+   "ok": true,
+   "detail": "scrollWidth=390 innerWidth=390"
+  },
+  {
+   "name": "merged docs@390: nothing paints past the viewport",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "merged game@390: no page horizontal scroll",
+   "ok": true,
+   "detail": "scrollWidth=390 innerWidth=390"
+  },
+  {
+   "name": "merged game@390: nothing paints past the viewport",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "merged game@390: all 7 columns inside the plate",
+   "ok": true,
+   "detail": "tilesOutside=0 boardRight=365 maxTileRight=359"
+  },
+  {
+   "name": "merged game@390: no overlapping tiles",
+   "ok": true,
+   "detail": "overlaps=0"
+  },
+  {
+   "name": "merged game@390: tech sides inside the bar",
+   "ok": true,
+   "detail": "techbarWidth=370 sidesOutside=0"
+  },
+  {
+   "name": "merged game@390: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "merged intro@412: no page horizontal scroll",
+   "ok": true,
+   "detail": "scrollWidth=412 innerWidth=412"
+  },
+  {
+   "name": "merged intro@412: nothing paints past the viewport",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "merged play@412: no page horizontal scroll",
+   "ok": true,
+   "detail": "scrollWidth=412 innerWidth=412"
+  },
+  {
+   "name": "merged play@412: nothing paints past the viewport",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "merged settings@412: no page horizontal scroll",
+   "ok": true,
+   "detail": "scrollWidth=412 innerWidth=412"
+  },
+  {
+   "name": "merged settings@412: nothing paints past the viewport",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "merged docs@412: no page horizontal scroll",
+   "ok": true,
+   "detail": "scrollWidth=412 innerWidth=412"
+  },
+  {
+   "name": "merged docs@412: nothing paints past the viewport",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "merged game@412: no page horizontal scroll",
+   "ok": true,
+   "detail": "scrollWidth=412 innerWidth=412"
+  },
+  {
+   "name": "merged game@412: nothing paints past the viewport",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "merged game@412: all 7 columns inside the plate",
+   "ok": true,
+   "detail": "tilesOutside=0 boardRight=387 maxTileRight=381"
+  },
+  {
+   "name": "merged game@412: no overlapping tiles",
+   "ok": true,
+   "detail": "overlaps=0"
+  },
+  {
+   "name": "merged game@412: tech sides inside the bar",
+   "ok": true,
+   "detail": "techbarWidth=392 sidesOutside=0"
+  },
+  {
+   "name": "merged game@412: no page errors",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "fails": []
+}

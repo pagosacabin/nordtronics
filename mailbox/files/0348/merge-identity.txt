@@ -1,0 +1,13 @@
+merge-identity check (0348)
+
+Question: is the merged page exactly 0346's CSS change plus 0347's JS change, and
+nothing else? Two independent comparisons, each against base 130c6e2:
+
+  A  CSS  : diff(<style> block of 130c6e2 -> 9373085) == diff(<style> block of 130c6e2 -> merge)
+  B  JS   : diff(<script> onward of 130c6e2 -> 22446cb) == diff(<script> onward of 130c6e2 -> merge)
+
+A  identical: True   (40 hunk lines each, +16 added / -3 removed)
+B  identical: True   (62 hunk lines each, +31 added / -3 removed)
+
+So the merge introduced no line that is in neither branch, and lost none of either.
+`git merge --no-ff` reported zero conflicts; no hunk was resolved by hand.

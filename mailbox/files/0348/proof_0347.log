@@ -1,0 +1,20 @@
+PASS  A boot board is untouched (boardTouched() false)  [{"ply": 1, "gold": "10/10", "winner": null, "techs": 0, "spent": 0, "immobile": 0, "touched": false, "caps": "C1/D7", "layout": "{\"shape\":{\"cols\":7,\"rows\":7},\"capitals\":{\"nord\":\"C1\",\"ember\":\"D7\"},\"towns\":{\"A2\":{\"name\":\"Millbrook\",\"militia\":1},\"E7\":{\"name\":\"Northford\",\"militia\":1},\"F4\":{\"name\":\"Southmere\",\"militia\":1},\"A7\":{\"name\":\"Crossroads\",\"militia\":2}}}"}]
+PASS  A boot board is a full deal (ply 1, 10/10 gold, no techs)  [{"ply": 1, "gold": "10/10", "winner": null, "techs": 0, "spent": 0, "immobile": 0, "touched": false, "caps": "C1/D7", "layout": "{\"shape\":{\"cols\":7,\"rows\":7},\"capitals\":{\"nord\":\"C1\",\"ember\":\"D7\"},\"towns\":{\"A2\":{\"name\":\"Millbrook\",\"militia\":1},\"E7\":{\"name\":\"Northford\",\"militia\":1},\"F4\":{\"name\":\"Southmere\",\"militia\":1},\"A7\":{\"name\":\"Crossroads\",\"militia\":2}}}"}]
+PASS  B New Game tap opens the opponent screen  [#/play]
+PASS  B New Game tap alone does not deal  [deals 0->0 caps C1/D7->C1/D7]
+PASS  C each untouched opponent-card start ran the dealer  [[{"deals": 1, "caps": "F7/A1", "ply": 1, "touched": false}, {"deals": 1, "caps": "C6/B2", "ply": 1, "touched": false}, {"deals": 1, "caps": "A7/A1", "ply": 1, "touched": false}]]
+PASS  C the three deals are not all the same capitals  [["F7/A1", "C6/B2", "A7/A1"]]
+PASS  C each start landed on a fresh untouched board  [[{"deals": 1, "caps": "F7/A1", "ply": 1, "touched": false}, {"deals": 1, "caps": "C6/B2", "ply": 1, "touched": false}, {"deals": 1, "caps": "A7/A1", "ply": 1, "touched": false}]]
+PASS  D online start 1 POSTed exactly one state  [n=1]
+PASS  D online start 2 POSTed exactly one state  [n=1]
+PASS  D online start 3 POSTed exactly one state  [n=1]
+PASS  D each untouched online start ran the dealer  [[{"deals": 1, "caps": "C1/E6"}, {"deals": 1, "caps": "E2/G6"}, {"deals": 1, "caps": "A1/A6"}]]
+PASS  D the three POSTed layouts are not all identical  [["C1/E6", "E2/G6", "A1/A6"]]
+PASS  E the move left a touched, in-progress board  [{"ply": 2, "gold": "17/10", "winner": null, "techs": 0, "spent": 1, "immobile": 0, "touched": true, "caps": "F7/B2", "layout": "{\"shape\":{\"cols\":7,\"rows\":7},\"capitals\":{\"ember\":\"B2\",\"nord\":\"F7\"},\"towns\":{\"A3\":{\"name\":\"Northford\",\"militia\":1},\"B4\":{\"name\":\"Southmere\",\"militia\":1},\"G4\":{\"name\":\"Crossroads\",\"militia\":2},\"G7\":{\"name\":\"Millbrook\",\"militia\":1}}}"}]
+PASS  E an in-progress online start does not deal  [deals 7->7]
+PASS  E the POSTed state is the board's own statePayload, byte-equal  [moved {'from': 'F7', 'to': 'F6'}, caps F7/B2]
+PASS  F a finished board deals fresh on an opponent-card start  [{"ply": 1, "gold": "10/10", "winner": null, "techs": 0, "spent": 0, "immobile": 0, "touched": false, "caps": "A1/D7", "layout": "{\"shape\":{\"cols\":7,\"rows\":7},\"capitals\":{\"nord\":\"A1\",\"ember\":\"D7\"},\"towns\":{\"C4\":{\"name\":\"Millbrook\",\"militia\":1},\"G4\":{\"name\":\"Southmere\",\"militia\":1},\"F4\":{\"name\":\"Crossroads\",\"militia\":2},\"F7\":{\"name\":\"Northford\",\"militia\":1}}}"}]
+PASS  G the New game button deals fresh  [deals 9->10]
+PASS  H no page errors
+
+merged: 18 checks, 0 FAIL: none
