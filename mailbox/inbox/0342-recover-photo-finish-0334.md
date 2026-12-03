@@ -3,7 +3,7 @@ task_id: "0342"
 status: filed
 iteration: 1
 proof: []
-notes: "Filed 2026-12-02 ~17:10 MST by Juno, URGENT. Stephen used the frame for a real photo with Bethany before Juno relayed the 0339 checkpoint cue. The bench build (STORAGE_FAULT_SIM) refused the store twice; Stephen restarted between presses. The Bethany photo may still be in framebuffer RAM — recover it if at all possible BEFORE any reflash or further reset. Juno verified branch hermes/0339-card-serial @ 0d5744b on origin."
+notes: "Filed 2026-12-02 ~17:10 MST by Juno, URGENT. Stephen used the frame for a real photo with Bethany before Juno relayed the 0339 checkpoint cue. The bench build (STORAGE_FAULT_SIM) refused the store twice; Stephen restarted between presses. The Bethany photo may still be in framebuffer RAM — recover it if at all possible BEFORE any reflash or further reset. Juno verified branch hermes/0339-card-serial @ 0d5744b on origin. AMENDED 17:08 MST: Stephen reports he also DELETED one photo himself during this sequence — a mooning shot he took as a joke. That deletion was intentional: do NOT recover it. Library state may therefore differ from LIVE0000+LIVE0001; list the card first and reconcile. The recovery target is only the Stephen+Bethany photo from ~17:00."
 expect-reply-within: 6h
 ---
 
@@ -36,7 +36,7 @@ expect-reply-within: 6h
 
 ## Constraints
 - No reset/reflash before the recovery attempt in step 1 is resolved.
-- Stephen's library survives: LIVE0000.BIN + LIVE0001.BIN untouched; `del` on real frames stays refused without force, and force is not used.
+- Stephen's library survives: LIVE0000.BIN + LIVE0001.BIN untouched EXCEPT Stephen's own intentional delete (he deleted a mooning shot himself during the ~17:00 sequence — leave it deleted; reconcile the actual card listing against this). `del` on real frames stays refused without force, and force is not used.
 - Bench code never enters the shipped env.
 - Cost: DeepSeek flash tier.
 
