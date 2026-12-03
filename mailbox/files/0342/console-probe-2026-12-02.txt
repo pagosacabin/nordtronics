@@ -1,0 +1,39 @@
+# 0342 — console probe, 2026-12-02 17:42-17:45 MST
+
+Frame still attached: `/dev/serial/by-id/usb-FTDI_FT232R_USB_UART_A5069RR4-if00-port0` -> `/dev/ttyUSB0`.
+Nothing was flashed; no `rep`, no `list`, no command of any kind was sent.
+
+## The console link is not delivering a UART stream
+
+| Probe | Result |
+|---|---|
+| `stty -F /dev/ttyUSB0 115200 raw -echo -hupcl` + `cat`, 25 s | **4,993,798 bytes in 25 s (~200 kB/s)** — 17x the 11 520 B/s ceiling of 115200 8N1, so the capture is internally impossible |
+| same capture, content | two alternating line *fragments*: `live       : show 0 (shuffled 1/1)` x 89,168 and `uld have mixed 80)` x 89,167 — line framing is broken (every line arrives cut mid-string) |
+| `stty ... 921600` + `cat`, 8 s | 698 bytes, all high-bit/NUL garbage — the line is not 921600 |
+| `pyserial.Serial('/dev/ttyUSB0', 115200)`, 5 s, `reset_input_buffer()` | **3,756,032 bytes (~751 kB/s)**, one "line", all `\x00` + high-bit bytes |
+| port holders before/after (`fuser -v`, `lsof`) | none — no second reader is splitting the stream |
+| `grep -c ESP-ROM` in the 115200 capture | 0 — no ROM boot banner in the window |
+
+This is the harness-fault signature the handoff-mailbox skill already records (impossible byte
+rate + high-bit pattern = the capture tool, not the board), and it is *new since 17:20 MST*:
+the 0337 tick took a clean 22 s / 744 B capture from this same adapter two hours earlier
+(`mailbox/files/0337/serial-nonreset-2026-12-02.txt`). So the adapter, its cable, or the host's
+USB path has degraded since; the firmware itself was visibly alive in the 115200 window
+(swap counter reached #236, "photo requested at px 10240 ... swap #236").
+
+**Reset declaration:** the `pyserial` open asserts DTR/RTS, so it may have reset the frame. The
+stty+cat probes did not (`-hupcl`, no DTR/RTS assertion, no boot banner in the window). Anything
+Stephen had on screen may have been interrupted by the pyserial probe; no flash and no card write
+was performed.
+
+## What this blocks
+
+0342 step 1 (`rep`, `list`, library reconciliation) needs a trustworthy console. It cannot be
+done over this link: every byte count above is physically impossible for the port's configured
+rate, so nothing read here can be quoted as the frame's output.
+
+## Suggested fix for the next bench run
+
+Re-seat the FT232R (a different USB port, then a different cable), then re-probe at 115200 with
+the 0337 recipe (`stty -F ... raw -echo -hupcl` + `cat` for 20 s and check the byte rate is
+under ~11.5 kB/s before reading anything). Only then run `rep` / `list`.

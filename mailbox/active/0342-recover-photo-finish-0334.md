@@ -2,8 +2,43 @@
 task_id: "0342"
 status: in_progress
 iteration: 2
+blocked: true
 proof: []
-notes: "Filed 2026-12-02 ~17:10 MST by Juno. Stephen used the frame for a real photo with Bethany before Juno relayed the 0339 checkpoint cue; the bench build (STORAGE_FAULT_SIM) refused the store twice and Stephen restarted between presses. AMENDED 17:11 MST: Stephen dropped the photo recovery — 'We'll just retake it. We're just having fun over here which is kind of the point of the living photo frame.' No recovery attempt needed; the no-reset constraint is lifted. Stephen also deleted one photo himself (a mooning shot, intentional — leave it deleted; library may differ from LIVE0000+LIVE0001, reconcile from the card listing). Juno verified branch hermes/0339-card-serial @ 0d5744b on origin."
+notes: |
+  BLOCKED — no proof block, nothing staged, and no criterion touched. DECISION OWED: a working
+  console link plus Stephen's cued presses. This task needs Juno to cue Stephen at each
+  checkpoint, so it cannot complete unattended in any case; what this run adds is that the
+  console path itself is currently unusable, so even step 1 (a read-only `rep` / `list`) could
+  not be done.
+
+  THE CONSOLE LINK IS DELIVERING AN IMPOSSIBLE STREAM (evidence:
+  ../files/0342/console-probe-2026-12-02.txt). The frame is still attached
+  (/dev/serial/by-id/usb-FTDI_FT232R_USB_UART_A5069RR4-if00-port0 -> /dev/ttyUSB0), and at
+  115200 the port produced 4,993,798 bytes in 25 s (~200 kB/s -- 17x what 115200 8N1 can carry)
+  as two alternating line FRAGMENTS ('live : show 0 (shuffled 1/1)' x 89,168 and
+  'uld have mixed 80)' x 89,167), i.e. every line arrives cut mid-string. pyserial at the same
+  rate gave 3,756,032 bytes in 5 s (~751 kB/s) of NUL/high-bit bytes; at 921600 the line is
+  garbage. This is the harness-fault signature already recorded in the handoff-mailbox skill
+  (impossible byte rate + high-bit pattern = the capture path, not the board), and it is NEW
+  since 17:20 MST: 0337 took a clean 22 s / 744 B capture from this same adapter two hours ago.
+  So the adapter, its cable or the host USB path has degraded since; re-seat it and re-check
+  (rate under ~11.5 kB/s, whole lines) before reading anything.
+
+  WHAT THE 115200 WINDOW DID SHOW: the app was alive and swapping (swap #235, then #236;
+  'photo requested at px 10240 ... mixed lines 0'), so the frame is not dead and not crash-looping.
+  No ESP-ROM banner appeared in that window, so the stty+cat probes did not reset it. The
+  pyserial probe DOES assert DTR/RTS and may have reset the frame -- declared. Nothing was
+  flashed, no card was written, no command was sent.
+
+  NOT DONE, and deliberately: no `rep` (the report partition was not read), no `list` (the card
+  was not listed, so the library is NOT reconciled against Stephen's intentional delete), no
+  checkpoint staged, no flash. Quoting anything from that capture as the frame's output would
+  be quoting a broken instrument.
+
+  NEXT RUN NEEDS, in order: (1) a re-seated adapter with a verified sane capture rate;
+  (2) Juno's cue + Stephen's press for the clean criterion-1 sequence (bench build already on the
+  frame, per 0339); (3) then the 0334 staging this task exists to produce. 0334 and 0337 stay
+  parked exactly as they are; their DECISION OWED is unchanged and their files were not touched.
 expect-reply-within: 6h
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-12-03T00:43:37+00:00"
@@ -45,3 +80,20 @@ Serial session logs, `rep` extracts per criterion, card listings before/after, f
 
 ## Reply format
 Checkpoint replies at each press cue ("ready for press: <what it evidences>"); final staged reply: surviving-evidence declaration, criteria evidence, final state.
+
+## Result (2026-12-02 17:46 MST) — BLOCKED; the console link is unusable, no criterion touched
+
+No `rep`, no `list`, no checkpoint, no flash. The frame is attached and alive, but the serial
+path is not delivering a usable stream: at 115200 it emitted ~200 kB/s (17x the ceiling for that
+rate) as line fragments, pyserial at the same rate gave NUL/high-bit bytes at ~751 kB/s, and
+921600 is garbage. That is the harness-fault signature, not the board — and it is new since
+0337's clean 22 s capture two hours ago, so the adapter/cable/USB path needs re-seating before
+any bench read can be trusted. Full numbers: `../files/0342/console-probe-2026-12-02.txt`.
+
+Declared: the pyserial probe asserts DTR/RTS and may have reset the frame; the stty+cat probes
+did not (no ROM banner). Nothing was written to the card.
+
+**DECISION OWED:** (a) re-seat the adapter and confirm a sane capture rate (<~11.5 kB/s, whole
+lines); (b) Juno's cue plus Stephen's press for the clean criterion-1 sequence. Then this task
+can run: read `rep`/`list`, reconcile the library against Stephen's intentional delete, and
+produce the evidence that stages 0334.
