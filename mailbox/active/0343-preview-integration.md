@@ -1,10 +1,13 @@
 ---
 task_id: "0343"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-02 ~18:00 MST by Juno after verifying 0340 (29/29 Juno two-client checks) and 0341. Preview currently serves the 0336 page + 0341 bridge (0336 engine + 0328 store). The 0340 branch is 0338-lineage: its page and bridge lack Siege. Preview needs one integrated tree: 0336 (Siege) + 0340 (friend sessions) + 0328 store, page and bridge together, so Stephen can playtest Siege AND send Bethany a join link from the same preview."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-03T04:00:32+00:00"
+lease_until: "2026-12-03T05:30:32+00:00"
 ---
 
 # 0343 — Preview integration: Siege + friend sessions on one tree
