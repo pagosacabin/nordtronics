@@ -1,0 +1,19 @@
+tier-quickstart  base  1007 chars md5 17ebc4b0e26b | new  1007 chars md5 17ebc4b0e26b | identical=True
+tier-basic       base  2560 chars md5 85df9047b20b | new  2560 chars md5 85df9047b20b | identical=True
+tier-advanced    base  3019 chars md5 b4f06b4c79fe | new  4690 chars md5 62017cb3d48f | identical=False
+  advanced delta: +1671 chars
+tier-complete    base 11191 chars md5 5727a21a267a | new 11191 chars md5 5727a21a267a | identical=True
+moveDestinations                 base 35c5b1d70992 new 35c5b1d70992 identical=True
+moveDestinationsView             base 2a6b7474a83a new 2a6b7474a83a identical=True
+movable                          base 9de52688e991 new 9de52688e991 identical=True
+defenseO                         base dc2c5639bd11 new dc2c5639bd11 identical=True
+barbarianTargets                 base 41b8b6035b5c new 41b8b6035b5c identical=True
+earestBarbarianTarge             base c104d3a3b321 new c104d3a3b321 identical=True
+barbarianStep                    base 5abea4d45409 new 5abea4d45409 identical=True
+barbarianPhase                   base f9184e8592f9 new f9184e8592f9 identical=True
+doMove                           base 2515380c3ea2 new 2515380c3ea2 identical=True
+bridge diff: (none)
+other files touched: pocket-conquest-page/index.html
+pocket-conquest-page/proof_0351_engine.py
+pocket-conquest-page/screens_0351.py
+VERDICT: PASS

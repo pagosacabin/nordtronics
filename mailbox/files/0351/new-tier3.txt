@@ -1,0 +1,42 @@
+            <h3>Fog of war and scouting</h3>
+            <ul>
+              <li>Towns, treasures, barbarian camps and the enemy capital start face-down. Your own capital, its neighbours, hills and plains are face-up.</li>
+              <li>Move a stack onto or adjacent to a tile and it flips face-up for the rest of the game. That is scouting: you learn a tile by walking next to it.</li>
+              <li>Fog can be switched off in Settings; with fog off the whole field is face-up for both sides, and the computer sees exactly what you see.</li>
+            </ul>
+            <h3>Barbarian camps</h3>
+            <ul>
+              <li>Three camps sit face-down on plain tiles, each with 2 barbarian armies, hidden until revealed.</li>
+              <li>After each player's turn, every revealed barbarian stack moves one tile toward the nearest player stack or town. Destroying one clears the camp.</li>
+            </ul>
+            <p><b>Herding is a tactic.</b> A barbarian stack is not random: it steps one tile toward the nearest target &mdash; any town, or any tile held by either side that has armies on it &mdash; and an equal distance always goes to the lower tile name. Capitals are never targets and are never entered, and barbarian stacks never fight each other. Because the move is deterministic, position decides their route: keep your own stacks and towns farther from a camp than the opponent's and the herd walks toward them instead of you. Pulling barbarians off a town, or steering them into the opponent's lane, is a real move rather than luck.</p>
+            <h3>Treasures</h3>
+            <ul>
+              <li>Move onto a treasure tile to claim it: a gold cache (10 gold, then gone), reinforcements (3 armies, then gone), or a relic.</li>
+              <li>A relic stays on its tile and belongs to the tile's owner: +2 on attack from that tile, or +2 on defence of it.</li>
+            </ul>
+            <h3>Town growth</h3>
+            <p>At the start of every third turn (3, 6, 9 &hellip;) each town gains 1 militia, up to 4 &mdash; owned or neutral, but never a town occupied by barbarians.</p>
+            <h3>Research: six techs</h3>
+            <p>One research per turn, at any point during your own turn. The cost is paid at once.</p>
+            <table>
+              <thead><tr><th>Tech</th><th>Cost</th><th>Effect</th></tr></thead>
+              <tbody>
+                <tr><td>Smithing</td><td>10</td><td>+1 on every assault round you attack.</td></tr>
+                <tr><td>Fortification</td><td>10</td><td>+1 on every assault round you defend.</td></tr>
+                <tr><td>Logistics</td><td>15</td><td>Move 2 tiles along an unblocked path; that stack cannot attack that turn.</td></tr>
+                <tr><td>Banking</td><td>15</td><td>Each town you own pays 5 instead of 4.</td></tr>
+                <tr><td>Siege</td><td>10</td><td>+2 on every assault round against a town or capital.</td></tr>
+                <tr><td>Cartography</td><td>10</td><td>Reveal the foe capital and all fixed terrain: towns, camps, treasures. Never the enemy armies.</td></tr>
+              </tbody>
+            </table>
+            <h3>Logistics in practice</h3>
+            <p>Logistics adds exactly one option: a stack may cross two tiles in a single move, and then cannot attack that turn. Say your stack of 4 stands on B2. It can march B2 &rarr; B3 &rarr; B4, and that is its whole turn &mdash; no assault out of B4, and no support stack can join a two-tile march. A one-tile move is unchanged: from B2 the stack may still step onto B3 and fight there as usual.</p>
+            <p>Two edges decide most marches. The middle tile must be clear of a fight: if B3 holds an enemy stack, or is a town still holding militia, the two-tile move is illegal &mdash; the stack can still take that one step, by assaulting B3. And merging only carries what was already unspent: an army that arrives is spent by the move itself, so it cannot move again from the tile it joined. A tile holding 5 armies with 3 of them already spent this turn may still march its other 2; moving a fresh stack onto it does not refresh the 3, it spends the arrivals too.</p>
+            <h3>Playing a friend</h3>
+            <ul>
+              <li><b>Join link</b> &mdash; the host creates an online game and shares its link; the guest opens it to take the Ember Court.</li>
+              <li><b>Share codes</b> &mdash; with no server at all, each player pastes the other's code to hand the turn across.</li>
+            </ul>
+            <p class="paper">On paper: dice, tokens for armies, gold and militia, and a token per tech. Every rule here is playable with arithmetic.</p>
+          

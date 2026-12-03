@@ -1,0 +1,17 @@
+tier order: [['tier-quickstart', True], ['tier-basic', False], ['tier-advanced', False], ['tier-complete', False]]
+tier 3 headings: ['Fog of war and scouting', 'Barbarian camps', 'Treasures', 'Town growth', 'Research: six techs', 'Logistics in practice', 'Playing a friend']
+logistics block box: {'top': 68, 'bottom': 533, 'vh': 915, 'fullyInFrame': True}
+logistics text: Logistics in practice Logistics adds exactly one option: a stack may cross two tiles in a single move, and then cannot attack that turn. Say your stack of 4 stands on B2. It can march B2 → B3 → B4, and that is its whole turn — no assault out of B4, and no support stack can join a two-tile march. A one-tile move is unchanged: from B2 the stack may still step onto B3 and fight there as usual. Two edges decide most marches. The middle tile must be clear of a fight: if B3 holds an enemy stack, or is a town still holding militia, the two-tile move is illegal — the stack can still take that one step, by assaulting B3. And merging only carries what was already unspent: an army that arrives is spent by the move itself, so it cannot move again from the tile it joined. A tile holding 5 armies with 3 of them already spent this turn may still march its other 2; moving a fresh stack onto it does not refresh the 3, it spends the arrivals too.
+shot 0351-docs-logistics-412
+herding box in frame: {'top': 120, 'bottom': 416, 'vh': 915, 'fullyInFrame': True}
+herding text: Herding is a tactic. A barbarian stack is not random: it steps one tile toward the nearest target — any town, or any tile held by either side that has armies on it — and an equal distance always goes to the lower tile name. Capitals are never targets and are never entered, and barbarian stacks never fight each other. Because the move is deterministic, position decides their route: keep your own stacks and towns farther from a camp than the opponent's and the herd walks toward them instead of you. Pulling barbarians off a town, or steering them into the opponent's lane, is a real move rather than luck.
+shot 0351-docs-herding-412
+shot 0351-docs-tier3-full
+width 412: scrollWidth=412 innerWidth=412 overflow=False
+width 390: scrollWidth=390 innerWidth=390 overflow=False
+width 360: scrollWidth=360 innerWidth=360 overflow=False
+tier tier-quickstart rendered chars: 702
+tier tier-basic rendered chars: 1880
+tier tier-advanced rendered chars: 3564
+tier tier-complete rendered chars: 9006
+page errors: []
