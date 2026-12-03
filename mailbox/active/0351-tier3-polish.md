@@ -1,10 +1,13 @@
 ---
 task_id: "0351"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Docs polish from the Dec 3 balance-review round. Stephen approved filing 2026-12-03 ~09:32 MST. Base: the 0350 branch tip (preview currently serves it). Tier 3 only — the other three tiers and the engine are untouched."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-03T16:45:25+00:00"
+lease_until: "2026-12-03T18:15:25+00:00"
 ---
 
 # 0351 — Tier 3 polish: Logistics worked example + barbarian-herding note
