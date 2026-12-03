@@ -1,0 +1,7 @@
+old body chars: 11181 md5: fad666bf07cc11058253d3f28d04efa4
+new tier body chars: 11181 md5: fad666bf07cc11058253d3f28d04efa4
+VERBATIM: True
+function encodeState(      base md5 e5c11e183e9e  new md5 e5c11e183e9e  identical=True
+function decodeState(      base md5 1e77367a9e56  new md5 1e77367a9e56  identical=True
+function aiTakeTurn(       base md5 e78bd343cd55  new md5 e78bd343cd55  identical=True
+bridge diff: ''
