@@ -1,0 +1,21 @@
+== after 2026-12-02T21:09:06-07:00 ==
+app .integration-sha c118fdfe07db4e02fa214bf8228bbaff5c0e561d
+003dedf5dc4fda53cba7f7980cf3a8b6  /home/astroboy/.local/share/pocket-conquest-preview/app/agent_core.py
+d6263968026596241f9af0f789d1ae21  /home/astroboy/.local/share/pocket-conquest-preview/app/game_state.py
+75fe4ffc1802d9c68488b65009332726  /home/astroboy/.local/share/pocket-conquest-preview/app/hardening.py
+7c2db46a6e41919187f9ab6c31f0fb59  /home/astroboy/.local/share/pocket-conquest-preview/app/pocket_conquest.py
+8ee4a74c30802257082995c0042dd26d  /home/astroboy/.local/share/pocket-conquest-preview/app/server.py
+000e504d0e202220b9e4ff68068aea67  /home/astroboy/.local/share/pocket-conquest-preview/app/rules.md
+d4b9b627d0ae9a2cae5e82bf4a7d0615  /home/astroboy/.local/share/pocket-conquest-preview/app/run.sh
+736892bfe31a30eddc78d3ddac42a931  /home/astroboy/.local/share/pocket-conquest-preview/app/requirements.txt
+
+preview games.json 21e5644e6c73032b2780a31ae85b5b2b  /home/astroboy/.local/state/pocket-conquest-preview/games.json
+live games.json 84b458b38293722db4fd603cc0c94fb9  /home/astroboy/.local/state/pocket-conquest-bridge/games.json
+
+preview health {"ok": true, "version": "1.1"}
+live health {"ok": true, "version": "1.1"}
+ActiveState=active
+MainPID=2679243
+NRestarts=0
+ActiveState=active
+MainPID=2596104

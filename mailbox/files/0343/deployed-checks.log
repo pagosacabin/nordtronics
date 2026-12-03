@@ -1,0 +1,21 @@
+PASS  deployed /health is 200  [{'ok': True, 'version': '1.1'}]
+PASS  deployed engine carries siege  [['banking', 'cartography', 'fortification', 'logistics', 'siege', 'smithing']]
+PASS  deployed engine applies TECH_SIEGE_BONUS = 2
+PASS  deployed game_state carries the 0328 store
+PASS  pre-existing preview game a0f3ce7f11becda1 loads  [HTTP 200 ply=3]
+PASS  pre-existing preview game 9ec0f786efd64e17 loads  [HTTP 200 ply=1]
+PASS  vs Juno game create -> 200  [HTTP 200 id=8b7d3247152e4c97]
+PASS  Siege roundtrip: POST /games echoes techs.nord == ['siege']  [HTTP 200 techs=['siege']]
+PASS  friend create -> 201  [HTTP 201 id=e70d4b6ca2457e32]
+PASS  friend create returns one token + a single-use invite
+PASS  friend join -> 200 with the ember token  [HTTP 200 side=ember]
+PASS  friend join twice -> 409 (single use)  [HTTP 409]
+PASS  A's move 'M B2 B1 1' accepted at ply 2  [HTTP 200 resp={'ply': 2, 'side_to_move': 'ember'}]
+PASS  B's poll sees ply 2 with ember to move  [HTTP 200 ply=2 turn=ember]
+PASS  out-of-turn post (nord again) -> 409  [HTTP 409]
+PASS  stored ply unchanged after the refusal  [ply=2]
+PASS  B's move 'M F6 F5 1' accepted at ply 3  [HTTP 200]
+PASS  A's poll sees ply 3 back with nord to move  [HTTP 200 ply=3 turn=nord]
+
+FAILS: none
+new game ids: siege-proof=3fa487d345c85694 friend=e70d4b6ca2457e32
