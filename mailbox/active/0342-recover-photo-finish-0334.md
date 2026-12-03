@@ -1,10 +1,13 @@
 ---
 task_id: "0342"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-02 ~17:10 MST by Juno. Stephen used the frame for a real photo with Bethany before Juno relayed the 0339 checkpoint cue; the bench build (STORAGE_FAULT_SIM) refused the store twice and Stephen restarted between presses. AMENDED 17:11 MST: Stephen dropped the photo recovery — 'We'll just retake it. We're just having fun over here which is kind of the point of the living photo frame.' No recovery attempt needed; the no-reset constraint is lifted. Stephen also deleted one photo himself (a mooning shot, intentional — leave it deleted; library may differ from LIVE0000+LIVE0001, reconcile from the card listing). Juno verified branch hermes/0339-card-serial @ 0d5744b on origin."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-03T00:43:37+00:00"
+lease_until: "2026-12-03T02:13:37+00:00"
 ---
 
 # 0342 — Finish 0334's bench criteria (photo recovery dropped by Stephen)
