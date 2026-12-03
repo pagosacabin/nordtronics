@@ -1,10 +1,13 @@
 ---
 task_id: "0341"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-02 ~17:05 MST by Juno. 0336 verified/closed by Juno (intent proof accepted over the literal town-timing criterion; Juno's robust metrics: militia-2 town median 9 vs 14, towns@20 1.21 vs 0.76). Juno deployed the 0336 page to preview (md5 a2994260). The preview bridge still runs the pre-0336 engine — roll it to the 0336 branch tip so vs Juno preview games keep engine parity (Siege in TECHS + prompt 3995)."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-03T00:38:37+00:00"
+lease_until: "2026-12-03T02:08:37+00:00"
 ---
 
 # 0341 — Roll the preview bridge to the 0336 tip
