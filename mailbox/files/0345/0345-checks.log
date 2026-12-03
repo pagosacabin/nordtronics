@@ -1,0 +1,22 @@
+$ git ls-remote --heads origin hermes/0345-bridge-prefill
+130c6e20eba754aca0e227213e39f6932cfbdba9	refs/heads/hermes/0345-bridge-prefill
+
+$ gh workflow list -R pagosacabin/cabin-play
+exit=0
+
+$ gh run list --branch hermes/0345-bridge-prefill -R pagosacabin/cabin-play
+exit=0
+
+$ git ls-tree -r --name-only 130c6e2 | grep -c .github/workflows
+0
+
+code parity (encodeState / decodeState bodies, base cd6c30e vs head 130c6e2):
+encodeState base_sha 3d30bc04612faadb head_sha 3d30bc04612faadb identical True len 2565
+decodeState base_sha 863570ada3c04724 head_sha 863570ada3c04724 identical True len 5499
+
+page md5:
+e92b32ed358b7bb6a89da763da09a48c  -
+3204ae780c9194a6584ebfad15350da3  -
+
+bridge untouched (branch vs 0344 base):
+(empty above = no bridge file changed)

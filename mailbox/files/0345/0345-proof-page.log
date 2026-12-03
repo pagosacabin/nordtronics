@@ -1,0 +1,22 @@
+PASS  A preview: #onlineUrl pre-filled with the preview base  [https://home.tail2bff3f.ts.net/pocket-conquest-preview]
+PASS  A preview: #junoUrl uses the same derived preview base  [https://home.tail2bff3f.ts.net/pocket-conquest-preview]
+PASS  A preview: nothing stored yet (pre-fill is not persistence)  [None]
+PASS  A preview: Start creates without any typing  [Game 6f6c6d835f4c11e8 created. Send the link. Play Nord's turn, then End turn.]
+PASS  A preview: the session lives on the preview base  [https://home.tail2bff3f.ts.net/pocket-conquest-preview]
+PASS  A preview: the bridge call actually went to the preview base  [('POST', 'https://home.tail2bff3f.ts.net/pocket-conquest-preview/friends')]
+PASS  A preview: no live-base request was made
+PASS  A preview: join link carries bridge=preview  [http://127.0.0.1:42945/pocket-conquest-preview/?online=6f6c6d835f4c11e8&invite=Q5KE0It4S593_h78YbbbsHbgzN3y_Zez&bridge=h]
+PASS  A preview: the derived default was NOT pinned into storage  [None]
+PASS  B live: #onlineUrl pre-filled with the live base  [https://home.tail2bff3f.ts.net/pocket-conquest]
+PASS  B live: #junoUrl pre-filled with the live base  [https://home.tail2bff3f.ts.net/pocket-conquest]
+PASS  B live: Start creates without typing  [Game d8ccfc0ee45b706e created. Send the link. Play Nord's turn, then End turn.]
+PASS  B live: the session lives on the live base  [https://home.tail2bff3f.ts.net/pocket-conquest]
+PASS  B live: the bridge call went to the live base  [('POST', 'https://home.tail2bff3f.ts.net/pocket-conquest/friends')]
+PASS  B live: no preview-base request was made
+PASS  C stored: the field shows the stored base, not the derived one  [https://stored.example.test/custom-bridge]
+PASS  C stored: Start uses the stored base  [Game 478c830a4d13aa7d created. Send the link. Play Nord's turn, then End turn. base=https://stored.example.test/custom-bridge]
+PASS  C stored: the bridge call went to the stored base  [('POST', 'https://stored.example.test/custom-bridge/friends')]
+PASS  D typed: a typed base wins and is remembered  [Game 5ad11bf6644c8cbc created. Send the link. Play Nord's turn, then End turn. base=https://typed.example.test/bridge stored=https://typed.example.test/bridge]
+PASS  H no page errors  [[]]
+
+RESULT: ALL PASS
