@@ -1,10 +1,13 @@
 ---
 task_id: "0345"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-03 ~03:50 MST by Juno. Stephen opened the preview at 03:45 and hit an empty Bridge address field — he had to ask Juno for the address and paste it. The vs Juno field pre-fills JUNO_BASE_DEFAULT (page line ~3710) but the online field has no default. Second issue found in the same read: JUNO_BASE_DEFAULT is the LIVE bridge even on the preview page, so preview vs Juno games are created on the live bridge/engine (no Siege) and pollute the live store. The join link already carries &bridge=, so the joining side needs nothing."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-03T11:00:24+00:00"
+lease_until: "2026-12-03T12:30:24+00:00"
 ---
 
 # 0345 — Pre-fill bridge addresses from the page path (no pasting, ever)
