@@ -1,0 +1,32 @@
+PASS  A1 one local slot after the first computer turn  [1 games]
+PASS  A2 first slot is a computer game past the opening ply  [mode=computer ply=3]
+PASS  A3 starting a new game adds a row, it does not overwrite the parked one  [ids=['gmx7vftr0e3on', 'gmx7vfsasm99f']]
+PASS  A4 the two slots are distinct games  [gmx7vfsasm99f vs gmx7vftr0e3on]
+PASS  A5 resuming slot 1 restores slot 1's exact board  [identical]
+PASS  A6 slot 2's saved state is untouched by slot 1's resume and play  [identical]
+PASS  A7 resuming does not mint a duplicate row  [2]
+PASS  B1 a mode switch and play in another game leave the parked state byte-identical  [identical]
+PASS  C1 first online game created and its turn posted (bridge ply 2)  [ply=2 side_to_move=ember]
+PASS  C2 the online game is on the shelf and says Waiting after End turn  [turn=ember side=nord]
+PASS  C3 two online sessions coexist on the shelf  [ids=['23e87843ceba7bc0', '8e56d080a8fbb841']]
+PASS  C4 the second session is a different bridge game at its own ply  [id=23e87843ceba7bc0 ply=1]
+PASS  D1 resuming the online game restores its session  [8e56d080a8fbb841 vs 8e56d080a8fbb841]
+PASS  D2 the resumed board is the bridge's ply, not the local leftover  [page ply=2 turn=ember bridge ply=2 turn=ember]
+PASS  D3 the rendered board's owners are the bridge game's  [49 tiles compared]
+PASS  D4 the computer slot is still byte-identical after the online resume
+PASS  C5 resuming the second online session opens its own game  [id=23e87843ceba7bc0 ply=1]
+PASS  F1 the shelf lists every parked game (2 online + 2 local)  [4 rows]
+PASS  F2 the shelf does not overflow at 412 px  [scrollWidth=412 innerWidth=412]
+PASS  F5 the shelf does not overflow at 360 px  [scrollWidth=360 innerWidth=360]
+PASS  F5 the shelf does not overflow at 390 px  [scrollWidth=390 innerWidth=390]
+PASS  F3 a Waiting badge is rendered for the friend game waiting on the opponent  [vs Friend — onlineYou play Nordhold · ply 1 · Your turn · just now | vs Friend — onlineYou play Nordhold · ply 2 · Waiting · just now | vs Computer — NormalYou ]
+PASS  F4 every row names its opponent and its ply  [vs Friend — onlineYou play Nordhold · ply 1 · Your turn · just now | vs Friend — onlineYou play Nordhold · ply 2 · Waiting · just now | vs Computer — NormalYou play Nordhold · ply 3 · Your turn · just]
+PASS  E1 a real pre-0353 save + online session were captured for the fixture
+PASS  E2 the pre-0353 save and session both appear on the shelf  [2 games: ['local', 'online']]
+PASS  E3 the migration does not lose the in-progress board
+PASS  E4 the menu offers Your games after migration
+PASS  E5 the migrated online session resumes against its bridge game  [{'id': '23e87843ceba7bc0', 'ply': 1, 'mode': 'friend'}]
+PASS  E6 the migrated local save resumes its own board  [{'ply': 1, 'active': 'gmx7vg0ztkcco', 'tiles': 49}]
+PASS  G1 no page errors on any client  [[]]
+
+RESULT: ALL PASS
