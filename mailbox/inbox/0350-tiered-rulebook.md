@@ -28,12 +28,19 @@ Restructure the Docs screen into four tiers, in this order:
 
 Content accuracy is the bar: every number and rule above must match the engine as shipped on the 0348 page. Where the spec and the code disagree, follow the code and flag the disagreement in the staged reply — do not silently pick one. Do not state a turn cap (undecided) or any rule not in the engine.
 
-### 2. Mode-card descriptions (play screen)
+### 2. Mode-card descriptions + visual priority (play screen)
 Opponent cards get these one-line descriptions, verbatim:
 - Computer — Play immediately.
 - Friend — Pass-and-play through share codes.
 - Juno — Play against your online AI opponent.
 - Agent — Connect your own AI.
+
+Visually prioritize the cards in that order — Computer first and most prominent (the immediate-play path), then Friend, then Juno, with Agent last and visually quieter. The four modes are not equally approachable; the layout should say so at a glance while keeping the painted look.
+
+### 2b. Intro tagline (menu screen)
+Under the intro menu buttons (New Game, Settings, How to Play), add this tagline, verbatim:
+"Build your kingdom. Discover hidden treasures. Command your armies. Conquer the crown."
+Styled to sit quietly under the buttons in the painted theme; it must not push the menu off a phone screen at 360-412px.
 
 ### 3. Agent explainer behind expandable
 In the Agent pane, the technical explanation (bridge address, how an external agent connects, protocol details) goes inside a collapsed-by-default expandable section (details/summary or equivalent). The pane's visible surface stays plain: what Agent mode is, in one or two sentences, plus the controls. The expandable must work by tap on a phone and keep the painted look.
@@ -42,7 +49,8 @@ In the Agent pane, the technical explanation (bridge address, how an external ag
 - Docs screen shows the four tiers in order; Quick Start fits the 60-second bar (state its line/word count in the reply).
 - Complete Rulebook tier contains the pre-existing detailed text intact (diff evidence: the old text present verbatim, moved not rewritten).
 - Every rule number in Quick Start/Basic/Advanced matches the 0348 engine (list the checks in the reply; flag any spec-vs-code disagreement found).
-- Mode cards show the four descriptions verbatim.
+- Mode cards show the four descriptions verbatim, ordered and visually prioritized Computer → Friend → Juno → Agent (Computer most prominent, Agent quietest); 412px screenshot shows the hierarchy.
+- Intro screen shows the tagline verbatim under the menu buttons; 412px screenshot shows the full menu still fitting the screen.
 - Agent technical text is inside a collapsed expandable; screenshot at 412px shows it closed, and one with it open.
 - proof_0340_page ALL PASS; encodeState/decodeState/aiTakeTurn byte-identical or declared; no bridge change; layout still exact-fit at 360/390/412 (run proof_0346 harness).
 
