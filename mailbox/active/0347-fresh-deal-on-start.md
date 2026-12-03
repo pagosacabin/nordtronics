@@ -1,10 +1,13 @@
 ---
 task_id: "0347"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-03 ~04:30 MST by Juno from Stephen's report: 4 started games, same capital spot (G2) every time. Amended ~04:35 after Stephen clarified he means plain local new games, not online: the MENU 'New Game' button (introPlayBtn) only navigates to opponent select, and pickMode() re-deals only when S.winner — so MENU -> New Game -> opponent card reuses the on-screen board indefinitely. Juno reproduced headlessly: randomLayout is healthy (19 distinct Nord capitals in 40 deals); repeated starts adopt the boot board; only the in-game two-tap New game button (resetGame) re-deals. Stephen's expectation: New Game = a new random spot."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-03T11:39:47+00:00"
+lease_until: "2026-12-03T13:09:47+00:00"
 ---
 
 # 0347 — Fresh random board on Start (stop reusing the on-screen layout)
