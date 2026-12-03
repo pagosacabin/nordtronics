@@ -1,0 +1,33 @@
+PASS  create -> 201  [HTTP 201]
+PASS  create returns a 16-hex game id  [caa8749b3113e6f8]
+PASS  create returns exactly ONE token, the creator's  [['nord']]
+PASS  create returns a single-use invite (not a play token)  [len=32]
+PASS  create says nord to move at ply 1  [ply=1 side=nord]
+PASS  join with a wrong invite -> 403  [403 {'error': 'that invite does not belong to this game'}]
+PASS  join with the invite -> 200  [HTTP 200]
+PASS  join issues the opponent's token to the joiner  [side=ember]
+PASS  join assigns ember  [ember]
+PASS  join returns the board at ply 1 with nord to move
+PASS  join twice with the same invite -> 409 (single use)  [409 {'error': 'this game has already been joined'}]
+PASS  the second joiner got no token
+PASS  read is public -> 200 with a board
+PASS  A's move -> 200  [HTTP 200]
+PASS  B's poll shows ply 2, ember to move, the moved board  [ply=2 side=ember state=ember/2]
+PASS  out-of-turn post (nord twice) -> 409  [409 {'error': "it is not that side's turn"}]
+PASS  wrong token -> 403  [403 {'error': 'that token does not belong to this game'}]
+PASS  skipped ply -> 409  [409 {'error': 'expected ply 3'}]
+PASS  malformed state -> 400  [400 {'error': 'state.board must be an object'}]
+PASS  every rejection left the stored game byte-identical
+PASS  B's move -> 200  [HTTP 200]
+PASS  A's poll shows ply 3, nord to move
+PASS  no plaintext token in the state file
+PASS  no invite in the state file after the join
+PASS  state file is 0600  [0o600]
+PASS  after a restart both sides read the same session (ply 3)
+PASS  play continues after the restart (ply 4 accepted)  [HTTP 200]
+PASS  a 24-ply alternating game stays consistent  [ply=28 expected=28]
+SCALE create 30.9 ms/session, get 1.5 ms, store 1042131 B total, 10421 B/session
+PASS  100 friend sessions stored and readable
+PASS  store stays a single file under 2 MB at 100 sessions  [1042131 B]
+
+all checks passed

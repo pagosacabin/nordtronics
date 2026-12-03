@@ -1,0 +1,38 @@
+== prompt bound: 12700 legal moves -> 240 offered, END kept=True
+== POST /games (create, as junoStart does)
+   status: 200
+   access-control-allow-origin: *
+   access-control-allow-methods: GET, POST, OPTIONS
+   content-type: application/json
+   content-length: 8888
+   body: {"id": "a737a1c3d817bc80", "state": {"turn": "nord", "ply": 1, "winner": null, "gold": {"nord": 10, "ember": 10}, "tiles": 49}}
+== POST /games/{id}/move (the player's End turn)
+   status: 200
+   access-control-allow-origin: https://nordtronics.io
+   access-control-allow-methods: GET, POST, OPTIONS
+   content-type: application/json
+   content-length: 8884
+   body: {"id": "a737a1c3d817bc80", "state": {"turn": "nord", "ply": 3, "winner": null, "gold": {"nord": 5, "ember": 17}, "tiles": 49}, "move": "M F6 F5 3"}
+   engine replay: 'M F6 F5 3' -> turn=S ply=2 ember_armies=4
+== GET /games/{id} (the 4 s poll)
+   status: 200
+   access-control-allow-origin: https://nordtronics.io
+   access-control-allow-methods: GET, POST, OPTIONS
+   content-type: application/json
+   content-length: 8890
+   body: {"id": "a737a1c3d817bc80", "state": {"turn": "nord", "ply": 3, "winner": null, "gold": {"nord": 5, "ember": 17}, "tiles": 49}}
+   adoptState fields present on every tile: True
+   polled board equals the engine replay: True
+== POST /games/{id}/move replaying ply 2 against a ply-3 game -> 400 (expected 400)
+== OPTIONS /games (browser preflight, Origin https://nordtronics.io)
+   status: 204
+   access-control-allow-origin: https://nordtronics.io
+   access-control-allow-methods: GET, POST, OPTIONS
+   access-control-allow-headers: content-type
+== GET /health -> 200 {"ok": true, "version": "1.1"}
+== POST /pocket-conquest-move (0275's endpoint, unchanged) -> 200 {"move": "M F6 F5 4"}
+== POST /games with a 29-tile board -> 400 (expected 400)
+== POST /games x8 (create bucket 20/min burst 5) -> [200, 200, 200, 429, 429, 429, 429, 429]
+
+FAILURES: 1
+ - polled state has 49 tiles
