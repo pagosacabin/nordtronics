@@ -1,11 +1,87 @@
 ---
 task_id: "0355"
-status: in_progress
+status: staged
 iteration: 2
-blocked: true
-proof: []
-expect-reply-within: 6h
+proof:
+  branch: none
+  sha: none
+  run: none
+  branch_reason: >-
+    Host/config plus Desktop-behaviour task: no repository code changed. The deliver: inbox
+    switch lives in ~/.hermes/profiles/cronrunner/cron/jobs.json (a cron job store), not in
+    this repo, and the continuation it was waiting on is a Desktop GUI action, which no CI
+    run can produce or evidence. Triggers enumerated rather than assumed
+    (`.github/workflows/`): android-build.yml (push, branches [android-toolchain-setup]),
+    android-companion-v0.yml (listed hermes/* branches + paths android/companion-v0/**),
+    backend.yml (paths backend/**), detection-sim.yml (paths python/detection-sim/**),
+    platformio.yml (paths firmware/tank-monitor|node-v1|wildfire-node-v1, python/detection-sim),
+    website-check.yml (push, branches [main, listed hermes/*]). Only website-check.yml
+    matches a mailbox/ push to main. It builds the site and executes none of this work; it
+    is quoted instead as the handoff-file continuity check, green at the sweep's own commits:
+    run 47387290685 @ cb6d1c2 and run 47387350733 @ 6dcbdb1, conclusion success.
+  files: []
+  files_reason: >-
+    No repository file under test changed; the evidence files added with this reply are the
+    proof pointers themselves (mailbox/files/0355/, mailbox/files/0357/).
+  applied_to:
+    - "~/.hermes/profiles/cronrunner/cron/jobs.json — job 892982733bba deliver: local -> inbox"
+    - "~/.hermes/cron + ~/.hermes/profiles/cronrunner/cron — two throwaway jobs created, then deleted"
+    - "~/.hermes/state.db — one DEFAULT-profile run session left as the test thread (upstream: written by cron delivery, not by this run)"
+  evidence:
+    - mailbox/files/0355/probe-and-live-verification.txt
+    - mailbox/files/0355/sweep-job-before-after.json
+    - mailbox/files/0357/continuation-verification.txt
+    - mailbox/files/0357/live-state-recheck.txt
+cost:
+  model: deepseek-flash
+  api_calls: 33
+  input_tokens: 36860
+  input_cache_hit_tokens: 2592128
+  input_cache_miss_tokens: 36860
+  output_tokens: 25847
+  total_tokens: 62707
+  search_requests: 0
+  rate_window: off-peak
+  rates_used: "$0.15/M input miss, $0.003/M input hit, $0.60/M output"
+  cost_usd: 0.028814
+  measured_at: "usage row read 11:02:41 MST (33 API calls); the row reports input_tokens and cache_read_tokens as separate counters, so input_tokens is charged at the miss rate"
 notes: |
+  RESOLVED AND STAGED — all four success criteria now met.
+
+  0355 was parked on one human step: a reply in the throwaway test thread from the Desktop
+  renderer, the only surface the gateway lets continue a filed cron run. Stephen made that
+  reply at 2026-12-04 10:54:44 MST and received an in-context answer. Verified from the
+  DEFAULT profile's own store (read-only), not from a screenshot:
+
+    * model_config.cron_inbox_continued = True, sitting beside the original
+      cron_inbox = {job_id: '452ea3fd3e34', job_name: '0355 inbox test (throwaway)',
+      preview: '0355 inbox test'} marker on the SAME session — the item was continued, not
+      replaced.
+    * policy receipt (state_meta key `gateway.local_policy.v1:<session>`) now reads
+      policy.source = 'gui', policy.platform = 'desktop'. 'gui' is exactly what
+      gateway/session_inbox.py:32 admits (CONTINUE_SOURCES = frozenset({'gui'})); the earlier
+      CLI probe left it at 'cron' and kept the refusal.
+    * transcript grew 3 -> 5 messages:
+        [86817] 10:54:44 user      "is this for the cron job"
+        [86818] 10:54:47 assistant "Yes. This session is the scheduled job itself — the
+                 '0355 inbox test' cron run ... which is why your message got bounced with
+                 that notice. To actually talk to me, open a fresh chat ..."
+      i.e. the answer names the run's own job and payload: the run's context was loaded.
+      last_prompt_tokens = 25,663 on that turn.
+    * session_model_usage api_call_count = 2 (the 10:20 run and the 10:54 reply),
+      last_seen 10:54:47 — the continuation was a real model turn, not a canned notice.
+    * The red "This chat belongs to a scheduled job" card is message [86750] at 10:21:14,
+      this worker's own earlier CLI refusal probe, ~33 minutes BEFORE Stephen's message.
+      It did not block his turn; Juno's reading of it is correct.
+
+  Evidence: ../files/0357/continuation-verification.txt (queries + raw values) and
+  ../files/0357/live-state-recheck.txt (criterion 1/3 re-verified live at staging time:
+  sweep job deliver=inbox with every other field byte-identical, throwaway job absent from
+  both profile stores, handoff file 45,644 B at 10:28 with the sweep's own three commits).
+
+  PRE-CONTINUATION RECORD — verbatim from the d2deee6 park commit, kept for the trail.
+  The decision it ended with was performed at 10:54:44 and is verified above.
+
   PARKED ON ONE HUMAN CLICK — no proof block, nothing staged, and NOT blocked on a
   config question: delivery and the sweep switch are both done and verified. The only
   unperformed success criterion is 2's second half ("a reply continued it in-context"),

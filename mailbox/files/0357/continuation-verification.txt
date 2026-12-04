@@ -1,0 +1,46 @@
+0357 — continuation verification, default-profile test thread
+Captured by the cronrunner mailbox tick 2026-12-04 ~11:05 MST (read-only queries).
+Source A: /home/astroboy/.hermes/state.db (DEFAULT profile store)
+Source B: ~/.hermes/profiles/cronrunner/cron/jobs.json + cronrunner state.db
+Source C: /home/astroboy/nordtronics git + `gh run list`
+
+== A1. Session identity ==
+session_id         = local-7671b64bbf6e04736201a22c4775ee584301f4e235cf145f6eb47ab4adb0acc9
+title              = 0355 inbox test (throwaway) · Dec 04 10:20
+profile_name       = default   created_source = cron
+started_at         = 2026-12-04 10:20:43 MST
+ended_at           = None (NULL)   end_reason=None
+last_activity_at   = 2026-12-04 10:54:45 MST
+message_count      = 5 (3 when 0355 parked it; 5 now)
+last_prompt_tokens = 25663  <- the continuation turn carried the run's context
+
+== A2. model_config markers ==
+cron_inbox           = {'job_id': '452ea3fd3e34', 'job_name': '0355 inbox test (throwaway)', 'delivered_at': 1796404849.3992457, 'preview': '0355 inbox test'}
+cron_inbox_continued = True
+gateway_runtime      = {'provider': 'deepseek', 'base_url': 'https://api.deepseek.com/v1', 'api_mode': 'chat_completions', 'model': 'deepseek-flash', 'fallback_active': False}
+
+== A3. policy receipt (state_meta: gateway.local_policy.v1:<sid>) ==
+policy.source   = gui
+policy.model    = deepseek-flash
+policy.platform = desktop
+policy.cwd      = /home/astroboy
+  'gui' is the Desktop renderer surface. gateway/session_inbox.py:32 CONTINUE_SOURCES =
+  frozenset({'gui'}); a CLI/TUI continuation leaves source='cron' and keeps the refusal.
+
+== A4. Transcript ==
+[86748] 2026-12-04 10:20:43 MST user      disp=None
+      [IMPORTANT: You are running as a scheduled cron job. DELIVERY: Your final response will be automatically delivered to the user — do NOT use send_message or try to deliver the output yourself. Just produce your report/output as your final response and the system handles the rest. SILENT: If there is genuinely nothing new to report, respond with exactly "[SILENT]" (nothing else) to suppress delivery
+[86749] 2026-12-04 10:20:46 MST assistant disp=None
+      0355 inbox test
+[86750] 2026-12-04 10:21:14 MST assistant disp=failed_turn
+      ⚠️ This chat belongs to a scheduled job and only runs that job, so your message was not run. Start a new chat to send it.
+[86817] 2026-12-04 10:54:44 MST user      disp=None
+      is this for the cron job
+[86818] 2026-12-04 10:54:47 MST assistant disp=None
+      Yes. This session is the scheduled job itself — the "0355 inbox test" cron run, whose entire payload is to emit that one literal line so the delivery path can be verified. It has no other work and no ability to pick up new instructions, which is why your message got bounced with that notice. To actually talk to me, open a fresh chat (or send the message outside this cron session).
+
+== A5. Usage (session_model_usage) ==
+api_call_count=2 input_tokens=17298 output_tokens=435 cache_read_tokens=26624 model=deepseek-flash provider=deepseek
+last_seen=1796406887.9256206 (2026-12-04 10:54:47 MST)
+  Two API calls in one session: the 10:20 cron run and Stephen's 10:54 reply. The second is a real
+  model turn (10:54:44 -> 10:54:47 latency, tokens charged), not a canned notice.

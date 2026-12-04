@@ -1,0 +1,50 @@
+0355/0357 — live host re-check at staging time (2026-12-04 ~11:05 MST)
+
+== B1. Sweep cron job (cronrunner profile) ==
+jobs.json path  = /home/astroboy/.hermes/profiles/cronrunner/cron/jobs.json
+jobs.json mtime = 2026-12-04 11:01:04  sha256=009588a5df78afa4aeb54c434ac1db64...
+job 892982733bba  name='Upwork lead sweep (read-only) 5AM MDT'
+  schedule=0 5 * * *  enabled=True  workdir=/home/astroboy/nordtronics
+  deliver=inbox  failure_deliver=local  model=deepseek-flash  provider=deepseek
+  repeat.completed=57
+Total jobs in the cronrunner store: 7. Total in the default-profile store: 2.
+Throwaway job 452ea3fd3e34 is absent from BOTH stores (grep over both jobs.json files).
+
+== B2. Handoff file continuity ==
+6dcbdb1 Upwork sweep 2026-12-04: client figures for hired ESP32-C3 post
+cb6d1c2 Upwork sweep 2026-12-04: 14 leads (+2 hired)
+dcdb218 Upwork sweep 2026-12-04: 15 leads (+1 closed), 10:35 MST re-run
+-rw-r--r--. 1 astroboy astroboy 45644 Dec  4 10:28 handoff/upwork-leads/2026-12-04.md
+
+== B3. Sweep's own Inbox thread (cronrunner profile) ==
+session local-dcf2f81514f0dbfa7efcebf6f8f9d2991891bb4266a754af1dba47fb6362d547
+  ended_at=1796405305.0071821 (finished run)  message_count=77  last_read_at=0.0 (unread)
+  model_config.cron_inbox={'job_id': '892982733bba', ...}   cron_inbox_continued=ABSENT
+  policy receipt policy.source='cron'  (never continued)
+
+== B4. Desktop profile binding ==
+{
+  "connectionProfiles": {
+    "local": "default"
+  },
+  "connectionProfilesImported": true
+}
+  -> the running Desktop is bound to the DEFAULT profile, so only the test thread is on screen;
+     the sweep thread needs the profile rail switched to cronrunner.
+
+== B5. jobs.json re-read after the scheduler's own rewrite ==
+Observed at 11:01:04: sha256 009588a5df78afa4aeb54c434ac1db64... (first read of this tick)
+Observed at 11:02:04: sha256 b48a62fc3f34e9720fce4d4824e8141e... (file rewritten by the cron scheduler,
+  last_run_at/next_run_at bookkeeping for this tick; NOT written by this run — every access here was a read)
+Sweep job 892982733bba re-read after the rewrite:
+  name           = 'Upwork lead sweep (read-only) 5AM MDT'
+  schedule       = {'kind': 'cron', 'expr': '0 5 * * *', 'display': '0 5 * * *'}
+  enabled        = True
+  workdir        = '/home/astroboy/nordtronics'
+  deliver        = 'inbox'
+  failure_deliver= 'local'
+  model          = 'deepseek-flash'
+  provider       = 'deepseek'
+  repeat.completed= 57   last_run_at=2026-12-04T10:31:41.117739-07:00
+  next_run_at    = 2026-12-05T05:00:00-07:00   (tomorrow 05:00 local -> the switch is live)
+Job count in the store: 7. Throwaway 452ea3fd3e34 present? False
