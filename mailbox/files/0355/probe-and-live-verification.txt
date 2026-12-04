@@ -1,0 +1,56 @@
+=== 0355 step 1 probe: installed Hermes + inbox availability ===
+
+$ hermes --version
+Hermes Agent v0.23.6 (2026.9.24) · stable · local a6d60eda2aa6
+Install directory: /home/astroboy/.hermes/hermes-agent
+Install method: git
+$ git -C ~/.hermes/hermes-agent describe --tags --always
+v0.23.6
+a6d60eda2aa6d0bf59189a79647ca8e35600a141 Tue Dec 1 20:20:31 2026 -0800
+
+-- code evidence (installed tree, not docs) --
+cron/inbox.py:24  INBOX_PLATFORM = "inbox"
+cron/inbox.py:33  def is_inbox_token(part): return part.strip().lower() == "inbox"
+cron/scheduler_delivery.py:663  if _inbox.is_inbox_token(deliver_value): return _inbox.target_for(...)
+cron/scheduler_preflight.py:371  if _inbox.is_inbox_token(part): continue  # no adapter needed
+cron/inbox.py:37  script_job_error(): 'inbox' is refused only for a no_agent (script-only) job
+
+
+$ python -c 'preflight/_preflight_check_delivery(job); inbox.script_job_error(...)'  (scratch/probe_preflight.py)
+delivery preflight: None
+script_job_error: None
+
+
+-- CLI help text is stale: `hermes cron create --deliver` lists origin/local/telegram/.../bot-chat/room but NOT inbox,
+   while the store accepts and persists it (see sweep-job-before-after.json and `hermes cron list` -> 'Deliver: inbox').
+
+
+-- inbox RPC (the Desktop Inbox screen's own call) for the throwaway test, default profile, before/after --
+
+[before] {"items": [], "unread_count": 0}
+
+[after] item: job_id 452ea3fd3e34 "0355 inbox test (throwaway)", preview "0355 inbox test", unread true, running false,
+        session_id local-7671b64bbf6e04736201a22c4775ee584301f4e235cf145f6eb47ab4adb0acc9
+
+
+-- transcript of that run session (state.db, read-only) --
+user: [cron wrapper] ... (the run's own prompt)
+assistant: 0355 inbox test
+
+
+-- negative control: a NON-gui surface cannot continue it (by design) --
+$ HERMES_HOME=~/.hermes hermes chat --resume local-7671b64bbf... -q 'Reply with: continued'
+Details: This chat belongs to a scheduled job and only runs that job, so your message was not run.
+  (gateway/session_inbox.py: CONTINUE_SOURCES = frozenset({'gui'}) — the Desktop renderer is the only surface
+   that may continue a filed run; a CLI/TUI/native-ticket client is 'cli' and keeps the read-only refusal)
+
+
+-- sweep manual run: execution rows (cronrunner executions.db) --
+('892982733bba', 'completed', '2026-12-04T10:25:13.692394-07:00', '2026-12-04T10:28:26.245927-07:00', None, 'delivered')
+('892982733bba', 'unknown', '2026-12-04T10:21:57.921015-07:00', '2026-12-04T10:25:13.424037-07:00', "Scheduler restarted after this execution's owner exited before a durable terminal state; whether side effects ran is unknown.", None)
+('892982733bba', 'completed', '2026-12-04T05:00:02.829520-07:00', '2026-12-04T05:07:09.691544-07:00', None, 'suppressed')
+
+
+-- handoff file continuity --
+ before manual run: handoff/upwork-leads/2026-12-04.md 35833 B, mtime 05:06
+ after  manual run: 45644 B, mtime 10:28 (the sweep rewrote today's file as usual; see git log dcdb218/cb6d1c2/6dcbdb1)

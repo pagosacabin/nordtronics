@@ -1,0 +1,46 @@
+{
+  "before": {
+    "id": "892982733bba",
+    "name": "Upwork lead sweep (read-only) 5AM MDT",
+    "schedule": {
+      "kind": "cron",
+      "expr": "0 5 * * *",
+      "display": "0 5 * * *"
+    },
+    "deliver": "local",
+    "failure_deliver": "local",
+    "workdir": "/home/astroboy/nordtronics",
+    "model": "deepseek-flash",
+    "provider": "deepseek",
+    "enabled": true,
+    "repeat": {
+      "times": null,
+      "completed": 56
+    },
+    "next_run_at": "2026-12-05T05:00:00-07:00",
+    "last_run_at": "2026-12-04T05:07:09.685946-07:00"
+  },
+  "after": {
+    "id": "892982733bba",
+    "name": "Upwork lead sweep (read-only) 5AM MDT",
+    "schedule": {
+      "kind": "cron",
+      "expr": "0 5 * * *",
+      "display": "0 5 * * *"
+    },
+    "deliver": "inbox",
+    "failure_deliver": "local",
+    "workdir": "/home/astroboy/nordtronics",
+    "model": "deepseek-flash",
+    "provider": "deepseek",
+    "enabled": true,
+    "repeat": {
+      "times": null,
+      "completed": 56
+    },
+    "next_run_at": "2026-12-05T05:00:00-07:00",
+    "last_run_at": "2026-12-04T10:28:26.238726-07:00",
+    "last_status": "ok",
+    "last_delivery_error": null
+  }
+}

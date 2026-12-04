@@ -2,9 +2,102 @@
 task_id: "0355"
 status: in_progress
 iteration: 2
+blocked: true
 proof: []
 expect-reply-within: 6h
-notes: ""
+notes: |
+  PARKED ON ONE HUMAN CLICK — no proof block, nothing staged, and NOT blocked on a
+  config question: delivery and the sweep switch are both done and verified. The only
+  unperformed success criterion is 2's second half ("a reply continued it in-context"),
+  which the server permits from the Desktop renderer ONLY.
+
+  WHY THE CLICK IS NOT AVAILABLE TO A TICK: continuation of a filed run is gated by
+  `gateway/session_inbox.py: CONTINUE_SOURCES = frozenset({'gui'})`, and the surface is
+  derived by the gateway, never from request parameters. A CLI/TUI/native-ticket client
+  resolves to 'cli' and keeps the read-only refusal. Proven, not assumed — this run
+  resumed the test thread from the CLI and got, verbatim:
+    "Details: This chat belongs to a scheduled job and only runs that job, so your
+     message was not run. Start a new chat to send it."
+  A cron tick cannot click the running Desktop (Electron started without a debugging
+  port), and driving Stephen's live window was ruled out rather than attempted.
+
+  WHAT IS DONE AND VERIFIED (evidence: ../files/0355/)
+
+  Step 1 — probe (complete).
+   - Sweep job: id 892982733bba, name "Upwork lead sweep (read-only) 5AM MDT",
+     schedule `0 5 * * *` (local MT), workdir /home/astroboy/nordtronics,
+     model deepseek-flash / provider deepseek, and BEFORE this task
+     `deliver: local`, `failure_deliver: local`.
+   - Installed version: v0.23.6 (tag v0.23.6, HEAD a6d60eda2aa6, 2026-12-01).
+     DECLARED CORRECTION: the task says "the CLI install is v0.23.5"; the live CLI
+     reports v0.23.6 and the installed tree is at the v0.23.6 tag, so the probe was
+     run against v0.23.6. Nothing was updated by this task.
+   - `deliver: inbox` IS valid on the installed build — sourced from the installed
+     code, not docs: cron/inbox.py:24/33 (INBOX_PLATFORM, is_inbox_token),
+     cron/scheduler_delivery.py:663 (resolves to the inbox target),
+     cron/scheduler_preflight.py:371 (passes preflight with no adapter),
+     cron/inbox.py:37 (refused only for a `no_agent` script-only job; the sweep is
+     agent-based). `_preflight_check_delivery(job)` returns None for this job.
+     DOC DEFECT worth telling Juno: `hermes cron create --help` still lists
+     origin/local/telegram/…/bot-chat/room and omits `inbox`, although the store
+     accepts and persists it.
+
+  Step 2 — throwaway test (delivery verified; continuation leg unperformed).
+   - Job 452ea3fd3e34 "0355 inbox test (throwaway)", prompt "Reply with exactly this
+     single line and nothing else: 0355 inbox test", `--deliver inbox --repeat 1`,
+     created in the DEFAULT profile and fired by the live gateway ticker at 10:20:41.
+   - The run session local-7671b64bbf6e04736201a22c4775ee584301f4e235cf145f6eb47ab4adb0acc9
+     is filed, unread, with preview "0355 inbox test" — read through the Desktop's own
+     RPC (`inbox.list` over the gateway): `{"items":[{…,"unread":true,"running":false}],
+     "unread_count":1}`. It sits in the DEFAULT profile's Inbox, which is the profile
+     the running Desktop is bound to (…/Hermes/active-profile.json: "local":"default"),
+     so it is visible to Stephen unread right now; it stays as the test thread.
+   - Its transcript holds the run's own prompt and reply (state.db, 3 messages), i.e.
+     the context a continuation would load.
+   - Throwaway job DELETED (job removed; only the thread remains). A second throwaway
+     (6a24b016d76a) was created in cronrunner first and never fired — see the scheduler
+     note below — and was also deleted.
+
+  Step 3 — switch + manual run (complete, both outputs verified).
+   - `deliver` changed local -> inbox and NOTHING else: schedule, prompt, workdir,
+     model/provider, failure_deliver (local) and enabled all byte-identical before/after
+     (…/files/0355/sweep-job-before-after.json).
+   - Manual run 2026-12-04 10:25:13 -> 10:28:26, execution status completed,
+     `delivery_outcome: delivered`. Both outputs:
+     (a) handoff file rewritten as usual: handoff/upwork-leads/2026-12-04.md,
+         35,833 B @05:06 -> 45,644 B @10:28, with the sweep's own commits
+         dcdb218 / cb6d1c2 / 6dcbdb1 pushed to main (remote == local, 0/0);
+     (b) Inbox thread in the CRONRUNNER profile: job_id 892982733bba, unread, preview
+         "**14 live leads** (+2 that filled today) … File: ~/nordtronics/handoff/
+         upwork-leads/2026-12-04.md …", session
+         local-dcf2f81514f0dbfa7efcebf6f8f9d2991891bb4266a754af1dba47fb6362d547.
+     NOTE for Stephen: this thread lives in the cronrunner profile's Inbox — the Desktop
+     must be switched to that profile (profile rail) to see it; the default profile shows
+     only the test thread.
+
+  DECLARED DEVIATIONS / SELF-CAUSED FAULTS
+   1. The first manual sweep trigger was run in the foreground and my 180 s tool timeout
+      killed it mid-run at 10:24:58; its execution row is left `unknown` ("owner exited
+      before a durable terminal state"). Nothing was half-written: the detached re-run at
+      10:25 rewrote the file and its own reconciliation commits are the last two on main.
+   2. `cron tick` is single-flight and this worker run holds it from 10:00, so no other
+      cronrunner job can fire during a tick that is itself running an agent job — that is
+      why the throwaway test was run in the default profile (live gateway ticker) and why
+      the sweep had to be triggered directly rather than at the next tick.
+   3. The CLI refusal probe appended one system notice row to the test thread
+      ("This chat belongs to a scheduled job…"). It is the throwaway thread, so it was left.
+
+  DECISION OWED (Stephen, ~5 seconds): open the Desktop Inbox on the DEFAULT profile,
+  open the unread "0355 inbox test (throwaway)" item, send any one-line reply, and confirm
+  it answers with the run's context loaded. Then file a nudge (or push to main) so a tick
+  wakes, verifies the continued session (marker `cron_inbox_continued`, policy source
+  `gui`, transcript growing) and stages this task with that evidence. Nothing else is
+  outstanding — the sweep is already switched and will file tomorrow's 05:00 run.
+
+  Host changes: sweep job `deliver` local -> inbox (cronrunner jobs.json); two throwaway
+  cron jobs created and removed; one default-profile run session left as the test thread;
+  scratch probes under the worker cache. No repo code changed; no Hermes update, no
+  gateway restart, no Desktop interaction.
 ---
 
 # 0355 — Cron output to Desktop Inbox: test, then switch the Upwork sweep
