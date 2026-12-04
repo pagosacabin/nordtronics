@@ -1,0 +1,17 @@
+delegation:
+  max_iterations: 250
+  worktree_isolation: true
+  auto_resume: true
+  backends:
+    model_map:
+      options:
+        - name: fast
+          description: 'routine work: file ops, sweeps, formatting, simple edits'
+          provider: deepseek
+          model: deepseek-flash
+        - name: deep
+          description: 'hard reasoning: debugging, design trade-offs, code review'
+          provider: deepseek
+          model: deepseek-v4-pro
+      default: fast
+  backend: model_map

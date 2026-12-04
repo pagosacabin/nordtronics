@@ -1,0 +1,55 @@
+# Hermes version / plugin state — captured 2026-12-04T11:35:36-07:00
+## hermes --version
+Hermes Agent v0.23.6 (2026.9.24) · stable · local a6d60eda2aa6
+Install directory: /home/astroboy/.hermes/hermes-agent
+Install method: git
+Python: 3.14.9
+OpenAI SDK: 2.54.0
+Up to date
+
+## CLI/backend commit + reflog (Desktop update checkout at 08:58 MST today)
+a6d60eda2aa6d0bf59189a79647ca8e35600a141
+a6d60eda2aa6d0bf59189a79647ca8e35600a141 2026-12-01 20:20:31 -0800 fix(sessions): re-statement display covers JSON parts, carriers merged into it, /steer rows and exact prompt text
+a6d60eda2aa HEAD@{2026-12-04 08:58:12 -0700}: checkout: moving from a428f5344f777ccafe389c79d5b09384abef1437 to a6d60eda2aa6d0bf59189a79647ca8e35600a141
+a428f5344f7 HEAD@{2026-11-30 07:49:26 -0700}: checkout: moving from ae2a81ccc00e9b7c06301523e5bb09608397149c to a428f5344f777ccafe389c79d5b09384abef1437
+ae2a81ccc00 HEAD@{2026-11-19 14:50:25 -0700}: checkout: moving from 3b421578588243f920886e6fe79a6faa87ea026e to ae2a81ccc00e9b7c06301523e5bb09608397149c
+3b421578588 HEAD@{2026-11-11 09:01:45 -0700}: checkout: moving from 2bd378ed1b8d6bf2192cb26e0a55ff3091e6bd19 to 3b421578588243f920886e6fe79a6faa87ea026e
+
+## apps/desktop/dist mtime (Desktop app rebuild)
+drwxr-xr-x. 1 astroboy astroboy 502 2026-12-04 09:00 /home/astroboy/.hermes/hermes-agent/apps/desktop/dist
+
+## plugin row (advanced-delegation)
+[
+ {
+  "name": "advanced-delegation",
+  "status": "enabled",
+  "version": "1.2.0",
+  "description": "Two extra delegation modes for delegate_task. Model routes (delegation.backend: model_map): the agent picks a named model route per subagent from a list you define. Profile routes (delegation.backend: profile_routes): the agent runs a subagent as one of your Hermes profiles. Set up with `hermes delegation config`; switch modes in a chat with /delegation. Only route names and descriptions reach the model. Bundles the model-routing skill (pick the cheapest route that passes, with a local outcome ledger). Needs a Hermes core with pluggable delegation providers.\n",
+  "source": "catalog:official@610da681",
+  "removed": null
+ }
+]
+
+## plugin.yaml
+name: advanced-delegation
+label: Advanced Delegation
+kind: standalone
+version: 1.2.0
+author: NousResearch
+homepage: https://github.com/NousResearch/hermes-official-plugins/tree/main/advanced-delegation
+description: >
+  Two extra delegation modes for delegate_task. Model routes
+  (delegation.backend: model_map): the agent picks a named model route per
+  subagent from a list you define. Profile routes
+  (delegation.backend: profile_routes): the agent runs a subagent as one of
+  your Hermes profiles. Set up with `hermes delegation config`; switch modes
+  in a chat with /delegation. Only route names and descriptions reach the
+  model. Bundles the model-routing skill (pick the cheapest route that
+  passes, with a local outcome ledger). Needs a Hermes core with pluggable
+  delegation providers.
+requires_hermes: ">=0.22.5"
+provides_tools: []
+provides_hooks: []
+
+## working tree status (pre-existing local edit, untouched by this task)
+ M tools/tts_tool.py

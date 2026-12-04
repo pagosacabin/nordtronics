@@ -1,0 +1,12 @@
+## before (captured 11:30 MST, before the write)
+Delegation mode: Default (delegation.backend: default)
+  Subagents use delegation.model: your main model
+
+## after
+Delegation mode: Model routes (delegation.backend: model_map)
+  Model routes (2), default: fast:
+    fast  routine work: file ops, sweeps, formatting, simple edits
+          deepseek · deepseek-flash  (default)
+    deep  hard reasoning: debugging, design trade-offs, code review
+          deepseek · deepseek-v4-pro
+  Tasks that pick no route run on the mode's default, else the parent's model; delegation.model / delegation.provider are inactive in this mode.

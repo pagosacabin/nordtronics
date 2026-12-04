@@ -1,0 +1,22 @@
+--- config.before.yaml	2026-12-04 11:31:11.302481039 -0700
++++ config.yaml	2026-12-04 11:31:40.658247771 -0700
+@@ -104,6 +104,19 @@
+   max_iterations: 250
+   worktree_isolation: true
+   auto_resume: true
++  backends:
++    model_map:
++      options:
++        - name: fast
++          description: 'routine work: file ops, sweeps, formatting, simple edits'
++          provider: deepseek
++          model: deepseek-flash
++        - name: deep
++          description: 'hard reasoning: debugging, design trade-offs, code review'
++          provider: deepseek
++          model: deepseek-v4-pro
++      default: fast
++  backend: model_map
+ skills:
+   creation_nudge_interval: 15
+   disabled:

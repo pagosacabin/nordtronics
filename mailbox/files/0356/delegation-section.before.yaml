@@ -1,0 +1,4 @@
+delegation:
+  max_iterations: 250
+  worktree_isolation: true
+  auto_resume: true

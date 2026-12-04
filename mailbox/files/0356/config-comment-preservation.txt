@@ -1,0 +1,9 @@
+# comment lines before/after the write
+before: 46
+after:  46
+sha256 before: 63db0cc6e806c4a3f013df9827179c6601f3dbdd38e89f9a01ca3ce35f672e4f  /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/0356/config.before.yaml
+sha256 after:  c14c3ed07b220164af05c97ecd537e707c62c9af6ce108052ab009e72a3f4b59  /home/astroboy/.hermes/config.yaml
+
+# delegation-section line counts before/after
+before: 4
+after:  17

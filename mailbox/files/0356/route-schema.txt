@@ -1,0 +1,17 @@
+delegation.backend from loaded config: model_map
+backend block keys: ['default', 'options']
+configured route names: ['fast', 'deep']
+
+task_parameters as the model sees them (the delegate_task option schema):
+{
+  "option": {
+    "type": "string",
+    "enum": [
+      "fast",
+      "deep"
+    ],
+    "description": "Which configured model runs this subagent. Omit for the default subagent route.\nfast: routine work: file ops, sweeps, formatting, simple edits\ndeep: hard reasoning: debugging, design trade-offs, code review"
+  }
+}
+
+description: Each task may set `option` to run that subagent on one of the listed models.

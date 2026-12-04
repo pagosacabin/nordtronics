@@ -1,0 +1,53 @@
+Findings (8, ordered by severity) from the subagent review of /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/0356/pump.py:
+
+1. Pump can stall permanently: no publish timeout, lock held across the network await
+   pump.py:21,29 | critical
+   The `async with self._lock:` wraps `await self._publish(batch)`, so the lock is held for the whole network I/O. `self._buf.append(sample)` (line 20) is outside the lock, so other submitters do append and then block at line 21. drain() calls `await pump.submit(read_one())`, so once submit blocks the loop never reaches its next read_one() and sampling halts. With no `asyncio.wait_for` and no CancelledError handling, a hung publish never releases the lock.
+   Impact: total stall; publishing and sampling both stop, buffered samples pile up until deque(maxlen) silently evicts them.
+   Fix: drain the deque under the lock, exit the lock, then await publish; re-acquire only to requeue/update state. Wrap publish in a timeout so a hung call can't pin the lock.
+
+2. Already-drained batch silently lost on any exception other than ConnectionError
+   pump.py:26-36 | critical
+   The batch is removed by popleft before publish. `except ConnectionError` does not catch TimeoutError (an OSError, not ConnectionError), asyncio.CancelledError (BaseException on 3.8+), or a generic transport Exception. When one propagates, the drained batch is neither requeued nor counted in stats['dropped'].
+   Impact: silent, uncounted loss of a whole batch on the most common failure modes — timeouts and cancellation.
+   Fix: keep a snapshot and run the same requeue-and-count path for every failure (re-raise CancelledError explicitly if you need to).
+
+3. Requeue breaks FIFO: failed batch re-appended behind newer samples
+   pump.py:34-35, 20 | major
+   While publish is suspended, concurrent submitters execute line 20 with no lock and append newer samples. On ConnectionError the requeue appends the old batch to the back, after those newer samples, so the next drain sends new data first and the retried old data last.
+   Impact: publish order is not FIFO; consumers assuming monotonic timestamps or last-write-wins mis-apply values.
+   Fix: appendleft the batch in reverse order (extendleft), or hold the failed batch separately and re-drain it ahead of newly ingested samples.
+
+4. deque(maxlen) evicts silently; 'dropped' counts attempts, not samples
+   pump.py:14,20,34-36 | major
+   On ingest, append against a full deque evicts the oldest with no signal. On requeue, the deque is already full of newer samples, so each requeued append evicts one of those *newer* samples — again silently. Separately, `stats['dropped'] += 1` counts one failed attempt, not len(batch) and not the number actually evicted.
+   Impact: samples vanish with no signal; dropped under-reports real loss by an unbounded factor.
+   Fix: compute actual evictions on both paths and increment by that count.
+
+5. Retry storm: _last only assigned on success; RETRY_WINDOW unused
+   pump.py:30,23,5 | major
+   _last is set only on the success path. While publish keeps failing, `now - self._last < self._interval` is always false, so every submit attempts a publish — at drain()'s 10 ms cadence that is ~100 attempts/sec indefinitely. RETRY_WINDOW = 30.0 is never referenced, so the intended retry spacing is missing behavior, not dead style.
+   Impact: a persistent connection fault becomes a hot loop against the transport and defeats coalescing entirely.
+   Fix: on failure set a `_next_retry` (or _last) so the guard throttles retries, and actually use RETRY_WINDOW for the spacing.
+
+6. Final partial batch never flushed when submit() stops
+   pump.py:39-43,23-24 | major
+   A publish happens only when a submit crosses the interval boundary. There is no timer, background flusher, or close/flush method, so when drain() hits its deadline the samples buffered since the last publish are never sent.
+   Impact: up to depth samples — every run's tail — lost on shutdown.
+   Fix: add an explicit flush/close called when the loop ends, or a background flusher that publishes on interval elapse regardless of new submits.
+
+7. Duplicates on retry: re-sends samples the remote may already have
+   pump.py:28-35 | major
+   The retry requeues and re-sends the whole batch. If ConnectionError is raised after the remote committed it (ack lost) or after a partial write, those samples are delivered twice. No batch id, dedup, or per-sample ack exists.
+   Impact: the real guarantee is neither at-most-once nor at-least-once — duplicated on the ConnectionError path and droppable via findings 2, 4, 6. The comment "keep the batch for the next attempt" implies at-least-once, which the code does not deliver.
+   Fix: pick a guarantee and implement it — either don't retry (count as dropped) or attach a batch id and dedupe at the receiver.
+
+8. Stale 'now' stored as _last after a slow publish defeats the window
+   pump.py:22,29-30 | minor
+   `now` is captured before the publish attempt. If publish takes T > interval, _last is set to the start time, already T seconds stale on return, so the next submit 10 ms later sees elapsed >= interval and publishes immediately. (Initial _last = 0.0 is harmless: monotonic is uptime-based on Linux, so the first submit correctly flushes.)
+   Impact: a slow publish is followed by an immediate back-to-back publish, making sends bursty and eliminating the coalescing gap.
+   Fix: sample a fresh timestamp after publish returns and store that as _last.
+
+Summary: the most dangerous bug is the lock held across an untimed `await self._publish(batch)` — a hung transport permanently blocks every submitter and halts both sampling and publishing. This pump cannot be trusted to deliver every sample exactly once: it silently drops samples (non-ConnectionError failures, deque eviction, unflushed tail) and duplicates samples (retry after remote acceptance or partial write), so it guarantees neither at-most-once nor at-least-once.
+
+Route: deep | Model: deepseek-v4-pro

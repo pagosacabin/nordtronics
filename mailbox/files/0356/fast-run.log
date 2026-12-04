@@ -1,0 +1,3 @@
+The wildfire camera node is an ESP32-S3 with 8 MB PSRAM and 16 MB flash that stores frames on an SD card, waking every 720 seconds to publish a one-line telemetry record. The frame viewer reads the report partition at 0x310000.
+
+fast / deepseek-flash

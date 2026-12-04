@@ -1,0 +1,82 @@
+{
+  "fast": {
+    "route": "fast",
+    "delegate_task_option_field": null,
+    "subagent": {
+      "session_id": "20261204_113200_42bf73",
+      "model": "deepseek-flash",
+      "api_calls": 2,
+      "prompt_tokens_total": 30594,
+      "input_cache_miss_tokens": 15106,
+      "input_cache_hit_tokens": 15488,
+      "output_tokens": 193,
+      "reasoning_tokens": 70,
+      "cost_usd_reported": 0.002428164,
+      "cost_usd_recomputed_from_rates": 0.002428164,
+      "cost_status": "estimated",
+      "cost_source": "official_docs_snapshot"
+    },
+    "parent_session": {
+      "session_id": "local-a2df941d21156d4313fbd8c8a37a36a18502f5e1efe71dfca1dc4153000097a1",
+      "model": "deepseek-flash",
+      "api_calls": 2,
+      "input_cache_miss_tokens": 23879,
+      "input_cache_hit_tokens": 26240,
+      "output_tokens": 231,
+      "cost_usd_reported": 0.00379917
+    },
+    "rates_used_usd_per_million": {
+      "input_miss": 0.15,
+      "output": 0.6,
+      "input_hit": 0.003
+    },
+    "started_at": "2026-12-04T11:32:02.791790-07:00"
+  },
+  "deep": {
+    "route": "deep",
+    "delegate_task_option_field": "deep",
+    "subagent": {
+      "session_id": "20261204_113250_089b8b",
+      "model": "deepseek-v4-pro",
+      "api_calls": 3,
+      "prompt_tokens_total": 59692,
+      "input_cache_miss_tokens": 17452,
+      "input_cache_hit_tokens": 42240,
+      "output_tokens": 11259,
+      "reasoning_tokens": 8992,
+      "cost_usd_reported": 0.034740419999999994,
+      "cost_usd_recomputed_from_rates": 0.03474042,
+      "cost_status": "estimated",
+      "cost_source": "official_docs_snapshot"
+    },
+    "parent_session": {
+      "session_id": "local-28b3c120f3a1dc2aab2563ca3af88392c4edfff7c675d070cfc9ec01107fbb13",
+      "model": "deepseek-flash",
+      "api_calls": 5,
+      "input_cache_miss_tokens": 5395,
+      "input_cache_hit_tokens": 132352,
+      "output_tokens": 5287,
+      "cost_usd_reported": 0.004378506
+    },
+    "rates_used_usd_per_million": {
+      "input_miss": 0.66,
+      "output": 1.98,
+      "input_hit": 0.022
+    },
+    "started_at": "2026-12-04T11:32:53.602619-07:00"
+  },
+  "rate_card": {
+    "source": "/home/astroboy/.hermes/hermes-agent/agent/usage_pricing.py snapshot deepseek-pricing-2026-09-10 (off-peak USD)",
+    "deepseek-flash": {
+      "input_miss": 0.15,
+      "output": 0.6,
+      "input_hit": 0.003
+    },
+    "deepseek-v4-pro": {
+      "input_miss": 0.66,
+      "output": 1.98,
+      "input_hit": 0.022
+    },
+    "note": "off-peak rates: every call ran 18:32-18:35 UTC Friday, outside the peak windows 01:00-04:00 and 06:00-10:00 UTC Mon-Fri"
+  }
+}
