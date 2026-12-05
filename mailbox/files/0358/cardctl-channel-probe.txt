@@ -1,0 +1,44 @@
+0358 -- cardctl command-channel probe (read-only)
+Instrument: console_probe_0358.py -- ONE os.open(O_RDWR|O_NONBLOCK) of /dev/ttyUSB0,
+no termios writes, no pyserial, no DTR/RTS assertion. Commands sent: rep, help, list
+(all read-only; plant/del/reboot were never sent).
+
+===== s1-rep.log =====
+=== open 2026-12-05 04:47:31, cmds=['rep'], O_NONBLOCK read/write, no termios writes (stty already raw -echo -hupcl)
+--- pre-command drain: 254 B in 4s (63.5 B/s)
+swap       : photo requested at px 266240 (raster at line 416/480, vsync 4051068) -> applied at pos 0 of the next frame in 1583 us (vsync 4051068), swap #6800, mixed lines 0 (a bare pointer store would have mixed 64)
+live       : show 0 (shuffled 1/2)
+marker 'cardctl    : serial card access ready': 0
+marker 'boot       :': 0
+marker 'ESP-ROM': 0
+
+>>> rep
+--- after rep: 254 B in 8s (31.8 B/s)
+swap       : photo requested at px 20480 (raster at line 32/480, vsync 4051665) -> applied at pos 0 of the next frame in 14153 us (vsync 4051665), swap #6801, mixed lines 0 (a bare pointer store would have mixed 448)
+live       : show 1 (shuffled 2/2)
+=== end 2026-12-05 04:47:43
+
+===== s2-help-list.log =====
+=== open 2026-12-05 04:47:50, cmds=['help', 'list'], O_NONBLOCK read/write, no termios writes (stty already raw -echo -hupcl)
+--- pre-command drain: 254 B in 4s (63.5 B/s)
+swap       : photo requested at px 10240 (raster at line 16/480, vsync 4052261) -> applied at pos 0 of the next frame in 14732 us (vsync 4052261), swap #6802, mixed lines 0 (a bare pointer store would have mixed 464)
+live       : show 0 (shuffled 1/2)
+marker 'cardctl    : serial card access ready': 0
+marker 'boot       :': 0
+marker 'ESP-ROM': 0
+
+>>> help
+--- after help: 0 B in 6s (0.0 B/s)
+
+>>> list
+--- after list: 254 B in 6s (42.3 B/s)
+swap       : photo requested at px 245760 (raster at line 384/480, vsync 4052856) -> applied at pos 0 of the next frame in 2618 us (vsync 4052856), swap #6803, mixed lines 0 (a bare pointer store would have mixed 96)
+live       : show 1 (shuffled 2/2)
+=== end 2026-12-05 04:48:07
+
+
+READING: no command was echoed and no cardctl reply was produced by any of rep / help /
+list. The bench envs log "cardctl    : > <cmd>" on receipt and answer "help" with the
+command list, so a silent channel means the running image is not a CARDCTL build (or its
+console stdin is not wired). Either way `rep` and `list` are unavailable on the frame as
+it stands, and no report record and no card listing can be produced from this host.

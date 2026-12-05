@@ -1,0 +1,40 @@
+0358 -- console rate probes on /dev/ttyUSB0 (FTDI FT232R A5069RR4)
+All times MST 2026-12-05. Port configured before every read with:
+  stty -F /dev/ttyUSB0 115200 raw -echo -hupcl
+No pyserial, no DTR/RTS assertion, no writes during these probes.
+
+PROBE 1 -- 04:45:28, "timeout 10 cat", first read after ~84 min with no reader
+  bytes            : 6,217,116 in 10.0 s  = 621,712 B/s
+  physical ceiling : 11,520 B/s at 115200 8N1  -> 54x over
+  distinct lines   : 4
+    163,447 x ""(blank)
+    163,445 x "live       : show 0 (shuffled 1/2)"
+         1 x a single line of many concatenated "photo requested ..." fragments
+  => not the board's output: one line repeated 163k times cannot arrive over a
+     115200 wire. This is the same signature 0342 recorded on 2026-12-02
+     (4,993,798 B / 25 s = ~200 kB/s, two alternating line FRAGMENTS).
+
+PROBE 2 -- 04:46:0x, identical command, immediately after probe 1
+  rc=124 (timeout fired), bytes = 254 in 10 s = 25.4 B/s
+  ESP-ROM banners: 0  (the stty+cat probe did not reset the frame)
+  swap       : photo requested at px 10240 (raster at line 16/480, vsync 4048686) -> applied ... swap #6796, mixed lines 0 (a bare pointer store would have mixed 464)
+  live       : show 1 (shuffled 1/2)
+  => sane rate, whole lines, consistent with 115200 8N1.
+
+PROBE 3 -- idle/replay experiment: 200 s with the port unopened (04:48:31 -> 04:51:51), then
+  read 1: 410,606 B in 10 s = 41,061 B/s (3.6x over ceiling), distinct lines = 4,
+          34,196 of them the TAIL FRAGMENT "ffled 2/2)"  (cut mid-string, as on 2026-12-02)
+  read 2 (immediately after, same command): 254 B in 10 s = 25.4 B/s, whole lines
+  => the burst is reproducible after an idle period, and the very next read is sane.
+     Magnitude scaled with idle time (200 s -> 411 kB; 84 min -> 6.2 MB).
+
+CONCLUSION (operational rule, not a theory of the mechanism):
+  the FIRST read after a period with no reader on this port returns a duplicated/
+  oversized replay that exceeds the wire's physical ceiling and is dominated by one
+  repeated line or tail fragment. Discard it and read again: the second read is the
+  board's real output. 0342's 2026-12-02 "console link unusable" verdict is better
+  explained by this than by a degraded adapter -- the link is sane once drained, with
+  no re-seat performed (the by-id symlink is unchanged since 2026-12-02 15:29 MST).
+
+Raw captures are not committed (6.2 MB of repeated bytes); the counts above are from
+them and the instrument is committed beside this file.

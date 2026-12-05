@@ -1,0 +1,53 @@
+0358 -- state of the frame and the bench firmware, as found 2026-12-05 04:45-04:55 MST
+All read-only.
+
+ATTACHED:
+  /dev/serial/by-id/usb-FTDI_FT232R_USB_UART_A5069RR4-if00-port0 -> ../../ttyUSB0
+  (symlink root-owned since 2026-12-02 15:29 MST, unchanged)
+  lsusb: Bus 003 Device 079: ID 0403:6001 Future Technology Devices International, Ltd FT232 Serial (UART) IC
+  /dev/ttyUSB0: crw-rw-rw-+ 1 root dialout 188, 0 Dec  4 09:53
+
+BENCH FIRMWARE IN THE WORKTREE (/home/astroboy/wt/0334, branch hermes/0339-card-serial @ 0d5744b):
+  .pio/build/ contains ONE env: n16r8-photo (the shipped env)
+  -rw-r--r-- 1 astroboy astroboy 1655520 Dec  4 09:52 .pio/build/n16r8-photo/firmware.bin
+  sha256 1c2c8c8c8f9ac5d94c8ac78212c721e2613e335349c2b32f43a3e34e27cc789a
+  strings 'cardctl' in that image: 0     'STORAGE_FAULT' in that image: 0
+  (a rebuild changes __DATE__/__TIME__ and therefore the hash, so the hash does NOT
+   identify the flashed image; it is quoted only to show which artifact exists.)
+  The n16r8-photo-bench / -cardctl build dirs are not present: there is no bench image
+  on the host to compare against.
+
+CONVERGENT EVIDENCE THAT THE FRAME IS RUNNING THE SHIPPED (NO-CARDCTL) BUILD:
+  1. the console answers none of rep / help / list, and echoes none of them
+     (cardctl-channel-probe.txt);
+  2. the only firmware artifact on the host is the shipped env, built 2026-12-04 09:52,
+     one minute before /dev/ttyUSB0's node timestamp (09:53) -- an upload re-enumerates
+     the FTDI;
+  3. the shipped env is compiled without CARDCTL by construction (0 strings).
+  The flash itself is INFERRED, not proven: proving which image is on the chip needs
+  esptool, which resets the frame (there is no non-resetting identify path).
+
+REPORT PARTITION IS ERASED ONCE PER BOOT -- source, /home/astroboy/wt/0334/living-frame/firmware/n16r8-live/src/main.c:
+  :123  "0260: erased ONCE, at the first write (which happens before the panel starts),
+         and thereafter every write APPENDS a 4 KiB record with no erase."
+  :157  void write_report(void)  { ... if (!s_report_open) { if (s_panel_started) return;
+         for (int attempt...) esp_partition_erase_range(s_report_part, 0, s_report_part->size) ...
+  :391  "0260: the report's one 64 KiB erase happens here, before the panel starts"
+  app_main calls write_report() unconditionally at :395, before panel_start().
+  => the partition holds only lines from the CURRENT boot. Every boot wipes it.
+  => reading it needs the CARDCTL build (`rep`), and flashing that build reboots the
+     frame first, which erases the partition. So evidence can only be read from the
+     SAME boot that produced it.
+
+BOOTS SINCE STEPHEN'S 2026-12-02 ~17:00 MST PRESSES (so their records are gone):
+  - 0339's session (2026-12-02 23:45 MST) ran plant + `reboot` (esp_restart) and its
+    own logs show POWERON boots on port opens;
+  - 0342's 2026-12-03 pyserial probe asserted DTR/RTS (declared in 0342's notes);
+  - the shipped env was built and (inferred) flashed 2026-12-04 09:52.
+  Any one of these wipes the partition; the presses' records cannot survive them.
+
+LIBRARY, as far as it can be read without CARDCTL:
+  the app's own slideshow lines report the library size: "shuffled 1/2" / "shuffled 2/2"
+  -> 2 frames on the card (0337's 2026-12-02 15:47 capture saw 1/1; 0342's 03:22 probe and
+  this run both see 2). No frame was restored; the intentional delete stands as far as the
+  count shows. File names, sizes and the next index need `list`, which needs CARDCTL.

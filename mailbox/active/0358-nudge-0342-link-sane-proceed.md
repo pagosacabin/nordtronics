@@ -1,10 +1,12 @@
 ---
 task_id: "0358"
-status: open
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 expect-reply-within: 6h
-notes: ""
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-05T11:52:00+00:00"
+notes: "claim"
 ---
 
 # 0358 — Nudge: 0342 console link sane, proceed to press checkpoint
