@@ -97,3 +97,26 @@ did not (no ROM banner). Nothing was written to the card.
 lines); (b) Juno's cue plus Stephen's press for the clean criterion-1 sequence. Then this task
 can run: read `rep`/`list`, reconcile the library against Stephen's intentional delete, and
 produce the evidence that stages 0334.
+
+## Re-probe (2026-12-05 03:22 MST) — owed item (a) is CLEARED; (b) stands
+
+Read-only probe, no flash, no card write, no command sent. The same adapter is still attached
+(`/dev/serial/by-id/usb-FTDI_FT232R_USB_UART_A5069RR4-if00-port0 -> ../../ttyUSB0`, symlink
+unchanged since 2026-12-02 15:29 MST), and the link is now sane:
+
+```
+$ stty -F "$P" 115200 raw -echo -hupcl; timeout 10 cat "$P" > /tmp/probe0342.bin
+bytes=254 in 10s                  # ~25 B/s, whole lines, far under the 11.5 kB/s ceiling
+$ grep -ac 'ESP-ROM' /tmp/probe0342.bin
+0                                 # no boot banner -> the stty+cat probe did not reset the frame
+swap       : photo requested at px 20480 (raster at line 32/480, vsync 3722765) -> applied at
+             pos 0 of the next frame in 14151 us (vsync 3722765), swap #6249, mixed lines 0
+live       : show 0 (shuffled 2/2)
+```
+
+So the impossible-rate / line-fragment signature of 2026-12-02 is gone: 254 bytes in 10 s is
+consistent with 115200 8N1 and every line arrived whole. The app is alive and cycling (swap
+#6249; the card now holds 2 frames — `shuffled 2/2` — versus 1/1 in 0337's capture). Nothing
+about the board was changed by this probe; the DTR/RTS-asserting pyserial path was NOT used.
+
+Remaining blocker is (b) only: Juno's cue plus Stephen's press. This task stays parked.
