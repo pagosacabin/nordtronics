@@ -38,7 +38,36 @@ notes: |
   NEXT RUN NEEDS, in order: (1) a re-seated adapter with a verified sane capture rate;
   (2) Juno's cue + Stephen's press for the clean criterion-1 sequence (bench build already on the
   frame, per 0339); (3) then the 0334 staging this task exists to produce. 0334 and 0337 stay
-  parked exactly as they are; their DECISION OWED is unchanged and their files were not touched.
+  parked exactly as they are; their DECISION OWED is unchanged and 
+  0358 FINDINGS (2026-12-05 04:55 MST) -- appended by the 0358 tick; the DECISION OWED below is
+  unchanged except that owed item (a) is now spent and the read step needs a bench reflash first.
+   - THE IMPOSSIBLE-STREAM VERDICT IN THIS FILE IS WRONG, and the fix is a second read, not a
+     re-seat: the first read after a period with no reader returns a duplicated replay (621,712
+     B/s over 10 s, 163,445 copies of one line; reproduced deliberately after 200 s idle as 41,061
+     B/s of a repeated tail fragment). The identical command run immediately after gives 254 B in
+     10 s, whole lines, no boot banner. The by-id symlink has not changed since 2026-12-02 15:29
+     MST; nothing was re-seated. Evidence: ../files/0358/rate-probes.txt.
+   - OWED ITEM (a) IS CLEARED IN A STRONGER FORM THAN THE 03:22 NOTE CLAIMED: the link is not merely
+     'sane now', its earlier failure mode is characterised and avoidable (read twice).
+   - BUT THE READ STEPS CANNOT RUN: the frame is NOT on a CARDCTL build. `rep`, `help` and `list`
+     produce no echo and no reply over a single non-resetting open. The only firmware artifact on
+     the host is the shipped env built 2026-12-04 09:52 (0 'cardctl' strings), one minute before
+     /dev/ttyUSB0's node timestamp (09:53). So step 1 (`rep`/`list`) needs n16r8-photo-bench
+     reflashed, which 0358 forbade and which reboots the frame. Evidence:
+     ../files/0358/cardctl-channel-probe.txt, frame-state.txt.
+   - STEP 1's 'what survives of Stephen's Dec 2 presses' IS ANSWERED FROM SOURCE, and the answer is
+     NOTHING: main.c:123/157/391-395 erases the whole 64 KiB report partition at the first write of
+     every boot (write_report() is called unconditionally before panel_start), so the partition
+     holds only the current boot's lines -- and the frame has booted at least three times since
+     (0339's esp_restart on 2026-12-02 23:45 MST, this task's DTR/RTS pyserial probe on 2026-12-03,
+     the 2026-12-04 09:52 rebuild+upload). Consequence for the plan: `rep` is only meaningful in the
+     SAME boot that produced the evidence, and flashing the build that provides `rep` wipes the
+     partition -- so the order must be flash -> press -> rep, never rep -> press.
+   - Library by count only (no `list`): 2 frames ("shuffled 1/2" and "shuffled 2/2" in the app's own
+     lines), no frame restored, so the intentional delete stands; names/sizes/next index are
+     unread until CARDCTL is back.
+   - For step 4: the frame is already on the shipped build, so that end state is the current state,
+     not a future one.
 expect-reply-within: 6h
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-12-03T00:43:37+00:00"
