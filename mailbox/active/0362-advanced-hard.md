@@ -1,10 +1,13 @@
 ---
 task_id: "0362"
-status: open
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 expect-reply-within: 6h
 notes: ""
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-07T11:46:36+00:00"
+lease_until: "2026-12-07T13:16:36+00:00"
 ---
 
 # 0362 — Advanced means hard: strength tuning (EV attacks, massing, anticipatory defense)
