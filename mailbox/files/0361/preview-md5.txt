@@ -1,0 +1,11 @@
+preview page deploy, 2026-12-07 (0361)
+https://nordtronics.io/pocket-conquest-preview/
+served md5        e1c95f662929032c5fe3a206104e8b63   (2455579 B, HTTP 200)
+branch artifact   e1c95f662929032c5fe3a206104e8b63   (hermes/0359-treasure-detour @ 92f754a)
+previous (i2)     7d8a105b0d17de18f375450225641a52   kept on the host as
+                  /var/www/nordtronics/pocket-conquest-preview/index.html.bak-0361
+live 0.8          /var/www/nordtronics/pocket-conquest/index.html f39b193b423408d7c1c7218d82d5f3cc
+                  unchanged (same md5, 2338238 B, HTTP 200)
+deployed page driven headless over HTTPS: the MAJOR scripted position runs the
+assault before the split (a:B2>B1 s:G7>G6 ...), 60 randomised games give 0
+split-before-assault, the splitCount round trip holds, VERSION v1.1, 0 page errors.
