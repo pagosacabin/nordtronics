@@ -1,10 +1,13 @@
 ---
 task_id: "0360"
-status: open
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 expect-reply-within: 6h
 notes: ""
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-07T11:01:07+00:00"
+lease_until: "2026-12-07T12:31:07+00:00"
 ---
 
 # 0360 — Nova peer-review pass on the 0359 treasure-detour branch
