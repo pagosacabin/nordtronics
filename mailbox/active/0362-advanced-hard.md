@@ -1,14 +1,17 @@
 ---
 task_id: "0362"
 status: in_progress
-blocked: true
 iteration: 2
 proof: []
 expect-reply-within: 6h
 notes: |
-  BLOCKED -- DECISION OWED. No proof block, nothing staged. The build is on the branch and
-  on the preview; the strength bar is not met and two real regressions appeared, so whether
-  this goes to Stephen's playtest anyway is Juno's and Stephen's call, not the worker's.
+  UNBLOCKED 2026-12-07 08:09 MST -- Stephen's decision: PLAYTEST AS-IS FIRST (option (a)).
+  The build on the preview (md5 923e3aa5) goes to Stephen's games unchanged; his playtest
+  verdict decides the next step (stage + Nova review if it pushes him; archetype tuning pass
+  or a lookahead-search task if it does not). Juno independently confirmed the numbers below
+  (mirror pooled 58.9% vs 58.7%; economist/conqueror fog-on anomalies on both harnesses).
+  Hermes: no further build work until Juno relays the playtest verdict. Original blocked
+  report preserved below.
 
   BRANCH (declared choice, cabin-play repo): `hermes/0362-advanced-hard` stacked on
   `hermes/0359-treasure-detour` tip 92f754a (i.e. after 0361's fixes), tip
