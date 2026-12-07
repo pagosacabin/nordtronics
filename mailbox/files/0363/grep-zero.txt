@@ -1,0 +1,14 @@
+# 0363 criterion 3 -- the new topic name appears in zero files of both working trees
+
+scanned (recursive, binary-safe substring search; .git/node_modules/.pio/venv/__pycache__ skipped,
+files > 5 MB skipped):
+  /home/astroboy/nordtronics   hits: 0
+  /home/astroboy/cabin-play    hits: 0
+  TOTAL                        hits: 0
+
+non-vacuity control: the identical search DOES find the name in the staged topic file
+/home/astroboy/.hermes/ntfy-build-topic.txt (outside both repos) -> True.
+So the 0 is a real absence in the repo trees, not a broken search.
+
+(0693-style caveat: the name appears in NO repo file, NO task file and NO staged reply;
+this task and its reply refer to it only as "the new build topic".)

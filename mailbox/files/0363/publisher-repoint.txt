@@ -1,0 +1,26 @@
+# 0363 evidence -- publisher repoint (written by the worker tick, 2026-12-07 ~09:32 MST)
+# No ntfy topic name appears in this file: the new name is referred to as <TOPIC>.
+
+## 1. helper installed (name-free publisher)
+/home/astroboy/.hermes/bin/ntfy-build-publish  mode=0755  bytes=1287  sha256=728f6b9498687b151ca18b56cd594f12dad06fa03c50b149955fa2d4c4faa309
+byte-identical to mailbox/files/0363/ntfy-build-publish: True
+reads topic from $NTFY_BUILD_TOPIC_FILE (default ~/.hermes/ntfy-build-topic.txt); refuses exit 3/4/5 on missing/empty/malformed
+
+## 2. the four cron prompts (profiles/cronrunner/cron/jobs.json)
+id           | old-literal before | old-literal after | helper-ref after | next_run_at before -> after
+c0be50a686c6 | 1 | 0 | 1 | 2026-12-07T09:45:00-07:00 -> 2026-12-07T09:45:00-07:00 (schedule {'kind': 'cron', 'expr': '*/15 * * * 1-4', 'display': '*/15 * * * 1-4'}, enabled=True)
+7aff6948c2c1 | 1 | 0 | 1 | 2026-12-11T00:00:00-07:00 -> 2026-12-11T00:00:00-07:00 (schedule {'kind': 'cron', 'expr': '*/15 * * * 5', 'display': '*/15 * * * 5'}, enabled=True)
+8b1c9e1323c5 | 1 | 0 | 1 | 2026-12-12T00:00:00-07:00 -> 2026-12-12T00:00:00-07:00 (schedule {'kind': 'cron', 'expr': '*/15 * * * 6', 'display': '*/15 * * * 6'}, enabled=True)
+5c1532977f15 | 1 | 0 | 1 | 2026-12-13T00:00:00-07:00 -> 2026-12-13T00:00:00-07:00 (schedule {'kind': 'cron', 'expr': '*/15 * * * 0', 'display': '*/15 * * * 0'}, enabled=True)
+
+applied text (identical in all four):
+  - for build tasks, the ntfy receipt: publish it with `~/.hermes/bin/ntfy-build-publish` (it reads the staged
+    build-topic file at publish time -- never hardcode a topic) in this format:
+
+## 3. skill copy + saved prompt copy
+/home/astroboy/.hermes/skills/skills/handoff-mailbox/SKILL.md: old=0 helper_refs=1 standing_rule=True
+/home/astroboy/.hermes/profiles/cronrunner/mailbox-worker-prompt.txt: old=0 helper_refs=1
+
+## 4. remaining occurrences of the OLD literal on the host (none is a publisher)
+counts: {'jobs.json backup': 8, 'cron run report': 14, 'session request dump': 152}
+These are local history/backups, not publishers: no cron job reads them and none is in a repo.

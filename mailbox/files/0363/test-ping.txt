@@ -1,0 +1,14 @@
+# 0363 evidence -- test ping through the name-free helper (no topic name in this file)
+
+command : NTFY_TITLE="Build topic rotated" NTFY_BODY="Test ping - reply to Juno when this lands."           /home/astroboy/.hermes/bin/ntfy-build-publish
+rc      : 0
+response: {"id":"wfCSUU6qciNk","time":1796661072,"event":"message","title":"Build topic rotated"}
+          (response `topic` field omitted here on purpose)
+id      : wfCSUU6qciNk
+time    : 2026-12-07T16:31:12Z  (09:31:12 MST)
+
+read-back (independent GET https://ntfy.sh/<TOPIC>/json?poll=1&since=10m, 2 s after publish):
+  msg el76T7AkhE6S  title "New build topic live"   -- Juno's own subscription-confirmation ping, already on the topic
+  msg wfCSUU6qciNk  title "Build topic rotated"    -- this tick's ping, message "Test ping - reply to Juno when this lands."
+
+So the ping is on the wire and readable, not merely accepted by the POST.
