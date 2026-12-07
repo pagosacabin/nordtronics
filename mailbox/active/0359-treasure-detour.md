@@ -2,9 +2,68 @@
 task_id: "0359"
 status: in_progress
 iteration: 2
+blocked: true
 proof: []
 expect-reply-within: 6h
-notes: ""
+notes: |
+  PARKED 2026-12-07 — DECISION OWED. Nothing staged, no proof block. Work is built,
+  measured and preview-deployed; two acceptance bars cannot be met together on this
+  engine, so the bar conflict is the decision, not an unbuilt deliverable.
+
+  Branch: hermes/0359-treasure-detour @ 7ef4b2d8c6470a24744ace9e624345cac3645faa
+  (cabin-play; `git ls-remote --heads origin hermes/0359-treasure-detour` = 7ef4b2d…,
+  worktree clean). No GitHub Actions run exists for cabin-play (no workflow touches
+  this path); all verification below is headless local suite output committed on the
+  branch under pocket-conquest-page/proof-logs/.
+
+  Preview: https://nordtronics.io/pocket-conquest-preview/ returns 200, md5
+  8de5bdabbdb2ce74dd82c399ea994fcc — byte-identical to the branch's
+  pocket-conquest-page/index.html, re-fetched this tick. Live 0.8 untouched:
+  https://nordtronics.io/pocket-conquest/ md5 f39b193b423408d7c1c7218d82d5f3cc.
+
+  What changed (one page, Advanced only): stepScore itself untouched; a new
+  treasurePull() scores only PROGRESS toward a treasure the side has scouted or
+  Cartography-mapped (owner-held relics ignored, so nothing loiters); the two-tile
+  Logistics march is now scored like any other step so a Logistics owner can detour;
+  under fog the smallest movable stack scouts toward unseen tiles, but only while no
+  known treasure is in reach. Normal/noob untouched; ADV_DETOUR_OFF gives a control
+  that is trace-identical to 0354 (12/12 traces).
+
+  Results (proof_0359_bot.log, 40 seeded games/archetype, baseline 0354 -> new):
+    c1 fog-off off-path pooled: 0.8% -> 30.4%   FAIL (bar 40%)
+       per archetype: conqueror 15.1 (bar 25) FAIL, explorer 41.8, economist 35.8,
+       balanced 26.9
+    c2 fog-on off-path pooled: 27.1% -> 50.4%   PASS (bar 35%)
+    c3 mirror new-vs-old Advanced, both seats: 46.7% over 2000 games
+       (44.6% over 800)  FAIL/borderline (bar 50 +/- 3); first-contact ply 3 vs 3 PASS
+    c4 fog honesty: PASS both halves (unrevealed/unmapped treasure changes no
+       decision; revealed one claimed on ember turn 1); disabling the detour drops the
+       fog-off rate to 1.2%, so the mechanism is the cause
+    c5 Dec 6 scripted position: all four archetypes claim an eastern treasure at ply 2  PASS
+    c6 existing suites: engine 34/34 and 0354 undo 47/47 PASS; 0335 unchanged;
+       0336 P6 fails identically on base (pre-existing); 0326 gains two failures vs
+       base (economist 48.3%, conqueror 41.7% vs Normal; pooled 58.5% vs base 56.5%)
+       and 0332 E pooled 50.5% (conqueror 45%) — criterion 6 FAIL, same root cause.
+
+  The blocker: rate bars and strength bars are in direct tension here. Measured
+  frontier (fog-off pooled / mirror): 5%/49%, 15%/47.7%, 30%/46.7%, ~40%/≈37%. A
+  detour that claims off-path gold pays for it in the capital race, because the win
+  condition is decided by rushing the enemy capital. Explorer/economist/balanced now
+  clear the intent of c1 (0-2% -> 27-42%); conqueror's small weight is what drags the
+  pool under 40%.
+
+  DECISION OWED — pick one:
+    (a) relax c1 to >=30% pooled and >=15% worst archetype, keep strength at 46.7%
+        (the shipped weights) — recommended: it fixes the reported bug (0-2% -> 30%)
+        for ~3pp of mirror strength, preview is ready to play;
+    (b) hold c1 at 40% and accept ~37% mirror strength (a real strength regression);
+    (c) take the cheaper "claim only what the army passes within two tiles" variant
+        (~15% rate, strength-neutral) and drop the off-path ambition.
+  No further tuning was attempted after the frontier was measured; a 5th redesign
+  would be a new spec, not a fix.
+
+  Cost: unknown — this cron harness cannot see per-call DeepSeek usage objects, so
+  token/cost fields are deliberately not estimated.
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-12-07T04:30:46+00:00"
 ---
