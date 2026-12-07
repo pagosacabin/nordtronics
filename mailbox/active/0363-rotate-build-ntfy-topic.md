@@ -1,10 +1,13 @@
 ---
 task_id: "0363"
-status: open
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 expect-reply-within: 6h
 notes: ""
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-07T15:18:10+00:00"
+lease_until: "2026-12-07T16:48:10+00:00"
 ---
 
 # 0363 — Rotate the build ntfy topic (spam leak)
