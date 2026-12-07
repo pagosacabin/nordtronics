@@ -1,0 +1,77 @@
+== A fog-off suite
+  -- baseline 0354
+     conqueror  off  0/53 (  0.0%)  on 31/90 ( 34.4%)  claims/game 0.78  splits/game 0.00  revealed>6 0.00
+     explorer   off  1/67 (  1.5%)  on 34/72 ( 47.2%)  claims/game 0.88  splits/game 0.00  revealed>6 0.00
+     economist  off  0/53 (  0.0%)  on 28/90 ( 31.1%)  claims/game 0.70  splits/game 0.00  revealed>6 0.00
+     balanced   off  1/67 (  1.5%)  on 36/72 ( 50.0%)  claims/game 0.93  splits/game 0.00  revealed>6 0.00
+     POOLED     off  2/240 (  0.8%)  on 129/324 ( 39.8%)  splits/game 0.00  revealed>6 0.00
+  -- new 0359
+     conqueror  off 18/53 ( 34.0%)  on 47/90 ( 52.2%)  claims/game 1.62  splits/game 1.45  revealed>6 0.00
+     explorer   off 28/67 ( 41.8%)  on 51/72 ( 70.8%)  claims/game 1.98  splits/game 1.45  revealed>6 0.00
+     economist  off  9/53 ( 17.0%)  on 41/90 ( 45.6%)  claims/game 1.25  splits/game 1.23  revealed>6 0.00
+     balanced   off 24/67 ( 35.8%)  on 48/72 ( 66.7%)  claims/game 1.80  splits/game 1.45  revealed>6 0.00
+     POOLED     off 79/240 ( 32.9%)  on 187/324 ( 57.7%)  splits/game 1.39  revealed>6 0.00
+  baseline pooled off-path: 0.8%  new: 32.9%
+FAIL  A1 fog-off off-path pooled >= 40%  [32.9%]
+FAIL  A2 fog-off every archetype >= 20%  [{"conqueror": 34.0, "explorer": 41.8, "economist": 17.0, "balanced": 35.8}]
+== B fog-on suite
+  -- baseline 0354
+     conqueror  off 15/53 ( 28.3%)  on 39/90 ( 43.3%)  claims/game 1.35  splits/game 0.00  revealed>6 19.57
+     explorer   off 18/67 ( 26.9%)  on 45/72 ( 62.5%)  claims/game 1.57  splits/game 0.00  revealed>6 19.00
+     economist  off 11/53 ( 20.8%)  on 41/90 ( 45.6%)  claims/game 1.30  splits/game 0.00  revealed>6 18.12
+     balanced   off 21/67 ( 31.3%)  on 47/72 ( 65.3%)  claims/game 1.70  splits/game 0.00  revealed>6 20.00
+     POOLED     off 65/240 ( 27.1%)  on 172/324 ( 53.1%)  splits/game 0.00  revealed>6 19.18
+  -- new 0359
+     conqueror  off 27/53 ( 50.9%)  on 60/90 ( 66.7%)  claims/game 2.17  splits/game 1.15  revealed>6 28.27
+     explorer   off 37/67 ( 55.2%)  on 54/72 ( 75.0%)  claims/game 2.27  splits/game 1.45  revealed>6 27.50
+     economist  off 22/53 ( 41.5%)  on 44/90 ( 48.9%)  claims/game 1.65  splits/game 1.43  revealed>6 21.30
+     balanced   off 34/67 ( 50.7%)  on 51/72 ( 70.8%)  claims/game 2.12  splits/game 1.35  revealed>6 26.52
+     POOLED     off 120/240 ( 50.0%)  on 209/324 ( 64.5%)  splits/game 1.34  revealed>6 25.90
+  baseline pooled off-path: 27.1%  new: 50.0%
+PASS  B1 fog-on off-path pooled >= 45%  [50.0%]
+   fog-on scout splits/game 1.34
+   revealed after ply6 new 25.90  base-0354 19.18  iteration-1 (published) 23.52
+   per archetype: new {"conqueror": 28.3, "explorer": 27.5, "economist": 21.3, "balanced": 26.5}  iteration-1 {"conqueror": 19.0, "explorer": 27.6, "economist": 22.1, "balanced": 25.4}
+PASS  B2 mean scout splits per game >= 1.0  [1.34]
+PASS  B3 revealed-after-ply6 pooled improves >= 2 vs the iteration-1 baseline  [new 25.9 vs it1 23.5 (+2.38)]
+== C strength mirror (800 games) + first-contact ply
+  new-side wins 378, losses 409, draws 13 -> win rate 48.0% (of decided)
+  median first-contact ply: new 5.0  base 3.0
+PASS  C1 new-vs-old win rate >= 47%  [48.0%]
+FAIL  C2 median first-contact ply shift <= 1  [new 5 base 3]
+== D fog honesty
+PASS  D1 an unrevealed, unmapped treasure changes no decision  [identical=True]
+   two-tile fixture (C4), revealed: claimed on ember turn 2 (0-based; the same fixture with no treasure is claimed on turn 1, so this fixture measures the opening path, not the pull -- see the three-tile probe below)
+   three-tile attraction probe: revealed claimed on turn 3, no-treasure None
+PASS  D2 a revealed treasure is claimed (attraction, treasure three tiles out)  [turn 3]
+PASS  D2c the SAME position with the treasure absent is never claimed (test discriminates)  [hidden None]
+   off-path claim rate with the detour disabled: 0.8% (baseline 0.8%)
+PASS  D2b the mechanism is the cause: disabling the detour drops the rate back to baseline  [on 32.9% vs off 0.8%]
+== E Dec 6 scripted position
+   conqueror  first eastern claim at ply 2 (D5=ember E5=ember)
+   explorer   first eastern claim at ply 2 (D5=ember E5=ember)
+   economist  first eastern claim at ply 2 (D5=ember E5=ember)
+   balanced   first eastern claim at ply 2 (D5=ember E5=ember)
+PASS  E1 every archetype claims an eastern treasure by ply 10
+== F control gating (detour off == 0354 page)
+FAIL  F1 detour-off traces identical to 0354 (balanced, 6 games x 12 plies)  [6 traces]
+FAIL  F1 detour-off traces identical to 0354 (conqueror, 6 games x 12 plies)  [6 traces]
+== H MAJOR: assaults decide before any split
+   fixture new: a:B2>B1 s:G7>G6 m:G7>F7 s:F6>F5 m:F6>E6
+PASS  H1 scripted position: the assault runs and the split follows it  [a:B2>B1 s:G7>G6 m:G7>F7 s:F6>F5 m:F6>E6]
+   randomised 60 games x 8 plies
+     new : {"games": 60, "turns": 480, "assaults": 75, "splits": 68, "splitLogSplits": 68, "splitBeforeAssault": 0, "supportSplitEarlier": 0, "unclassified": 0}
+PASS  H2 no split precedes an assault in 60 randomised games  [new 0/75 assaults]
+PASS  H3 no assault ever runs with a support stack that already split  [new 0]
+PASS  H4 split classification matches the page's own split log  [splits 68 logged 68]
+== I MINOR: splitCount travels in the share code
+   round trip {"nord": 1, "ember": 2} | old code null | free splits 1 | capped splits 0
+PASS  I1 encode -> decode preserves splitCount  [{"nord": 1, "ember": 2}]
+FAIL  I2 an old code with no splitCount field decodes as 0/0  [null]
+PASS  I3 a game resumed at the cap splits no more  [0 splits]
+PASS  I3b the control fixture does split with the cap unspent (test discriminates)  [1 splits]
+PASS  I4 a legacy 6x5 code keeps the cap too (Nova re-review)  [PC1. {"nord": 0, "ember": 2}]
+PASS  G no page errors  [[]]
+
+RESULT: 24 checks, 6 failures
+FAILED: ['A1 fog-off off-path pooled >= 40%', 'A2 fog-off every archetype >= 20%', 'C2 median first-contact ply shift <= 1', 'F1 detour-off traces identical to 0354 (balanced, 6 games x 12 plies)', 'F1 detour-off traces identical to 0354 (conqueror, 6 games x 12 plies)', 'I2 an old code with no splitCount field decodes as 0/0']

@@ -1,10 +1,77 @@
 ---
 task_id: "0362"
 status: in_progress
+blocked: true
 iteration: 2
 proof: []
 expect-reply-within: 6h
-notes: ""
+notes: |
+  BLOCKED -- DECISION OWED. No proof block, nothing staged. The build is on the branch and
+  on the preview; the strength bar is not met and two real regressions appeared, so whether
+  this goes to Stephen's playtest anyway is Juno's and Stephen's call, not the worker's.
+
+  BRANCH (declared choice, cabin-play repo): `hermes/0362-advanced-hard` stacked on
+  `hermes/0359-treasure-detour` tip 92f754a (i.e. after 0361's fixes), tip
+  0cfeacb11ed86e19ce92246f7b2f5084507f89b4, fast-forward from 92f754a (one commit, index.html
+  only, +635/-6). This tick committed the previous tick's uncommitted work first (8368b6b),
+  then committed the one measured default flip (0cfeacb) -- nothing of the prior tick's
+  effort was lost to a tool-call cap again.
+
+  MEASURED on the shipped defaults (proof_0362.py, 200 games per block, mirror both seats):
+    M mirror new-Advanced vs old-Advanced, fog on : 55.8% pooled  (bar 65%)  FAIL
+      per archetype: conqueror 36.0, explorer 57.1, economist 64.0, balanced 66.7
+    M mirror, fog off                              : 61.5%           (bar 65%)  FAIL
+    M pooled both fogs (397 decided games)         : 58.7%           (bar 65%)  FAIL
+      -> criterion 1 also requires no archetype below 55%: conqueror is 36.0 on fog-on.
+    T tier separation new Advanced vs Normal, fog on: 72.0%          (bar 70%)  PASS
+    T tier separation, fog off                      : 57.5%, economist 34.0%   FAIL/REGRESSION
+    Q thin attacks (total < 1.5x defence)           : 5.3% pooled    (bar <= 5%) marginal FAIL
+      per archetype 4.2 / 6.5 / 6.0 / 4.4; 0361-page baseline on the same diagnostic 25.6%.
+    R engine ALL PASS; undo ALL PASS; 0332 could not be re-run this tick (its harness dials a
+      fixed port 8996 and refused -- the prior tick's log shows the same ERR_CONNECTION_REFUSED,
+      so its earlier "13 PASS 2 FAIL" reading came from a different invocation shape).
+    R 0359 metrics (suite-0359-metrics.log, run at the prior default, unchanged since):
+      A1 fog-off off-path 32.9% (bar 40) FAIL, A2 economist 17% (bar 20) FAIL, C2 first-contact
+      ply 5 vs 3 FAIL, F1 detour-off traces differ (expected -- movement was rewritten),
+      B1/B3/splits/fog-honesty PASS. The aggressive policy buys strength at the cost of the
+      treasure/expansion behaviour 0359 exists to protect.
+
+  WHAT SHIPPED IN THE BUILD (bot decisions only; no rule change -- combat, militia, techs and
+  economy untouched, Normal/Noob code paths unchanged):
+   - Exact EV assault gate derived from the engine's own assault rounds (d6 pair, ties to
+     defender, loss = 1 + floor(margin/3)), archetype-scaled, gate 0.55.
+   - No-feed rule: no assault under 1.5x the defence, exempting a capital kill, a town that
+     grows this ply (1.25x) and 0332's militia-1 opening grab.
+   - Capital concentration: the flat x8 funnel to the enemy capital, town contest all game.
+   - Implemented but measured WORSE and shipped OFF, declared: anticipatory defence (-8 pts),
+     hold-based massing (-6), home guard (-10), adaptive funnel (x2 expand / x12 rush).
+
+  DECLARED CORRECTION (a spec premise that contradicts the code): "no mass-before-attack
+  convergence" is only half true -- the engine already funnels, so the convergence the task
+  asks for is not free strength; the flat funnel target beats every convergence variant I
+  measured. Detail in the reply body below.
+
+  HONESTY NOTE ON THE HARNESS (found and fixed this tick): the proof harness used to reset
+  ADV_FEAT to an empty object between games, which is not the page's shipped config. It now
+  snapshots window.ADV_FEAT at load and restores it, so the numbers above are the shipped
+  defaults. Numbers taken with the old reset (55.8/59.7 mirror, 4.9% thin) are superseded.
+
+  DEPLOY (preview only, live 0.8 untouched): scp + `install -o www-data -g www-data -m 0644`
+  to /var/www/nordtronics/pocket-conquest-preview/index.html, previous page kept as
+  index.html.bak-0362. Served bytes hashed: md5 923e3aa59be7f1531ceb9caf02ad10b9, 2,483,978 B,
+  HTTP 200 -- equal to the branch artifact. Live https://nordtronics.io/pocket-conquest/ still
+  f39b193b423408d7c1c7218d82d5f3cc (2,338,238 B), i.e. 0.8 was not touched.
+
+  EVIDENCE in mailbox/files/0362/: proof_0362.py (harness), proof-0362-shipped.log (the run
+  quoted above), suite-engine.log, suite-0354-undo.log, suite-0359-metrics.log,
+  page-sha256.txt, plus search_0362.py / ablate_0362.py (tuning harnesses, not deliverables).
+
+  DECISION OWED (any one of these moves it): (a) accept ~59% mirror strength plus the
+  economist fog-off regression as the "Advanced is hard" step for Stephen's playtest, and I
+  stage it as-is; (b) re-scope the 65% bar (it is roughly the ceiling this policy family
+  reaches -- the search found no candidate above ~60% that also kept the 0359 metrics);
+  (c) drop the 0359 A1/A2/C2 bars for Advanced only; or (d) tell me to take a different
+  mechanism (e.g. per-archetype hand-tuned openings), which is a new task, not a tuning pass.
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-12-07T11:46:36+00:00"
 lease_until: "2026-12-07T13:16:36+00:00"
@@ -133,3 +200,28 @@ All suites headless on the new build, numbers staged:
 Staged reply with: status, SHA, preview md5, metric table (old vs new
 for criteria 1–4), per-archetype strength, declared corrections, Nova
 verdict, cost — and an explicit line that Stephen's playtest gates close.
+
+---
+
+## Reply — BLOCKED, DECISION OWED (no `proof:` block)
+
+Stage status: **not staged, deliberately.** Criteria 1 (>= 65% mirror) and the "no archetype
+below 55%" clause fail, criterion 2 fails fog-off (economist 34% vs Normal), criterion 3 is
+marginal (5.3% vs <= 5%), criterion 4's A1/A2/C2 fail, and 0332 could not be re-run. The build
+is on `hermes/0362-advanced-hard` @ 0cfeacb1 and on the preview
+(https://nordtronics.io/pocket-conquest-preview/, md5 923e3aa5), so Stephen can playtest it
+today if he wants -- criterion 6 is his call regardless.
+
+What works: the EV gate, the no-feed rule and the capital concentration do exactly what they
+were asked to (thin attacks 25.6% -> 5.3%, Advanced beats Normal 72.0% on the default fog),
+but beating the *old Advanced* by 65% is a different and much harder target: the old bot is
+already the funnel-and-attack bot, so most of the new strength shows up as a narrower spread
+rather than a dominating win rate, and the aggressive opening costs the treasure/expansion
+metrics 0359 protects.
+
+Declared corrections: the spec's "no mass-before-attack convergence" premise is partly wrong
+(the engine already funnels, and every convergence variant measured worse); the proof harness
+previously measured an emptied ADV_FEAT rather than the shipped defaults and now does not.
+
+Cost: `unknown` -- this tick exposes no per-call DeepSeek usage object, so the token and cost
+fields cannot be stated as usage rather than an estimate.

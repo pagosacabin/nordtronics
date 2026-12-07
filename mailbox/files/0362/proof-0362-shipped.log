@@ -1,0 +1,38 @@
+== M strength mirror (new vs old Advanced, fog on, 200 games)
+   conqueror  new 18 / old 32  draws 0   win rate 36.0%
+   explorer   new 28 / old 21  draws 1   win rate 57.1%
+   economist  new 32 / old 18  draws 0   win rate 64.0%
+   balanced   new 32 / old 16  draws 2   win rate 66.7%
+   POOLED     new 110 / old 87   win rate 55.8%
+== T tier separation (new Advanced vs Normal, fog on, 200 games)
+   conqueror  adv 31 / normal 19   win rate 62.0%
+   explorer   adv 41 / normal  9   win rate 82.0%
+   economist  adv 32 / normal 18   win rate 64.0%
+   balanced   adv 40 / normal 10   win rate 80.0%
+   POOLED     adv 144 / normal 56   win rate 72.0%
+== M strength mirror (new vs old Advanced, fog off, 200 games)
+   conqueror  new 27 / old 23  draws 0   win rate 54.0%
+   explorer   new 29 / old 21  draws 0   win rate 58.0%
+   economist  new 32 / old 18  draws 0   win rate 64.0%
+   balanced   new 35 / old 15  draws 0   win rate 70.0%
+   POOLED     new 123 / old 77   win rate 61.5%
+== T tier separation (new Advanced vs Normal, fog off, 200 games)
+   conqueror  adv 30 / normal 20   win rate 60.0%
+   explorer   adv 37 / normal 13   win rate 74.0%
+   economist  adv 17 / normal 33   win rate 34.0%
+   balanced   adv 31 / normal 19   win rate 62.0%
+   POOLED     adv 115 / normal 85   win rate 57.5%
+== M pooled across both fog settings: 233/397 = 58.7%
+== Q attack quality (new page, 30 games/archetype, fog on)
+   conqueror  assaults 311  thin 13 (4.2%)
+   explorer   assaults 260  thin 17 (6.5%)
+   economist  assaults 265  thin 16 (6.0%)
+   balanced   assaults 249  thin 11 (4.4%)
+   POOLED     assaults 1085  thin 57 (5.3%)
+== Q baseline (0361 page, same diagnostic)
+   conqueror  assaults 349  thin 111 (31.8%)
+   explorer   assaults 342  thin 80 (23.4%)
+   economist  assaults 341  thin 75 (22.0%)
+   balanced   assaults 318  thin 80 (25.2%)
+   POOLED     assaults 1350  thin 346 (25.6%)
+no page errors
