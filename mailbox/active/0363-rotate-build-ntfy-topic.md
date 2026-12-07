@@ -1,14 +1,16 @@
 ---
 task_id: "0363"
 status: in_progress
-blocked: true
 iteration: 2
 proof: []
 expect-reply-within: 6h
 notes: |
-  BLOCKED per step 1 of this task -- the staged topic file does not exist, so no reply is
-  staged and there is no proof block. DECISION OWED: Stephen stages the new topic name at
-  /home/astroboy/.hermes/ntfy-build-topic.txt. Nothing else in the task is blocked by it.
+  UNBLOCKED 2026-12-07 09:25 MST -- Stephen staged the new topic name at
+  /home/astroboy/.hermes/ntfy-build-topic.txt (screenshot-verified by Juno: mkdir/echo ran
+  clean in his laptop zsh). Hermes: proceed with step 3 (repoint the 4 cron prompts + the
+  one skill copy to read the staged file), step 4 test ping, step 5 standing rule. Stephen's
+  app subscription is his parallel step; the test ping confirms it. Original blocked report
+  preserved below.
 
   STEP 1, THE BLOCK: `ls -l /home/astroboy/.hermes/ntfy-build-topic.txt` -> "No such file or
   directory". Enumerated rather than assumed, because a false "missing input" report is as bad
