@@ -1,0 +1,42 @@
+0363 — build-topic publishers found on the laptop (2026-12-07 08:2x MST)
+Redaction: the literal topic name is shown as <OLD_TOPIC>; per the task's standing rule
+no committed file may carry it.
+
+A. CRON JOB PROMPTS (4) — these are the only live publishers. Each worker prompt tells
+   Hermes to publish a build-green receipt to the literal topic. 'hits' = occurrences of
+   the literal in the job object; 'taskfiles' = task files in the prompt.
+   - c0be50a686c6  "Mailbox worker (DeepSeek) Mon-Thu"  enabled=True  schedule={'kind': 'cron', 'expr': '*/15 * * * 1-4', 'display': '*/15 * * * 1-4'}  hits=1
+   - 5c1532977f15  "Mailbox worker (DeepSeek) Sun"  enabled=True  schedule={'kind': 'cron', 'expr': '*/15 * * * 0', 'display': '*/15 * * * 0'}  hits=1
+   - 7aff6948c2c1  "Mailbox worker (DeepSeek) Fri"  enabled=True  schedule={'kind': 'cron', 'expr': '*/15 * * * 5', 'display': '*/15 * * * 5'}  hits=1
+   - 8b1c9e1323c5  "Mailbox worker (DeepSeek) Sat"  enabled=True  schedule={'kind': 'cron', 'expr': '*/15 * * * 6', 'display': '*/15 * * * 6'}  hits=1
+
+B. SKILL / DOC COPIES (local, outside any repo) — 1 of 2 copies carries the literal:
+   - /home/astroboy/.hermes/skills/skills/handoff-mailbox/SKILL.md:132  (default-profile
+     shared skills dir; line 132: "build-green ntfy receipt before staging (topic
+     `<OLD_TOPIC>`, ...)")
+   - /home/astroboy/.hermes/profiles/cronrunner/skills/skills/handoff-mailbox/SKILL.md
+     hits=0 — the worker's own copy is already name-free.
+
+C. SCRIPTS / CI / SHELL CONFIG — none. Enumerated:
+   - grep -rls ntfy in ~/bin ~/.local/bin ~/.hermes/profiles/*/scripts ~/.hermes/scripts
+     -> no hits
+   - grep -rls 'ntfy.sh' in ~/nordtronics excluding mailbox/ -> no hits (0 files)
+   - ~/.bashrc ~/.bash_profile ~/.profile ~/.zshrc -> no ntfy references
+   - no GitHub Actions workflow in either repo references ntfy (Juno confirmed; re-checked
+     here for the working trees).
+
+D. PUBLIC REPO (pagosacabin/nordtronics) — 43 files, ALL under mailbox/ and all history:
+   - mailbox/archive/ 34 files
+   - mailbox/staged/   9 files
+   - outside mailbox/: 0 files
+   Left alone per the task ('the old name in old archive files is dead and harmless').
+
+   MEASURED at this tick: total=43 archive=34 staged=9 outside-mailbox=0
+
+E. PROPOSED CHANGE (NOT APPLIED — see the park notes for why):
+   - install ~/.hermes/bin/ntfy-build-publish (reads the topic from
+     ~/.hermes/ntfy-build-topic.txt at publish time, refuses on missing/empty/invalid),
+     then replace the literal in the four worker prompts with:
+     "publish the receipt with ~/.hermes/bin/ntfy-build-publish (never hardcode the topic)"
+   - retarget SKILL.md:132 to the same helper.
+   - send the test ping through the helper, then the grep in criterion 3 is meaningful.

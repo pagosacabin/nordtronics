@@ -1,0 +1,62 @@
+0363 — proof that the staged topic file is ABSENT (2026-12-07 ~08:20 MST)
+
+$ ls -l /home/astroboy/.hermes/ntfy-build-topic.txt    # stat of the path the task names   [exit 2]
+ls: cannot access '/home/astroboy/.hermes/ntfy-build-topic.txt': No such file or directory
+
+$ ls -la /home/astroboy/.hermes/*.txt    # other *.txt directly in ~/.hermes   [exit 0]
+-rw-r--r--. 1 astroboy astroboy 74 Nov 30 10:39 /home/astroboy/.hermes/openrouter-api-key.txt
+-rw-r--r--. 1 astroboy docker   22 Nov 18 12:50 /home/astroboy/.hermes/wifi.txt
+
+$ find /home/astroboy -maxdepth 4 \( -iname 'ntfy*' -o -iname '*build*topic*' -o -iname '*topic*.txt' \) -not -path '*/.git/*' -not -path '*/node_modules/*'    # any ntfy/topic-named file in $HOME (depth 4)   [exit 0]
+/home/astroboy/.hermes/hermes-agent/plugin-catalog/ntfy-approval.yaml
+/home/astroboy/nordtronics/mailbox/active/0363-rotate-build-ntfy-topic.md
+/home/astroboy/emu-tmp/ntfy-receipt.json
+
+$ find /home/astroboy/.hermes -maxdepth 2 -newermt '2026-12-05' -type f ! -name '*.db*' ! -name '*.log'    # files in ~/.hermes modified in the last 2 days   [exit 0]
+/home/astroboy/.hermes/cron/.tick.lock
+/home/astroboy/.hermes/cron/ticker_heartbeat
+/home/astroboy/.hermes/cron/ticker_last_success
+/home/astroboy/.hermes/skills/.bundled_manifest
+/home/astroboy/.hermes/skills/.usage.json
+/home/astroboy/.hermes/auth.lock
+/home/astroboy/.hermes/shared/nous_auth.lock
+/home/astroboy/.hermes/shared/nous_auth.json
+/home/astroboy/.hermes/cache/default-plugins.lock
+/home/astroboy/.hermes/cache/plugin-catalog.json
+/home/astroboy/.hermes/cache/mcp_schema_cache.json
+/home/astroboy/.hermes/cache/prompt_cache_routes.json
+/home/astroboy/.hermes/cache/endpoint_model_metadata.json
+/home/astroboy/.hermes/cache/default-plugins.settled
+/home/astroboy/.hermes/cache/model_catalog.json
+/home/astroboy/.hermes/cache/reasoning_caps.json
+/home/astroboy/.hermes/cache/openrouter_curated_catalog.json
+/home/astroboy/.hermes/cache/nous_recommended_cache.json
+/home/astroboy/.hermes/state/dashboard_clients.heartbeat
+/home/astroboy/.hermes/state/ha-alerts-state.json
+/home/astroboy/.hermes/state/herdr-agents.json
+/home/astroboy/.hermes/state/gateway.heartbeat
+/home/astroboy/.hermes/terminal-sessions/tty-dev-pts-4
+/home/astroboy/.hermes/runtime/active_sessions.json
+/home/astroboy/.hermes/bot_relay/roster.json
+
+$ grep -rls '<OLD_TOPIC_SUFFIX>' /home/astroboy/.hermes /home/astroboy/bin /home/astroboy/.local/bin /home/astroboy/Documents /home/astroboy/Desktop /home/astroboy/Downloads    # literally the literal, outside repo/session dumps   [exit 2]
+/home/astroboy/.hermes/skills/skills/handoff-mailbox/SKILL.md
+/home/astroboy/.hermes/.curator_backups/blobs/50712b5d2d5227a35da9dda8ff6ce188f8a7b9400731ce29df497a32ad2ceb1b
+/home/astroboy/.hermes/.curator_backups/blobs/fc6322432b891000f0c3b68240739f1ad97b60fc9ce4c94ca6acb8a6522dea64
+/home/astroboy/.hermes/.curator_backups/blobs/1ce6bd7d0d6ee9bf0f80156986c96a244b6c44795e8fc9419d1bbb4587434257
+/home/astroboy/.hermes/.curator_backups/blobs/e78e8865f78fd72adac22a4a76ea8a1cbe501b1fca23aeaddbb324c312397a74
+/home/astroboy/.hermes/.curator_backups/blobs/2e1c17f05a8c26b42ac9b6bd95dfe42a340aef4d1320151010c726d26df7faa8
+/home/astroboy/.hermes/.curator_backups/blobs/140eb8883050968679f03a76d6874beabf90559cde40ef75f8afff3b15c2d3ea
+/home/astroboy/.hermes/.curator_backups/blobs/b2483bf30375e89b5a8e757083ed127b3d4c46e4440eab3f102018f06e28339b
+/home/astroboy/.hermes/.curator_backups/blobs/c14615174fdaaf26118500fb27893564c269a898d8d7fb252b2b6ea110f3574b
+/home/astroboy/.hermes/.curator_backups/blobs/fd346364519981f83ae89245ac5824564092182d61386c72b9e1fa5f12f7b3af
+/home/astroboy/.hermes/.curator_backups/blobs/8206f1623c0870ca840ae52f4e7fb3f4ee0cb0994437e692a89c836b44029412
+/home/astroboy/.hermes/.curator_backups/blobs/6d1c006a9c29d55a5e7fdfb9cd11271245329712c6dc64231ddf07b95d4ea84e
+
+(… 13 cron session request-dump paths in that directory elided: they are
+local API request logs, not publishers, and they carry the literal because the worker prompt
+carries it.)
+
+CONCLUSION: /home/astroboy/.hermes/ntfy-build-topic.txt does not exist, and no
+equivalent staged topic file exists elsewhere under $HOME. Per step 1 of 0363 the
+run must block rather than invent a name.

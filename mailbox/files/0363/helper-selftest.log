@@ -1,0 +1,21 @@
+0363 — self-test of the proposed publisher helper (NO network publish happened)
+
+[topic file missing] exit=3
+  ntfy-build-publish: topic file not staged: /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/0363/nope.txt
+  ntfy-build-publish: Stephen stages the rotated topic name there; not sending.
+
+[topic file empty] exit=4
+  ntfy-build-publish: topic file is empty: /home/astroboy/.hermes/profiles/cronrunner/cache/scratch/0363/empty.txt
+
+[topic name fails charset/length] exit=5
+  ntfy-build-publish: topic name fails the charset/length check ([A-Za-z0-9_-]{8,64})
+
+[valid name, dry-run (placeholder, not the real topic)] exit=0
+  DRY-RUN would publish to topic=selftest-placeholder-topic-0363 title=Build\ topic\ rotated bytes=42
+
+[CRLF/trailing-whitespace tolerance] exit=0
+  DRY-RUN would publish to topic=selftest-placeholder-topic-0363 title=Build\ notice bytes=0
+
+All five cases discriminate: missing/empty/invalid each exit non-zero with a distinct
+code, and only a well-formed name reaches the publish path (dry-run here). The helper
+is NOT installed and NO message was sent to any ntfy topic by this tick.
