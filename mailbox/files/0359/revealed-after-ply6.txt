@@ -1,0 +1,14 @@
+revealed-after-ply6 (fog-on, 40 seeded games/archetype, same seeds), measured as
+(ember tiles revealed at game end) - (ember tiles already revealed when ply 6 came up)
+
+page                                  conqueror explorer economist balanced POOLED
+0354 baseline (pre-0359)                 19.6      19.0     18.1     20.0     19.18
+0359 iteration 1 (7ef4b2d, same seeds)   22.7      26.9     22.3     26.3     24.59
+0359 iteration 2 (d4d81f2)               24.0      28.3     26.0     27.9     26.52
+
+iteration 1's PUBLISHED per-archetype figures (Juno's harness, quoted in the task):
+19.0 / 27.6 / 22.1 / 25.4  -> pooled 23.52
+
+So: iteration 2 vs published iteration-1 baseline  = +3.00 pooled (bar: >= +2)
+    iteration 2 vs the iteration-1 BUILD re-measured on these exact seeds = +1.93
+The second delta is 0.07 short of the bar; it is reported rather than rounded away.

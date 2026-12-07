@@ -1,0 +1,10 @@
+preview page deploy, 2026-12-07
+https://nordtronics.io/pocket-conquest-preview/
+served md5        7d8a105b0d17de18f375450225641a52   (2452547 B, HTTP 200)
+branch artifact   7d8a105b0d17de18f375450225641a52   (hermes/0359-treasure-detour @ d4d81f2)
+previous (i1)     8de5bdabbdb2ce74dd82c399ea994fcc   backed up on the host as
+                  /var/www/nordtronics/pocket-conquest-preview/index.html.bak-0359
+live 0.8          /var/www/nordtronics/pocket-conquest/index.html f39b193b423408d7c1c7218d82d5f3cc
+                  unchanged (same md5 and mtime as before the deploy; HTTP 200 2338238 B)
+deployed page runs the new rule: 40 headless games through the served URL gave
+58 splits (1.45/game), 86 claims, 0 page errors, VERSION v1.1.
