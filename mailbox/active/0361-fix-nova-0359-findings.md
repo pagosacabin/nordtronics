@@ -1,10 +1,13 @@
 ---
 task_id: "0361"
-status: open
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 expect-reply-within: 6h
 notes: ""
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-07T11:15:27+00:00"
+lease_until: "2026-12-07T12:45:27+00:00"
 ---
 
 # 0361 — Fix Nova's 0359 findings: split ordering, splitCount persistence, proof fixtures
