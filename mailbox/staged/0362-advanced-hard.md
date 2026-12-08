@@ -26,15 +26,15 @@ proof:
   files:
     - pocket-conquest-page/index.html
   evidence:
-    - mailbox/files/0362/proof-0362-shipped.log
-    - mailbox/files/0362/suite-engine.log
-    - mailbox/files/0362/suite-0354-undo.log
-    - mailbox/files/0362/suite-0359-metrics.log
-    - mailbox/files/0362/proof_0362.py
-    - mailbox/files/0362/page-sha256.txt
-    - mailbox/files/0362/nova-review.md
-    - mailbox/files/0362/nova-review-pane.txt
-    - mailbox/files/0362/0362-index.diff
+    - ../files/0362/proof-0362-shipped.log
+    - ../files/0362/suite-engine.log
+    - ../files/0362/suite-0354-undo.log
+    - ../files/0362/suite-0359-metrics.log
+    - ../files/0362/proof_0362.py
+    - ../files/0362/page-sha256.txt
+    - ../files/0362/nova-review.md
+    - ../files/0362/nova-review-pane.txt
+    - ../files/0362/0362-index.diff
   reviewer: "Nova (GitHub Copilot CLI, Herdr pane t17 'crew / Nova'), reviewer per protocol 1.5.0"
   verdict: "FIX"
   findings: "2 MAJOR (town-strike path skips minRatio; odds modelled on myCount but attack sends garrisonCount)"
