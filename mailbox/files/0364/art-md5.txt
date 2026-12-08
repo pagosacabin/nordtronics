@@ -1,0 +1,10 @@
+0443d07a92113f31e76f98f11cc660de  art/board-backdrop.webp
+3c981f294a9e544c246957f699a11856  art/emblem-phoenix.webp
+bcfe849106ab341df2630654150b96cd  art/emblem-wolf.webp
+ae03411e30b7db92789c29396425e829  art/fall-emberhold.webp
+7738afa40b565e7eb08d256932c1223e  art/fall-frosthold.webp
+3911697aedff0c25330f822e511f3da6  art/splash-alt.webp
+51969998cd6899b1d8becf77e1fe33e5  art/splash.webp
+9aa4665092dc6b06d3c52bf399f19548  art/tile-camp.webp
+9a32e43608cbf7aa7773710cd17b1d33  art/tile-town.webp
+c00dd88aa5d22bfa58f7cb9b1ab71112  art/tile-treasure.webp
