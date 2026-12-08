@@ -1,10 +1,13 @@
 ---
 task_id: "0364"
-status: open
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 expect-reply-within: 6h
 notes: ""
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-08T15:45:40+00:00"
+lease_until: "2026-12-08T17:15:40+00:00"
 ---
 
 # 0364 — Review upgrades: repo hygiene, decodeState hardening, README, art refresh (one branch, back-out-able)
