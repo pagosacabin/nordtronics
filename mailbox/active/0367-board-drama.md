@@ -1,10 +1,13 @@
 ---
 task_id: "0367"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-08 at Stephen's direction after his 0364 playtest: graphics read as unchanged, D2 fog-reveal bug found in play, income tally missing from header. Stephen approved the juice package plus a settings toggle for the drama features."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-08T20:00:29+00:00"
+lease_until: "2026-12-08T21:30:29+00:00"
 ---
 
 # 0367 — Pocket Conquest: board drama pass + fog-reveal fix + income tally
