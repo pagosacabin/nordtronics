@@ -1,10 +1,13 @@
 ---
 task_id: "0370"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-08 at Stephen's direction: Nova's 0362 review returned FIX with 2 MAJORs in the Advanced bot's attack logic. Stephen's playtest verdict (difficulty good) stands; this follow-up fixes the defects, re-measures, and re-deploys for his spot-check."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-08T23:43:43+00:00"
+lease_until: "2026-12-09T01:13:43+00:00"
 ---
 
 # 0370 — Pocket Conquest: fix Nova's two 0362 MAJORs, re-measure Advanced
