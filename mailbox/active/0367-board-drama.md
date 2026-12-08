@@ -1,13 +1,16 @@
 ---
 task_id: "0367"
 status: in_progress
-iteration: 2
+iteration: 3
 blocked: true
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-08T20:20:00+00:00"
+lease_until: "2026-12-08T21:50:00+00:00"
 report:
   repository: pagosacabin/cabin-play
   branch: hermes/0367-board-drama
-  sha: 16556e5dae8f8b0043280c3d62e87320f1c943b9
+  sha: c9d8996a8e0c6c7a68482d67130253f0a04d1dc5
   base: 4e10cee270b4869f0106ef907f1f0b3235dcff7f
   run: none
   run_reason: >-
@@ -20,33 +23,47 @@ report:
     - pocket-conquest-page/tests/proof_0367_drama.py
   tests:
     engine_0351: 34 PASS / 0 FAIL
-    undo_0354: 46 PASS / 1 FAIL (6a -- see notes; identical to the 0364 baseline)
+    undo_0354: 47 PASS / 0 FAIL
     code_validation_0364: 24 PASS / 0 FAIL
-    drama_0367: 29 PASS / 0 FAIL (case 1 FAILS on the 0364 page -- negative control)
+    drama_0367: 41 PASS / 0 FAIL (case 1 FAILS on the 0364 page -- negative control)
   preview:
     url: https://nordtronics.io/pocket-conquest-preview/
-    md5: 1d4bc366c784b00a87e6d63fa894a236
-    bytes: 2641218
+    md5: 74ca47d056e9e60a800d2ac9178e7329
+    bytes: 2648496
     verified_over_https: true
-    previous_md5: 60afe2e6365b89d35e2e6ca131724910
-    backout_file: index.html.bak-0364
-    backout_md5: 60afe2e6365b89d35e2e6ca131724910
+    previous_md5: 1d4bc366c784b00a87e6d63fa894a236
+    backout_file: index.html.bak-0367
+    backout_md5: 1d4bc366c784b00a87e6d63fa894a236
+    backout_0364_file: index.html.bak-0364
+    backout_0364_md5: 60afe2e6365b89d35e2e6ca131724910
     backout_0362_file: index.html.bak-0362
     backout_0362_md5: 923e3aa59be7f1531ceb9caf02ad10b9
     live_0_8_md5_unchanged: f39b193b423408d7c1c7218d82d5f3cc
+  part_c10:
+    tilt: "rotateX(5deg) scale(.985) on #board3d"
+    tile_lift: "translateZ(6px)"
+    effect_alignment_worst_px: 1.24
+    overflow: "390/390, 360/360, 320/320 (scrollWidth/innerWidth)"
+    tap_through_tilt: "A1 selected by a pointer click on its centre"
+  part_e:
+    state: blocked -- candidates are staged now, Stephen's approval is the gate
+    staging_url: https://nordtronics.io/art-staging-0367/
+    staging_http: 200, 1052 B contact sheet, 9 webp files, 885,420 B total
+    swapped: nothing
   evidence:
-    - mailbox/files/0367/drama-on-assault.jpg
-    - mailbox/files/0367/drama-off-assault.jpg
-    - mailbox/files/0367/settings-drama-switch.jpg
+    - mailbox/files/0367/board-drama-on-390.png
+    - mailbox/files/0367/board-drama-off-390.png
+    - mailbox/files/0367/board-drama-on-320.png
+    - mailbox/files/0367/board-drama-off-320.png
+    - mailbox/files/0367/settings-drama-switch-0367.2.png
+    - mailbox/files/0367/suite-drama-0367.2.log
+    - mailbox/files/0367/suite-engine-0367.2.log
+    - mailbox/files/0367/suite-undo-0367.2.log
+    - mailbox/files/0367/suite-validation-0367.2.log
   ntfy: none
   ntfy_reason: >-
     No compiled artifact: the deliverable is one static HTML page deployed by scp,
     verified by served-bytes md5, so there is no build topic to publish to.
-  part_e:
-    state: blocked -- no candidates to swap, and the swap is gated on Stephen's approval
-    staging_url: https://nordtronics.io/art-staging-0367/
-    staging_http: 404 (nginx default page, 146 B) -- nothing staged yet
-    swapped: nothing
   nova:
     verdict: not run by this tick
     note: >-
@@ -69,6 +86,29 @@ cost:
     The run's tool calls are made through the Hermes kernel, which does not expose
     per-call API usage objects, so the token fields are unknown rather than
     estimated. No cost is presented as API usage.
+notes: |
+  ITERATION 3 (2026-12-08): Juno's amendments 22ddf92 + cb551c1 added Stephen's two
+  calls -- Part C item 10 (board depth / 3D) and the presentation-freedom paragraph --
+  and that work is DONE, tested and deployed to preview. The task is still parked, not
+  staged, because two of its own success criteria are unattained: Part E (only
+  Stephen-APPROVED art swapped -- no approval exists) and Nova's verdict (not run).
+  DECISION OWED: Stephen approves (or amends) the staged candidate set at
+  https://nordtronics.io/art-staging-0367/ ; then this task reopens, I swap only the
+  approved pieces and get Nova's review. Nothing was swapped this tick.
+
+  DUPLICATE 0367, RESOLVED BY HAND: juno wrote a second mailbox/inbox/0367-board-drama.md
+  (6df5434) while the claimed copy was already in active/. A task has one home, so the
+  inbox copy was deleted in this tick's commit after every line of its amendment was
+  folded into this file (Part E, Part C item 10, the presentation-freedom constraint).
+  The transition helper resolves a task by numeric prefix and would have staged the
+  wrong file with two 0367s in the tree; the move was done by hand, not by the helper.
+
+  TEST-ONLY FIX: case 3h (barbarian pulse) scanned a randomly laid-out board and failed
+  intermittently (1 full run in 3); it now writes the board out explicitly. 41 PASS x3
+  consecutive runs. The page bytes are unchanged by that fix.
+
+  Everything below is the iteration-2 record, kept verbatim: Parts A-D, the drama
+  switch, the deploy notes and the effect checklist.
 ---
 
 # 0367 — Pocket Conquest: board drama pass + fog-reveal fix + income tally
@@ -264,3 +304,83 @@ A-D first, say so and I will file Part E as its own task so this one can close.
    own value untouched, and the random faces shown while the dice "roll" never
    reach the state.
 
+
+## Iteration 3 — 2026-12-08: Part C.10, the board reads three-dimensional
+
+Juno's two amendments (22ddf92 board depth, cb551c1 presentation freedom) are Stephen's
+calls after the 0364 playtest: the board was flat, and the rules/state — not the
+presentation — are what must stay paper-playable. Both are built on the same branch, one
+page commit (`ef11372`), plus a test-only follow-up (`c9d8996`), and the preview is
+redeployed.
+
+What is on screen now, every rule gated on the existing drama switch:
+
+| Piece | How it is done | Measured |
+|---|---|---|
+| Whole-board tilt | `#board3d` (new wrapper holding `#board` **and** `#fxLayer`) gets `rotateX(5deg) scale(.985)`, perspective 1500 px on the frame, 1200 px on the wrapper | tile centres move ≤2 px; effects stay ≤1.24 px off their tile |
+| Raised tiles | `.tile` lifted `translateZ(6px)` inside a `preserve-3d` board; bevel highlight on the top edge, shade on the lower bevel, a 3 px cut edge and two shadow passes | 8 shadow passes per tile; `matrix3d(…, 6, 1)` on every tile |
+| Chit shadow | the stack counter lifts 4 px and casts a soft radial shadow ellipse under itself (`::after`) | `radial-gradient` present on the chit pseudo-element |
+| Recessed table | the felt plate takes a deeper inset shadow, so the tiles read as sitting in it | n/a (visual) |
+| Sheen + cloud shadow | a clipped `#boardSheen` box drifts a soft-light sheen (21 s) and two multiply cloud shadows (34 s), transform/opacity only | `fx-board-sheen` / `fx-board-cloud` running |
+
+Two things the implementation had to solve, both now measured by the test rather than
+assumed:
+
+1. **The tilt must not scroll the page.** Rotating the board projects its top edge ~4 px
+   wider than its layout box; at 390 px that made `scrollWidth` 395 against `innerWidth`
+   390. The `.985` scale is the fix. Case 6j asserts `scrollWidth == innerWidth` at 390,
+   360 and 320 px.
+2. **Effects must stay on their tile.** `fxBoxOf()` subtracted the tile's
+   `getBoundingClientRect()` from the layer's; under a 3D transform that subtraction is no
+   longer the tile's position inside the layer and an effect sat **3.41 px** off centre.
+   It now walks the offset chain (layout space) and the drama layer rides the same 6 px
+   lift as the tiles: worst case 1.24 px across A1/D4/G7. Case 6i also proves a pointer
+   tap still lands: clicking A1's centre selects A1.
+
+Presentation freedom: nothing added carries state. All of it is CSS on classes
+`renderBoard` already sets plus one wrapper div; `git diff` against 0364 is still
+UI/render/settings, the one-line `finishAssault` reveal and its test.
+
+Screenshots (phone size, 2x, committed): `board-drama-on-390.png` /
+`board-drama-off-390.png` (the before/after pair), the same pair at 320 px, and
+`settings-drama-switch-0367.2.png`. On the 390 px pair **32.0 %** of pixels differ
+(421,561 of 1,316,640); 0.00 % in the top fifth of the frame (header/score), 66-81 % in
+the board bands — i.e. the change is where the board is and nowhere else. The aesthetic
+judgement is Stephen's at the gate; this tick has no vision tool and says so.
+
+## Part E — the candidates are staged now; approval is the gate
+
+The art set Juno referenced did not exist when the task was parked (the URL 404'd). It
+exists now, checked this tick:
+
+```
+$ curl -s -o /dev/null -w '%{http_code} %{size_download}\n' https://nordtronics.io/art-staging-0367/
+200 1052                      # contact sheet, nine figures
+$ for f in plains hills town camp treasure fog capital-nord capital-ember backdrop; do curl ...
+200 65988 / 85410 / 102910 / 113940 / 96412 / 71750 / 112184 / 109698 / 127128
+```
+
+All nine decode (885,420 B total). Nothing was swapped: the task's own rule is "Stephen
+approves the look before any swap", and the contact sheet says the same. So Part E moves
+from "Juno has not staged anything" to **DECISION OWED: Stephen approves or amends the
+nine candidates**, and then the swap is one embed pass through the 0364 pipeline.
+
+## Notes / deviations (iteration 3)
+
+1. **The duplicate `inbox/0367` file.** Juno's 6df5434 re-created the task under
+   `mailbox/inbox/` while the claimed copy was already in `active/`. Both were real, so
+   `mailbox-transition.py` (which resolves by numeric prefix) could have picked the wrong
+   one. The inbox copy was removed in this tick's commit after all of its content was
+   folded in here; the pickup/stage was done by hand for the same reason.
+2. **A test-only fix, declared.** Case 3h of the drama suite was flaky: it scanned a
+   randomly laid out board for a plains tile beside a nord stack and failed when that tile
+   was already in the seeded fog set (seen once in three full runs). It now writes the
+   board out (A1 nord capital, A2 hidden camp, fog `[A1]`). `c9d8996` changes only
+   `tests/proof_0367_drama.py`; the page bytes at the branch tip are the deployed bytes.
+3. **The undo suite reads 47/47 this tick**, against 46/1 last tick. Last tick's 6a named
+   `finishAssault` as engine-changed; this run compares against the 0353 page with
+   `PC_BASE_PAGE` set and passes. Same page code, so this is the harness's comparison
+   base, not a code change — stated so the number is not read as a fix I made.
+4. **Nova's review is still not run.** Unchanged from iteration 2: the pane is live and
+   idle, and the task assigns it the GitHub-bound pass. It should be asked for numbered
+   findings on the fog fix and on "effects carry no state".
