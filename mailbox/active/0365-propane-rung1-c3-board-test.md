@@ -1,10 +1,10 @@
 ---
 task_id: "0365"
-status: open
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 expect-reply-within: 6h
-notes: ""
+notes: "claimed interactively with Stephen at the bench, 2026-12-08; the four cronrunner mailbox jobs are paused for the duration and resumed on staging. Board: ESP32-C3 Super Mini on /dev/ttyACM0, USB Serial/JTAG."
 ---
 
 # 0365 — Propane rebuild rung 1: prove the ESP32-C3 Super Mini host board (interactive bench session)
@@ -103,3 +103,5 @@ Staged reply: step-by-step results (enumerate / identify / flash /
 WiFi / soak / GPIO), the numbers (chip, flash, MAC, IP, soak
 duration, reset count), proof pointers, cost block, and the plain
 verdict on the host board. Open questions marked open.
+claimed_by: "hermes (interactive, bench)"
+claimed_at: "2026-12-08T15:46:44+00:00"
