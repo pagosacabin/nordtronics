@@ -48,6 +48,7 @@ Header shows "+N/turn" beside each side's gold total, computed live from `income
 7. **Income tick:** at turn start the gold counter counts up with a "+N" floater.
 8. **Capital pressure:** when the human side can reach the enemy capital this turn (a stack adjacent with a legal assault), a subtle glow on that capital tile. Win: full banner moment before the result panel.
 9. **Ambient:** frost tiles shimmer slowly, ember tiles breathe (CSS only, transform/opacity).
+10. **Board depth (Stephen, 2026-12-08):** make the board read three-dimensional — beveled tile edges with soft drop shadows so tiles sit raised on the table, a soft shadow ellipse under each stack badge, a gentle whole-board perspective tilt, and a slow light sheen / drifting cloud shadow sweeping the board for movement. All under the drama toggle; tap targets and badge legibility must not suffer (tilt stays subtle, shadows never cover numbers). Part E art uses a consistent upper-left light direction so painted shading and CSS shadows agree.
 
 ### Part D — Drama toggle in Settings
 
