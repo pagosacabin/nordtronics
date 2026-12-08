@@ -1,0 +1,24 @@
+Nova (Copilot pane t17, gpt-6-luna) — task 0369 review transcript
+Copied from `hc read t17`; the pane boxes each line, so the leading "┃" is stripped.
+
+=== PASS 1 — hermes/0369-zoom-labels-8x8 @ 0bc43cd ===
+1. MAJOR — index.html:3676-3678, 3714-3715: At 1x, pointer movement never sets ZOOM.moved;
+   pointercancel is handled like pointer-up, so a page-scroll gesture can dispatch zoomTapAt
+   and accidentally select or move on the board.
+2. MINOR — index.html:3592-3600, 3742-3745: Cursor-anchored zoom omits the current pan offset
+   when calculating the new translation. Wheel zoom after panning shifts the content away from
+   the cursor.
+3. MINOR — index.html:4394-4405, 4414-4415: The encounter and dice log parsers only match
+   columns A-G. On 8x8 column H, the tile is missing and the fog gate drops those effects,
+   including for revealed tiles.
+Verdict: FIX
+
+=== PASS 2 — @ 972ecae (fix commit) ===
+1. MINOR — index.html:3754: The window-level pointercancel fallback still calls zoomOnUp rather
+   than zoomOnCancel. If cancellation is delivered outside the wrapper before movement is
+   recorded, it can dispatch a tap at the down point.
+Verdict: FIX
+
+=== PASS 3 — @ 6b05f30 (re-review fix) ===
+No findings.
+Verdict: SHIP
