@@ -1,6 +1,6 @@
-PASS  0 setup: nord capital + an ember-held neighbour, face-down  [{'cap': 'G6', 'target': 'F6', 'hiddenBefore': True}]
-PASS  1a panel assault captures the tile  [{'from': 'G6', 'rounds': 0, 'captured': True, 'hiddenRingBefore': ['E6', 'F7', 'F5'], 'ring': ['G6', 'E6', 'F7', 'F5'], 'revealedRing': ['G6', 'E6', 'F7', 'F5'], 'missed': []}]
-PASS  1b its ring really was face-down before the assault  [hidden before: 3 of 4]
+PASS  0 setup: nord capital + an ember-held neighbour, face-down  [{'cap': 'E1', 'target': 'F1', 'hiddenBefore': True}]
+PASS  1a panel assault captures the tile  [{'from': 'E1', 'rounds': 0, 'captured': True, 'hiddenRingBefore': ['G1', 'F2'], 'ring': ['G1', 'E1', 'F2'], 'revealedRing': ['G1', 'E1', 'F2'], 'missed': []}]
+PASS  1b its ring really was face-down before the assault  [hidden before: 2 of 3]
 PASS  1c every surviving neighbour of the captured tile is now revealed  [missed: []]
 PASS  1d the captured tile itself is revealed
 
@@ -13,21 +13,21 @@ PASS  3d capture -> fog fade-in on newly revealed tiles
 PASS  3e treasure claimed -> golden burst + reward float  [{'treasure': 1, 'fog': 1}]
 PASS  3f a plain move draws no movement indicator (the dot is gone)  [{'treasure': 1, 'fog': 1}]
       action: a plain move onto a gold treasure
-PASS  3f2 an enemy stack moving onto an unrevealed tile draws no movement indicator  [{'ok': True, 'dest': 'C1', 'ember': 'B1', 'revealedBefore': False, 'revealedAfter': False, 'slideNodes': 0, 'slideCount': 0, 'stillFog': True, 'text': 'C1?', 'hasFogmark': True, 'contentNodes': 0}]
-PASS  3f3 that tile stays face-down for nord after the move (the dot leaked enemy position)  [{'ok': True, 'dest': 'C1', 'ember': 'B1', 'revealedBefore': False, 'revealedAfter': False, 'slideNodes': 0, 'slideCount': 0, 'stillFog': True, 'text': 'C1?', 'hasFogmark': True, 'contentNodes': 0}]
+PASS  3f2 an enemy stack moving onto an unrevealed tile draws no movement indicator  [{'ok': True, 'dest': 'B7', 'ember': 'C7', 'revealedBefore': False, 'revealedAfter': False, 'slideNodes': 0, 'slideCount': 0, 'stillFog': True, 'text': 'B7?', 'hasFogmark': True, 'contentNodes': 0}]
+PASS  3f3 that tile stays face-down for nord after the move (the dot leaked enemy position)  [{'ok': True, 'dest': 'B7', 'ember': 'C7', 'revealedBefore': False, 'revealedAfter': False, 'slideNodes': 0, 'slideCount': 0, 'stillFog': True, 'text': 'B7?', 'hasFogmark': True, 'contentNodes': 0}]
 PASS  3g turn end -> income tick on the gold counter  [{'income': 1}]
       action: End turn (income collected, counter ticks)
 PASS  3h a newly revealed barbarian camp -> red pulse  [{'fog': 1, 'barb': 1}]
       action: revealFor after a stack reached a hidden camp
-PASS  3i an enemy capital reachable this turn glows  [{'cap': 'F7', 'has': True}]
+PASS  3i an enemy capital reachable this turn glows  [{'cap': 'C7', 'has': True}]
       action: a stack adjacent to the enemy capital with a legal assault
 PASS  3j ambient drama class on the body while drama is on
 PASS  4a drama off: the same capture still resolves
 PASS  4b drama off: nothing fired  [[]]
-PASS  4c drama off: the dropped events were suppressed, so the gate is live  [suppressed=6]
+PASS  4c drama off: the dropped events were suppressed, so the gate is live  [suppressed=7]
 PASS  4d drama off: no effect node exists  [nodes=0 children=0]
 PASS  4e drama off: no ambient class on the body
-PASS  4f drama on/off render the same board for the same quiet state  [35010 B vs 35010 B]
+PASS  4f drama on/off render the same board for the same quiet state  [34757 B vs 34757 B]
 PASS  4g drama-off board identical to the 0364 build for the same state  [this page 65165 B vs 0364 65165 B]
 PASS  5a prefers-reduced-motion and no stored choice -> drama off
 PASS  5b an explicit 'Drama on' overrides reduced motion
@@ -58,6 +58,8 @@ PASS  9b the flash is still on screen at 500 ms (it lasts 1000 ms)  [nodes=1]
 PASS  9c and it has cleared by 1300 ms  [nodes=0]
 PASS  9d an enemy stack encounter fires the same flash, in its own hue  [{'count': 1, 'cls': ''} fx fx-encounter stack]
       action: an assault into a barbarian camp, then into an enemy stack
+PASS  9e an encounter on an unrevealed tile flashes nothing (no fog leak)  [{'hiddenT': 'A1', 'seenT': 'F5', 'hidden': {'seen': False, 'count': 0, 'nodes': 0, 'cls': ''}, 'revealed': {'seen': True, 'count': 1, 'nodes': 0, 'cls': ''}}]
+PASS  9f the same encounter on a revealed tile does flash (positive control)  [{'hiddenT': 'A1', 'seenT': 'F5', 'hidden': {'seen': False, 'count': 0, 'nodes': 0, 'cls': ''}, 'revealed': {'seen': True, 'count': 1, 'nodes': 0, 'cls': ''}}]
 PASS  10a every named cue plays and is logged  [{'encounter': 1, 'capture': 1, 'treasure': 1, 'victory': 1, 'defeat': 1, 'unknown': False, 'audioEls': 0, 'log': ['encounter', 'capture', 'treasure', 'victory', 'defeat']}]
 PASS  10b an unknown cue name is refused (the seam is explicit, not a catch-all)
 PASS  10c no audio element or file was added (single-file synth only)  [0]
