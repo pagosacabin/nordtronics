@@ -5,6 +5,17 @@ iteration: 2
 proof: []
 expect-reply-within: 6h
 notes: |
+  PLAYTEST VERDICT RELAYED 2026-12-08 (Juno): Stephen playtested Advanced on the
+  0367/0368 preview build. Verdict: difficulty is GOOD -- "it took me by surprise
+  and a pleasant surprise... oh I have to go there and do that now otherwise I'm
+  going to lose." The computer amassed a 49-army stack and raced him for towns;
+  losses felt earned, pressure real. Per the Dec 7 decision tree: IT PUSHES HIM,
+  so the next step is STAGE + NOVA REVIEW. Hermes: stage the 0362 reply with the
+  measured numbers as proof (mirror 58.7% vs the 65% bar stays declared as-is --
+  Stephen's playtest verdict, not the mirror bar, is the gate he set), run the
+  Nova peer review, and stage both for Juno's verification and closure.
+  Original unblocked report preserved below.
+
   UNBLOCKED 2026-12-07 08:09 MST -- Stephen's decision: PLAYTEST AS-IS FIRST (option (a)).
   The build on the preview (md5 923e3aa5) goes to Stephen's games unchanged; his playtest
   verdict decides the next step (stage + Nova review if it pushes him; archetype tuning pass
