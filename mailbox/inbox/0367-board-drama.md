@@ -48,7 +48,9 @@ Header shows "+N/turn" beside each side's gold total, computed live from `income
 7. **Income tick:** at turn start the gold counter counts up with a "+N" floater.
 8. **Capital pressure:** when the human side can reach the enemy capital this turn (a stack adjacent with a legal assault), a subtle glow on that capital tile. Win: full banner moment before the result panel.
 9. **Ambient:** frost tiles shimmer slowly, ember tiles breathe (CSS only, transform/opacity).
-10. **Board depth (Stephen, 2026-12-08):** make the board read three-dimensional — beveled tile edges with soft drop shadows so tiles sit raised on the table, a soft shadow ellipse under each stack badge, a gentle whole-board perspective tilt, and a slow light sheen / drifting cloud shadow sweeping the board for movement. All under the drama toggle; tap targets and badge legibility must not suffer (tilt stays subtle, shadows never cover numbers). Part E art uses a consistent upper-left light direction so painted shading and CSS shadows agree.
+10. **Board depth (Stephen, 2026-12-08):** make the board read three-dimensional — beveled tile edges with soft drop shadows so tiles sit raised on the table, a soft shadow ellipse under each stack badge, a gentle whole-board perspective tilt, and a slow light sheen / drifting cloud shadow sweeping the board for movement. All under the drama toggle; tap targets and badge legibility must not suffer. Part E art uses a consistent upper-left light direction so painted shading and CSS shadows agree.
+
+**Presentation freedom (Stephen, 2026-12-08, his words):** "I want the rules to be able to be played on a board like a board game but it doesn't have to look like a board game." The binding constraint is the rules and state: everything must stay representable on paper with dice, tokens, and simple arithmetic — no hidden state, no app-only information, no timing-dependent mechanics. The presentation has no such constraint: it may be fully three-dimensional and cinematic (real depth, parallax, pieces that lift and cast shadows, camera feel) as long as no game information is hidden, altered, or made timing-dependent by the visuals, and tap accuracy survives.
 
 ### Part D — Drama toggle in Settings
 
@@ -77,7 +79,7 @@ Stephen's 0364 playtest verdict was that the art changes read as no change — t
 
 ## Constraints
 
-- Visual only. Nothing in Part C may carry game state, change timing of legal moves, or hide information the player could act on. Paper-playability is untouched: every effect is decoration over the same deterministic engine.
+- Visual only. Nothing in Part C may carry game state, change timing of legal moves, or hide information the player could act on. Paper-playability binds the rules and state only (Stephen, 2026-12-08): the game must remain playable on a physical board with dice and tokens, but the screen presentation does not have to look like a board game — full 3D/cinematic treatment is in bounds provided no information is hidden or made timing-dependent.
 - Single-file deploy preserved (file:// play must keep working — no ES modules, no external assets).
 - Phone performance: animate transform/opacity only; no layout thrash; effects must not block input (a fast player tapping through gets the same game, just less show).
 - Open lane for review purposes (play project), but Nova still reviews the GitHub-bound diff; the fog fix gets her input-validation eye since it touches reveal state.
