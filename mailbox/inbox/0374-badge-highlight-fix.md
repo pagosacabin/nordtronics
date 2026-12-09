@@ -90,6 +90,18 @@ the img stays decorative (`alt=""`).
 - One piece per stack regardless of stack size (the badge carries the
   count). Do not scale the piece with stack size in this iteration;
   Stephen's playtest decides whether size should speak later.
+- Row depth (Stephen, Dec 9, 2026, 04:58 MST): set `--row` on each tile at
+  render time — 0 at the back/top row increasing to rows−1 at the
+  front/bottom row — and derive stacking from it so front-row knights
+  naturally stand in front of back-row tiles and pieces. Piece overlap
+  across rows is visual only: geometric hit-testing (0373) stays
+  authoritative and tap resolution must not change.
+- No clipped spear tips (Stephen, Dec 9, 2026, 04:58 MST): keep
+  `overflow: visible` on the board grid wrapper (or equivalent top
+  padding for the back row) so spears and helmets on row 0 are never cut
+  off by the frame edge at 1×. This must compose with the 0372/0373
+  behavior: while zoomed, the board still clips to its frame exactly as
+  today.
 
 ## Success criteria
 
@@ -97,6 +109,12 @@ the img stays decorative (`alt=""`).
    visible Ember stack shows `unit-ember`, standing on its tile at 1× and
    2.5×, diamond and flat. Evidence: before/after screenshots at 1× and
    2.5× with stacks of both factions on the board.
+1b. **Row depth + no clipping:** with pieces on adjacent rows, the
+   front-row knight paints in front of the back-row tile/piece (evidence:
+   screenshot with pieces on consecutive rows); a row-0 piece is fully
+   visible at 1×, spear tip to feet, with no frame-edge clipping; zoomed
+   board still clips to its frame as in 0373 (evidence: 2.5× screenshot
+   panned to the top edge).
 2. **Fog honesty:** a stack hidden by fog today shows no piece and no
    badge; a revealed stack shows both. Evidence: a suite check or harness
    case covering fogged vs revealed enemy stacks.
