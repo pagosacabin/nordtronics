@@ -1,11 +1,14 @@
 ---
 task_id: "0374"
 title: "Pocket Conquest preview: badge overlap + black move highlights + board pieces"
-status: filed
-iteration: 3
+status: in_progress
+iteration: 4
 proof: []
 notes: "AMENDMENT on Stephen's word Dec 9, 2026, 04:56 MST ('Amend 0374: pieces in this shape, badges fitted to them'). Iteration 1 (staged, Nova SHIP) fixed badges + highlights on hermes/0374-badge-highlight-fix @ 283d03d4, preview md5 e91bb4b7 — Juno verified both against origin/served bytes Dec 9, 04:58 MST. This amendment adds Part C (board pieces) on top of that tip. Stephen's phone playtest gates the close of the whole task."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-09T12:01:59+00:00"
+lease_until: "2026-12-09T13:31:59+00:00"
 ---
 
 # 0374 — Pocket Conquest preview: badge overlap + black move highlights + board pieces
