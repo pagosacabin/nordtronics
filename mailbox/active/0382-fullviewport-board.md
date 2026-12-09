@@ -1,10 +1,13 @@
 ---
 task_id: "0382"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "0381 playtest failure (Stephen, Dec 9 2026): board does not run to the bottom edge through/behind the buttons on his phone. Cache ruled out by Stephen. Juno measured the live preview layout (384x832 viewport): gband bottom ~751 of 832 (stops at bar top), board-frame bottom ~705 (~127px above window bottom, gold border visible above dock), gbar in-flow 751-832, collapsed dock 703-751 opaque, bar background ~55% opaque + blur. Stephen's direction: zero-opacity bar (buttons float on board), board-first scalable layout — board takes max width/height of any display, HUD/bar/dock laid on top as overlays, board pans/zooms underneath."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-09T20:00:33+00:00"
+lease_until: "2026-12-09T21:30:33+00:00"
 ---
 
 # 0382 — Board-first full-viewport layout: board to every edge, zero-opacity bar
