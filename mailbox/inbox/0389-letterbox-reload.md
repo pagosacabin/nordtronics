@@ -3,7 +3,7 @@ task_id: "0389"
 status: inbox
 iteration: 1
 proof: []
-notes: "Stephen visual report Dec 9, 2026, 16:16-16:17 MST: some cards display with a black band across the top ~35% and the photo compressed below (sushi-night photo shown). Juno diagnosis, measured: Christy originals LIVE0005-LIVE0011 are phone screenshots (945x2048) with baked-in letterbox bars — content occupies rows 396-1651 only. The 0388 regeneration cropped the full screenshot, so the bars rendered as the black band. LIVE0001-0004, LIVE0013, LIVE0014 verified good on frame (Stephen photos: skeleton, baby, Halloween crew all full-bleed, colors right). Juno regenerated LIVE0005-0011 cropped to content rows 396-1651 (content is natively 3:4), staged at mailbox/files/0389/."
+notes: "Stephen visual report Dec 9, 2026, 16:16-16:17 MST: some cards display with a black band across the top ~35% and the photo compressed below (sushi-night photo shown). Juno diagnosis, measured: Christy originals LIVE0005-LIVE0011 are phone screenshots (945x2048) with baked-in letterbox bars — content occupies rows 396-1651 only. The 0388 regeneration cropped the full screenshot, so the bars rendered as the black band. LIVE0001-0004, LIVE0013, LIVE0014 verified good on frame (Stephen photos: skeleton, baby, Halloween crew all full-bleed, colors right). Juno regenerated LIVE0005-0011 cropped to content rows 396-1651 (content is natively 3:4), staged at mailbox/files/0389/. UPDATE Dec 9, 2026, 16:22 MST: Stephen deleted the banded LIVE0005-0011 from the card himself; card now cycles the 6 good cards. Fixed versions load on the next card session."
 expect-reply-within: 6h
 ---
 
