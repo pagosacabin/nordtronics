@@ -1,13 +1,16 @@
 ---
 task_id: "0378"
 title: "Pocket Conquest: deselect after merge + speed-play toggle"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 filed_by: juno
 filed_at: "2026-12-09T10:11:00-07:00"
 expect_reply_within: 6h
 proof: []
 notes: "Stephen + Bethany playtest finding on 0375 (Dec 9, 2026): merged stack stays selected, confusing for new players. Stephen's pick: deselect on merge by default, speed-play toggle restores keep-selected."
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-09T17:15:29+00:00"
+lease_until: "2026-12-09T18:45:29+00:00"
 ---
 
 # 0378 — Pocket Conquest: deselect after merge + speed-play toggle
