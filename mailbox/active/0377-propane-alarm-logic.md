@@ -3,14 +3,92 @@ task_id: "0377"
 title: "Propane alarm logic: empirical threshold + latch-until-acknowledged"
 status: in_progress
 iteration: 2
+blocked: true
 filed_by: juno
 filed_at: "2026-12-09T09:12:00-07:00"
-expect_reply_within: 6h
-proof: []
-notes: "Stephen decided 2026-12-09 09:11 MST: empirical threshold + latch until acknowledged (Juno recommendation, Hermes lean). Supersedes the old 2.50 V convention."
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-12-09T16:45:23+00:00"
 lease_until: "2026-12-09T18:15:23+00:00"
+report:
+  repository: pagosacabin/cabin-play
+  branch: hermes/0377-propane-alarm-logic
+  sha: 3405afaea7b0d684134d3e980368ebfe8bd263ea
+  run: none
+  run_reason: >-
+    cabin-play carries no CI (no .github directory in the tree), and the deliverable is
+    bench firmware, not a build artifact. The proof is the branch tip above and the
+    device-side logs committed under propane-shootout/logs-0377/.
+  files:
+    - propane-shootout/propane-377-alarm.yaml
+    - propane-shootout/README-0377.md
+    - propane-shootout/logs-0377/01-logic-cases.txt
+    - propane-shootout/logs-0377/02-fault-guard.txt
+    - propane-shootout/logs-0377/03-drift-and-final-state.txt
+  device: "propane-bench-test-32, ESP32-D0WD-V3, MAC 4c:c3:82:da:d5:68, fw 0377.1, 192.168.1.234"
+  criteria:
+    settled_baseline: "NOT SETTLED -- reported with the remaining condition (see notes)"
+    logic_cases: "PASS by bench injection (declared equivalence for resistor substitution)"
+    parked_channels: "FAIL -- A1/A2/A3 still 0.554 / 0.562 / 0.551 V; physical 10k to GND not fitted"
+    wifi_down: "PASS -- alarm stayed active through a 45 s WiFi drop"
+    fault_guard: "PASS by injection (A0 = 0.000 V); the literal A0 disconnect was not performed"
+    tunables: "PASS -- window/trip/reset/R0/alarm state all survived a restart"
+cost:
+  model: deepseek-flash
+  api_calls: unknown
+  input_tokens: unknown
+  input_cache_hit_tokens: unknown
+  input_cache_miss_tokens: unknown
+  output_tokens: unknown
+  total_tokens: unknown
+  search_requests: 0
+  rate_window: off-peak
+  rates_used: "not applicable -- per-call usage is not exposed to this harness"
+  cost_usd: unknown
+notes: |
+  DECISION OWED: park, not staged. Five of the six success criteria are proven on the
+  device; the sixth (parked channels A1/A2/A3 reading ~0 V) is physical and cannot be
+  done from here, and the task makes arming conditional on it. Nothing was staged and
+  no proof block was written.
+
+  WHAT IS PROVEN (device, 2026-12-09 09:50-10:02 MST, fw 0377.1 over OTA):
+    - sustained dip ratio 0.50 -> ALARM at trip 0.55;
+    - one-sample spike to 0.45 -> no alarm (20 s averaging);
+    - ack while gas present -> quiet 57.6 s -> RE-SOUND;
+    - ack after recovery to 1.00 -> cleared;
+    - A0 outside 0.02..2.00 V -> Sensor Fault at 30 s (20 s window + 10 s dwell),
+      cleared 4 s after the value returned;
+    - averaging window 5 s, trip, reset, R0 and armed state all survived a restart;
+    - with the alarm active, WiFi was dropped for 45 s (09:55:34-09:56:19 in the
+      device event log) and the alarm was still alarming on reconnect.
+
+  DECLARED EQUIVALENCE: the Rs steps are injected through "Bench Inject A0", which
+  overrides A0 volts inside the same pipeline the ADC feeds, so the averaging,
+  threshold, latch, ack and fault logic under test is the shipped code. This is the
+  task's "resistor substitution or equivalent". It does not exercise the ADC, and no
+  physical resistor substitution or A0 disconnect was performed. The audible/visible
+  alarm was not confirmed by a human this run (rung 1b proved LED+buzzer on GPIO25/26;
+  the drive code runs, nothing on the bench could hear it).
+
+  BASELINE -- NOT SETTLED, and no baseline was captured. Burn-in began 2026-12-08
+  12:35 MST; the 24 h mark is today 12:35 MST. Clean-air Rs moved 58.4 -> 51.3 -> 54.4
+  kOhm across the session (12 % in minutes), so the task's own rule (drift < 5 % over a
+  rolling 4 h) cannot be met yet. R0 Baseline is left at 0 and the alarm is DISARMED;
+  the hourly burn-in sample keeps recording the curve.
+
+  THE DECISION: on the bench, fit three 10 kOhm resistors from A1/A2/A3 to GND (they
+  currently float at ~0.55 V). Then, after 12:35 MST today (48 h preferred), press
+  "Capture Baseline" and arm the alarm; that closes the last criterion. A real A0
+  disconnect at the same session would upgrade the fault-guard proof from injected to
+  physical. Optional follow-up named by the task: a physical ack button -- this rig has
+  no spare GPIO, so ack is HA-only, which the task allows for this rung.
+
+  STATE LEFT ON THE RIG: fw 0377.1, alarm disarmed, injection off, R0 = 0, burn-in
+  hourly logging intact. Burn-in was not interrupted (the sensor heater is on the 5 V
+  rail; the OTA reboot does not reset Rs).
+
+  Prior-art note: this rig is cabin-play, same as the 0365/0367 bench tasks, so the
+  branch and SHA above are in pagosacabin/cabin-play, verified with
+  `git ls-remote --heads origin hermes/0377-propane-alarm-logic` == 3405afa.
 ---
 
 # 0377 — Propane alarm logic: empirical threshold + latch-until-acknowledged
@@ -68,3 +146,14 @@ Standing facts this builds on:
 ## Reply format
 
 Staged reply with front matter (`status: staged`, proof pointers), a short "what was proven" list mapped to the success criteria above, and any open item named plainly (e.g. baseline not yet settled, on-device ack deferred).
+
+## Run report (2026-12-09 09:45-10:05 MST)
+
+Firmware `0377.1` is on the rig and the logic is proven case by case; the task is
+**parked, not staged** because the parked-channel criterion is physical (A1/A2/A3
+still float at ~0.55 V) and the baseline is **not settled** (24 h mark 12:35 MST
+today; Rs moved 12 % in minutes). See the front-matter `notes` for the decision owed:
+fit 10 kΩ A1–A3 to GND at the bench, then capture the baseline after settling and arm.
+
+Branch `hermes/0377-propane-alarm-logic` @ `3405afa` in `pagosacabin/cabin-play`;
+raw driver output in `propane-shootout/logs-0377/`.
