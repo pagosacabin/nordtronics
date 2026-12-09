@@ -1,0 +1,83 @@
+PASS  0 setup: nord capital + an ember-held neighbour, face-down  [{'cap': 'F7', 'target': 'G7', 'hiddenBefore': True}]
+PASS  1a panel assault captures the tile  [{'from': 'F7', 'rounds': 0, 'captured': True, 'hiddenRingBefore': ['G6'], 'ring': ['F7', 'G6'], 'revealedRing': ['F7', 'G6'], 'missed': []}]
+PASS  1b its ring really was face-down before the assault  [hidden before: 1 of 2]
+PASS  1c every surviving neighbour of the captured tile is now revealed  [missed: []]
+PASS  1d the captured tile itself is revealed
+
+CHECKLIST (drama on) -- each effect with the action that triggered it:
+PASS  3a assault round -> dice clash drawn  [counts={'encounter': 1, 'dice': 1, 'damage': 1, 'capture': 1, 'fog': 1}]
+PASS  3b assault round -> damage floater drawn
+PASS  3c capture -> banner + colour wash on the tile
+PASS  3d capture -> fog fade-in on newly revealed tiles
+      (live effect nodes at sample time: 5)
+PASS  3e treasure claimed -> golden burst + reward float  [{'treasure': 1, 'fog': 1}]
+PASS  3f a plain move draws no movement indicator (the dot is gone)  [{'treasure': 1, 'fog': 1}]
+      action: a plain move onto a gold treasure
+PASS  3f2 an enemy stack moving onto an unrevealed tile draws no movement indicator  [{'ok': True, 'dest': 'E7', 'ember': 'D7', 'revealedBefore': False, 'revealedAfter': False, 'slideNodes': 0, 'slideCount': 0, 'stillFog': True, 'text': 'E7?', 'hasFogmark': True, 'contentNodes': 0}]
+PASS  3f3 that tile stays face-down for nord after the move (the dot leaked enemy position)  [{'ok': True, 'dest': 'E7', 'ember': 'D7', 'revealedBefore': False, 'revealedAfter': False, 'slideNodes': 0, 'slideCount': 0, 'stillFog': True, 'text': 'E7?', 'hasFogmark': True, 'contentNodes': 0}]
+PASS  3g turn end -> income tick on the gold counter  [{'income': 1}]
+      action: End turn (income collected, counter ticks)
+PASS  3h a newly revealed barbarian camp -> red pulse  [{'fog': 1, 'barb': 1}]
+      action: revealFor after a stack reached a hidden camp
+PASS  3i an enemy capital reachable this turn glows  [{'cap': 'A6', 'has': True}]
+      action: a stack adjacent to the enemy capital with a legal assault
+PASS  3j ambient drama class on the body while drama is on
+PASS  4a drama off: the same capture still resolves
+PASS  4b drama off: nothing fired  [[]]
+PASS  4c drama off: the dropped events were suppressed, so the gate is live  [suppressed=7]
+PASS  4d drama off: no effect node exists  [nodes=0 children=0]
+PASS  4e drama off: no ambient class on the body
+PASS  4f drama on/off render the same board for the same quiet state  [34726 B vs 34726 B]
+PASS  4g drama-off renders the canonical board flat, with the same semantic tile classes  [49 tiles True, class mismatches {}, fx 0, sheen none, wrap none, inbox markers 0]
+PASS  5a prefers-reduced-motion and no stored choice -> drama off
+PASS  5b an explicit 'Drama on' overrides reduced motion
+PASS  5c the choice persisted
+PASS  5d drama off survives a reload
+PASS  5e the switch shows the stored state
+PASS  5f and drama on survives a reload too
+PASS  6a #board3d wraps both #board and the drama layer, inside the frame  [{'wrap': True, 'wrapsBoard': True, 'wrapsFx': True, 'inFrame': True, 'transform': 'matrix3d(0.46669, 0.267683, 0.38229, 0, -0.46669, 0.267683, 0.38229, 0, 0, -0.819152, 0.573576, 0, 0, 0, 0, 1)', 'perspective': 'none', 'frame_perspective': '1700px', 'iso_x': '55deg', 'iso_z': '45deg', 'iso_scale': '.66', 'tileTransform': 'matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 6, 1)', 'tileShadowLayers': 8, 'badgeAfter': 'radial-gradient(at 50% 26%, rgba(0, 0, 0, 0.52), rgba(0, 0, 0, 0.2) 46%, rgba(0, 0, 0, 0) 74%)', 'sheen': 'fx-board-sheen', 'cloud': 'fx-board-cloud'}]
+PASS  6b the whole board is a diamond: rotateZ 45, rotateX 55, scaled to fit  [45deg / 55deg / .66]
+PASS  6c the tilt has a perspective on the board frame  [1700px]
+PASS  6d each tile is lifted off the table (translateZ 6px)  [matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 6, 1)]
+PASS  6e tiles carry the bevel + drop-shadow stack (>=6 shadow passes)  [layers=8]
+PASS  6f stack chits cast a soft shadow ellipse (::after radial gradient)  [radial-gradient(at 50% 26%, rgba(0, 0, 0, 0.52), r]
+PASS  6g the sheen and the drifting cloud shadow are both animating  [fx-board-sheen / fx-board-cloud]
+PASS  6h under the tilt an effect still centres on its tile (<=1.5 px off)  [worst 1.11 px [{'id': 'A1', 'dx': -0.69, 'dy': -0.16}, {'id': 'D4', 'dx': -0.42, 'dy': -0.15}, {'id': 'G7', 'dx': -1.11, 'dy': -0.12}]]
+PASS  6i a tap still lands on the tile through the tilt (A1 selected)  [A1]
+PASS  6j the tilted board does not scroll the page at 390/360/320 px  [[(390, 390, 390), (360, 360, 360), (320, 320, 320)]]
+PASS  6k drama off: no tilt, no perspective, no sheen box, plain tile shadow  [{'transform': 'none', 'sheen': 'none', 'sheenBox': 'none', 'perspective': 'none', 'tileShadowLayers': 2}]
+PASS  6l drama off: the tiles are not lifted  [{'tileTransform': 'none'}]
+PASS  8a the diff switch is highlighted on first load (default state)  [{'on': {'pressed': 'true', 'ring': '2px', 'color': 'rgb(125, 90, 12)', 'bg': 'color(srgb 0.846667 0.745882 0.520784)'}, 'off': {'pressed': 'false', 'ring': '3px', 'color': 'rgb(51, 38, 26)', 'bg': 'rgb(236, 219, 182)'}}]
+PASS  8b the fog switch is highlighted on first load (default state)  [{'on': {'pressed': 'true', 'ring': '2px', 'color': 'rgb(125, 90, 12)', 'bg': 'color(srgb 0.846667 0.745882 0.520784)'}, 'off': {'pressed': 'false', 'ring': '3px', 'color': 'rgb(51, 38, 26)', 'bg': 'rgb(236, 219, 182)'}}]
+PASS  8c the drama switch is highlighted on first load (default state)  [{'on': {'pressed': 'true', 'ring': '2px', 'color': 'rgb(125, 90, 12)', 'bg': 'color(srgb 0.846667 0.745882 0.520784)'}, 'off': {'pressed': 'false', 'ring': '3px', 'color': 'rgb(51, 38, 26)', 'bg': 'rgb(236, 219, 182)'}}]
+PASS  8d the sound switch is highlighted on first load (default state)  [{'on': {'pressed': 'true', 'ring': '2px', 'color': 'rgb(125, 90, 12)', 'bg': 'color(srgb 0.846667 0.745882 0.520784)'}, 'off': {'pressed': 'false', 'ring': '3px', 'color': 'rgb(51, 38, 26)', 'bg': 'rgb(236, 219, 182)'}}]
+      action: open Settings, read each group's aria-pressed button ring + plate
+PASS  8e the highlight follows the switch: Drama off is now the ringed one  [{'on': {'pressed': 'true', 'ring': '2px', 'color': 'rgb(125, 90, 12)', 'bg': 'color(srgb 0.846667 0.745882 0.520784)'}, 'off': {'pressed': 'false', 'ring': '3px', 'color': 'rgb(51, 38, 26)', 'bg': 'rgb(236, 219, 182)'}}]
+PASS  9a assaulting a barbarian space fires one encounter flash  [{'barb': 1, 'nodes': 0} fx fx-encounter]
+PASS  9b the flash is still on screen at 500 ms (it lasts 1000 ms)  [nodes=1]
+PASS  9c and it has cleared by 1300 ms  [nodes=0]
+PASS  9d an enemy stack encounter fires the same flash, in its own hue  [{'count': 1, 'cls': ''} fx fx-encounter stack]
+      action: an assault into a barbarian camp, then into an enemy stack
+PASS  9e an encounter on an unrevealed tile flashes nothing (no fog leak)  [{'hiddenT': 'A1', 'seenT': 'A6', 'hidden': {'seen': False, 'count': 0, 'nodes': 0, 'cls': ''}, 'revealed': {'seen': True, 'count': 1, 'nodes': 0, 'cls': ''}}]
+PASS  9f the same encounter on a revealed tile does flash (positive control)  [{'hiddenT': 'A1', 'seenT': 'A6', 'hidden': {'seen': False, 'count': 0, 'nodes': 0, 'cls': ''}, 'revealed': {'seen': True, 'count': 1, 'nodes': 0, 'cls': ''}}]
+PASS  10a every named cue plays and is logged  [{'encounter': 1, 'capture': 1, 'treasure': 1, 'victory': 1, 'defeat': 1, 'unknown': False, 'audioEls': 0, 'log': ['encounter', 'capture', 'treasure', 'victory', 'defeat']}]
+PASS  10b an unknown cue name is refused (the seam is explicit, not a catch-all)
+PASS  10c no audio element or file was added (single-file synth only)  [0]
+PASS  10d with Sound off a cue is silent and unlogged  [{'played': False, 'log': []}]
+PASS  10e with drama OFF the treasure cue still plays (sound is independent)  [['treasure']]
+PASS  11a Sound off persists and moves both controls  [{'muted': True, 'stored': '1', 'on': 'false', 'off': 'true', 'muteBtn': 'Sound off'}]
+PASS  11b the Sound choice survives a reload  [{'muted': True, 'stored': '1', 'off': 'true'}]
+PASS  11c the default is On for a device that never chose
+PASS  11d a fresh device shows Sound on, highlighted  [{'muted': False, 'on': 'true'}]
+PASS  12a all 49 tiles are on the board  [49]
+PASS  12b each tile projects as a diamond (width ~1.9x height)  [1.84]
+PASS  12c tile contents are counter-rotated upright (a matrix, not the identity; the coordinate itself is hidden on the diamond by 0369 Part B)  [matrix(0.707107, -0.707107, 1.23037, 1.2 h=10.7]
+PASS  12d no two tiles' labels overlap  [[]]
+PASS  12e every tile's centre hits its own tile (tap targets follow the transform)  [[]]
+PASS  12f the diamond does not scroll the page at 390 px  [390/390]
+PASS  12g the far-row tile is tappable through the perspective (G7 selected)  [G7]
+PASS  12h the diamond still fits at 360 and 320 px  [[(360, 360, 360), (320, 320, 320)]]
+PASS  12i drama off is a FLAT board: no transform, no counter-rotation, not a diamond  [{'transform': 'none', 'tileTransform': 'none', 'ratio': 0.8185096153846154, 'coordTf': 'none'}]
+PASS  7 no uncaught page error during any of it  [[]]
+
+ALL CHECKS PASS
