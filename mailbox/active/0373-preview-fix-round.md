@@ -1,10 +1,13 @@
 ---
 task_id: "0373"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed Dec 8, 2026 on Stephen's word ('Lets fix everything') after Juno triaged an external (Gemini) review of the preview against the shipped 0372 build. Base: stack tip hermes/0372-playtest-fix-round-2 @ 6caf11ad. Preview serves md5 df6523e3; live 0.8 untouched."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-09T05:30:34+00:00"
+lease_until: "2026-12-09T07:00:34+00:00"
 ---
 
 # 0373 — Preview fix round: tap accuracy, contrast, label, polish
