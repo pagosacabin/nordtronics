@@ -1,10 +1,13 @@
 ---
 task_id: "0386"
-status: inbox
-iteration: 2
+status: in_progress
+iteration: 3
 proof: []
 notes: "Stephen playtest bug Dec 9 2026 (14:56 MST, screenshot, 7x7 turn 10): board panned/zoomed with the diamond occupying the top ~55% of the screen and empty table below; Stephen cannot pan the board down ('I can't move down the screen'). Suspect: 0383's AUTOPAN.dy additive offset interacting with the 0369 gesture clamp — pan range in the downward direction collapses at this zoom/offset state. Stephen trying zoom-out as a workaround. Game state at bug: Nordhold 31 tiles/+74/117g/31 armies vs Ember 6/+15/23g/13."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-09T23:15:37+00:00"
+lease_until: "2026-12-10T00:45:37+00:00"
 ---
 
 # 0386 — Bug: board cannot pan down (pan clamp collapses)
