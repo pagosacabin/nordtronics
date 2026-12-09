@@ -1,0 +1,80 @@
+BEFORE-0382 360x640 fullest: sheet h=285.8 px = 44.7% vh; tile top=183.2 bottom=223.7 sheet top=270.2 open=True
+   contrast: build1 6.44:1, buildMax 10.73:1, header 10.73:1, chip 10.73:1
+   panel bg: rgb(255, 253, 246)
+BEFORE-0382 384x832 fullest: sheet h=308.4 px = 37.1% vh; tile top=267.0 bottom=311.0 sheet top=439.6 open=True
+   contrast: build1 6.44:1, buildMax 10.73:1, header 10.73:1, chip 10.73:1
+   panel bg: rgb(255, 253, 246)
+BEFORE-0382 1280x800 fullest: sheet h=291.4 px = 36.4% vh; tile top=109.5 bottom=190.5 sheet top=424.6 open=True
+   contrast: build1 6.44:1, buildMax 10.73:1, header 10.73:1, chip 10.73:1
+   panel bg: rgb(255, 253, 246)
+AFTER-0383 360x640 fullest: sheet h=156.8 px = 24.5% vh; tile top=118.2 bottom=158.7 sheet top=399.2 open=True
+   contrast: summary 8.80:1, where 12.16:1, note 11.85:1, build1 5.87:1, buildMax 11.11:1, header 11.63:1
+   panel bg: rgb(51, 38, 26)
+AFTER-0383 384x832 fullest: sheet h=156.8 px = 18.8% vh; tile top=245.0 bottom=289.0 sheet top=591.2 open=True
+   contrast: summary 8.80:1, where 12.16:1, note 11.85:1, build1 5.87:1, buildMax 11.11:1, header 11.63:1
+   panel bg: rgb(51, 38, 26)
+AFTER-0383 1280x800 fullest: sheet h=156.8 px = 19.6% vh; tile top=94.5 bottom=175.5 sheet top=559.2 open=True
+   contrast: summary 8.80:1, where 12.16:1, note 11.85:1, build1 5.87:1, buildMax 11.11:1, header 11.63:1
+   panel bg: rgb(51, 38, 26)
+
+--- corner auto-pan (served preview, 150-check proof) ---
+PASS  360x640 6x5 A1: selected tile fully inside the band above the sheet  [tile=[130.7..178.8] sheet_top=399.2 hud_bottom=109.5 apdy=-79]
+PASS  360x640 6x5 F1: selected tile fully inside the band above the sheet  [tile=[117.7..165.8] sheet_top=352.2 hud_bottom=109.5 apdy=-92]
+PASS  360x640 6x5 A5: selected tile fully inside the band above the sheet  [tile=[296.2..344.2] sheet_top=352.2 hud_bottom=109.5 apdy=-126]
+PASS  360x640 6x5 F5: selected tile fully inside the band above the sheet  [tile=[296.2..344.3] sheet_top=352.2 hud_bottom=109.5 apdy=-126]
+PASS  360x640 6x5: a selection change re-pans  [A1 dy=-92 -> F5 dy=-126]
+PASS  360x640 6x5: closing the sheet does not move the board  [plate top 77.7 -> 77.7]
+PASS  360x640 7x7 A1: selected tile fully inside the band above the sheet  [tile=[118.2..158.7] sheet_top=399.2 hud_bottom=109.5 apdy=-65]
+PASS  360x640 7x7 G1: selected tile fully inside the band above the sheet  [tile=[118.2..158.8] sheet_top=352.2 hud_bottom=109.5 apdy=-65]
+PASS  360x640 7x7 A7: selected tile fully inside the band above the sheet  [tile=[303.2..343.7] sheet_top=352.2 hud_bottom=109.5 apdy=-153]
+PASS  360x640 7x7 G7: selected tile fully inside the band above the sheet  [tile=[303.2..343.8] sheet_top=352.2 hud_bottom=109.5 apdy=-153]
+PASS  360x640 7x7: a selection change re-pans  [A1 dy=-65 -> G7 dy=-153]
+PASS  360x640 7x7: closing the sheet does not move the board  [plate top 24.2 -> 24.2]
+PASS  360x640 8x8 A1: selected tile fully inside the band above the sheet  [tile=[118.3..153.1] sheet_top=399.2 hud_bottom=109.5 apdy=-65]
+PASS  360x640 8x8 H1: selected tile fully inside the band above the sheet  [tile=[118.3..153.1] sheet_top=352.2 hud_bottom=109.5 apdy=-65]
+PASS  360x640 8x8 A8: selected tile fully inside the band above the sheet  [tile=[309.9..344.7] sheet_top=352.2 hud_bottom=109.5 apdy=-152]
+PASS  360x640 8x8 H8: selected tile fully inside the band above the sheet  [tile=[309.9..344.7] sheet_top=352.2 hud_bottom=109.5 apdy=-152]
+PASS  360x640 8x8: a selection change re-pans  [A1 dy=-65 -> H8 dy=-152]
+PASS  360x640 8x8: closing the sheet does not move the board  [plate top 25.3 -> 25.3]
+PASS  360x640: a manual zoom's framing is kept when the tile is already visible  [tile=A2 dy 0 -> 0]
+PASS  360x640: a viewport change re-pans the selection into the band  [tile=[391.2..431.7] sheet_top=492.2 dy -153 -> -135]
+PASS  384x832 6x5 A1: selected tile fully inside the band above the sheet  [tile=[302.5..354.7] sheet_top=591.2 hud_bottom=109.5 apdy=7]
+PASS  384x832 6x5 F1: selected tile fully inside the band above the sheet  [tile=[255.5..307.7] sheet_top=544.2 hud_bottom=109.5 apdy=-40]
+PASS  384x832 6x5 A5: selected tile fully inside the band above the sheet  [tile=[346.3..398.5] sheet_top=544.2 hud_bottom=109.5 apdy=-178]
+PASS  384x832 6x5 F5: selected tile fully inside the band above the sheet  [tile=[346.3..398.5] sheet_top=544.2 hud_bottom=109.5 apdy=-178]
+PASS  384x832 6x5: a selection change re-pans  [A1 dy=-40 -> F5 dy=-178]
+PASS  384x832 6x5: closing the sheet does not move the board  [plate top 111.5 -> 111.5]
+PASS  384x832 7x7 A1: selected tile fully inside the band above the sheet  [tile=[245.0..289.0] sheet_top=591.2 hud_bottom=109.5 apdy=-22]
+PASS  384x832 7x7 G1: selected tile fully inside the band above the sheet  [tile=[198.0..242.0] sheet_top=544.2 hud_bottom=109.5 apdy=-69]
+PASS  384x832 7x7 A7: selected tile fully inside the band above the sheet  [tile=[412.0..456.0] sheet_top=544.2 hud_bottom=109.5 apdy=-149]
+PASS  384x832 7x7 G7: selected tile fully inside the band above the sheet  [tile=[412.0..456.0] sheet_top=544.2 hud_bottom=109.5 apdy=-149]
+PASS  384x832 7x7: a selection change re-pans  [A1 dy=-69 -> G7 dy=-149]
+PASS  384x832 7x7: closing the sheet does not move the board  [plate top 112.0 -> 112.0]
+PASS  384x832 8x8 A1: selected tile fully inside the band above the sheet  [tile=[245.1..282.9] sheet_top=591.2 hud_bottom=109.5 apdy=-22]
+PASS  384x832 8x8 H1: selected tile fully inside the band above the sheet  [tile=[198.1..235.9] sheet_top=544.2 hud_bottom=109.5 apdy=-69]
+PASS  384x832 8x8 A8: selected tile fully inside the band above the sheet  [tile=[418.1..455.9] sheet_top=544.2 hud_bottom=109.5 apdy=-149]
+PASS  384x832 8x8 H8: selected tile fully inside the band above the sheet  [tile=[418.1..455.9] sheet_top=544.2 hud_bottom=109.5 apdy=-149]
+PASS  384x832 8x8: a selection change re-pans  [A1 dy=-69 -> H8 dy=-149]
+PASS  384x832 8x8: closing the sheet does not move the board  [plate top 112.1 -> 112.1]
+PASS  384x832: a manual zoom's framing is kept when the tile is already visible  [tile=B1 dy 0 -> 0]
+PASS  384x832: a viewport change re-pans the selection into the band  [tile=[412.0..456.0] sheet_top=684.2 dy -149 -> -219]
+PASS  1280x800 6x5 A1: selected tile fully inside the band above the sheet  [tile=[93.6..189.0] sheet_top=559.2 hud_bottom=86.4 apdy=-66]
+PASS  1280x800 6x5 F1: selected tile fully inside the band above the sheet  [tile=[93.6..189.0] sheet_top=512.2 hud_bottom=86.4 apdy=-66]
+PASS  1280x800 6x5 A5: selected tile fully inside the band above the sheet  [tile=[409.0..504.4] sheet_top=512.2 hud_bottom=86.4 apdy=-152]
+PASS  1280x800 6x5 F5: selected tile fully inside the band above the sheet  [tile=[409.0..504.4] sheet_top=512.2 hud_bottom=86.4 apdy=-152]
+PASS  1280x800 6x5: a selection change re-pans  [A1 dy=-66 -> F5 dy=-152]
+PASS  1280x800 6x5: closing the sheet does not move the board  [plate top 1.6 -> 1.6]
+PASS  1280x800 7x7 A1: selected tile fully inside the band above the sheet  [tile=[94.5..175.5] sheet_top=559.2 hud_bottom=86.4 apdy=-15]
+PASS  1280x800 7x7 G1: selected tile fully inside the band above the sheet  [tile=[94.5..175.5] sheet_top=512.2 hud_bottom=86.4 apdy=-15]
+PASS  1280x800 7x7 A7: selected tile fully inside the band above the sheet  [tile=[423.5..504.5] sheet_top=512.2 hud_bottom=86.4 apdy=-202]
+PASS  1280x800 7x7 G7: selected tile fully inside the band above the sheet  [tile=[423.5..504.6] sheet_top=512.2 hud_bottom=86.4 apdy=-202]
+PASS  1280x800 7x7: a selection change re-pans  [A1 dy=-15 -> G7 dy=-202]
+PASS  1280x800 7x7: closing the sheet does not move the board  [plate top -98.5 -> -98.5]
+PASS  1280x800 8x8 A1: selected tile fully inside the band above the sheet  [tile=[94.5..164.8] sheet_top=559.2 hud_bottom=86.4 apdy=-15]
+PASS  1280x800 8x8 H1: selected tile fully inside the band above the sheet  [tile=[94.5..164.8] sheet_top=512.2 hud_bottom=86.4 apdy=-15]
+PASS  1280x800 8x8 A8: selected tile fully inside the band above the sheet  [tile=[434.2..504.5] sheet_top=512.2 hud_bottom=86.4 apdy=-202]
+PASS  1280x800 8x8 H8: selected tile fully inside the band above the sheet  [tile=[434.2..504.5] sheet_top=512.2 hud_bottom=86.4 apdy=-202]
+PASS  1280x800 8x8: a selection change re-pans  [A1 dy=-15 -> H8 dy=-202]
+PASS  1280x800 8x8: closing the sheet does not move the board  [plate top -98.5 -> -98.5]
+PASS  1280x800: a manual zoom's framing is kept when the tile is already visible  [tile=A2 dy 0 -> 0]
+PASS  1280x800: a viewport change re-pans the selection into the band  [tile=[563.5..644.5] sheet_top=652.2 dy -202 -> -132]

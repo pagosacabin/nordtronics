@@ -1,0 +1,8 @@
+url https://nordtronics.io/pocket-conquest-preview/
+http 200
+md5 83703a57045e97cb66da448101075ae3
+bytes 4468393
+previous_md5 274462802615f1d84c962d74ece89dcb
+previous_bytes 4458845
+backout_file index.html.bak-0383
+live_0_8_md5 f39b193b423408d7c1c7218d82d5f3cc (unchanged)
