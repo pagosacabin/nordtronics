@@ -1,13 +1,16 @@
 ---
 task_id: "0379"
 title: "Pocket Conquest: isometric terrain icons + single question mark on face-down tiles"
-status: inbox
-iteration: 2
+status: in_progress
+iteration: 3
 filed_by: juno
 filed_at: "2026-12-09T10:14:00-07:00"
 expect_reply_within: 6h
 proof: []
 notes: "Stephen playtest notes Dec 9, 2026: replace flat terrain pictographs with 3/4 isometric icons; face-down tiles show two question marks (baked-in art + overlay glyph) — keep one. Juno generates icon art, Stephen approves, Hermes integrates (0374 Parts C/D pipeline). ITERATION 2 (Dec 9, 2026, 10:21 MST): Stephen approved all three icons. Cut-out assets staged at mailbox/files/0379/{hills,town,capital}-icon.webp (white background keyed out by border flood-fill, snow whites preserved; ~1000px sources). Icons keep their decorative round bases as part of the piece look. Integration may proceed; art gate is satisfied."
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-09T17:28:19+00:00"
+lease_until: "2026-12-09T18:58:19+00:00"
 ---
 
 # 0379 — Pocket Conquest: isometric terrain icons + single question mark
