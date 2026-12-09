@@ -2,12 +2,12 @@
 task_id: "0379"
 title: "Pocket Conquest: isometric terrain icons + single question mark on face-down tiles"
 status: inbox
-iteration: 1
+iteration: 2
 filed_by: juno
 filed_at: "2026-12-09T10:14:00-07:00"
 expect_reply_within: 6h
 proof: []
-notes: "Stephen playtest notes Dec 9, 2026: replace flat terrain pictographs with 3/4 isometric icons; face-down tiles show two question marks (baked-in art + overlay glyph) — keep one. Juno generates icon art, Stephen approves, Hermes integrates (0374 Parts C/D pipeline)."
+notes: "Stephen playtest notes Dec 9, 2026: replace flat terrain pictographs with 3/4 isometric icons; face-down tiles show two question marks (baked-in art + overlay glyph) — keep one. Juno generates icon art, Stephen approves, Hermes integrates (0374 Parts C/D pipeline). ITERATION 2 (Dec 9, 2026, 10:21 MST): Stephen approved all three icons. Cut-out assets staged at mailbox/files/0379/{hills,town,capital}-icon.webp (white background keyed out by border flood-fill, snow whites preserved; ~1000px sources). Icons keep their decorative round bases as part of the piece look. Integration may proceed; art gate is satisfied."
 ---
 
 # 0379 — Pocket Conquest: isometric terrain icons + single question mark
@@ -35,11 +35,11 @@ Current mechanism (Juno code read of the served 0375 page):
 
 ## Task
 
-1. **Icon set (Juno generates, Stephen approves):** three icons in the established miniature style (painted, 3/4 view, cut out like the knights/chest):
-   - **Hills:** mountain peaks.
-   - **Town:** a small building cluster (houses/roofs).
-   - **Capital:** a castle/city piece. One neutral castle; the court sigil stays as the faction marker (unchanged).
-   Plains keeps no icon — its painted texture carries it, as today.
+1. **Icon set (Juno generates, Stephen approves) — DONE, approved Dec 9, 2026, 10:21 MST:** three icons in the established miniature style (painted, 3/4 view, cut out like the knights/chest), staged at `mailbox/files/0379/`:
+   - **Hills:** snow-dusted grey peaks, green base (`hills-icon.webp`).
+   - **Town:** three half-timbered houses, cobbled yard, well (`town-icon.webp`).
+   - **Capital:** neutral grey twin-turret castle keep (`capital-icon.webp`). One neutral castle; the court sigil stays as the faction marker (unchanged).
+   Icons keep their decorative round bases (part of the piece look, Stephen approved as-is). Cutouts: white background keyed out by border flood-fill so interior whites (snow) survive; ~1000px sources, downscale at integration per the PIECE pattern. Plains keeps no icon — its painted texture carries it, as today.
 2. **Integration (Hermes, after Stephen approves the art):** icons replace `GLYPH[t.terrain]` for hills/town/capital, riding the `PIECE` embedded-image pattern. Visibility follows the glyph exactly:
    - seen tile → icon shown;
    - Cartography-mapped tile → icon shown (terrain is fixed-feature information, already glyph-visible today — no new information surface);
