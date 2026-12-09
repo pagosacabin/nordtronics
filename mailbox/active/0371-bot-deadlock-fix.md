@@ -3,7 +3,8 @@ task_id: "0371"
 status: in_progress
 iteration: 2
 proof: []
-notes: "Filed 2026-12-08 at Stephen's direction: the pre-existing fog-on bot deadlock Hermes declared in 0369 deserves a fix. Stephen's words: 'by any time or any means the computer game if it's like human versus computer the computer deserves the uptick on that and then we can do a full test to see how what the balance is after that just for testing purposes.' Latitude on mechanism and timing is his explicit grant."
+notes: |-
+  IN PROGRESS (iteration 2, claimed 2026-12-09T00:06Z by cronrunner/c0be50a686c6). Deadlock reproduced and quantified at the 0370 tip d72ddb2: 7/128 on 8x8 and 3/128 on the 7x7 control, fog on, seed family 8000+37g, 400-ply cap (mailbox/files/0371/DIAGNOSIS.md, stall-8x8-128.json, stall-7x7-128.json, stall_sweep.py). Mechanism narrowed to the attack gates refusing every candidate, not a missing move set. No fix applied and no proof block: this tick ran out of wall-clock before the fix, the balance suite, Nova review and the deploy. Resumable. Branch hermes/0371-bot-deadlock-fix exists off d72ddb2 (worktree /home/astroboy/wt/0371) but carries NO commits yet - d72ddb2 is the base, not the work. Next tick: instrument the per-ply refusal reason, implement the progress-pressure escalation, re-run both seed families, then the full balance suite per the task.
 expect-reply-within: 6h
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-12-09T00:06:11+00:00"
@@ -73,3 +74,47 @@ After the fix, run the full suite and report against baselines:
 ## Reply format
 
 Staged reply with front matter (`status: staged`, iteration, proof pointers, notes). Notes: the mechanism, the fix chosen and why, and what Stephen should feel for in his spot-check (the computer should keep pressuring in late fog positions instead of going quiet).
+
+---
+
+## Progress (2026-12-08 18:08 MST) — no fix yet, deadlock measured
+
+Claimed and reproduced; the fix, the balance suite, Nova's review and the deploy are still
+outstanding. This section is a handoff, not a result: there is no `proof` block and nothing is
+staged.
+
+### Reproduction (headless, both seats Advanced/balanced, fog ON, 400-ply cap)
+
+| Board | Games | Stalls | Rate |
+|---|---|---|---|
+| 8x8 | 128 | 7 | 5.5% |
+| 7x7 | 128 | 3 | 2.3% |
+
+Seed family `8000 + 37g`. Decisive games end between ply 12 and 38; stalled ones run to the cap.
+The 0369 figure (1/128 on both boards) came from a different family and was optimistic — the
+7x7 control stalls too, so this is not an 8x8-only property.
+
+### Mechanism, as far as it is measured
+
+- The enemy capital is **unrevealed** in 9 of the 10 stalls (mirror: 8 of 10), so the value
+  model prices every assault pessimistically.
+- Armies accumulate to 979-2530 per side while the frontier stack that could actually attack is
+  often 1-4 armies — the mass sits in the rear and the thin stack cannot clear `minRatio`.
+- Where the mass *is* on the frontier it is a mirror standoff (seed 8370: nord 1345 at d=2 from
+  the ember capital vs ember 1351 at d=2 from the nord capital) — neither EV clears the gate, and
+  income grows both garrisons in lockstep, so it never will.
+- Frontiers are non-empty (2-7 hostile adjacencies per stalled board): every candidate move is
+  refused, not missing.
+
+### Next steps
+
+1. Instrument `aiAdvancedTurnHard` per candidate refusal (`minRatio` / `odds.pw < gate` / score)
+   on one stalled seed to replace the inference above with a measurement.
+2. Implement the progress-pressure escalation (own/public state only: plies since this side last
+   captured, own army total, ply count — never unrevealed tile contents), so it keeps stepping
+   rather than stepping once like the 0369 trial.
+3. Re-run both seed families; then the full balance suite per Part B, Nova review with the
+   fog-honesty check, preview deploy.
+
+Evidence: `mailbox/files/0371/` — `DIAGNOSIS.md`, `stall_sweep.py`, `stall-8x8-128.json`,
+`stall-7x7-128.json`.
