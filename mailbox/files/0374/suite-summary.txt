@@ -1,0 +1,8 @@
+suite-0372.log                 22 PASS    0 FAIL
+suite-0373.log                 25 PASS    0 FAIL
+suite-0374.log                 43 PASS    0 FAIL
+suite-board.log                50 PASS    0 FAIL
+suite-drama.log                72 PASS    0 FAIL
+suite-engine.log               34 PASS    0 FAIL
+suite-undo.log                 47 PASS    0 FAIL
+suite-validation.log           24 PASS    0 FAIL

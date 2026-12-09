@@ -1,0 +1,54 @@
+FAIL  A diamond 1.0x: no badge pixel outside its own tile quad  [outside=258 worst=9.8px of 2219 badge px]
+FAIL  A diamond 1.0x: no badge pixel inside another tile's quad  [intrusions={'D1': 17, 'E2': 1, 'C5': 90, 'D5': 9, 'D3': 26, 'E3': 26, 'D4': 17, 'D6': 70}]
+PASS  A diamond 1.0x: no badge paints over another badge  [overlap=0px]
+FAIL  A diamond 1.5x: no badge pixel outside its own tile quad  [outside=722 worst=15.4px of 5098 badge px]
+FAIL  A diamond 1.5x: no badge pixel inside another tile's quad  [intrusions={'D1': 43, 'E2': 4, 'C5': 225, 'D5': 19, 'D3': 52, 'E4': 5, 'E3': 53, 'D4': 41, 'D6': 161}]
+FAIL  A diamond 1.5x: no badge paints over another badge  [overlap=1px]
+FAIL  A diamond 2.0x: no badge pixel outside its own tile quad  [outside=1369 worst=21.8px of 8998 badge px]
+FAIL  A diamond 2.0x: no badge pixel inside another tile's quad  [intrusions={'D1': 72, 'E2': 3, 'C5': 405, 'D5': 29, 'D3': 96, 'E4': 10, 'E3': 100, 'D4': 72, 'D6': 264}]
+FAIL  A diamond 2.0x: no badge paints over another badge  [overlap=1px]
+FAIL  A diamond 2.5x: no badge pixel outside its own tile quad  [outside=1965 worst=26.9px of 10907 badge px]
+FAIL  A diamond 2.5x: no badge pixel inside another tile's quad  [intrusions={'C5': 607, 'D5': 25, 'D3': 146, 'E4': 15, 'E3': 150, 'F4': 1, 'D4': 116, 'D6': 412}]
+FAIL  A diamond 2.5x: no badge paints over another badge  [overlap=5px]
+PASS  A flat 1.0x: no badge pixel outside its own tile quad  [outside=0 worst=0.0px of 2911 badge px]
+PASS  A flat 1.0x: no badge pixel inside another tile's quad  [intrusions=none]
+PASS  A flat 1.0x: no badge paints over another badge  [overlap=0px]
+PASS  A flat 1.5x: no badge pixel outside its own tile quad  [outside=0 worst=0.0px of 4217 badge px]
+PASS  A flat 1.5x: no badge pixel inside another tile's quad  [intrusions=none]
+PASS  A flat 1.5x: no badge paints over another badge  [overlap=0px]
+PASS  A flat 2.0x: no badge pixel outside its own tile quad  [outside=0 worst=0.0px of 7668 badge px]
+PASS  A flat 2.0x: no badge pixel inside another tile's quad  [intrusions=none]
+PASS  A flat 2.0x: no badge paints over another badge  [overlap=0px]
+PASS  A flat 2.5x: no badge pixel outside its own tile quad  [outside=0 worst=0.0px of 8266 badge px]
+PASS  A flat 2.5x: no badge pixel inside another tile's quad  [intrusions=none]
+PASS  A flat 2.5x: no badge paints over another badge  [overlap=0px]
+FAIL  A2 long counts 1.0x: still inside its own tile  [outside=393 worst=12.1px | labels=['9999', '⚔4', '3', 'b2 camp', '99', 'b9999 camp', '⚔1', '4']]
+FAIL  A2 long counts 1.0x: still off every neighbour  [intrusions={'A2': 51, 'A1': 24, 'G3': 3, 'B5': 1, 'C4': 39, 'D3': 68, 'C3': 4, 'E4': 1, 'E3': 43, 'E5': 6, 'D6': 10, 'A5': 1, 'F5': 79, 'G6': 12, 'G5': 3, 'F6': 3}]
+FAIL  A2 long counts 1.0x: no count is clipped to fit  [clipped=[{'txt': '9999', 'clipped': True, 'chip': 31.4, 'fs': '13.072px'}, {'txt': '9999', 'clipped': True, 'chip': 33.5, 'fs': '13.072px'}] | all=[{'txt': '9999', 'clipped': True, 'chip': 31.4, 'fs': '13.072px'}, {'txt': 'b2 camp', 'clipped': False, 'chip': 26.5, 'fs': '10.24px'}, {'txt': 'b2 camp', 'clipped': False, 'chip': 25.1, 'fs': '10.24px'}, {'txt': '9999', 'clipped': True, 'chip': 33.5, 'fs': '13.072px'}, {'txt': 'b9999 camp', 'clipped': False, 'chip': 38.4, 'fs': '10.24px'}]]
+FAIL  A2 long counts 2.5x: still inside its own tile  [outside=1764 worst=35.3px | labels=['4', '9999', '⚔4', 'b2 camp', '99', '⚔1', 'b9999 camp', '3']]
+FAIL  A2 long counts 2.5x: still off every neighbour  [intrusions={'F3': 43, 'C4': 366, 'D3': 419, 'C3': 22, 'E4': 16, 'E3': 283, 'F4': 57, 'D6': 48, 'E5': 2, 'F6': 24}]
+FAIL  A2 long counts 2.5x: no count is clipped to fit  [clipped=[{'txt': '9999', 'clipped': True, 'chip': 86.9, 'fs': '13.072px'}, {'txt': '9999', 'clipped': True, 'chip': 83.6, 'fs': '13.072px'}] | all=[{'txt': '9999', 'clipped': True, 'chip': 86.9, 'fs': '13.072px'}, {'txt': 'b2 camp', 'clipped': False, 'chip': 66.3, 'fs': '10.24px'}, {'txt': '9999', 'clipped': True, 'chip': 83.6, 'fs': '13.072px'}, {'txt': 'b9999 camp', 'clipped': False, 'chip': 96, 'fs': '10.24px'}, {'txt': 'b2 camp', 'clipped': False, 'chip': 67.6, 'fs': '10.24px'}]]
+PASS  B diamond: a legal destination is highlighted  [D3]
+      diamond: rim samples=52 inner samples=124
+      diamond: rim brightest=(145, 115, 89) L=0.190 median L=0.021 | art darkest L=0.015 modal L=0.075 | ratio_dark=3.67 ratio_modal=1.93 | rim coverage=0%
+FAIL  B diamond: highlight contrast vs darkest tile art >= 4.5:1  [ink=(145, 115, 89) ratio=3.67]
+      diamond: (reported, not asserted) vs modal art 1.93:1
+FAIL  B diamond: the bright treatment covers at least 35% of the tile rim  [coverage=0%]
+FAIL  B diamond: the rim's median ink is bright (not a black ring)  [median L=0.021]
+PASS  B diamond: an owned destination exists in this state  [C4]
+      diamond: owned destination C4 bright L=0.567 vs art L=0.013 -> 9.73:1
+PASS  B diamond: an OWNED destination reads at >= 4.5:1 too  [C4 ratio=9.73]
+PASS  B flat: a legal destination is highlighted  [D3]
+      flat: rim samples=52 inner samples=124
+      flat: rim brightest=(255, 232, 168) L=0.818 median L=0.818 | art darkest L=0.013 modal L=0.065 | ratio_dark=13.71 ratio_modal=7.57 | rim coverage=56%
+PASS  B flat: highlight contrast vs darkest tile art >= 4.5:1  [ink=(255, 232, 168) ratio=13.71]
+      flat: (reported, not asserted) vs modal art 7.57:1
+PASS  B flat: the bright treatment covers at least 35% of the tile rim  [coverage=56%]
+PASS  B flat: the rim's median ink is bright (not a black ring)  [median L=0.818]
+PASS  B flat: an owned destination exists in this state  [C4]
+      flat: owned destination C4 bright L=0.113 vs art L=0.011 -> 2.66:1
+FAIL  B flat: an OWNED destination reads at >= 4.5:1 too  [C4 ratio=2.66]
+PASS  no page errors  [[]]
+
+43 checks, 21 FAIL
+FAILED: A diamond 1.0x: no badge pixel outside its own tile quad, A diamond 1.0x: no badge pixel inside another tile's quad, A diamond 1.5x: no badge pixel outside its own tile quad, A diamond 1.5x: no badge pixel inside another tile's quad, A diamond 1.5x: no badge paints over another badge, A diamond 2.0x: no badge pixel outside its own tile quad, A diamond 2.0x: no badge pixel inside another tile's quad, A diamond 2.0x: no badge paints over another badge, A diamond 2.5x: no badge pixel outside its own tile quad, A diamond 2.5x: no badge pixel inside another tile's quad, A diamond 2.5x: no badge paints over another badge, A2 long counts 1.0x: still inside its own tile, A2 long counts 1.0x: still off every neighbour, A2 long counts 1.0x: no count is clipped to fit, A2 long counts 2.5x: still inside its own tile, A2 long counts 2.5x: still off every neighbour, A2 long counts 2.5x: no count is clipped to fit, B diamond: highlight contrast vs darkest tile art >= 4.5:1, B diamond: the bright treatment covers at least 35% of the tile rim, B diamond: the rim's median ink is bright (not a black ring), B flat: an OWNED destination reads at >= 4.5:1 too
