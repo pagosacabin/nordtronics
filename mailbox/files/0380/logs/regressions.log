@@ -1,5 +1,5 @@
-new page  : http://127.0.0.1:33709/index.html
-base page : http://127.0.0.1:49367/index.html
+new page  : http://127.0.0.1:41411/index.html
+base page : http://127.0.0.1:45083/index.html
 engine rc=0
 undo rc=0
 validation rc=0
@@ -16,6 +16,8 @@ suite-0372.log                 22 PASS    0 FAIL
 suite-0373.log                 25 PASS    0 FAIL
 suite-0374.log                 43 PASS    0 FAIL
 suite-0374-pieces.log          79 PASS    0 FAIL
+suite-0378.log                 54 PASS    0 FAIL
+suite-0379.log                 28 PASS    0 FAIL
 suite-board.log                50 PASS    0 FAIL
 suite-drama.log                72 PASS    0 FAIL
 suite-engine.log               34 PASS    0 FAIL

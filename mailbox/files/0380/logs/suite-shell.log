@@ -29,17 +29,17 @@ PASS  3l the build controls live inside the field-orders dock  [{'mcMinus': {'ho
 PASS  3c the Research sheet is open above the bar and the board is still visible  [sheets={'sheetResearch': True, 'sheetSel': False, 'sheetAttack': False, 'sheetMenu': False} frame=[6, 218, 378, 385]]
 PASS  3d one sheet at a time (no other sheet open with Research)  [{'sheetResearch': True, 'sheetSel': False, 'sheetAttack': False, 'sheetMenu': False}]
 PASS  3e Research dismisses back to the board
-PASS  3f the Attack sheet opens for a staged assault  [{'from': 'A1', 'to': 'B1'} {'sheetResearch': False, 'sheetSel': False, 'sheetAttack': True, 'sheetMenu': False}]
+PASS  3f the Attack sheet opens for a staged assault  [{'from': 'G2', 'to': 'F2'} {'sheetResearch': False, 'sheetSel': False, 'sheetAttack': True, 'sheetMenu': False}]
 PASS  3g the board is still visible above the Attack sheet  [[6, 218, 378, 385]]
 attack sheet hosts: {'attackGo': 'Attack sheet', 'attackCancel': 'Attack sheet'}
-PASS  3k the attack controls live inside the Attack sheet  [{'from': 'A1', 'to': 'B1'}]
-mid-assault hosts: {'from': 'B1', 'to': 'C1', 'cap': 'A1', 'made': True, 'assault': True} {'assaultGo': 'Attack sheet', 'assaultStop': 'Attack sheet'}
+PASS  3k the attack controls live inside the Attack sheet  [{'from': 'G2', 'to': 'F2'}]
+mid-assault hosts: {'from': 'F2', 'to': 'E2', 'cap': 'G2', 'made': True, 'assault': True} {'assaultGo': 'Attack sheet', 'assaultStop': 'Attack sheet'}
 PASS  3k2 the mid-assault controls live inside the Attack sheet  [{'assaultGo': {'host': 'Attack sheet', 'display': 'block', 'visible': True, 'box': [158, 44]}, 'assaultStop': {'host': 'Attack sheet', 'display': 'block', 'visible': True, 'box': [84, 44]}}]
 PASS  3n a running assault cannot dismiss its Attack sheet  [{'open': True, 'stop': True, 'assault': True}]
 PASS  3n2 another sheet cannot replace the running assault's sheet  [{'attack': True, 'research': False}]
 PASS  3h the zoomed board is clipped inside its frame (inside the band)  [{'z': 2.5, 'band': [109.546875, 711], 'frame': [218, 602.546875], 'vp': [229, 591.546875], 'hudBottom': 109.546875, 'barTop': 759}]
 PASS  3i the zoomed board stays clear of the HUD and the bar  [{'z': 2.5, 'band': [109.546875, 711], 'frame': [218, 602.546875], 'vp': [229, 591.546875], 'hudBottom': 109.546875, 'barTop': 759}]
-dynamic hosts: {'researchConfirm': 'Research sheet', 'mcMinus': None, 'mcVal': None, 'mcPlus': None, 'buildBtn': None, 'buildMaxBtn': None, 'assaultGo': None, 'assaultStop': None, 'attackGo': 'Attack sheet', 'attackCancel': 'Attack sheet'}
+dynamic hosts: {'researchConfirm': 'Research sheet', 'mcMinus': None, 'mcVal': None, 'mcPlus': None, 'buildBtn': 'selection sheet (field orders dock)', 'buildMaxBtn': 'selection sheet (field orders dock)', 'assaultGo': None, 'assaultStop': None, 'attackGo': 'Attack sheet', 'attackCancel': 'Attack sheet'}
 PASS  3j the research confirm appears inside the Research sheet  [{'host': 'Research sheet', 'display': 'flex', 'visible': False, 'box': [0, 0]}]
 PASS  2f every persistent scoreboard/panel/control id still exists in the DOM  [[]]
     map verLine          -> top HUD
