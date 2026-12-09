@@ -1,7 +1,7 @@
 ---
 task_id: "0376"
 title: "Hermes: take a Backup & Transfer zip of the Hermes home and report its size"
-status: open
+status: inbox
 iteration: 1
 proof: []
 notes: "Filed Dec 9, 2026, 08:03 MST on Stephen's word ('Lets set this as a task and see how large it is'), from the Dec 9 daily-learning finding: Hermes can back up its whole home to a zip and restore/move it with an undo point (Backup & Transfer, verified in the official docs). Installed version on record is v0.23.6; whether Backup & Transfer exists in the installed version is part of what this task establishes."
