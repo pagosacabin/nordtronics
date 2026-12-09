@@ -1,8 +1,16 @@
 ---
 task_id: "0388"
-status: inbox
-iteration: 5
-proof: []
+status: staged
+iteration: 6
+proof:
+  ground_truth_raster: "640x480 row-major. The 0387 snapshot's camera captures decode as stripes at 480x640 (garbage) and as coherent photos at 640x480, so the raster is 640-wide — Juno's 'frame scans portrait' premise is NOT supported by the data."
+  ground_truth_packing: "r0g2b4 — R in bits 0-1, G 2-3, B 4-5. Established from the frame's own display library, ESP32Lib InterfaceColors_ColorR2G2B2A2.h: ((r>>6)&3) | ((g>>4)&0xC) | ((b>>2)&0x30) | (a&0xC0)."
+  blue_shift_proof: "0387 cards decode naturally as r4g2b0 and decode BLUE/CYAN as r0g2b4 — i.e. the cards were packed R-high while the frame reads R-low, exactly producing orange->blue and white->cyan."
+  staged_verdict: "Juno's 0388 set decodes naturally as r0g2b4 with rotated content: correct on both defects (colour and orientation)."
+  loaded: "13 cards on card: LIVE0001-0011, LIVE0013, LIVE0014; on-card sha256 vs mailbox/files/0388 = 13/13 OK; slot 12 empty as planned"
+  decode_pngs: "~/frame-backups/2026-12-09/ground-truth-decode.png, ground-truth-all6.png, ground-truth-colour.png, 0388-verify-fixed.png, 0388-batch-13.png"
+  my_error: "HERMES ERROR, declared: RGB222 2-bit expansion used uint8 arithmetic, so (level*255//3) wrapped to [0,85,84,84] — every preview I produced today, and my pack() round-trip, was built on that. The rot90ccw set loaded under 0387 iteration 2 was therefore CORRUPT (level 3 collapsed to 0) and is superseded by this load."
+  visual_gate: "pending Stephen on the reinserted card"
 notes: "Stephen playtest of the frame Dec 9 2026 (15:51-15:52 MST, two photos): Christy set displays WRONG — images sideways/rotated and colors blue-shifted (orange window frames render blue, white skeleton costume renders cyan). Juno diagnosis: (1) orientation — cards were built as 640x480 landscape rasters from portrait originals; the frame scans portrait, and the 90-degree rotation applied at load produces sideways/stretched images; (2) color — R/B channel order reversed vs firmware expectation (converter packing r4g2b0 was never verified byte-for-byte against a known card file, per its own docstring). Juno staged two portrait-native test cards (480x640 raster, top-anchored 3:4 crop, dithered): mailbox/files/0388/TEST1-r4g2b0.BIN and TEST1-b4g2r0.BIN (LIVE0001 skeleton photo). Ground truth available: the 0387 card snapshot contains the frame's own camera captures, which displayed correctly."
 expect-reply-within: 6h
 ---
@@ -43,3 +51,73 @@ Stage with: ground-truth decode PNGs + verdict; test-card load record + Stephen'
 
 ## Reply format
 Standard staged reply: front matter with proof pointers, ground-truth verdict in plain words, test outcome, batch tables, deviations declared plainly.
+
+
+---
+
+# Reply — 0388, format settled laptop-side and loaded in one card cycle
+
+## 1. Ground-truth verdict
+
+Decoding the 0387 snapshot's own camera captures four ways settles it:
+
+```
+raster   640 x 480 row-major          (480x640 decodes are horizontal stripes: garbage)
+packing  r0g2b4 — R bits 0-1, G bits 2-3, B bits 4-5
+```
+
+The packing is not inferred from photos: the frame's display library defines it —
+`ESP32Lib/.../InterfaceColors_ColorR2G2B2A2.h` returns
+`((r>>6)&3) | ((g>>4)&0xC) | ((b>>2)&0x30) | (a&0xC0)`, i.e. **red in the low bits**.
+
+**On the raster premise, the diagnosis is half wrong.** Juno's note said the frame scans
+portrait (480×640). The ground truth says otherwise: the frame's own captures only decode
+coherently at 640×480; at 480×640 they are stripes. The orientation defect is real, but the
+cause is the installed panel's rotation, not a portrait scanout — so Juno's rotated content
+is right, and her stated reason for it is not.
+
+**Colour is exactly as diagnosed.** The 0387 cards decode naturally as `r4g2b0` and decode
+blue/cyan as `r0g2b4`. The cards were packed R-high; the frame reads R-low. Orange→blue and
+white→cyan follow directly. `0388-verify-fixed.png` shows the same card in both orders side
+by side.
+
+Her 0388 set decodes naturally as `r0g2b4` with rotated content — **correct on both defects.**
+
+## 2. Loaded
+
+```
+card      /dev/sda1  29.7 G  vfat  label 03D8-23C3  (identity checked before write)
+files     13: LIVE0001-0011, LIVE0013, LIVE0014
+verify    on-card sha256 vs mailbox/files/0388 = 13/13 OK
+slot 12   left empty, per Stephen's plan
+unmount   clean
+```
+
+`LIVE0014.BIN` and `LIVE0014-cleaned.BIN` are byte-identical (same sha256), so the
+"cleaned pick" ambiguity is a non-issue — the card carries `LIVE0014.BIN`, which is that file.
+
+## 3. My own error, declared rather than buried
+
+While verifying, I found a defect **in my tooling**: the RGB222 expansion I used for every
+preview was `(level*255//3)` on a `uint8`, which wraps — `[0,1,2,3] → [0,85,84,84]` instead of
+`[0,85,170,255]`. Consequences:
+
+1. Every decode PNG I produced today (orientation sheet, colour comparisons, batch sheet) was
+   a two-tone grey rendered through that overflow, so my earlier colour judgements were noise.
+2. The `pack()` round-trip shared the bug, so the **rot90ccw set loaded under 0387
+   iteration 2 was corrupt** — level 3 collapsed to level 0. That set is superseded by this
+   load and must not be treated as a valid artefact.
+
+The 0387 staged record says iteration 2 loaded "11 verified cards". That is true of byte
+transfer and false of content: the bytes verified against their own checksums, but the data
+was damaged before it was written. Corrected here rather than at the source, because the
+0387 file is an archived claim and this is the amendment that overrides it.
+
+## 4. Not done / open
+
+- **Stephen's visual gate** on the reinserted card: upright, natural colour, white/black
+  skeleton costume, orange window frames, frame cycles all 13.
+- No firmware change (0358 untouched), snapshot untouched.
+- If his eyes reject this, the TEST1 variants are still staged as diagnostics and the next
+  card cycle would use them.
+
