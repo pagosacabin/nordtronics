@@ -1,0 +1,5 @@
+PASS  F1 zero stronghold assaults under minRatio from the gated assault/strike paths  [assaults=1054 gated-thin=[] logistics-thin=14]
+PASS  F2 the EV model evaluates the force actually sent (garrisoning archetype)  [forces=[6] sent=6 garrison=6]
+PASS  Z no page errors during the run  [[]]
+
+3 case(s), 0 failed

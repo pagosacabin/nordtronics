@@ -1,0 +1,14 @@
+    edit any file. Answer with numbered findings (severity + file:line), then a final line exactly 'Verdict: SHIP' or 'Verdict: FIX'. Begin with the exact line: === 0370 REVIEW START ===                
+ ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀ 
+ $ Shell Inspect task 0370 Advanced fixes 248 lines…                                                                                                                                                      
+   git -C /home/astroboy/wt/0370 show d72ddb2                                                                                                                                                             
+                                                                                                                                                                                                          
+ ❯ Thought for 11s                                                                                                                                                                                        
+                                                                                                                                                                                                          
+ ● === 0370 REVIEW START ===                                                                                                                                                                              
+   No findings.                                                                                                                                                                                           
+                                                                                                                                                                                                          
+   Verdict: SHIP                                                                                                                                                                                          
+                                                                                                                                                                                                          
+ ~ [⎇ fix-shell-env]                                                                                                                                                              Session: 232.99 AIC used
+╻▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
