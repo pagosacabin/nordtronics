@@ -3,11 +3,11 @@ task_id: "0372"
 status: filed
 iteration: 1
 proof: []
-notes: "Filed 2026-12-08 at Stephen's direction after his 0369 playtest (8x8, zoomed play). Five presentation/render items from his playtest notes. Source: playtest-notes.md Dec 8, 2026 sections."
+notes: "Filed 2026-12-08 at Stephen's direction after his 0369 playtest (8x8, zoomed play). Five presentation/render items from his playtest notes, plus Part F added same day: Stephen approved the full 9-piece 0367 art set (his words: 'I like all the art that you had put up there'), so the swap rides in this round and discharges 0367 Part E."
 expect-reply-within: 6h
 ---
 
-# 0372 — Pocket Conquest: playtest fix round 2 (layering, clipping, render, readability)
+# 0372 — Pocket Conquest: playtest fix round 2 (layering, clipping, render, readability, art swap)
 
 ## Assignment
 
@@ -53,6 +53,16 @@ A stack communicates "units" at a glance, at 1× and at 2.5×, in both presentat
 
 A revealed treasure tile is identifiable as treasure at a glance at any zoom, without clicking — a distinct marker (chest icon, glow, or equivalent) visually separate from town, camp, and capital markers. Fog-safe: the marker exists only on revealed tiles, same as today.
 
+
+### Part F — Art swap (0367 Part E, approved)
+
+Stephen approved the full 9-piece painted set staged at `https://nordtronics.io/art-staging-0367/` (plains, hills, town, camp, treasure, fog, capital-nord, capital-ember, backdrop) on 2026-12-08. Swap all nine into the preview build, replacing the current tile art:
+
+- Every tile kind renders its approved piece in both presentations and at 1×–2.5×; fog tiles use the approved fog piece; capitals use their side-specific pieces.
+- The swap is art-only: no layout, rules, or state change. Parts D/E markers (unit representation, treasure marker) must read clearly over the new art — coordinate the two so markers and art land as one readable whole.
+- State the single-file byte size before and after; keep embedded-art format consistent with the current build.
+- This discharges 0367 Part E; note that in the staged reply so 0367 can close on this deploy.
+
 ## Success criteria
 
 - Part A: screenshot at 2.5× with a ready marker visibly above a badge/effect; DOM/z-order assertion in tests.
@@ -60,6 +70,7 @@ A revealed treasure tile is identifiable as treasure at a glance at any zoom, wi
 - Part C: before/after frame-time numbers at 2.5×; a scripted interaction sequence (select, split, move, tech pick) with no full-page rebuild (assert changed-node count or equivalent); fog same-frame asserted.
 - Part D: screenshots at 1× and 2.5×, stacks of 1, 3, and 10+ readable as units with counts.
 - Part E: screenshot of a revealed treasure at 1× identifiable without the info panel; fog test: unrevealed treasure renders no marker.
+- Part F: screenshots of all nine pieces in play (both presentations); file size before/after stated; 0367 Part E noted as discharged.
 - Suites green: engine, undo, validation, drama/fog, board.
 - No rules, balance, or bot-behavior change.
 - Preview deploy; back-outs preserved; live 0.8 untouched.
@@ -68,7 +79,7 @@ A revealed treasure tile is identifiable as treasure at a glance at any zoom, wi
 
 - Presentation/render only. Paper-playability binds rules and state; presentation is free (Stephen, 2026-12-08).
 - Single-file deploy; file:// play keeps working.
-- Part E of 0367 (art swap) remains gated on Stephen's approval — do not swap tile art here. New markers may use existing art/icons or CSS/SVG marks.
+- Part F art is Stephen-approved (2026-12-08); swap exactly the staged nine pieces, no substitutions or re-rolls.
 - Cost: routine tier; Part C measurement is the long pole.
 
 ## Proof
