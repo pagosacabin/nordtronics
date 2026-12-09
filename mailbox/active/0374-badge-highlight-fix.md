@@ -1,17 +1,17 @@
 ---
 task_id: "0374"
-title: "Pocket Conquest preview: badge overlap + black move highlights + board pieces"
+title: "Pocket Conquest preview: badge overlap + black move highlights + board pieces + treasure chest"
 status: in_progress
-iteration: 4
+iteration: 5
 proof: []
-notes: "AMENDMENT on Stephen's word Dec 9, 2026, 04:56 MST ('Amend 0374: pieces in this shape, badges fitted to them'). Iteration 1 (staged, Nova SHIP) fixed badges + highlights on hermes/0374-badge-highlight-fix @ 283d03d4, preview md5 e91bb4b7 — Juno verified both against origin/served bytes Dec 9, 04:58 MST. This amendment adds Part C (board pieces) on top of that tip. Stephen's phone playtest gates the close of the whole task."
+notes: "AMENDMENT on Stephen's word Dec 9, 2026, 04:56 MST ('Amend 0374: pieces in this shape, badges fitted to them'). Iteration 1 (staged, Nova SHIP) fixed badges + highlights on hermes/0374-badge-highlight-fix @ 283d03d4, preview md5 e91bb4b7 — Juno verified both against origin/served bytes Dec 9, 04:58 MST. This amendment adds Part C (board pieces) on top of that tip. Stephen's phone playtest gates the close of the whole task. PART D ADDED Dec 9, 2026, 05:21 MST on Stephen's word ('Use this chest — fold it into 0374'): treasure chest piece, asset mailbox/files/0374/treasure-chest.webp (art approved by Stephen). Build Part D in this same run/branch."
 expect-reply-within: 6h
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-12-09T12:01:59+00:00"
 lease_until: "2026-12-09T13:31:59+00:00"
 ---
 
-# 0374 — Pocket Conquest preview: badge overlap + black move highlights + board pieces
+# 0374 — Pocket Conquest preview: badge overlap + black move highlights + board pieces + treasure chest
 
 ## Assignment
 
@@ -106,6 +106,34 @@ the img stays decorative (`alt=""`).
   behavior: while zoomed, the board still clips to its frame exactly as
   today.
 
+
+### Part D — Treasure chest piece (added Dec 9, 2026, 05:21 MST)
+
+Stephen asked for the treasure treatment in the same 3/4 miniature style
+as the knights and approved the staged art. Asset:
+`mailbox/files/0374/treasure-chest.webp` (512 px, transparent; open chest
+with gold and gems, spilled coins at its base).
+
+- On a revealed treasure tile, the chest piece replaces the current flat
+  chest glyph. Same layer rules as Part C: img over terrain,
+  `pointer-events: none`, anchored bottom-center, height relative to the
+  tile (the chest is wider and shorter than a knight — size it to read at
+  1× without swallowing the tile; state the ratio chosen).
+- Fog lifecycle unchanged: a face-down treasure shows no chest (it shows
+  "?" as today); the chest appears exactly when the treasure is revealed
+  today, and follows today's lifecycle on collect (if the glyph leaves or
+  changes when claimed, the chest does the same). No new information
+  surface.
+- Row depth and no-clip: the `--row` stacking and `overflow: visible`
+  rules from Part C apply to the chest exactly as to the knights.
+- Stack on a treasure tile: the chest is terrain-level dressing; the
+  stack's knight piece stands in front of it, badge fitted as in Part C.
+  The containment harness must include a stack-on-treasure case.
+- The treasure tile's existing affordance (dashed outline treatment in
+  the 283d03d4 build) may stay or go — Hermes's call, stated in the
+  reply; either way a revealed treasure must read as a treasure at 1×
+  without a click.
+
 ## Success criteria
 
 1. **Pieces render:** every visible Nord stack shows `unit-nord`, every
@@ -135,6 +163,13 @@ the img stays decorative (`alt=""`).
    (piece/badge layers must not intercept taps — geometric picking is
    authoritative, but no layer may visually shadow it).
 6. **Nova SHIP** on the new tip, verdict in the staged reply.
+7b. **Treasure chest (Part D):** revealed treasure tiles show the chest
+   piece at 1× and 2.5×, both presentations; a face-down treasure shows
+   no chest; a stack standing on a treasure tile keeps badge containment
+   at 0 px outside its quad (harness case included); the reachable-ring
+   contrast over a treasure tile still measures ≥ 4.5:1. Evidence:
+   screenshots of a revealed treasure at 1×/2.5× and a stack-on-treasure
+   case.
 7. **Deploy proof:** preview serves the new build — state preview md5 and
    byte size (and the size delta from inlining the two webp assets); live
    0.8 md5 before/after unchanged (f39b193b423408d7c1c7218d82d5f3cc).
