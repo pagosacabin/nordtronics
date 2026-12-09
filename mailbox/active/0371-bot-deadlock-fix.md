@@ -1,9 +1,10 @@
 ---
 task_id: "0371"
-status: in_progress
+status: held
 iteration: 2
 proof: []
 notes: |-
+  HELD by Stephen 2026-12-08 (~17:21 MST): graphics work first (0372), balance work after graphics settle. Park this task now - the diagnosis below is captured and is the resume point. Do not implement the fix or run the balance suite until Stephen lifts the hold. Resume point: instrument the per-ply refusal reason, implement the progress-pressure escalation, re-run both seed families, then the full balance suite per the task.
   IN PROGRESS (iteration 2, claimed 2026-12-09T00:06Z by cronrunner/c0be50a686c6). Deadlock reproduced and quantified at the 0370 tip d72ddb2: 7/128 on 8x8 and 3/128 on the 7x7 control, fog on, seed family 8000+37g, 400-ply cap (mailbox/files/0371/DIAGNOSIS.md, stall-8x8-128.json, stall-7x7-128.json, stall_sweep.py). Mechanism narrowed to the attack gates refusing every candidate, not a missing move set. No fix applied and no proof block: this tick ran out of wall-clock before the fix, the balance suite, Nova review and the deploy. Resumable. Branch hermes/0371-bot-deadlock-fix exists off d72ddb2 (worktree /home/astroboy/wt/0371) but carries NO commits yet - d72ddb2 is the base, not the work. Next tick: instrument the per-ply refusal reason, implement the progress-pressure escalation, re-run both seed families, then the full balance suite per the task.
 expect-reply-within: 6h
 claimed_by: "cronrunner/c0be50a686c6"
