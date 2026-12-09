@@ -1,10 +1,13 @@
 ---
 task_id: "0383"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Stephen playtest Dec 9 2026 (13:33 + 13:38 MST, screenshots): 0382 full-bleed PASS on his phone. Two sheet issues: (1) open selection sheet is a big white panel clashing with the dark wood/gold theme — Stephen: 'not sure I'm a fan of that white there'; (2) selecting a town/stack that can build AND move part of a stack opens a sheet covering ~half the screen, leaving a cramped board sliver to aim moves in. Stephen's pick (13:48 MST): compact sheet + auto-pan on select + dark colors, one rework."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-09T21:00:26+00:00"
+lease_until: "2026-12-09T22:30:26+00:00"
 ---
 
 # 0383 — Selection sheet rework: compact, dark, board auto-pans on select
