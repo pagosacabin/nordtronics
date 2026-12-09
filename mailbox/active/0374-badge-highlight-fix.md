@@ -1,11 +1,14 @@
 ---
 task_id: "0374"
 title: "Pocket Conquest preview: badge overlap + black move highlights"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed Dec 9, 2026, 03:53 MST on Stephen's word ('Run with that') during his 0373 playtest. Two items from his live tally. Base is the 0373 branch tip; 0373's own Nova pass is still pending — this stacks on it and Nova reviews the combined result."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-09T11:00:39+00:00"
+lease_until: "2026-12-09T12:30:39+00:00"
 ---
 
 # 0374 — Pocket Conquest preview: badge overlap + black move highlights
