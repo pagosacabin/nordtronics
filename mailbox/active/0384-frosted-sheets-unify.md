@@ -1,10 +1,13 @@
 ---
 task_id: "0384"
-status: inbox
-iteration: 2
+status: in_progress
+iteration: 3
 proof: []
 notes: "Stephen playtest Dec 9 2026 (14:43-14:44 MST, screenshot): 0383 selection sheet dark theme 'refined much better, much nicer' — but the Attack sheet still renders the old white panel (washed-out 'Assault E2 Millbrook?' heading, white card). Stephen: 'I don't know if we have any other places that lingers but we want to correct all the places.' Also Stephen asked for panel transparency with readable words; Juno recommended frosted glass (semi-transparent dark walnut + backdrop blur, contrast re-measured >=4.5:1 over brightest tiles). Iteration 2 (Stephen, 14:44 MST): refine sheet SIZE the same way as the city/selection menu — the attack sheet is 'a little bit blocky and chunky'; apply the 0383 compact treatment (content-sized, tighter padding, smaller footprint) to the attack sheet and every sheet in the audit."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-09T21:45:33+00:00"
+lease_until: "2026-12-09T23:15:33+00:00"
 ---
 
 # 0384 — Unify every sheet to the dark frosted-glass theme
