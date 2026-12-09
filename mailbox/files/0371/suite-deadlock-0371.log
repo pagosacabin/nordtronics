@@ -1,0 +1,7 @@
+PASS  R1 the ten pre-fix stall seeds all reach a winner (http://127.0.0.1:58627/index.html)  [resolved 10/10, max plies 28, stalls []]
+PASS  R2 8x8: no stack abandoned after a refused plan (http://127.0.0.1:58627/index.html)  [0 abandoned stacks]
+PASS  R2 7x7: no stack abandoned after a refused plan (http://127.0.0.1:58627/index.html)  [0 abandoned stacks]
+CONTROL (http://127.0.0.1:52263/index.html): resolved 0/10, stalls [8370, 8407, 8592, 8888], abandoned 8x8=1315 7x7=149
+PASS  R0 negative control: the same checks fail on the base build
+
+4 checks, 0 failed

@@ -1,7 +1,8 @@
 import subprocess, socket, time, json, sys
 from playwright.sync_api import sync_playwright
 
-PAGE_DIR = "/home/astroboy/wt/0371/pocket-conquest-page"
+import os
+PAGE_DIR = os.environ.get("PAGE_DIR", "/home/astroboy/wt/0371/pocket-conquest-page")
 s = socket.socket(); s.bind(("127.0.0.1", 0)); port = s.getsockname()[1]; s.close()
 p = subprocess.Popen(["/usr/bin/python3", "-m", "http.server", str(port), "--bind", "127.0.0.1"],
                      cwd=PAGE_DIR, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

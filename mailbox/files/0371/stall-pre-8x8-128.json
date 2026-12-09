@@ -1,0 +1,195 @@
+{
+ "games": 128,
+ "stalls": [
+  {
+   "seed": 8370,
+   "plies": 400,
+   "frontiers": 2,
+   "sample": [
+    "F4>F3 atk2 def0",
+    "H4>H3 atk1345 def0"
+   ],
+   "emberCapRevealed": false,
+   "nordCapRevealed": false,
+   "foeCapitalKnown_nord": "H2",
+   "nearE": {
+    "id": "H4",
+    "d": 2,
+    "a": 1345
+   },
+   "nearN": {
+    "id": "G5",
+    "d": 2,
+    "a": 1351
+   },
+   "armiesN": 1367,
+   "armiesE": 1372,
+   "tilesN": 16,
+   "tilesE": 16
+  },
+  {
+   "seed": 8407,
+   "plies": 400,
+   "frontiers": 4,
+   "sample": [
+    "A2>B2 atk1 def0",
+    "D3>D4 atk1906 def0",
+    "D3>D2 atk1906 def0"
+   ],
+   "emberCapRevealed": false,
+   "nordCapRevealed": false,
+   "foeCapitalKnown_nord": "D1",
+   "nearE": {
+    "id": "D3",
+    "d": 2,
+    "a": 1906
+   },
+   "nearN": {
+    "id": "B5",
+    "d": 2,
+    "a": 1730
+   },
+   "armiesN": 1939,
+   "armiesE": 1757,
+   "tilesN": 22,
+   "tilesE": 21
+  },
+  {
+   "seed": 8592,
+   "plies": 400,
+   "frontiers": 5,
+   "sample": [
+    "C2>D2 atk3 def0",
+    "C2>B2 atk3 def0",
+    "C2>C3 atk3 def0"
+   ],
+   "emberCapRevealed": false,
+   "nordCapRevealed": false,
+   "foeCapitalKnown_nord": "A2",
+   "nearE": {
+    "id": "C2",
+    "d": 2,
+    "a": 3
+   },
+   "nearN": {
+    "id": "B5",
+    "d": 2,
+    "a": 1494
+   },
+   "armiesN": 979,
+   "armiesE": 1521,
+   "tilesN": 11,
+   "tilesE": 18
+  },
+  {
+   "seed": 8888,
+   "plies": 400,
+   "frontiers": 4,
+   "sample": [
+    "A4>B4 atk1110 def0",
+    "A4>A5 atk1110 def0",
+    "A4>A3 atk1110 def753"
+   ],
+   "emberCapRevealed": false,
+   "nordCapRevealed": false,
+   "foeCapitalKnown_nord": "B2",
+   "nearE": {
+    "id": "A4",
+    "d": 3,
+    "a": 1110
+   },
+   "nearN": {
+    "id": "B7",
+    "d": 2,
+    "a": 7
+   },
+   "armiesN": 1123,
+   "armiesE": 1522,
+   "tilesN": 13,
+   "tilesE": 18
+  },
+  {
+   "seed": 9665,
+   "plies": 400,
+   "frontiers": 6,
+   "sample": [
+    "D2>C2 atk3 def0",
+    "D2>D3 atk3 def0",
+    "D2>D1 atk3 def0"
+   ],
+   "emberCapRevealed": false,
+   "nordCapRevealed": true,
+   "foeCapitalKnown_nord": "C1",
+   "nearE": {
+    "id": "D2",
+    "d": 2,
+    "a": 3
+   },
+   "nearN": {
+    "id": "A5",
+    "d": 3,
+    "a": 1324
+   },
+   "armiesN": 1788,
+   "armiesE": 1346,
+   "tilesN": 19,
+   "tilesE": 16
+  },
+  {
+   "seed": 10849,
+   "plies": 400,
+   "frontiers": 4,
+   "sample": [
+    "G4>G5 atk4 def0",
+    "G4>G3 atk4 def0",
+    "D5>D6 atk1753 def0"
+   ],
+   "emberCapRevealed": false,
+   "nordCapRevealed": false,
+   "foeCapitalKnown_nord": "G7",
+   "nearE": {
+    "id": "G4",
+    "d": 3,
+    "a": 4
+   },
+   "nearN": {
+    "id": "A4",
+    "d": 2,
+    "a": 6
+   },
+   "armiesN": 1791,
+   "armiesE": 1635,
+   "tilesN": 20,
+   "tilesE": 18
+  },
+  {
+   "seed": 11367,
+   "plies": 400,
+   "frontiers": 7,
+   "sample": [
+    "C2>D2 atk3 def0",
+    "C2>B2 atk3 def0",
+    "C2>C1 atk3 def0"
+   ],
+   "emberCapRevealed": false,
+   "nordCapRevealed": true,
+   "foeCapitalKnown_nord": "D1",
+   "nearE": {
+    "id": "C2",
+    "d": 2,
+    "a": 3
+   },
+   "nearN": {
+    "id": "F1",
+    "d": 7,
+    "a": 918
+   },
+   "armiesN": 2530,
+   "armiesE": 923,
+   "tilesN": 30,
+   "tilesE": 10
+  }
+ ],
+ "minPlies": 12,
+ "maxPlies": 38
+}

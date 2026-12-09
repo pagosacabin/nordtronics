@@ -1,0 +1,32 @@
+BUILD /home/astroboy/wt/0371/pocket-conquest-page games/arch 60
+M 7x7 fog on     games 240  nord 102 / ember 138 / draws 0  pooled 42.5%  seat1st nord 73.9% ember 135.3%
+    conqueror  n 21 e 39 d 0
+    explorer   n 25 e 35 d 0
+    economist  n 29 e 31 d 0
+    balanced   n 27 e 33 d 0
+T 7x7 fog on     adv 170 / normal 70 / draws 0  adv win 70.8%
+M 7x7 fog off    games 240  nord 108 / ember 132 / draws 0  pooled 45.0%  seat1st nord 81.8% ember 122.2%
+    conqueror  n 29 e 31 d 0
+    explorer   n 27 e 33 d 0
+    economist  n 25 e 35 d 0
+    balanced   n 27 e 33 d 0
+T 7x7 fog off    adv 131 / normal 109 / draws 0  adv win 54.6%
+M 8x8 fog on     games 240  nord 119 / ember 121 / draws 0  pooled 49.6%  seat1st nord 81.8% ember 84.6%
+    conqueror  n 26 e 34 d 0
+    explorer   n 26 e 34 d 0
+    economist  n 38 e 22 d 0
+    balanced   n 29 e 31 d 0
+T 8x8 fog on     adv 173 / normal 67 / draws 0  adv win 72.1%
+M 8x8 fog off    games 240  nord 112 / ember 128 / draws 0  pooled 46.7%  seat1st nord 79.1% ember 103.4%
+    conqueror  n 28 e 32 d 0
+    explorer   n 28 e 32 d 0
+    economist  n 28 e 32 d 0
+    balanced   n 28 e 32 d 0
+T 8x8 fog off    adv 153 / normal 87 / draws 0  adv win 63.8%
+Q conqueror  assaults 291 thin 12 (4.1%)  stronghold 105 thin 12 (11.4%)
+Q explorer   assaults 278 thin 13 (4.7%)  stronghold  94 thin 13 (13.8%)
+Q economist  assaults 222 thin 11 (5.0%)  stronghold  84 thin 11 (13.1%)
+Q balanced   assaults 302 thin 24 (7.9%)  stronghold 102 thin 24 (23.5%)
+Q POOLED     assaults 1093 thin 60 (5.5%)  stronghold 385 thin 60 (15.6%)
+page errors: []
+JSON {"mirror_7_True": {"nord": 102, "ember": 138, "draws": 0, "total": 240}, "tier_7_True": {"adv": 170, "normal": 70, "total": 240}, "mirror_7_False": {"nord": 108, "ember": 132, "draws": 0, "total": 240}, "tier_7_False": {"adv": 131, "normal": 109, "total": 240}, "mirror_8_True": {"nord": 119, "ember": 121, "draws": 0, "total": 240}, "tier_8_True": {"adv": 173, "normal": 67, "total": 240}, "mirror_8_False": {"nord": 112, "ember": 128, "draws": 0, "total": 240}, "tier_8_False": {"adv": 153, "normal": 87, "total": 240}, "thin": {"assaults": 1093, "thin": 60, "strongholds": 385, "shThin": 60}}

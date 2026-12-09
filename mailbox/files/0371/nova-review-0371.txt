@@ -1,0 +1,50 @@
+  Current   Sessions   Issues   Pull requests   Gists
+
+    edit any file. Answer with numbered findings (severity + file:line), then a final line exactly 'Verdict: SHIP' or 'Verdict: FIX'. Begin with the exact line: === 0370 REVIEW START ===                ┃
+ ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀ ┃
+ $ Shell Inspect task 0370 Advanced fixes 248 lines…                                                                                                                                                      ┃
+   git -C /home/astroboy/wt/0370 show d72ddb2                                                                                                                                                             ┃
+                                                                                                                                                                                                          ┃
+ ❯ Thought for 11s                                                                                                                                                                                        ┃
+                                                                                                                                                                                                          ┃
+ ● === 0370 REVIEW START ===                                                                                                                                                                              ┃
+   No findings.                                                                                                                                                                                           ┃
+                                                                                                                                                                                                          ┃
+   Verdict: SHIP                                                                                                                                                                                          ┃
+ ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄ ┃
+  ❯ Peer review, task 0371. Worktree /home/astroboy/wt/0371 (branch hermes/0371-bot-deadlock-fix, tip 0f5b46e, base d72ddb2 = 0370's tip). Fix for the fog-on Advanced bot deadlock: read it      17:25   ┃
+    with: git -C /home/astroboy/wt/0371 show 0f5b46e -- pocket-conquest-page/index.html  (and the new test files in the same commit). Claims: the Advanced bot plans a two-tile Logistics march           ┃
+    with moveDestinationsView, which is fog-honest and cannot see a hidden garrison; doMove refuses the plan when the tile is actually held; the old code returned unconditionally, so the stack          ┃
+    stood still and every ply re-planned the same illegal jump (measured: 7/128 stalls on 8x8, 3/128 on 7x7, fog on, mass in the rear, thin frontier, 1000+ armies each side to the 400-ply cap).         ┃
+    The fix falls through to the ordinary one-tile path when the two-tile move returns false. New test pocket-conquest-page/tests/proof_0371_bot_deadlock.py: R1 the ten pre-fix stall seeds              ┃
+    resolve, R2 no ply abandons a stack after a refused plan; the base build fails both (0/10 resolve, 1315 abandoned stacks in 24 8x8 games). Check specifically: (1) FOG HONESTY - the fallback         ┃
+    reads only what isRevealed/isMapped allows, no hidden tile contents, no enemy positions beyond revealed state and public events; (2) the fallback cannot double-move a stack, cannot bypass           ┃
+    the assault gates (EV gate, minRatio, capGate) and cannot shoot an assault it would otherwise refuse; (3) the legacy control bot (aiAdvancedTurnLegacy) and the Normal/Noob paths are                 ┃
+    untouched; (4) the test discriminates rather than passing vacuously. Do not edit any file. Answer with numbered findings (severity + file:line), then a final line exactly 'Verdict: SHIP' or         ┃
+    'Verdict: FIX'. Begin with the exact line: === 0371 REVIEW START ===                                                                                                                                  ┃
+ ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀ ┃
+ ❯ Thought for 1s                                                                                                                                                                                         ┃
+                                                                                                                                                                                                          ┃
+ $ Shell Inspect task 0371 fix and regression test 235 lines…                                                                                                                                             ┃
+   git -C /home/astroboy/wt/0371 show 0f5b46e --stat && git -C /home/astroboy/wt/0371 show 0f5b46e -- pocket-conquest-page/index.html pocket-conquest-page/tests/proof_0371_bot_deadlock.py               ┃
+                                                                                                                                                                                                          ┃
+ / Search "function stepScore|function moveDestinationsView|function isAttackTarget|function advScore|function aiAdvancedTurnLegacy|function aiAdvancedTurnHard" (wt/0371/pocket-conques… 567 lines found ┃
+ / Search "moveDestinationsView|doMove\(side, id, best2|best2\)|ADV_LOGISTICS_TWO|isRevealed\(side, n\)|isMapped\(side, n\)" (wt/0371/pocket-conquest-page/index.html) 584 lines found                    ┃
+                                                                                                                                                                                                          ┃
+ ❯ Thought for 1s                                                                                                                                                                                         ┃
+                                                                                                                                                                                                          ┃
+ / Search "function (stepScore|viewDefense|isAttackTarget|advScore|aiAdvancedTurnLegacy|aiAdvancedTurnHard)" (wt/0371/pocket-conquest-page/index.html) 707 lines found                                    ┃
+ / Search "function doMove\(|function moveDestinations\(|function moveDestinationsView\(" (wt/0371/pocket-conquest-page/index.html) 158 lines found                                                       ┃
+ / Search "if \(best2 && doMove|FALL|R1|R2|var logi|abandoned|seed" (wt/0371/pocket-conquest-page/tests/proof_0371_bot_deadlock.py) 25 lines found                                                        ┃
+ / Search "stepScore\(" (wt/0371/pocket-conquest-page/index.html) 258 lines found                                                                                                                         ┃
+                                                                                                                                                                                                          ┃
+ ● === 0371 REVIEW START ===                                                                                                                                                                              ┃
+   No findings.                                                                                                                                                                                           ┃
+                                                                                                                                                                                                          ┃
+   Verdict: SHIP                                                                                                                                                                                          ┃
+                                                                                                                                                                                                          ┃
+ ~ [⎇ fix-shell-env]                                                                                                                                                              Session: 235.46 AIC used
+╻▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+┃
+╹▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+ ← open sidebar · Interactive · Manual Approval · / commands · ? help · tab next tab                                                                                           Copilot Fusion → gpt-6-luna
