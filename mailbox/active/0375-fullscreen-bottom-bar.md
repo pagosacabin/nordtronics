@@ -1,11 +1,14 @@
 ---
 task_id: "0375"
 title: "Pocket Conquest preview: full-screen shell with bottom action bar"
-status: open
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed Dec 9, 2026, 05:50 MST on Stephen's word ('File it as 0375 now') after his playtest note: a bottom menu bar like his reference screenshot (mailbox/files/0375/reference-bottom-bar.jpg) — 'Full screen no extra fumbling with the scrolling.' Sequencing: build on the FINAL 0374 tip (Parts A-E); if claimed before 0374 stages its final tip, stack on the 0374 branch tip at claim time and state the base SHA. Stephen's phone playtest gates the close."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-09T15:36:49+00:00"
+lease_until: "2026-12-09T17:06:49+00:00"
 ---
 
 # 0375 — Pocket Conquest preview: full-screen shell with bottom action bar
