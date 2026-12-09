@@ -1,0 +1,77 @@
+PASS  A1a the zoom wrapper holds the board (and its drama layer) only  [{'hasBoard': True, 'hasFx': True, 'colheadsIn': False, 'legendIn': False, 'ctlIn': False, 'baseW': 356, 'legendW': 390}]
+PASS  A1b a two-finger pinch zooms the board past 1.9x  [z=2.50]
+PASS  A1c only the board grew: the action bar (unscaled chrome) kept its width  [legend 390.0 -> 390.0]
+PASS  A1d the board itself is ~z times wider  [board 356 -> 915]
+PASS  A1e pinch-zoom is scoped to the board: touch-action none while zoomed, pan-y at 1x  [none]
+PASS  A1f the frame clips only while zoomed
+PASS  A1g the page itself never page-zoomed
+PASS  A2a one-finger drag pans when zoomed  [{'x': -40, 'y': -40} -> {'x': 0, 'y': 0, 'z': 2}]
+PASS  A2b pan is clamped to the frame on both sides  [{'x': 0, 'y': 0} / {'x': -356, 'y': -363, 'minX': -356, 'minY': -363}]
+PASS  A3a a single tap still selects a stack  [B7 vs B7]
+PASS  A3b a 3 px wobble is still a tap, not a drag  [{'sel': 'B7', 'moved': False}]
+PASS  A3c a pan does not turn into a selection  [{'sel': None, 'x': -178} -> {'sel': None, 'x': -118.00000381469727}]
+PASS  A3d a slide at 1x neither selects nor moves a stack  [{'id': 'B7', 'x': 63.95676040649414, 'y': 423.3722229003906, 'armies': 3, 'owner': 'nord'} -> {'sel': None, 'z': 1, 'armies': 3, 'owner': 'nord'}]
+PASS  A3e a cancelled pointer is not a tap  [sel=None]
+PASS  A3f a pointercancel delivered at the window is not a tap either  [{'ids': ['13'], 'left': 0, 'sel': None}]
+PASS  A4a the wheel zooms over the board  [z=1.12]
+PASS  A4b the point under the cursor stays put  [{'px': 106.8, 'py': 253.78281249999998} -> {'z': 1.12, 'px': 106.71428595270429, 'py': 253.69894027709955}]
+PASS  A4c wheel zoom after a pan still holds the point under the cursor  [{'px': 124.60000801086424, 'py': 235.6554737091065, 'z': 1.6, 'x': -60} -> {'px': 124.57589847700933, 'py': 235.65220321927754, 'z': 1.7920000000000003, 'x': -83.88000000000002}]
+PASS  A5a zoom clamps at 2.5x  [2.5]
+PASS  A5b zoom clamps at 1x and resets the pan with it  [{'z': 1, 'x': 0, 'y': 0, 't': ''}]
+PASS  A5c the reset control returns to exactly 1x
+PASS  A6a zoom works with drama off (flat board)  [z=2.50 drama_on=False]
+PASS  A6b the flat board is still flat: no diamond transform  [none]
+PASS  A6c a new game resets zoom
+PASS  B1a the diamond hides the header column letters  [{'diamond': True, 'headShown': False, 'coordShown': False, 'heads': 'ABCDEFG'}]
+PASS  B1b the diamond hides the per-tile coordinates  [{'diamond': True, 'headShown': False, 'coordShown': False, 'heads': 'ABCDEFG'}]
+PASS  B2a the flat board keeps its header letters  [{'headShown': True, 'coordShown': True, 'heads': 'ABCDEFG', 'coord': 'A1'}]
+PASS  B2b the flat board keeps its per-tile coordinate  [{'headShown': True, 'coordShown': True, 'heads': 'ABCDEFG', 'coord': 'A1'}]
+PASS  B3 the war log still names tiles after the labels are hidden  [{'from': 'E1', 'to': 'F1', 'text': 'Nordhold moves 1 from E1 to F1 — claimed!', 'namesTile': True}]
+PASS  C1a the hidden battle really resolved, and stayed outside nord's fog  [{'from': 'A2', 'to': 'A1', 'seen': False, 'owner': 'ember', 'barbLeft': 0, 'counts': {}, 'fogged': 2, 'nodes': 0}]
+PASS  C1b no floater of any kind is drawn for a fight on an unrevealed tile  [{}]
+PASS  C1c the gate is live: the dropped events were counted as fogged  [fogged=2]
+PASS  C1d the same battle on a REVEALED tile still draws (the gate is not a mute)  [{'encounter': 1, 'dice': 1, 'damage': 1}]
+PASS  C1e the reveal control had nothing gated by fog  [fogged=0]
+PASS  D1a 8x8 deals a 64-tile board and renders all 64  [{'cols': 8, 'rows': 8}]
+PASS  D1b scaled counts: 5 towns, 4 camps, 9 hills, 4-5 treasures  [towns=5 camps=4 hills=9 tres=5]
+PASS  D1c capitals sit in opposite corners (one in rows 1-2, the other in 7-8, far apart)  [{'nord': 'G1', 'ember': 'G7'} manhattan=6]
+PASS  D1d Ember's 4-v-3 second-player compensation carries to 8x8  [ember=4 nord=3]
+PASS  D1e no new state fields: paper-playable with the same tokens  [state fog,fogOn,fogSnap,gold,layout,log,map,ply,researchedPly,techs,tiles,turn,winner vs fog,fogOn,fogSnap,gold,layout,log,map,ply,researchedPly,techs,tiles,turn,winner]
+PASS  D7 a fight on an 8x8 column-H tile still resolves to its own tile  [tile=H1 near=True dom={'n': 1, 'centres': [[353, 406]], 'tile': [353, 407]} log=Ember Court assaults H1 (the barbarians, 2) from G1 — round 1: 8 + <span class="die" data-face="6" aria-label="die roll ]
+PASS  D2 8x8 games play end-to-end to a winner (10 starts)  [10 of 10 won; [('nord', 17), ('nord', 21), ('ember', 26), ('nord', 17), ('ember', 32), ('ember', 28), ('ember', 26), ('ember', 24), ('ember', 26), ('ember', 16)]]
+
+8x8 SIM TABLE (32 games per cell, seats mirrored, Advanced):
+  fog  archetype   nord  ember  unresolved  nord%%  ember%%  ms/move  avg plies
+  off  conqueror     13     19           0     41      59     0.47      18.5
+  off  explorer      14     18           0     44      56     0.49      18.2
+  off  economist     13     19           0     41      59     0.48      19.2
+  off  balanced      14     18           0     44      56     0.50      17.6
+  on   conqueror     15     17           0     47      53     1.41      25.5
+  on   explorer      12     20           0     38      63     1.39      21.6
+  on   economist     15     17           0     47      53     1.32      22.5
+  on   balanced      15     17           0     47      53     1.38      21.6
+
+7x7 SIM TABLE (32 games per cell, seats mirrored, Advanced):
+  fog  archetype   nord  ember  unresolved  nord%%  ember%%  ms/move  avg plies
+  off  conqueror     14     18           0     44      56     0.30      15.1
+  off  explorer      12     20           0     38      63     0.33      14.9
+  off  economist     11     21           0     34      66     0.34      18.0
+  off  balanced      11     21           0     34      66     0.35      16.5
+  on   conqueror     12     20           0     38      63     0.94      21.0
+  on   explorer      16     16           0     50      50     0.99      20.0
+  on   economist     15     17           0     47      53     0.92      19.1
+  on   balanced      18     14           0     56      44     0.97      20.4
+PASS  D3a no 8x8 cell puts a seat above 65% (16 cells x 32 games)  [[]]
+PASS  D3b no archetype collapse: no 8x8 cell fails to produce decisive games  [[]]
+PASS  D3c AI move time on 8x8 stays inside a phone budget  [worst 1.41 ms/move (conqueror)]
+
+      (ms/move is the in-page bot only; no network is wired into a sim)
+PASS  D6 the residual fog-on deadlock is pre-existing (7x7 control shows the same rate)  [8x8 fog-on unresolved=0/128, 7x7 fog-on unresolved=0/128]
+      (fog-on unresolved over 128 games: 8x8 0, 7x7 0 -- reported, no bot or rule change shipped)
+PASS  D4 8x8 diamond does not scroll the page at 390 px  [{'scrollW': 390, 'innerW': 390}]
+PASS  D4 8x8 diamond does not scroll the page at 360 px  [{'scrollW': 360, 'innerW': 360}]
+PASS  D4 8x8 diamond does not scroll the page at 320 px  [{'scrollW': 320, 'innerW': 320}]
+PASS  D5 an 8x8 game survives a share-code round trip  [{'code': 'PC3.', 'cols': None, 'tiles': 64, 'same': True}]
+PASS  Z no page errors during the whole run  [[]]
+
+50 case(s), 0 failed

@@ -1,0 +1,26 @@
+/home/astroboy/wt/0375/pocket-conquest-page/tests/proof_0372_page.py:432: SyntaxWarning: "\(" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\("? A raw string is also an option.
+  out[n] = /^url\("data:image\/webp;base64,/.test(v) ? v.length : 0;
+PASS  A1 ready markers live in their own layer, not inside #board  [1]
+PASS  A2 the ready layer stacks above the effects layer (z 8 > 6, later in DOM)  [z9 vs z6]
+PASS  A3 every ready tile has a marker, positioned on its tile  [1 marks / 1 ready / 1 inside []]
+PASS  A4 the ready layer is outside the 3D context and above the effects layer  [{'parentIsViewport': True, 'afterZoom': True, 'fxInside3d': True, 'layerOutside3d': True, 'layerZ': 9, 'fxZ': 6}]
+PASS  A4b the marker's own pixels are green on the raster, with an effect wash over its tile  [green 100% plain / 100% under effect at (232, 344), dot 11x11 rgb(79, 122, 52)]
+PASS  B1 the viewport clips while zoomed and the scaled board really overflows it  [overflow hidden, board 535 vs viewport 363, z=2.5]
+PASS  B2 the zoomed board paints nothing just outside its clip box  [{'y': 537.546875, 'tile': False, 'insideFrame': True} {'y': 163, 'tile': False}]
+PASS  B3 a clipped, zoomed board still hit-tests its tiles  [{'hit': 'C2', 'want': 'C2'}]
+PASS  C1 a tap rewrites only the changed DOM, not the whole page  [board child rewrites 0, added 10 removed 8 attr 10 of 49 tiles; render 2.6 ms]
+PASS  C2 a tile tap does not rebuild the tech bar
+PASS  C3 a tile revealed this frame carries its fog veil in the same write  [{'wasFog': True, 'fogNow': False, 'hasVeil': True, 'opacity': '1'}]
+PASS  C4 the veil is removed after its fade  [remaining 0]
+PASS  C5 render stays under 8 ms at 2.5x (headless, unthrottled)  [1x 1.10 ms, 2.5x 1.00 ms]
+PASS  D1 every stack chit carries a legible count and no pictogram (0374 E)  [figures 0, counts ['1', '12', '3', '4', '5+3'], missing-count 0, min chit 7 px]
+PASS  E1 a revealed treasure draws a captioned chest marker, unlike the town glyph  [{'chests': 3, 'revealed': 3, 'hasChest': True, 'townGlyph': True, 'townHasChest': False, 'src': 'data:image/webp;base64', 'caption': 'G1 — Treasure — gold cache: move a stack onto this tile to claim +10 gold.'}]
+PASS  E2 an unrevealed treasure tile renders no marker (fog-safe)  [{'fog': True, 'chests': 0}]
+PASS  F1 all nine approved pieces are embedded as inline webp art  [9/9 vars, board art True, sizes {'tile_plains': 88014, 'tile_hills': 113910, 'tile_town': 137246, 'tile_camp': 151950, 'tile_treasure': 128582, 'tile_fog': 95698, 'tile_capital_nord': 149610, 'tile_capital_ember': 146294, 'board_backdrop': 169534}]
+PASS  F2 each of the eight tile pieces is painted by the tile kind that owns it  [bad [], seen {'plains': True, 'hills': True, 'town': True, 'camp': True, 'treasure': True, 'capital-nord': True, 'capital-ember': True, 'fog': True}]
+PASS  G320 no horizontal overflow at 320 px  [{'sw': 320, 'iw': 320}]
+PASS  G360 no horizontal overflow at 360 px  [{'sw': 360, 'iw': 360}]
+PASS  G390 no horizontal overflow at 390 px  [{'sw': 390, 'iw': 390}]
+PASS  Z1 no page errors
+
+22 checks, 0 failed
