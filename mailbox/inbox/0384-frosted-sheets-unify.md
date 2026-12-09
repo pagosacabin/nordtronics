@@ -1,8 +1,16 @@
 ---
 task_id: "0384"
-status: inbox
+status: superseded
 iteration: 3
 proof: []
+superseded_by: "mailbox/staged/0384-frosted-sheets-unify.md @ 959be7a"
+superseded_note: >-
+  Duplicate filing. This copy was added at 14:46:49 while the worker already had
+  0384 claimed (pickup 3accd60, 14:45:33); the claimed copy was staged at
+  959be7a and its reply already answers every requirement here, iteration-3's
+  "Build max (N)" included (commit 08659c4, 36 harness checks at 0/7/23 gold).
+  Marked superseded 2026-12-09 so a later tick does not redo a staged task;
+  nothing in this file was changed except this status block.
 notes: "Stephen playtest Dec 9 2026 (14:43-14:44 MST, screenshot): 0383 selection sheet dark theme 'refined much better, much nicer' — but the Attack sheet still renders the old white panel (washed-out 'Assault E2 Millbrook?' heading, white card). Stephen: 'I don't know if we have any other places that lingers but we want to correct all the places.' Also Stephen asked for panel transparency with readable words; Juno recommended frosted glass (semi-transparent dark walnut + backdrop blur, contrast re-measured >=4.5:1 over brightest tiles). Iteration 2 (Stephen, 14:44 MST): refine sheet SIZE the same way as the city/selection menu — the attack sheet is 'a little bit blocky and chunky'; apply the 0383 compact treatment (content-sized, tighter padding, smaller footprint) to the attack sheet and every sheet in the audit."
 expect-reply-within: 6h
 ---
