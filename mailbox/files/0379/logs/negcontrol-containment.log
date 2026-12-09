@@ -1,0 +1,37 @@
+PASS  1a hills tile renders the embedded terrain icon  [icon=True glyph=False src=data:image/webp;base64,U]
+PASS  1b hills icon is the approved webp asset  [data:image/webp;base64,U]
+PASS  1a town tile renders the embedded terrain icon  [icon=True glyph=False src=data:image/webp;base64,U]
+PASS  1b town icon is the approved webp asset  [data:image/webp;base64,U]
+PASS  1a capital tile renders the embedded terrain icon  [icon=True glyph=False src=data:image/webp;base64,U]
+PASS  1b capital icon is the approved webp asset  [data:image/webp;base64,U]
+PASS  2a fog tile draws no icon  [icon=False]
+PASS  5a no .fogmark overlay exists anywhere in the DOM  [n=0]
+PASS  5b fog tile keeps its coordinate and the unrevealed aria label  ['B3' / 'B3 — unrevealed']
+PASS  5c the legend still keys ? to unrevealed tiles  ['              ? unrevealed — move a stack adjacent to flip i' (pre='?')]
+PASS  2b the probe tile is unseen but Cartography-mapped  [{'seen': False, 'mapped': True}]
+PASS  2c a mapped terrain tile still shows its icon (fixed-feature information)  [icon=True glyph=False cls=tile mapped town]
+PASS  6a a mapped tile carries no army/militia/barbarian count  [B4]
+FAIL  3a 6x5 at 1x: every terrain icon sits inside its tile  [hills overflows t31.4 b-2.0 l-5.1 r-5.1; town overflows t31.4 b-2.0 l-5.1 r-5.1; capital overflows t31.4 b-2.0 l-5.1 r-5.1]
+PASS  3b 6x5 at 2.5x: icons still render  [hills overflows t78.4 b-5.1 l-12.7 r-12.7; town overflows t78.4 b-5.1 l-12.7 r-12.7; capital overflows t78.4 b-5.1 l-12.7 r-12.7]
+FAIL  3c 6x5 at 2.5x: every terrain icon still sits inside its tile  [hills overflows t78.4 b-5.1 l-12.7 r-12.7; town overflows t78.4 b-5.1 l-12.7 r-12.7; capital overflows t78.4 b-5.1 l-12.7 r-12.7]
+FAIL  3a 7x7 at 1x: every terrain icon sits inside its tile  [hills overflows t30.0 b-2.0 l-4.4 r-4.4; town overflows t30.0 b-2.0 l-4.4 r-4.4; capital overflows t30.0 b-2.0 l-4.4 r-4.4]
+PASS  3b 7x7 at 2.5x: icons still render  [hills overflows t75.0 b-5.0 l-11.1 r-11.1; town overflows t75.0 b-5.0 l-11.1 r-11.1; capital overflows t75.0 b-5.0 l-11.1 r-11.1]
+FAIL  3c 7x7 at 2.5x: every terrain icon still sits inside its tile  [hills overflows t75.0 b-5.0 l-11.1 r-11.1; town overflows t75.0 b-5.0 l-11.1 r-11.1; capital overflows t75.0 b-5.0 l-11.1 r-11.1]
+FAIL  3a 8x8 at 1x: every terrain icon sits inside its tile  [hills overflows t30.0 b-2.0 l-3.9 r-3.9; town overflows t30.0 b-2.0 l-3.9 r-3.9; capital overflows t30.0 b-2.0 l-3.9 r-3.9]
+PASS  3b 8x8 at 2.5x: icons still render  [hills overflows t75.0 b-5.0 l-9.8 r-9.8; town overflows t75.0 b-5.0 l-9.8 r-9.8; capital overflows t75.0 b-5.0 l-9.8 r-9.8]
+FAIL  3c 8x8 at 2.5x: every terrain icon still sits inside its tile  [hills overflows t75.0 b-5.0 l-9.8 r-9.8; town overflows t75.0 b-5.0 l-9.8 r-9.8; capital overflows t75.0 b-5.0 l-9.8 r-9.8]
+PASS  4a a stack on a hills tile hides the icon (the piece carries it)  [{'icon': True, 'iconVisible': False, 'stack': True, 'militia': False, 'barb': False}]
+PASS  4b a town's militia chip coexists with the town icon  [{'icon': True, 'iconVisible': True, 'stack': False, 'militia': True, 'barb': False}]
+PASS  4c a barbarian chip hides the terrain icon  [{'icon': True, 'iconVisible': False, 'stack': False, 'militia': False, 'barb': True}]
+PASS  4d the diamond board renders the terrain icons  [{'hills': True, 'town': True, 'capital': True}]
+PASS  5d negative control: the base page has no terrain icons  [{'icons': 0, 'glyph': 13, 'fogmarks': 1}]
+PASS  5e negative control: the base page still draws the ? overlay  [{'icons': 0, 'glyph': 13, 'fogmarks': 1}]
+
+28 checks, 6 FAIL
+FAILURES:
+  - 3a 6x5 at 1x: every terrain icon sits inside its tile
+  - 3c 6x5 at 2.5x: every terrain icon still sits inside its tile
+  - 3a 7x7 at 1x: every terrain icon sits inside its tile
+  - 3c 7x7 at 2.5x: every terrain icon still sits inside its tile
+  - 3a 8x8 at 1x: every terrain icon sits inside its tile
+  - 3c 8x8 at 2.5x: every terrain icon still sits inside its tile

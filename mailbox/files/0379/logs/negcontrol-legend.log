@@ -1,0 +1,32 @@
+PASS  1a hills tile renders the embedded terrain icon  [icon=True glyph=False src=data:image/webp;base64,U]
+PASS  1b hills icon is the approved webp asset  [data:image/webp;base64,U]
+PASS  1a town tile renders the embedded terrain icon  [icon=True glyph=False src=data:image/webp;base64,U]
+PASS  1b town icon is the approved webp asset  [data:image/webp;base64,U]
+PASS  1a capital tile renders the embedded terrain icon  [icon=True glyph=False src=data:image/webp;base64,U]
+PASS  1b capital icon is the approved webp asset  [data:image/webp;base64,U]
+PASS  2a fog tile draws no icon  [icon=False]
+PASS  5a no .fogmark overlay exists anywhere in the DOM  [n=0]
+PASS  5b fog tile keeps its coordinate and the unrevealed aria label  ['B5' / 'B5 — unrevealed']
+FAIL  5c the legend still keys ? to unrevealed tiles  ['                unrevealed — move a stack adjacent to flip i' (pre='')]
+PASS  2b the probe tile is unseen but Cartography-mapped  [{'seen': False, 'mapped': True}]
+PASS  2c a mapped terrain tile still shows its icon (fixed-feature information)  [icon=True glyph=False cls=tile mapped town]
+PASS  6a a mapped tile carries no army/militia/barbarian count  [B6]
+PASS  3a 6x5 at 1x: every terrain icon sits inside its tile
+PASS  3b 6x5 at 2.5x: icons still render
+PASS  3c 6x5 at 2.5x: every terrain icon still sits inside its tile
+PASS  3a 7x7 at 1x: every terrain icon sits inside its tile
+PASS  3b 7x7 at 2.5x: icons still render
+PASS  3c 7x7 at 2.5x: every terrain icon still sits inside its tile
+PASS  3a 8x8 at 1x: every terrain icon sits inside its tile
+PASS  3b 8x8 at 2.5x: icons still render
+PASS  3c 8x8 at 2.5x: every terrain icon still sits inside its tile
+PASS  4a a stack on a hills tile hides the icon (the piece carries it)  [{'icon': True, 'iconVisible': False, 'stack': True, 'militia': False, 'barb': False}]
+PASS  4b a town's militia chip coexists with the town icon  [{'icon': True, 'iconVisible': True, 'stack': False, 'militia': True, 'barb': False}]
+PASS  4c a barbarian chip hides the terrain icon  [{'icon': True, 'iconVisible': False, 'stack': False, 'militia': False, 'barb': True}]
+PASS  4d the diamond board renders the terrain icons  [{'hills': True, 'town': True, 'capital': True}]
+PASS  5d negative control: the base page has no terrain icons  [{'icons': 0, 'glyph': 13, 'fogmarks': 1}]
+PASS  5e negative control: the base page still draws the ? overlay  [{'icons': 0, 'glyph': 13, 'fogmarks': 1}]
+
+28 checks, 1 FAIL
+FAILURES:
+  - 5c the legend still keys ? to unrevealed tiles
