@@ -1,13 +1,16 @@
 ---
 task_id: "0380"
 title: "Pocket Conquest: selection sheet fits everything — no hidden build controls, full contrast"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 filed_by: juno
 filed_at: "2026-12-09T10:24:00-07:00"
 expect_reply_within: 6h
 proof: []
 notes: "Stephen playtest Dec 9, 2026 (two screenshots): the selection sheet's pale panel scrolls with no visible cue, hiding the Build buttons below the fold — it looks like a town can only move troops. Fix: everything fits without scrolling, full-contrast text, header label matches state."
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-09T17:57:17+00:00"
+lease_until: "2026-12-09T19:27:17+00:00"
 ---
 
 # 0380 — Pocket Conquest: selection sheet fits everything
