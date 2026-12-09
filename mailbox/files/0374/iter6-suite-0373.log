@@ -1,0 +1,30 @@
+PASS  A picking 100%: drama=True zoom=1x (245 taps)  [mismatches=0 []]
+PASS  A picking 100%: drama=True zoom=1.5x (245 taps)  [mismatches=0 []]
+PASS  A reviewer's case: E7 centre at 1.5x picks E7 (drama=True)  [E7]
+PASS  A old picker differs somewhere in the same grid (drama=True)  [old mismatches=28 of 245]
+PASS  A picking 100%: drama=True zoom=2x (245 taps)  [mismatches=0 []]
+PASS  A picking 100%: drama=True zoom=2.5x (245 taps)  [mismatches=0 []]
+PASS  A picking 100%: drama=False zoom=1x (245 taps)  [mismatches=0 []]
+PASS  A picking 100%: drama=False zoom=1.5x (245 taps)  [mismatches=0 []]
+PASS  A reviewer's case: E7 centre at 1.5x picks E7 (drama=False)  [E7]
+PASS  A old picker differs somewhere in the same grid (drama=False)  [old mismatches=28 of 245]
+PASS  A picking 100%: drama=False zoom=2x (245 taps)  [mismatches=0 []]
+PASS  A picking 100%: drama=False zoom=2.5x (245 taps)  [mismatches=0 []]
+PASS  A picking 100% while panned at 2.5x  [mismatches=0]
+      base 0372 @1.5x: old picker on E7 centre -> E7
+      base 0372 @2.5x: old picker on E7 centre -> None
+PASS  B grid/frame height at 1x >= 0.40 of the inner height  [ratio=0.419 grid=198px inner=474px gaps 76/198]
+PASS  B no horizontal overflow at 390px  [390/390]
+      at 2.5x, tiles fully outside the frame box: 11 of 49 (pan reaches them)
+PASS  D income contrast >= 4.5:1  [+5/turn field=(197, 200, 186) ink=(55, 38, 31) ratio=8.46]
+PASS  D settings helper contrast >= 4.5:1  [field=(11, 12, 13) ink=(223, 214, 196) ratio=13.57]
+PASS  F3 settings copy is player-facing  [Your friend's link and the agent bridge. A game ]
+PASS  C move-highlight light band >= 4.5:1 against terrain  [A1 terrain=(56, 49, 38) band=(244, 233, 209) ratio=10.65]
+PASS  E preview label names 0.9 preview  [Pocket Conquest 0.9 preview · build 0373]
+PASS  E preview label names the build  [Pocket Conquest 0.9 preview · build 0373]
+PASS  F no horizontal overflow at 320px  [320/320]
+PASS  F no horizontal overflow at 360px  [360/360]
+PASS  F no horizontal overflow at 390px  [390/390]
+PASS  no page errors  [[]]
+
+25 checks, 0 FAIL
