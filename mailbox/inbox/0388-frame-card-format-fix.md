@@ -1,0 +1,45 @@
+---
+task_id: "0388"
+status: inbox
+iteration: 1
+proof: []
+notes: "Stephen playtest of the frame Dec 9 2026 (15:51-15:52 MST, two photos): Christy set displays WRONG — images sideways/rotated and colors blue-shifted (orange window frames render blue, white skeleton costume renders cyan). Juno diagnosis: (1) orientation — cards were built as 640x480 landscape rasters from portrait originals; the frame scans portrait, and the 90-degree rotation applied at load produces sideways/stretched images; (2) color — R/B channel order reversed vs firmware expectation (converter packing r4g2b0 was never verified byte-for-byte against a known card file, per its own docstring). Juno staged two portrait-native test cards (480x640 raster, top-anchored 3:4 crop, dithered): mailbox/files/0388/TEST1-r4g2b0.BIN and TEST1-b4g2r0.BIN (LIVE0001 skeleton photo). Ground truth available: the 0387 card snapshot contains the frame's own camera captures, which displayed correctly."
+expect-reply-within: 6h
+---
+
+# 0388 — Frame cards fix: orientation + channel order, proven on one card first
+
+## Assignment
+- Hermes: ground-truth decode from the 0387 snapshot, test-card load, batch regeneration + reload after Stephen's visual pass.
+- Juno: staged test cards; verifies regenerated set checksums and decode-backs.
+- Stephen: visual verdict on the test card(s) — his eyes gate the batch.
+
+## Context
+0387 loaded Christy's 11 cards; Stephen's photos of the frame (Dec 9, 2026, 15:51–15:52 MST) show two defects: images rotated/sideways, and a strong blue/cyan color shift (orange → blue, white → cyan). The approved BINs decode correctly as 640×480 r4g2b0 on Juno's side (verified visually Dec 9), so the defect is in the card-format assumptions vs the frame's actual scanout:
+
+- **Raster/orientation:** frame is mounted and scanning portrait. 480×640 and 640×480 are both 307,200 bytes — the byte count never distinguished them. Rotating landscape content at load is the wrong fix; cards must be portrait-native (480 wide × 640 tall, row-major as the firmware scans — confirm scan order from ground truth).
+- **Packing:** converter used `r4g2b0` ((R<<4)|(G<<2)|B); its docstring states this was "to be verified byte-for-byte against a known card file" — that verification never happened. The blue shift is the signature of R/B reversal.
+
+Ground truth: the 0387 snapshot of the old card holds the frame's own camera captures, which displayed correctly on this frame (Dec 8, 2026 capture flow proven). Those bytes define the true raster order and packing.
+
+## Task
+1. **Ground-truth decode.** Take one snapshot BIN whose displayed content is known (a camera capture). Decode it four ways — {640×480, 480×640} × {r4g2b0, b4g2r0} — and identify which combination reproduces a correctly-oriented, correctly-colored image. Stage the four decode PNGs (or the decisive pair) as proof. If the snapshot holds no usable known-content BIN, say so and fall back to step 2's empirical test.
+2. **Test cards on the frame.** Juno staged `mailbox/files/0388/TEST1-r4g2b0.BIN` and `TEST1-b4g2r0.BIN` (portrait 480×640, dithered, LIVE0001 skeleton photo). Load ONE test card (the packing ground truth indicates; if ground truth was inconclusive, load b4g2r0 first — the blue shift predicts it) as a temporary single-card set, or add alongside, per the frame's file conventions. Stephen views it: upright + natural color = pass. If the test card is sideways, the raster order is transposed — declare and try the transposed raster before batch work. Do not batch-regenerate until Stephen passes a test card.
+3. **Batch regeneration.** Regenerate all 11 Christy cards portrait-native with the proven packing and scan order (top-anchored 3:4 crop — faces sit at the top of these portrait originals; LIVE0001 keeps its top-anchored crop). Juno can regenerate and stage the set + SHA256SUMS, or Hermes regenerates locally — declare which; either way decode-backs are staged for Juno's visual check before load.
+4. **Reload + verify.** Replace the card set with the corrected 11; on-card checksums vs the new SHA256SUMS; Stephen's visual pass on the cycling set gates close.
+
+## Success criteria
+1. Ground-truth decode staged: the winning {raster, packing} combination named, with decode PNGs showing why the others fail (sideways and/or blue-shifted).
+2. Test card passes Stephen's eyes: upright, natural colors (skeleton costume white/black, skin natural, window frames orange).
+3. Corrected 11-card set: decode-backs visually match originals (Juno checks), on-card checksums 11/11, Stephen confirms the frame cycles correctly.
+4. The Facebook pair (Halloween crew, Tristan & Bart — being fetched separately) will use this proven pipeline; not part of this task's load unless Stephen says otherwise.
+
+## Constraints
+- No firmware change. 0358 remains separate/unauthorized.
+- The 0387 snapshot stays untouched (it is both backup and ground truth).
+
+## Proof
+Stage with: ground-truth decode PNGs + verdict; test-card load record + Stephen's verdict; regenerated set location + SHA256SUMS; decode-back contact sheet; on-card checksum table. Juno verifies checksums and decode-backs independently.
+
+## Reply format
+Standard staged reply: front matter with proof pointers, ground-truth verdict in plain words, test outcome, batch tables, deviations declared plainly.
