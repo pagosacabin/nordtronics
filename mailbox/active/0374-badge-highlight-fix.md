@@ -2,9 +2,9 @@
 task_id: "0374"
 title: "Pocket Conquest preview: badge overlap + black move highlights + board pieces + treasure chest"
 status: in_progress
-iteration: 5
+iteration: 6
 proof: []
-notes: "AMENDMENT on Stephen's word Dec 9, 2026, 04:56 MST ('Amend 0374: pieces in this shape, badges fitted to them'). Iteration 1 (staged, Nova SHIP) fixed badges + highlights on hermes/0374-badge-highlight-fix @ 283d03d4, preview md5 e91bb4b7 — Juno verified both against origin/served bytes Dec 9, 04:58 MST. This amendment adds Part C (board pieces) on top of that tip. Stephen's phone playtest gates the close of the whole task. PART D ADDED Dec 9, 2026, 05:21 MST on Stephen's word ('Use this chest — fold it into 0374'): treasure chest piece, asset mailbox/files/0374/treasure-chest.webp (art approved by Stephen). Build Part D in this same run/branch."
+notes: "AMENDMENT on Stephen's word Dec 9, 2026, 04:56 MST ('Amend 0374: pieces in this shape, badges fitted to them'). Iteration 1 (staged, Nova SHIP) fixed badges + highlights on hermes/0374-badge-highlight-fix @ 283d03d4, preview md5 e91bb4b7 — Juno verified both against origin/served bytes Dec 9, 04:58 MST. This amendment adds Part C (board pieces) on top of that tip. Stephen's phone playtest gates the close of the whole task. PART D ADDED Dec 9, 2026, 05:21 MST on Stephen's word ('Use this chest — fold it into 0374'): treasure chest piece, asset mailbox/files/0374/treasure-chest.webp (art approved by Stephen). Build Part D in this same run/branch. PART E ADDED Dec 9, 2026, 05:31 MST on Stephen's word ('Drop the pictogram — number only on the badge'): remove the troops pictogram from faction badges and the triangle mark from the barbarian chip; badges carry the count only. Build Part E in this same run/branch."
 expect-reply-within: 6h
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-12-09T12:01:59+00:00"
@@ -134,6 +134,25 @@ with gold and gems, spilled coins at its base).
   reply; either way a revealed treasure must read as a treasure at 1×
   without a click.
 
+
+### Part E — Number-only badges (added Dec 9, 2026, 05:31 MST)
+
+Stephen's call during playtest: with knight pieces standing on the tiles,
+the badge pictograms are redundant — the piece is the unit figure now.
+
+- Faction army badges: remove the UNIT_FIG troops pictogram; the badge
+  shows the count only (including the diamond garrison merge "5+3" and
+  the 999 formatting from iteration 1).
+- Barbarian chip: remove the BARB_ICON triangle; the chip shows "b" +
+  count (and the "camp" text where it shows today). Chip colour and the
+  "b" prefix keep barbarians distinct from faction stacks.
+- Accessibility unchanged: tile aria-labels never depended on the
+  pictograms; keep them as they are.
+- Re-prove badge containment with the number-only badges (0 px outside
+  the tile's own quad at 1x/1.5x/2x/2.5x, both presentations, selected
+  and unselected, including the Part D stack-on-treasure case) and
+  count legibility at 1x and 2.5x in the after-screenshots.
+
 ## Success criteria
 
 1. **Pieces render:** every visible Nord stack shows `unit-nord`, every
@@ -200,7 +219,7 @@ with gold and gems, spilled coins at its base).
 ## Reply format
 
 Staged reply with front matter per mailbox protocol 1.5.0: `status`,
-`iteration: 3`, `proof` (branch SHA, preview md5/size, live md5, suite
+`iteration: 6`, `proof` (branch SHA, preview md5/size, live md5, suite
 counts, Nova verdict), and `notes` covering: piece sizing/anchoring chosen
 and why; badge re-anchoring changes vs iteration 1; barbarian rendering
 statement; anything not reproduced or deferred, stated plainly.
