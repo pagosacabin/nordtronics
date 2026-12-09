@@ -1,0 +1,29 @@
+new page  : http://127.0.0.1:38375/index.html
+base page : http://127.0.0.1:49691/index.html
+engine rc=0
+undo rc=0
+validation rc=0
+board rc=0
+sheet0380 rc=0
+icons0379 rc=0
+merge0378 rc=0
+shell0375 rc=0
+picks0373 rc=0
+shell0381 rc=0
+fullviewport rc=0
+compact0383 rc=0
+frosted0384 rc=0
+suite-0382.log                102 PASS    0 FAIL
+suite-0384.log                132 PASS    0 FAIL
+suite-board.log                50 PASS    0 FAIL
+suite-compact0383.log         150 PASS    0 FAIL
+suite-engine.log               34 PASS    0 FAIL
+suite-icons0379.log            26 PASS    0 FAIL
+suite-merge0378.log            52 PASS    0 FAIL
+suite-picks0373.log            26 PASS    0 FAIL
+suite-sheet0380.log           136 PASS    0 FAIL
+suite-shell0375.log            32 PASS    0 FAIL
+suite-shell0381.log            98 PASS    0 FAIL
+suite-undo.log                 47 PASS    0 FAIL
+suite-validation.log           24 PASS    0 FAIL
+no FAIL lines in any suite

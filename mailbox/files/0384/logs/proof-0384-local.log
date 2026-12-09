@@ -1,0 +1,174 @@
+/home/astroboy/wt/0384/pocket-conquest-page/tests/proof_0384_frosted.py:163: SyntaxWarning: "\(" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\("? A raw string is also an option.
+  var gm = (cs.backgroundImage || '').match(/rgba?\([^)]+\)/g);
+PASS  360x640: page boots to the game and the town/neighbour exist  [{'town': 'A1', 'target': 'B1'}]
+  AUDIT (9 surfaces):
+    #sheetSel                bg=rgba(0, 0, 0, 0)           blur=none                   open=False
+    #sheetAttack             bg=rgba(0, 0, 0, 0)           blur=none                   open=False
+    #sheetResearch           bg=rgba(0, 0, 0, 0)           blur=none                   open=False
+    #sheetMenu               bg=rgba(0, 0, 0, 0)           blur=none                   open=False
+    #selPanel (.panel)       bg=rgb(255, 253, 246)         blur=none                   open=False
+    #attackPanel (.panel)    bg=rgb(255, 253, 246)         blur=none                   open=False
+    #turnPanel (.panel)      bg=rgb(255, 253, 246)         blur=none                   open=False
+    #mode-friend (.panel)    bg=rgb(255, 253, 246)         blur=none                   open=False
+    .panel (.panel)          bg=rgb(255, 253, 246)         blur=none                   open=False
+PASS  audit: no open sheet surface is an opaque light fill
+PASS  360x640: attack sheet opens  [open=True]
+PASS  360x640: attack sheet is content-sized, inside the frame  [sheet=214 frame=640]
+PASS  360x640: attack sheet uses the declared 70% walnut wash  [rgba(38, 27, 17, 0.7)]
+PASS  360x640: attack sheet carries the 12px backdrop blur  [blur(12px) saturate(1.12)]
+PASS  360x640: attack inner panel is the translucent walnut card  [rgba(26, 18, 12, 0.55)]
+PASS  360x640: attack sheet has no scrollable overflow  [scroll=163 client=163]
+PASS  360x640: attack page does not scroll  [360x640 vs 360x640]
+PASS  360x640: attack controls are >=44px
+PASS  360x640: attack sheet <= 35% of viewport height  [33.4% (214 px of 640)]
+  attack sheet 360x640: 214 px = 33.4% of viewport
+PASS  360x640: attack every text element >= 4.5:1 over the brightest tile  [n=5 worst=5.87 'Begin assault'; ]
+  contrast 360x640 attack: n=5 worst=5.87:1 ('Begin assault') base tile rgb(253, 246, 230)
+PASS  360x640: research sheet opens  [open=True]
+PASS  360x640: research sheet is content-sized, inside the frame  [sheet=235 frame=640]
+PASS  360x640: research sheet uses the declared 70% walnut wash  [rgba(38, 27, 17, 0.7)]
+PASS  360x640: research sheet carries the 12px backdrop blur  [blur(12px) saturate(1.12)]
+PASS  360x640: research sheet has no scrollable overflow  [scroll=184 client=184]
+PASS  360x640: research page does not scroll  [360x640 vs 360x640]
+PASS  360x640: research controls are >=44px
+PASS  360x640: research every text element >= 4.5:1 over the brightest tile  [n=8 worst=5.39 'Nordhold techs'; ]
+  contrast 360x640 research: n=8 worst=5.39:1 ('Nordhold techs') base tile rgb(252, 245, 229)
+PASS  360x640: menu sheet opens  [open=True]
+PASS  360x640: menu sheet is content-sized, inside the frame  [sheet=328 frame=640]
+PASS  360x640: menu sheet uses the declared 70% walnut wash  [rgba(38, 27, 17, 0.7)]
+PASS  360x640: menu sheet carries the 12px backdrop blur  [blur(12px) saturate(1.12)]
+PASS  360x640: menu inner panel is the translucent walnut card  [rgba(26, 18, 12, 0.55)]
+PASS  360x640: menu sheet has no scrollable overflow  [scroll=277 client=277]
+PASS  360x640: menu page does not scroll  [360x640 vs 360x640]
+PASS  360x640: menu controls are >=44px
+PASS  360x640: menu every text element >= 4.5:1 over the brightest tile  [n=5 worst=5.06 '▲ hills — defender +1 ⌂ town —'; ]
+  contrast 360x640 menu: n=5 worst=5.06:1 ('▲ hills — defender +1 ⌂ town —') base tile rgb(254, 254, 254)
+PASS  360x640: sel sheet opens  [open=True]
+PASS  360x640: sel sheet is content-sized, inside the frame  [sheet=155 frame=640]
+PASS  360x640: sel sheet uses the declared 70% walnut wash  [rgba(38, 27, 17, 0.7)]
+PASS  360x640: sel sheet carries the 12px backdrop blur  [blur(12px) saturate(1.12)]
+PASS  360x640: sel inner panel is the translucent walnut card  [rgba(26, 18, 12, 0.55)]
+PASS  360x640: sel sheet has no scrollable overflow  [scroll=104 client=104]
+PASS  360x640: sel page does not scroll  [360x640 vs 360x640]
+PASS  360x640: sel controls are >=44px
+PASS  360x640: sel every text element >= 4.5:1 over the brightest tile  [n=8 worst=5.87 'Build 1 · 5g'; ]
+  contrast 360x640 sel: n=8 worst=5.87:1 ('Build 1 · 5g') base tile rgb(253, 246, 230)
+PASS  360x640: Build max label is 'Build max (0)' at 0 gold  [label='Build max (0)']
+PASS  360x640: Build max(0) agrees with an independent gold//cost  [max=0 gold=0 cost=5]
+PASS  360x640: Build max disabled exactly when the count is 0 (gold=0)  [disabled=True]
+PASS  360x640: Build 1 states its cost (0 gold)  [label='Build 1 · 5g']
+PASS  360x640: Build max label is 'Build max (1)' at 7 gold  [label='Build max (1)']
+PASS  360x640: Build max(1) agrees with an independent gold//cost  [max=1 gold=7 cost=5]
+PASS  360x640: Build max disabled exactly when the count is 0 (gold=7)  [disabled=False]
+PASS  360x640: Build 1 states its cost (7 gold)  [label='Build 1 · 5g']
+PASS  360x640: Build max label is 'Build max (4)' at 23 gold  [label='Build max (4)']
+PASS  360x640: Build max(4) agrees with an independent gold//cost  [max=4 gold=23 cost=5]
+PASS  360x640: Build max disabled exactly when the count is 0 (gold=23)  [disabled=False]
+PASS  360x640: Build 1 states its cost (23 gold)  [label='Build 1 · 5g']
+  frames 360x640 sheet-open@2.5x: 92 frames in 1511 ms (60.9 fps)
+  frames 360x640 sheet-open@2.5x BASE(0383): 91 frames in 1512 ms (60.2 fps)
+PASS  412x915: page boots to the game and the town/neighbour exist  [{'town': 'A1', 'target': 'B1'}]
+PASS  412x915: attack sheet opens  [open=True]
+PASS  412x915: attack sheet is content-sized, inside the frame  [sheet=204 frame=915]
+PASS  412x915: attack sheet uses the declared 70% walnut wash  [rgba(38, 27, 17, 0.7)]
+PASS  412x915: attack sheet carries the 12px backdrop blur  [blur(12px) saturate(1.12)]
+PASS  412x915: attack inner panel is the translucent walnut card  [rgba(26, 18, 12, 0.55)]
+PASS  412x915: attack sheet has no scrollable overflow  [scroll=153 client=153]
+PASS  412x915: attack page does not scroll  [412x915 vs 412x915]
+PASS  412x915: attack controls are >=44px
+PASS  412x915: attack sheet <= 35% of viewport height  [22.3% (204 px of 915)]
+  attack sheet 412x915: 204 px = 22.3% of viewport
+PASS  412x915: attack every text element >= 4.5:1 over the brightest tile  [n=5 worst=5.87 'Begin assault'; ]
+  contrast 412x915 attack: n=5 worst=5.87:1 ('Begin assault') base tile rgb(249, 237, 210)
+PASS  412x915: research sheet opens  [open=True]
+PASS  412x915: research sheet is content-sized, inside the frame  [sheet=206 frame=915]
+PASS  412x915: research sheet uses the declared 70% walnut wash  [rgba(38, 27, 17, 0.7)]
+PASS  412x915: research sheet carries the 12px backdrop blur  [blur(12px) saturate(1.12)]
+PASS  412x915: research sheet has no scrollable overflow  [scroll=155 client=155]
+PASS  412x915: research page does not scroll  [412x915 vs 412x915]
+PASS  412x915: research controls are >=44px
+PASS  412x915: research every text element >= 4.5:1 over the brightest tile  [n=8 worst=5.39 'Nordhold techs'; ]
+  contrast 412x915 research: n=8 worst=5.39:1 ('Nordhold techs') base tile rgb(252, 245, 229)
+PASS  412x915: menu sheet opens  [open=True]
+PASS  412x915: menu sheet is content-sized, inside the frame  [sheet=328 frame=915]
+PASS  412x915: menu sheet uses the declared 70% walnut wash  [rgba(38, 27, 17, 0.7)]
+PASS  412x915: menu sheet carries the 12px backdrop blur  [blur(12px) saturate(1.12)]
+PASS  412x915: menu inner panel is the translucent walnut card  [rgba(26, 18, 12, 0.55)]
+PASS  412x915: menu sheet has no scrollable overflow  [scroll=277 client=277]
+PASS  412x915: menu page does not scroll  [412x915 vs 412x915]
+PASS  412x915: menu controls are >=44px
+PASS  412x915: menu every text element >= 4.5:1 over the brightest tile  [n=5 worst=5.26 '▲ hills — defender +1 ⌂ town —'; ]
+  contrast 412x915 menu: n=5 worst=5.26:1 ('▲ hills — defender +1 ⌂ town —') base tile rgb(252, 245, 229)
+PASS  412x915: sel sheet opens  [open=True]
+PASS  412x915: sel sheet is content-sized, inside the frame  [sheet=155 frame=915]
+PASS  412x915: sel sheet uses the declared 70% walnut wash  [rgba(38, 27, 17, 0.7)]
+PASS  412x915: sel sheet carries the 12px backdrop blur  [blur(12px) saturate(1.12)]
+PASS  412x915: sel inner panel is the translucent walnut card  [rgba(26, 18, 12, 0.55)]
+PASS  412x915: sel sheet has no scrollable overflow  [scroll=104 client=104]
+PASS  412x915: sel page does not scroll  [412x915 vs 412x915]
+PASS  412x915: sel controls are >=44px
+PASS  412x915: sel every text element >= 4.5:1 over the brightest tile  [n=8 worst=5.87 'Build 1 · 5g'; ]
+  contrast 412x915 sel: n=8 worst=5.87:1 ('Build 1 · 5g') base tile rgb(249, 237, 210)
+  frames 412x915 sheet-open@2.5x: 92 frames in 1503 ms (61.2 fps)
+PASS  1280x800: page boots to the game and the town/neighbour exist  [{'town': 'A1', 'target': 'B1'}]
+PASS  1280x800: attack sheet opens  [open=True]
+PASS  1280x800: attack sheet is content-sized, inside the frame  [sheet=177 frame=800]
+PASS  1280x800: attack sheet uses the declared 70% walnut wash  [rgba(38, 27, 17, 0.7)]
+PASS  1280x800: attack sheet carries the 12px backdrop blur  [blur(12px) saturate(1.12)]
+PASS  1280x800: attack inner panel is the translucent walnut card  [rgba(26, 18, 12, 0.55)]
+PASS  1280x800: attack sheet has no scrollable overflow  [scroll=126 client=126]
+PASS  1280x800: attack page does not scroll  [1280x800 vs 1280x800]
+PASS  1280x800: attack controls are >=44px
+PASS  1280x800: attack sheet <= 35% of viewport height  [22.1% (177 px of 800)]
+  attack sheet 1280x800: 177 px = 22.1% of viewport
+PASS  1280x800: attack every text element >= 4.5:1 over the brightest tile  [n=5 worst=5.87 'Begin assault'; ]
+  contrast 1280x800 attack: n=5 worst=5.87:1 ('Begin assault') base tile rgb(253, 246, 230)
+PASS  1280x800: research sheet opens  [open=True]
+PASS  1280x800: research sheet is content-sized, inside the frame  [sheet=139 frame=800]
+PASS  1280x800: research sheet uses the declared 70% walnut wash  [rgba(38, 27, 17, 0.7)]
+PASS  1280x800: research sheet carries the 12px backdrop blur  [blur(12px) saturate(1.12)]
+PASS  1280x800: research sheet has no scrollable overflow  [scroll=88 client=88]
+PASS  1280x800: research page does not scroll  [1280x800 vs 1280x800]
+PASS  1280x800: research controls are >=44px
+PASS  1280x800: research every text element >= 4.5:1 over the brightest tile  [n=8 worst=5.39 'Nordhold techs'; ]
+  contrast 1280x800 research: n=8 worst=5.39:1 ('Nordhold techs') base tile rgb(252, 245, 229)
+PASS  1280x800: menu sheet opens  [open=True]
+PASS  1280x800: menu sheet is content-sized, inside the frame  [sheet=328 frame=800]
+PASS  1280x800: menu sheet uses the declared 70% walnut wash  [rgba(38, 27, 17, 0.7)]
+PASS  1280x800: menu sheet carries the 12px backdrop blur  [blur(12px) saturate(1.12)]
+PASS  1280x800: menu inner panel is the translucent walnut card  [rgba(26, 18, 12, 0.55)]
+PASS  1280x800: menu sheet has no scrollable overflow  [scroll=277 client=277]
+PASS  1280x800: menu page does not scroll  [1280x800 vs 1280x800]
+PASS  1280x800: menu controls are >=44px
+PASS  1280x800: menu every text element >= 4.5:1 over the brightest tile  [n=5 worst=5.26 '▲ hills — defender +1 ⌂ town —'; ]
+  contrast 1280x800 menu: n=5 worst=5.26:1 ('▲ hills — defender +1 ⌂ town —') base tile rgb(252, 245, 229)
+PASS  1280x800: sel sheet opens  [open=True]
+PASS  1280x800: sel sheet is content-sized, inside the frame  [sheet=155 frame=800]
+PASS  1280x800: sel sheet uses the declared 70% walnut wash  [rgba(38, 27, 17, 0.7)]
+PASS  1280x800: sel sheet carries the 12px backdrop blur  [blur(12px) saturate(1.12)]
+PASS  1280x800: sel inner panel is the translucent walnut card  [rgba(26, 18, 12, 0.55)]
+PASS  1280x800: sel sheet has no scrollable overflow  [scroll=104 client=104]
+PASS  1280x800: sel page does not scroll  [1280x800 vs 1280x800]
+PASS  1280x800: sel controls are >=44px
+PASS  1280x800: sel every text element >= 4.5:1 over the brightest tile  [n=8 worst=5.87 'Build 1 · 5g'; ]
+  contrast 1280x800 sel: n=8 worst=5.87:1 ('Build 1 · 5g') base tile rgb(253, 246, 230)
+  frames 1280x800 sheet-open@2.5x: 92 frames in 1516 ms (60.7 fps)
+  frames 1280x800 sheet-open@2.5x BASE(0383): 91 frames in 1507 ms (60.4 fps)
+  base 1 2 height: 197 px
+  base 1 2 height: 352 px
+  base 1 2 height: 157 px
+  base 1 2 height: 157 px
+  base 3 6 height: 220 px
+  base 3 6 height: 331 px
+  base 3 6 height: 235 px
+  base 3 6 height: 157 px
+PASS  360x640: backdrop blur costs <= 20% of frame time  [base 60.2 fps -> new 60.9 fps (+1.2%)]
+PASS  1280x800: backdrop blur costs <= 20% of frame time  [base 60.4 fps -> new 60.7 fps (+0.5%)]
+PASS  1280x800: menu sheet did not grow against 0383  [352 -> 328 px]
+PASS  1280x800: research sheet did not grow against 0383  [157 -> 139 px]
+PASS  1280x800: sel sheet did not grow against 0383  [157 -> 155 px]
+PASS  360x640: menu sheet did not grow against 0383  [331 -> 328 px]
+PASS  360x640: research sheet did not grow against 0383  [235 -> 235 px]
+PASS  360x640: sel sheet did not grow against 0383  [157 -> 155 px]
+
+132 checks, 0 FAIL

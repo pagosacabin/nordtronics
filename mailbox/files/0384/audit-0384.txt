@@ -1,0 +1,11 @@
+SERVED PAGE https://nordtronics.io/pocket-conquest-preview/  (md5 7ecdd9f54c50da234975d33b9aa86593, 4474971 bytes)
+surface                sheet          background                 backdrop-filter                ink
+#sheetAttack           sheetAttack    rgba(38, 27, 17, 0.7)      blur(12px) saturate(1.12)      rgb(243, 230, 201)
+#attackPanel           sheetAttack    rgba(26, 18, 12, 0.55)     none                           rgb(243, 230, 201)
+#sheetResearch         sheetResearch  rgba(38, 27, 17, 0.7)      blur(12px) saturate(1.12)      rgb(243, 230, 201)
+#sheetMenu             sheetMenu      rgba(38, 27, 17, 0.7)      blur(12px) saturate(1.12)      rgb(243, 230, 201)
+#turnPanel             sheetMenu      rgba(26, 18, 12, 0.55)     none                           rgb(243, 230, 201)
+#mode-friend           sheetMenu      rgba(26, 18, 12, 0.55)     none                           rgb(243, 230, 201)
+.panel                 sheetMenu      rgba(26, 18, 12, 0.55)     none                           rgb(243, 230, 201)
+#sheetSel              sheetSel       rgba(38, 27, 17, 0.7)      blur(12px) saturate(1.12)      rgb(243, 230, 201)
+#selPanel              sheetSel       rgba(26, 18, 12, 0.55)     none                           rgb(243, 230, 201)
