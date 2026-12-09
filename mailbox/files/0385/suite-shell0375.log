@@ -1,0 +1,80 @@
+HUD data rows: 3
+    side nord active :: NordholdFrosthold🪙 10+5/turntiles 1armies 3
+    turnbox :: Turn1Nordhold
+    side ember :: Ember CourtEmberhold🪙 10+5/turntiles 1armies 4
+bar: [760, 844] hud: [0, 110] band: [0, 844] frame: [9, 0, 372, 844]
+    bar button barMenuBtn      58x58  at x= 23 right= 81  Menu
+    bar button barResearchBtn  58x58  at x=113 right=171  Research
+    bar button undoBtn         58x58  at x=203 right=261  Undo
+    bar button endTurnBtn      74x74  at x=293 right=367  End turn — Nordhold
+PASS  2a the bar has four visible buttons  [['barMenuBtn', 'barResearchBtn', 'undoBtn', 'endTurnBtn']]
+PASS  2b every bar button is a >= 44 px tap target  [[('barMenuBtn', 58, 58), ('barResearchBtn', 58, 58), ('undoBtn', 58, 58), ('endTurnBtn', 74, 74)]]
+PASS  2c End Turn is the rightmost button  [{'id': 'endTurnBtn', 'w': 74, 'h': 74, 'x': 293, 'right': 367, 'label': 'End turn — Nordhold', 'visible': True}]
+PASS  2d End Turn is the largest button  [{'id': 'endTurnBtn', 'w': 74, 'h': 74, 'x': 293, 'right': 367, 'label': 'End turn — Nordhold', 'visible': True}]
+PASS  2e the HUD floats above a full-viewport band that reaches the screen's bottom edge  [hud=[0, 110] band=[0, 844] clientH=844]
+PASS  3a the board plate sits between the HUD and the bar  [plate=[20, 254, 350, 357] hud=[0, 110] bar=[760, 844]]
+PASS  1 plain board at 390x844 does not scroll  [scrollH=844 bodyH=0 clientH=844 scrollY=0]
+PASS  1 research sheet at 390x844 does not scroll  [scrollH=844 bodyH=0 clientH=844 scrollY=0]
+PASS  1 menu sheet at 390x844 does not scroll  [scrollH=844 bodyH=0 clientH=844 scrollY=0]
+PASS  1 plain board at 360x640 does not scroll  [scrollH=640 bodyH=0 clientH=640 scrollY=0]
+PASS  1 research sheet at 360x640 does not scroll  [scrollH=640 bodyH=0 clientH=640 scrollY=0]
+PASS  1 menu sheet at 360x640 does not scroll  [scrollH=640 bodyH=0 clientH=640 scrollY=0]
+PASS  1 plain board at 320x568 does not scroll  [scrollH=568 bodyH=0 clientH=568 scrollY=0]
+PASS  1 research sheet at 320x568 does not scroll  [scrollH=568 bodyH=0 clientH=568 scrollY=0]
+PASS  1 menu sheet at 320x568 does not scroll  [scrollH=568 bodyH=0 clientH=568 scrollY=0]
+PASS  1 the selection dock (field orders) does not scroll the page at 390x844  [scrollH=844 bodyH=0 clientH=844]
+PASS  3b the selection dock opened itself for a build tile  [{'sheetResearch': False, 'sheetSel': True, 'sheetAttack': False, 'sheetMenu': False}]
+field-orders hosts: {'mcMinus': 'selection sheet (field orders dock)', 'mcVal': 'selection sheet (field orders dock)', 'mcPlus': 'selection sheet (field orders dock)', 'buildBtn': 'selection sheet (field orders dock)', 'buildMaxBtn': 'selection sheet (field orders dock)'}
+PASS  3l the build controls live inside the field-orders dock  [{'mcMinus': {'host': 'selection sheet (field orders dock)', 'display': 'block', 'visible': True, 'box': [44, 44]}, 'mcVal': {'host': 'selection sheet (field orders dock)', 'display': 'block', 'visible': True, 'box': [18, 18]}, 'mcPlus': {'host': 'selection sheet (field orders dock)', 'display': 'block', 'visible': True, 'box': [44, 44]}, 'buildBtn': {'host': 'selection sheet (field orders dock)', 'display': 'block', 'visible': True, 'box': [87, 44]}, 'buildMaxBtn': {'host': 'selection sheet (field orders dock)', 'display': 'block', 'visible': True, 'box': [98, 44]}}]
+PASS  3c the Research sheet is open above the bar and the board is still visible  [sheets={'sheetResearch': True, 'sheetSel': False, 'sheetAttack': False, 'sheetMenu': False} frame=[9, 0, 372, 844]]
+PASS  3d one sheet at a time (no other sheet open with Research)  [{'sheetResearch': True, 'sheetSel': False, 'sheetAttack': False, 'sheetMenu': False}]
+PASS  3e Research dismisses back to the board
+PASS  3f the Attack sheet opens for a staged assault  [{'from': 'B7', 'to': 'C7'} {'sheetResearch': False, 'sheetSel': False, 'sheetAttack': True, 'sheetMenu': False}]
+PASS  3g the board is still visible above the Attack sheet  [[9, 0, 372, 844]]
+attack sheet hosts: {'attackGo': 'Attack sheet', 'attackCancel': 'Attack sheet'}
+PASS  3k the attack controls live inside the Attack sheet  [{'from': 'B7', 'to': 'C7'}]
+mid-assault hosts: {'from': 'C7', 'to': 'D7', 'cap': 'B7', 'made': True, 'assault': True} {'assaultGo': 'Attack sheet', 'assaultStop': 'Attack sheet'}
+PASS  3k2 the mid-assault controls live inside the Attack sheet  [{'assaultGo': {'host': 'Attack sheet', 'display': 'block', 'visible': True, 'box': [149, 44]}, 'assaultStop': {'host': 'Attack sheet', 'display': 'block', 'visible': True, 'box': [80, 44]}}]
+PASS  3n a running assault cannot dismiss its Attack sheet  [{'open': True, 'stop': True, 'assault': True}]
+PASS  3n2 another sheet cannot replace the running assault's sheet  [{'attack': True, 'research': False}]
+PASS  3h the zoomed board is clipped inside its frame (inside the band)  [{'z': 2.5, 'band': [0, 844], 'frame': [0, 844], 'vp': [118, 836], 'hudBottom': 109.546875, 'barTop': 760}]
+PASS  3i the zoomed board stays clear of the HUD and is clipped at the frame's bottom edge  [{'z': 2.5, 'band': [0, 844], 'frame': [0, 844], 'vp': [118, 836], 'hudBottom': 109.546875, 'barTop': 760}]
+dynamic hosts: {'researchConfirm': 'Research sheet', 'mcMinus': None, 'mcVal': None, 'mcPlus': None, 'buildBtn': None, 'buildMaxBtn': None, 'assaultGo': None, 'assaultStop': None, 'attackGo': 'Attack sheet', 'attackCancel': 'Attack sheet'}
+PASS  3j the research confirm appears inside the Research sheet  [{'host': 'Research sheet', 'display': 'flex', 'visible': False, 'box': [0, 0]}]
+PASS  2f every persistent scoreboard/panel/control id still exists in the DOM  [[]]
+    map verLine          -> top HUD
+    map modeBadge        -> top HUD
+    map scoreboard       -> top HUD
+    map techBar          -> Research sheet
+    map colheads         -> board band
+    map boardViewport    -> board band
+    map boardZoom        -> board band
+    map board3d          -> board band
+    map board            -> board band
+    map fxLayer          -> board band
+    map boardSheen       -> board band
+    map readyLayer       -> board band
+    map zoomCtl          -> board band
+    map zoomOutBtn       -> board band
+    map zoomResetBtn     -> board band
+    map zoomInBtn        -> board band
+    map banner           -> game (no band)
+    map selPanel         -> selection sheet (field orders dock)
+    map attackPanel      -> Attack sheet
+    map endTurnBtn       -> bottom action bar
+    map undoBtn          -> bottom action bar
+    map newGameBtn       -> Menu sheet
+    map gameMenuBtn      -> Menu sheet
+    map log              -> Menu sheet
+    map barMenuBtn       -> bottom action bar
+    map barResearchBtn   -> bottom action bar
+    map sheetSel         -> selection sheet (field orders dock)
+    map sheetResearch    -> Research sheet
+    map sheetAttack      -> Attack sheet
+    map sheetMenu        -> Menu sheet
+BASE HUD: ['NordholdFrosthold🪙 10+5/turntiles 1armies 3', 'Turn1Nordhold', 'Ember CourtEmberhold🪙 10+5/turntiles 1armies 4']
+NEW  HUD: ['NordholdFrosthold🪙 10+5/turntiles 1armies 3', 'Turn1Nordhold', 'Ember CourtEmberhold🪙 10+5/turntiles 1armies 4']
+PASS  Z no page errors during the whole run  [[]]
+
+32 case(s), 0 failed
+RESULT: ALL PASS

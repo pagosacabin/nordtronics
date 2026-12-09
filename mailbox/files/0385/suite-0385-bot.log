@@ -1,0 +1,68 @@
+PASS  A0 page loads with no error
+== A trajectories (7x7, fog on, Normal both seats)
+  turn  driven (t/a/g/+inc)    legacy (t/a/g/+inc)   
+  seed 7000 (driven seat nord)
+  t2     3t  6a   4g +11        3t  5a   2g +9       
+  t3     4t  8a   0g +13        5t  5a   1g +13      
+  t5     5t 11a   1g +17        9t  6a   1g +21      
+  t8     8t 20a   3g +25       14t 14a   1g +31      
+  t10   13t 30a   2g +37       12t 24a   1g +27      
+  seed 7101 (driven seat ember)
+  t2     4t  6a   7g +11        2t  2a   0g +7       
+  t3     6t 12a   3g +15        4t  3a   2g +11      
+  t5    11t 17a   4g +27        8t  3a  13g +19      
+  t8    22t 32a   2g +51        9t 10a  12g +21      
+  t10   26t 51a   2g +61       13t 22a   1g +32      
+  seed 7202 (driven seat nord)
+  t2     4t  5a   7g +11        3t  5a   2g +11      
+  t3     7t  8a   3g +17        5t  5a   3g +15      
+  t5    11t 15a   3g +25        9t  9a   3g +24      
+  t8    21t 34a   2g +45       15t 25a   2g +45      
+  t10   21t 44a   2g +47       19t 36a   1g +50      
+  median tiles t3: driven 5.0 vs legacy 5.0 | t8: driven 16.0 vs legacy 11.0
+PASS  A1 driven median tiles at t8 > legacy  [16.0 vs 11.0]
+== B spend/expansion (driven Normal vs driven Normal, n=40)
+  median banked gold at turn 8: 2 (bar <= 10)
+  idle-gold turns: 1 / 1104 = 0.1% (bar < 10%)
+PASS  B1 median banked gold at t8 <= 2x army cost  [2]
+PASS  B2 idle-gold turns < 10%  [0.1%]
+  BASELINE legacy-vs-legacy (same seeds): median gold t8 2.0, idle 0.5%, median tiles t3 5.0 t8 13.0
+  median tiles t8 by seat: nord 17.0 ember 17
+PASS  B3 no seat systematically stalls (within 15%)  [nord 17.0 ember 17]
+  median tiles t3 by seat: nord 6.0 ember 6.0
+== C competence mirror (driven vs legacy, n=40, seats alternated)
+  driven wins 28 / 40 = 70.0%
+PASS  C1 driven Normal beats legacy Normal >= 60%  [70.0%]
+== D tier separation (n=40)
+  Advanced beats driven Normal: 62.5%
+PASS  D1 Advanced beats driven Normal >= 60%  [62.5%]
+  Noob beats driven Normal: 12.5% (bar <= 40%)
+PASS  D2 Noob loses to driven Normal >= 60%  [12.5%]
+  Advanced-vs-Advanced seat split: 47.5% / 52.5%
+PASS  D3 no Advanced seat above 65%  [47.5%]
+== G 8x8 (n=40)
+  median game length 29.0 plies, unfinished at cap 80: 0
+  median tiles t8 by seat: nord 16 ember 17
+  median banked gold t8: 2.0
+PASS  G1 no 8x8 game unfinished at the declared ply cap  [0]
+PASS  G2 8x8 median banked gold t8 <= 2x army cost  [2.0]
+  8x8 driven vs legacy: 80.0% driven wins
+PASS  G3 8x8 driven beats legacy >= 60%  [80.0%]
+== E parked fixes (scripted)
+  snipe: capital armies 1 -> 2, gold 12 -> 2, techs []
+PASS  E1 emergency build at a snipe-able capital  [2]
+PASS  E2 no tech bought while the capital is threatened
+  winning trade: town D1 owner nord -> ember
+PASS  E3 winning trade takes the town  [ember]
+  defer: techs 0 -> 0, armies 3 -> 6, gold left 5
+PASS  E4 tech deferred under threat (armies bought instead)  [{'techsBefore': 0, 'techsAfter': 0, 'capArmies': 3, 'armiesBefore': 3, 'armiesAfter': 6, 'goldAfter': 5}]
+== F fog honesty
+  hidden town owner after 4 turns: None | revealed town owner: ember
+  hidden stack -> capital armies 1 (gold 7) | revealed -> 2 (gold 2)
+PASS  F1 hidden town is not taken (no peeking)
+PASS  F2 revealed town is taken  [ember]
+PASS  F3 hidden stack triggers no emergency build  [1]
+PASS  F4 revealed stack does  [2]
+
+SUMMARY: 20 checks, 0 failed
+errors: []

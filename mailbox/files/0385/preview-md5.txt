@@ -1,0 +1,10 @@
+0385 preview / live verification (independent curl, 2026-12-09 ~15:54 MST)
+preview  https://nordtronics.io/pocket-conquest-preview/  http=200
+  md5 c988467203717f79357bf53298694539  bytes 4486583
+  previous md5 0ee401c7fbf049add21c0a78a2630dac  bytes 4475454  (0384 tip)
+  backout index.html.bak-0385 on deploy@89.117.21.105:/var/www/nordtronics/pocket-conquest-preview/
+  host-side md5 of the installed file: c988467203717f79357bf53298694539 (matches the local worktree)
+live 0.8  https://nordtronics.io/pocket-conquest/  http=200
+  md5 f39b193b423408d7c1c7218d82d5f3cc  bytes 2338238  (unchanged, same as the 0384 record)
+served-page probe: aiNormalDrivenTurn + aiNormalTurnLegacy both present in the served bytes;
+  12 mirror games on the SERVED page, driven seat won 8/12.
