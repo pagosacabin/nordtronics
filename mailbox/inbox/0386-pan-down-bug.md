@@ -1,7 +1,7 @@
 ---
 task_id: "0386"
 status: inbox
-iteration: 1
+iteration: 2
 proof: []
 notes: "Stephen playtest bug Dec 9 2026 (14:56 MST, screenshot, 7x7 turn 10): board panned/zoomed with the diamond occupying the top ~55% of the screen and empty table below; Stephen cannot pan the board down ('I can't move down the screen'). Suspect: 0383's AUTOPAN.dy additive offset interacting with the 0369 gesture clamp — pan range in the downward direction collapses at this zoom/offset state. Stephen trying zoom-out as a workaround. Game state at bug: Nordhold 31 tiles/+74/117g/31 armies vs Ember 6/+15/23g/13."
 expect-reply-within: 6h
@@ -24,7 +24,7 @@ Stephen's Dec 9, 2026 playtest (14:56 MST screenshot): 7×7 game, turn 10, board
 Current stack: base on the latest preview tip at claim time (0384/0385 if staged, else 0383 tip `72d16d9`) — declare the base. If 0385 (bot policy) is in flight on a disjoint branch, this fix stacks on the UI line and declares the merge order. Live 0.8 untouched.
 
 ## Task
-1. **Reproduce first.** Recreate the stuck state in the harness: zoom ~2.5×, board offset so its bottom vertex sits mid-viewport (with and without a prior auto-pan dy from a selection), then attempt pan down/up/left/right by synthetic drags. Report which states trap which directions — the reproduction table is part of the proof, including whether Stephen's zoom-out workaround escapes the trap.
+1. **Reproduce first.** Recreate the stuck state in the harness: zoom ~2.5×, board offset so its bottom vertex sits mid-viewport (with and without a prior auto-pan dy from a selection), then attempt pan down/up/left/right by synthetic drags. Report which states trap which directions — the reproduction table is part of the proof. **Workaround evidence (Stephen, Dec 9, 2026, 14:59 MST): leaving to the menu, refreshing the page, and continuing the game escapes the trap** — the stuck state lives in the live transform/session state, not the saved game, and the resume path restores a sane pan. The reproduction must therefore drive the trap through in-session gestures (zoom/pan/selection sequence), and the fix must make the trap unreachable in-session, not merely recoverable by reload.
 2. **Fix the clamp** so pan range is computed from the board's true transformed bounds (including dy) at every zoom: the board can always be panned until any board corner reaches the viewport center band, and no direction's range collapses while board content exists off-screen in that direction. Preserve 0369 gesture semantics (no fighting the finger, no snap-back on close) and 0383's manual-zoom-framing rule.
 3. **Regression-proof the family:** pan reachability checks at 1×, 1.5×, 2.5×, max zoom × {no selection, selection open (dy active), after manual zoom} × {6×5, 7×7, 8×8}: from a centered start, pan to each of the four extremes and assert the corresponding board edge/corner rect enters the visible band; assert pan range > 0 in every direction where board content is off-screen.
 
