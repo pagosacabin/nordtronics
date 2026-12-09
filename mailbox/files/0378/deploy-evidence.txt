@@ -1,0 +1,32 @@
+0378 deploy evidence (2026-12-09, MST)
+=====================================
+
+branch        hermes/0378-merge-deselect
+tip (origin)  0f896d2bfcc5774497f8e5509b6c7f8267edf6cc
+git ls-remote --heads origin hermes/0378-merge-deselect
+              0f896d2bfcc5774497f8e5509b6c7f8267edf6cc  refs/heads/hermes/0378-merge-deselect
+git show 0f896d2:pocket-conquest-page/index.html  md5 1cf23fc600fdf92af2b7e3511dccbef9
+worktree     pocket-conquest-page/index.html      md5 1cf23fc600fdf92af2b7e3511dccbef9
+bytes        3662268
+
+preview BEFORE  https://nordtronics.io/pocket-conquest-preview/index.html  HTTP 200
+                md5 6a1a5fcb2f18d8051dca6eda13645723  3657830 B  (= 0375 tip 0a0dcda)
+host before     deploy@89.117.21.105:/var/www/nordtronics/pocket-conquest-preview/index.html
+                md5 6a1a5fcb2f18d8051dca6eda13645723
+
+deploy          scp index.html -> /tmp/index.html.0378
+                sudo cp -p index.html index.html.bak-0378
+                sudo install -o www-data -g www-data -m 644 /tmp/index.html.0378 index.html
+host AFTER      md5 1cf23fc600fdf92af2b7e3511dccbef9  index.html
+                md5 6a1a5fcb2f18d8051dca6eda13645723  index.html.bak-0378   (back-out)
+
+preview AFTER   https://nordtronics.io/pocket-conquest-preview/index.html?cb=0378  HTTP 200
+                md5 1cf23fc600fdf92af2b7e3511dccbef9  3662268 B  == branch tip bytes
+
+LIVE 0.8        https://nordtronics.io/pocket-conquest/  HTTP 200
+                md5 f39b193b423408d7c1c7218d82d5f3cc before AND after  (untouched)
+
+Layout measurement (settings screen, no horizontal overflow)
+  viewport 320 -> scrollWidth 320 ; 360 -> 360 ; 390 -> 390 ; 430 -> 430
+  at <=390 px the two 162x40 buttons stack in the row (panel 20..370 at 390);
+  at 430 px they sit side by side (33..195, 203..365). No paint outside the frame.

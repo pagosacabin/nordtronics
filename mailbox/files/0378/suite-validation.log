@@ -1,0 +1,26 @@
+PASS  1 giant shape code is rejected  [{'threw': True, 'msg': 'That code asks for a 10000x10000 board; Pocket Conquest plays boards from 4 to 12 columns and rows.', 'ms': 0.8000001907348633}]
+PASS  1 ... with the friendly board-size message  [That code asks for a 10000x10000 board; Pocket Conquest plays boards from 4 to 12 columns and rows.]
+PASS  1 ... in well under a second (no giant board was built)  [0.8 ms]
+PASS  1b a shape inferred from huge tile ids is rejected too  [{'threw': True, 'msg': 'That code asks for a 1x20 board; Pocket Conquest plays boards from 4 to 12 columns and rows.', 'ms': 0}]
+PASS  1c a legal 7x7 code still decodes  [{'threw': False, 'cols': 7, 'rows': 7}]
+PASS  2 unknown owner decodes as neutral  [neutral]
+PASS  2 ember owner decodes unchanged  [ember]
+PASS  2 neutral owner decodes unchanged  [neutral]
+PASS  3 negative gold clamps to 0
+PASS  3 huge gold clamps to 9999  [9999]
+PASS  3 in-range gold is unchanged  [[12, 40]]
+PASS  4 unknown treasure kind decodes as no treasure
+PASS  4 a legal treasure survives intact  [{'kind': 'gold', 'bonus': 'attack'}]
+PASS  4 an illegal bonus is dropped, the legal kind kept  [{'kind': 'relic', 'bonus': None}]
+PASS  4b a third-side winner decodes as no winner
+PASS  4b a negative ply decodes as 1  [1]
+PASS  4b a negative army count clamps to 0
+PASS  4b negative militia/barbarians clamp to 0  [militia=0 barbarians=0]
+PASS  4b a negative acquiredPly clamps to 0
+PASS  4b an absurd army count clamps to 9999  [9999]
+PASS  4b a real winner and ply survive unchanged  [winner='ember' ply=12]
+PASS  5 a valid 7x7 PC3 code re-encodes identically  [{'c7_eq': True, 'c6_eq': True, 'c7_prefix': 'PC3.', 'c6_prefix': 'PC1.'}]
+PASS  5 a valid legacy 6x5 PC1 code re-encodes identically  [{'c7_eq': True, 'c6_eq': True, 'c7_prefix': 'PC3.', 'c6_prefix': 'PC1.'}]
+PASS  no page errors
+
+RESULT: ALL PASS
