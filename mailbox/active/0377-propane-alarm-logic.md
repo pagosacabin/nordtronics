@@ -1,13 +1,16 @@
 ---
 task_id: "0377"
 title: "Propane alarm logic: empirical threshold + latch-until-acknowledged"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 filed_by: juno
 filed_at: "2026-12-09T09:12:00-07:00"
 expect_reply_within: 6h
 proof: []
 notes: "Stephen decided 2026-12-09 09:11 MST: empirical threshold + latch until acknowledged (Juno recommendation, Hermes lean). Supersedes the old 2.50 V convention."
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-09T16:45:23+00:00"
+lease_until: "2026-12-09T18:15:23+00:00"
 ---
 
 # 0377 — Propane alarm logic: empirical threshold + latch-until-acknowledged
