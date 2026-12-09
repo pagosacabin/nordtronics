@@ -1,11 +1,14 @@
 ---
 task_id: "0376"
 title: "Hermes: take a Backup & Transfer zip of the Hermes home and report its size"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed Dec 9, 2026, 08:03 MST on Stephen's word ('Lets set this as a task and see how large it is'), from the Dec 9 daily-learning finding: Hermes can back up its whole home to a zip and restore/move it with an undo point (Backup & Transfer, verified in the official docs). Installed version on record is v0.23.6; whether Backup & Transfer exists in the installed version is part of what this task establishes."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-09T16:27:54+00:00"
+lease_until: "2026-12-09T17:57:54+00:00"
 ---
 
 # 0376 — Hermes: Backup & Transfer zip of the Hermes home — size report
