@@ -1,7 +1,7 @@
 ---
 task_id: "0388"
 status: inbox
-iteration: 2
+iteration: 3
 proof: []
 notes: "Stephen playtest of the frame Dec 9 2026 (15:51-15:52 MST, two photos): Christy set displays WRONG — images sideways/rotated and colors blue-shifted (orange window frames render blue, white skeleton costume renders cyan). Juno diagnosis: (1) orientation — cards were built as 640x480 landscape rasters from portrait originals; the frame scans portrait, and the 90-degree rotation applied at load produces sideways/stretched images; (2) color — R/B channel order reversed vs firmware expectation (converter packing r4g2b0 was never verified byte-for-byte against a known card file, per its own docstring). Juno staged two portrait-native test cards (480x640 raster, top-anchored 3:4 crop, dithered): mailbox/files/0388/TEST1-r4g2b0.BIN and TEST1-b4g2r0.BIN (LIVE0001 skeleton photo). Ground truth available: the 0387 card snapshot contains the frame's own camera captures, which displayed correctly."
 expect-reply-within: 6h
@@ -32,7 +32,7 @@ Ground truth: the 0387 snapshot of the old card holds the frame's own camera cap
 1. Ground-truth decode staged: the winning {raster, packing} combination named, with decode PNGs showing why the others fail (sideways and/or blue-shifted).
 2. Test card passes Stephen's eyes: upright, natural colors (skeleton costume white/black, skin natural, window frames orange).
 3. Corrected 11-card set: decode-backs visually match originals (Juno checks), on-card checksums 11/11, Stephen confirms the frame cycles correctly.
-4. The Facebook pair (Halloween crew, Tristan & Bart — being fetched separately) will use this proven pipeline; not part of this task's load unless Stephen says otherwise.
+4. The Facebook pair rides this task's proven pipeline and loads with the corrected set: `LIVE0013.BIN` (Halloween crew, from the page download 2048×1653) and `LIVE0014.BIN` (Tristan & Bart, from Stephen's Nano Banana-cleaned copy — his explicit pick Dec 9, 2026, 16:01 MST over the page original). Both are staged under `mailbox/files/0388/` in ccw+b4g2r0 form; if the test card proves a different winner, regenerate both from their sources (Juno holds sources + crops) before loading. Final set = 13 cards (Christy 11 + FB 2); slot 12 retake still pending Stephen+Bethany photo.
 
 ## Constraints
 - No firmware change. 0358 remains separate/unauthorized.
