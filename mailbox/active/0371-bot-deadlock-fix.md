@@ -1,10 +1,13 @@
 ---
 task_id: "0371"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-08 at Stephen's direction: the pre-existing fog-on bot deadlock Hermes declared in 0369 deserves a fix. Stephen's words: 'by any time or any means the computer game if it's like human versus computer the computer deserves the uptick on that and then we can do a full test to see how what the balance is after that just for testing purposes.' Latitude on mechanism and timing is his explicit grant."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-09T00:06:11+00:00"
+lease_until: "2026-12-09T01:36:11+00:00"
 ---
 
 # 0371 — Pocket Conquest: fix the fog-on bot deadlock, then full balance test
