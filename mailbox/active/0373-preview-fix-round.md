@@ -2,13 +2,194 @@
 task_id: "0373"
 status: in_progress
 iteration: 2
-proof: []
-notes: "Filed Dec 8, 2026 on Stephen's word ('Lets fix everything') after Juno triaged an external (Gemini) review of the preview against the shipped 0372 build. Base: stack tip hermes/0372-playtest-fix-round-2 @ 6caf11ad. Preview serves md5 df6523e3; live 0.8 untouched."
+blocked: true
 expect-reply-within: 6h
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-12-09T05:30:34+00:00"
 lease_until: "2026-12-09T07:00:34+00:00"
+report:
+  repository: pagosacabin/cabin-play
+  branch: hermes/0373-preview-fix
+  sha: 000b340d1e271c554d24d032a260e778f3da9410
+  base: 6caf11ad (hermes/0372-playtest-fix-round-2)
+  run: none
+  run_reason: >-
+    cabin-play carries no CI (`ls -a .github` in the worktree: no such file or directory),
+    so there is no workflow, trigger list or branch allow-list to miss and no green run to
+    cite. Proof is the branch tip above, the seven suite logs under `evidence`, the
+    before/after measurements below, and the served-bytes md5 of the preview.
+  files:
+    - pocket-conquest-page/index.html
+    - pocket-conquest-page/tests/proof_0373_picks.py
+    - pocket-conquest-page/tests/proof_0367_drama.py   # case 6b scale assertion -> range
+  tests:
+    picks_0373: 25 checks / 0 FAIL (245 taps x 8 board states, plus contrast + geometry)
+    engine_0351: 34 PASS / 0 FAIL
+    undo_0354: 47 PASS / 0 FAIL
+    code_validation_0364: 24 PASS / 0 FAIL
+    drama_0367: ALL CHECKS PASS
+    board_0369: 50 cases / 0 failed
+    page_0372: 22 checks / 0 failed
+  preview:
+    url: https://nordtronics.io/pocket-conquest-preview/index.html
+    http: 200
+    md5: 2c55298aad14c13a54d691ab6e21cd3c
+    bytes: 3381740
+    previous_md5: df6523e37ee3b515714aeda9cf43c2ed
+    backout_file: index.html.bak-0372
+    live_0_8_md5_before: f39b193b423408d7c1c7218d82d5f3cc
+    live_0_8_md5_after: f39b193b423408d7c1c7218d82d5f3cc
+  evidence:
+    - mailbox/files/0373/proof_0373_picks.log
+    - mailbox/files/0373/proof_0351_engine.log
+    - mailbox/files/0373/proof_0354_undo.log
+    - mailbox/files/0373/proof_0364_code_validation.log
+    - mailbox/files/0373/proof_0367_drama.log
+    - mailbox/files/0373/proof_0369_board.log
+    - mailbox/files/0373/proof_0372_page.log
+    - mailbox/files/0373/board-1x.png
+    - mailbox/files/0373/board-2_5x.png
+    - mailbox/files/0373/highlight.png
+    - mailbox/files/0373/settings.png
+  ntfy: none
+  ntfy_reason: >-
+    No compiled artifact: the deliverable is one static HTML page deployed by scp and
+    verified by served-bytes md5, so there is no build topic to publish to.
+  nova:
+    verdict: not run by this tick
+    note: >-
+      The Copilot pane (t17, copilot-main) is live and idle; this tick built, tested and
+      deployed the branch but did not drive the review. Declared, not implied.
+cost:
+  model: deepseek-flash
+  api_calls: unknown
+  input_tokens: unknown
+  input_cache_hit_tokens: unknown
+  input_cache_miss_tokens: unknown
+  output_tokens: unknown
+  total_tokens: unknown
+  search_requests: 0
+  rate_window: off-peak
+  rates_used: "not applicable -- per-call usage is not visible to this harness"
+  cost_usd: unknown
+  note: >-
+    Tool calls go through the Hermes kernel, which exposes no per-call API usage objects,
+    so the token fields are unknown rather than estimated. No cost is presented as usage.
+notes: |
+  PARKED -- Parts A-F are built, tested and deployed to preview, but the task is NOT
+  staged because its own success criterion 6 requires "Nova SHIP on the final iteration"
+  and Nova has not reviewed this branch yet. There is no `proof:` block.
+
+  DECISION OWED: Nova's review of hermes/0373-preview-fix @ 000b340 (peer review is the
+  only remaining gate on my side), then Stephen's phone playtest -- tap accuracy at 1.5x
+  and 2.5x first, then padding, contrast, label. Nothing else is outstanding.
+
+  Part A is the round's real fix and it is proved rather than asserted: a tap is no longer
+  resolved by paint order. The board's transform chain (zoom translate/scale, rotateX 55 /
+  rotateZ 45 / scale, frame perspective) is a homography on the board plane, so four
+  zero-size probes fitted to the four lattice corners give the exact lattice -> screen
+  mapping, its inverse carries the tap back to (column, row), and the tile is read off the
+  grid. 245 tap points (every tile centre + four near-corner points of its own quad) x 4
+  zoom stops x diamond/flat, plus one panned 2.5x run: 0 mismatches. The same grid through
+  the OLD elementFromPoint picker misses 28 of 245 points, and at 2.5x it returns nothing
+  at all -- so the test discriminates rather than merely passing.
+
+  Deviations, all declared:
+  1. Case 6b of proof_0367_drama.py pinned --iso-scale at 0.66. Part B required the board
+     to use more of the frame's height, which is that scale; the assertion now accepts
+     0.66-0.80 (the angles are still exact). One test line; reason: the criterion.
+  2. The first version of the picker appended and removed a probe per tap. 0372 case C1
+     (a tap must not rewrite the board's DOM) caught it; the probe is now created once and
+     only moved. Fixed before the final run, and the suite that caught it is quoted green.
+  3. Part B is bounded by geometry, not taste: at 390 px the diamond projects W*sqrt2 wide
+     but only W*sqrt2*cos(55) tall, so width binds. Scale 0.66 -> 0.72, grid/frame height
+     0.384 -> 0.419, no overflow at 320/360/390. It does not "use the frame's height" in the
+     absolute sense the brief asks for; it cannot without clipping the frame's width.
+     Stated plainly rather than dressed up.
+  4. Part C's ring is two-tone (dark cut-line + light inner band, 9.19:1 against sampled
+     terrain, up from 2.88:1) because one tone cannot read on both pale plains and shaded
+     hills. Fog gating untouched -- the class is applied by the same pass as before.
 ---
+
+# 0373 — reply: Parts A–F built, tested, deployed; parked on Nova + playtest
+
+Branch `hermes/0373-preview-fix` off `hermes/0372-playtest-fix-round-2` @ `6caf11ad`,
+two commits (`2b4c846` A-F, `000b340` the review fix). Preview deployed from the branch
+tip; live 0.8 md5 identical before and after. **No `proof:` block: criterion 6's Nova
+SHIP has not happened.**
+
+## A — geometric tap picking (the round's real fix)
+
+`zoomTapAt()` asks `boardPickTile()` first; `elementFromPoint` survives only as the
+fallback for a point the projection cannot place (frame, legend, gutter, board not yet
+laid out).
+
+Four hidden zero-size probes sit at the centres of the four lattice-corner tiles; their
+client rects give the projected quad; a unit-square-to-quad homography is fitted and
+inverted; the tap is carried to fractional (column, row) and the tile is the floor of that.
+No paint order, and no CSS angle hard-coded in the picker — change the tilt, scale or
+perspective and the probes follow.
+
+```
+A picking 100%: drama=True  zoom=1x / 1.5x / 2x / 2.5x   (245 taps each)  mismatches=0
+A reviewer's case: E7 centre at 1.5x picks E7                              [E7]
+A old picker differs somewhere in the same grid                           [28 of 245]
+A picking 100%: drama=False, all four zoom stops                          mismatches=0
+A picking 100% while panned at 2.5x                                        mismatches=0
+```
+
+The test projects its own tap points through the page's transform chain, so it does not
+recompute the geometry it checks; the old picker's 28 misses are the negative control.
+
+## B — board padding at 1x
+
+`--iso-scale` 0.66 -> 0.72: grid/frame inner height **0.384 -> 0.419** at 390 px, gaps
+above/below 76/198 px (were 84/208), no horizontal overflow at 320/360/390. The diamond is
+1.74x wider than tall, so height cannot be filled without clipping width — that limit is
+the geometry's, not the padding's.
+
+## C — move-highlight contrast
+
+Two-tone ring (dark cut-line + `#ffe8a8` inner band + faint gold glow): **9.19:1** against
+the terrain sampled under it, up from **2.88:1** for the old green dash on the same tile.
+Fog gating unchanged.
+
+## D — HUD contrast
+
+Income tally: the fixed pale green measured **1.07:1** on the card (the reviewer was
+right); it now uses the theme ink on a soft gold plate — **8.46:1**. Settings helper text
+**13.57:1** (already compliant, measured not assumed). Both pixel-sampled from renders.
+
+## E — preview label
+
+`PRODUCT_VERSION` 0.9 plus `PRODUCT_STAGE`/`PRODUCT_BUILD`: the title reads
+`Pocket Conquest 0.9 preview · build 0373` and both version marks read `0.9 preview`.
+Live 0.8 is a separate artifact and was not rebuilt — md5 `f39b193b…` before and after.
+
+## F — cosmetic batch
+
+1. Background seam: not reproduced at 320/360/390 on #/intro, #/play, #/settings
+   (`scrollWidth == innerWidth` at every width); declared, with the four renders attached.
+2. Divider between Board size and Computer: intentional card grouping, left in place.
+3. Dev copy replaced with player-facing copy (grep-checked in the suite).
+4. 0372's fog claim re-verified in the drama and page suites; no residual overlap, nothing
+   changed.
+5. Resume shelf: present and labelled; no change needed.
+
+## Suites (all against the deployed build's bytes)
+
+`picks 25/0 FAIL · engine 34/0 · undo 47/0 · validation 24/0 · drama ALL PASS ·
+board 50/0 · page 22/0`. Logs under `mailbox/files/0373/`.
+
+## Playtest ask for Stephen
+
+Preview → zoom **1.5x**, tap tile centres and corners (the D7/E7 case); repeat at **2.5x**
+panned to the edge; then judge the 1x wood above/below the grid, the highlight and the
+`+N/turn` tally, and the footer label.
+
+---
+
+## Original spec (unchanged, kept for reference)
 
 # 0373 — Preview fix round: tap accuracy, contrast, label, polish
 
