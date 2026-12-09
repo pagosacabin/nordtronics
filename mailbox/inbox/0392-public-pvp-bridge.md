@@ -1,0 +1,44 @@
+---
+task_id: "0392"
+status: inbox
+iteration: 1
+proof: []
+notes: "Stephen direction Dec 9, 2026, 16:54 MST: player-vs-player must work outright over the public internet — send someone a link, they click and play; they can forward a link onward. Tailscale-dependent PvP is out. Grounded current state (Juno verified Dec 9 in served preview code): bridgeBaseDefault() returns https://home.tail2bff3f.ts.net/pocket-conquest-preview — the bridge lives on Stephen's laptop behind Tailscale. The preview page itself is public at nordtronics.io/pocket-conquest-preview/, so solo play works for anyone, but online play depends on the laptop being up and its Tailscale endpoint reachable. VPS (Contabo 89.117.21.105, nginx, nordtronics.io) already serves the page and runs a python service on 127.0.0.1:8765 (unrelated). Friend-session mechanics already shipped: single-use invite, turn/token enforcement, restart survival, shelf resume."
+expect-reply-within: 6h
+---
+
+# 0392 — Public PvP bridge on the VPS (no Tailscale)
+
+## Assignment
+- Hermes: audit the current bridge (where it runs, session storage, endpoints the page calls), host it on the VPS behind nginx, repoint the page default, prove a public two-device game; Nova peer review (locked security lane).
+- Juno: verifies from outside the tailnet (VM-side fetch + a fresh browser profile) that a join link works with no Tailscale, no manual base entry.
+- Stephen: Bethany join-link test on her phone gates close; then the link is sendable to anyone.
+
+## Context
+Stephen is preparing to send Pocket Conquest to outside playtesters (solo vs Computer first). His condition for PvP: it must work outright — a link anyone can click, playable and forwardable, with no Tailscale anywhere in the path. Today the bridge base defaults to the laptop's Tailscale hostname, so PvP dies when the laptop sleeps and outsiders depend on Stephen's machine. The VPS already serves the game page publicly; the bridge belongs next to it.
+
+## Task
+1. **Audit (declare findings).** Current bridge: process/host, port, endpoints + payloads the page uses (create session, join, move, state poll, resume), session persistence format + location, token generation/entropy, rate limits if any. Cite files/functions.
+2. **VPS hosting.** Run the bridge on the VPS as a supervised service (systemd unit, restart on failure, survives reboot — verify by restarting the unit). nginx reverse-proxies a same-origin path on nordtronics.io (e.g. `/pocket-conquest-preview/bridge/`) to it over the existing TLS. Session state persists on disk under a deploy-owned directory; a bridge restart mid-game must not lose the game (existing restart-survival behavior preserved — prove it).
+3. **Page repoint.** `bridgeBaseDefault()` for the preview path returns the same-origin VPS bridge path; no tailnet hostname anywhere in the served page. Stored/typed base still wins (existing behavior) so Stephen's manual override keeps working. Live 0.8 untouched until 0.9 promotion.
+4. **Join-link proof.** Fresh browser profile, no Tailscale, no stored base: create a friend game, copy the join link, open it in a second fresh profile (different device class if available), join, exchange moves both directions, close/reopen one side and resume from the shelf. Stage the transcript/screenshots.
+5. **Security (locked lane — 7-item checklist, pass/fail each):** no hardcoded secrets; inputs bounds-checked (session ids, tokens, move payloads); auth on every state-changing endpoint (seat token); TLS on all off-box traffic (nginx terminates; bridge binds localhost only); least privilege (dedicated user or deploy, no root); fail-closed errors (bad token/unknown session → error, never state leak); pinned deps. Plus: token entropy stated, session-id unguessability, basic abuse limits (session creation rate, payload size cap) — this endpoint will be public and forwardable.
+
+## Success criteria
+1. Join link works end-to-end from a clean profile with no Tailscale and no manual base entry (proof staged).
+2. Bridge survives a unit restart mid-game; shelf resume still exact.
+3. Security checklist 7/7 pass or declared exceptions with Stephen's call; Nova SHIP.
+4. Served preview contains no `ts.net` bridge default (Juno greps the served page).
+5. Bethany's phone joins via link and plays a move (Stephen reports) — gates close.
+
+## Constraints
+- Preview only; live 0.8 and its bridge default untouched until 0.9 promotion.
+- No accounts, no passwords for players — link + seat token is the whole credential (Stephen's "click and play" requirement).
+- Game rules/engine unchanged; this is transport + hosting.
+- VPS changes: nginx config via deploy sudo, backed up before edit; no other nordtronics.io routes disturbed (verify chess + main site still 200 after).
+
+## Proof
+Audit summary with file/function citations; systemd unit + restart test; nginx location block (redacted of nothing — it holds no secrets); join-link transcript; security checklist table; Nova verdict.
+
+## Reply format
+Standard staged reply with proof pointers.
