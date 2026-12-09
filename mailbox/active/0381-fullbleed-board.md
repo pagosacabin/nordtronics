@@ -1,13 +1,16 @@
 ---
 task_id: "0381"
 title: "Pocket Conquest: full-bleed board to the bottom edge + translucent bottom bar"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 filed_by: juno
 filed_at: "2026-12-09T10:28:00-07:00"
 expect_reply_within: 6h
 proof: []
 notes: "Stephen, Dec 9, 2026: push the game board all the way to the bottom and make the bottom buttons semi-transparent (Polytopia-style) — better screen usage, and the translucency shows there's board (and action) beneath. Stacks on 0380."
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-09T18:45:39+00:00"
+lease_until: "2026-12-09T20:15:39+00:00"
 ---
 
 # 0381 — Pocket Conquest: full-bleed board + translucent bottom bar
