@@ -13,6 +13,7 @@ proof:
   final_card: "exactly 11 files: LIVE/LIVE0001.BIN .. LIVE0011.BIN, 307,200 B each"
   firmware: "no flash, no reflash, no config change — 0358 explicitly not part of this task"
   verify_visual: "pending Stephen — frame must be re-seated and powered"
+  rotation: "ITERATION 2 (Stephen, Dec 9 ~16:20 MST): cards re-rotated 90 deg CCW and fitted to 640x480 because the panel showed them sideways. Set built to ~/incoming/christy-approved-set/rot90ccw/ with SHA256SUMS-rot90ccw.txt; the approved SHA256SUMS.txt no longer describes the on-card bytes. Post-load verify: 11/11 OK against the rot90ccw sums."
 notes: "Stephen, Dec 9 2026, 15:10 MST: living frame is on the USB bus and ready for new files; his instruction: 'go ahead and get rid of all the existing files.' Approved set: Christy's 11 Black Bart's photos as dithered cards LIVE0001.BIN-LIVE0011.BIN + MANIFEST.md at ~/workspace/goals/living-photo-frame-christmas-gift/files/christy-photos-dec8/approved-set/ (Juno-side copies; Hermes to source the set from the laptop copy or request transfer). Slot 12 (Stephen+Bethany retake) not part of this task. 0358 bench reflash remains separate and unauthorized."
 expect-reply-within: 6h
 ---
@@ -167,4 +168,37 @@ USB serial 121220160204  (removable)
 ```
 
 Not the 488 GiB Recalbox card — identity checked before any write, per standing rule.
+
+
+
+---
+
+# Amendment — orientation fix (iteration 2, 2026-12-09 ~16:20 MST)
+
+Stephen confirmed on the frame that the photos needed a **90° CCW rotation**, then picked
+"90 CCW fitted" from a four-candidate contact sheet
+(`~/frame-backups/2026-12-09/orientation-candidates.png`). The cards were rebuilt and reloaded.
+
+```
+transform   np.rot90(raster, k=1)  (90 CCW) then scale-to-cover + centre crop to 640x480
+where       ~/incoming/christy-approved-set/rot90ccw/  +  SHA256SUMS-rot90ccw.txt
+on card     11 files, 307,200 B each, 11/11 OK against the new sums
+```
+
+**Why the orientation had to change at all:** the converter bakes the rotation in at
+conversion time — `convert_photo64.py` step 5 rotates the portrait canvas 90° CCW into the
+landscape raster, noting "0226 used 90 deg CLOCKWISE; Stephen's monitor is pivoted the other
+way" and **"Nothing is rotated on the device."** The shipped cards were built for the
+opposite pivot, so the fix belongs in the data, not the firmware.
+
+**Declared cost of this variant, not hidden:** rotating an already-framed 640×480 raster and
+re-fitting it crops to `640/480 = 1.333×` cover, i.e. it keeps ~56% of the height, and the
+content goes through a second nearest-neighbour resample. The cleaner build is to rotate the
+**original** photo and then cover-crop once, which keeps the intended framing — that needs
+Christy's 11 source files (Juno has them) and a fresh dither pass.
+
+**Manifest note for verification:** the approved `SHA256SUMS.txt` describes the un-rotated
+cards and no longer matches what is on the card. Verification for this iteration must use
+`SHA256SUMS-rot90ccw.txt`. The un-rotated approved set is still intact in
+`mailbox/files/0387` and in the snapshot directory.
 
