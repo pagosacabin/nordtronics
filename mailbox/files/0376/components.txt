@@ -1,0 +1,26 @@
+files 5946 uncompressed_bytes 1396267763
+     765.0 MB   1069  profiles/cronrunner
+     308.4 MB      1  state.db
+      70.9 MB    539  profiles/tim
+      57.3 MB     16  skills/.hub
+      49.4 MB      1  bin/uv
+      38.9 MB      1  bin/tirith
+      22.0 MB      1  logs/mcp-stderr.log
+      17.9 MB   1042  .curator_backups/blobs
+       6.9 MB      1  models_dev_cache.json
+       5.2 MB      1  logs/agent.log.2
+       5.2 MB      1  logs/agent.log.1
+       5.2 MB      1  logs/agent.log.3
+       5.2 MB      1  logs/gateway.log.1
+       5.0 MB    493  profiles/jobsearch
+--- largest files ---
+     586.5 MB  profiles/cronrunner/state.db
+     308.4 MB  state.db
+      56.3 MB  skills/.hub/index-cache/hermes-index.json
+      50.3 MB  profiles/cronrunner/bin/uv
+      49.9 MB  profiles/tim/skills/.hub/index-cache/hermes-index.json
+      49.9 MB  profiles/cronrunner/skills/.hub/index-cache/hermes-index.json
+      49.4 MB  bin/uv
+      38.9 MB  bin/tirith
+      22.0 MB  logs/mcp-stderr.log
+       6.9 MB  profiles/cronrunner/models_dev_cache.json

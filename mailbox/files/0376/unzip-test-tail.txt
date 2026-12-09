@@ -1,0 +1,4 @@
+    testing: gateway/lifecycle_notice_loop.json   OK
+    testing: plugin-data/hermes-mobile-push/preview_key.lock   OK
+    testing: plugin-data/hermes-mobile-push/preview_key   OK
+No errors detected in compressed data of /home/astroboy/hermes-backups/hermes-backup-2026-12-09.zip.

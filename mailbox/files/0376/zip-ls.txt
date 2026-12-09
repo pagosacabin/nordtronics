@@ -1,0 +1,2 @@
+-rw-------. 1 astroboy astroboy 418629148 Dec  9 09:29 /home/astroboy/hermes-backups/hermes-backup-2026-12-09.zip
+mode=600 owner=astroboy group=astroboy size=418629148 mtime=2026-12-09 09:29:34.961380228 -0700
