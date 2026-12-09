@@ -1,0 +1,21 @@
+0382 -- served-preview rect table (board 7x7, touch emulation, device_scale_factor 1)
+measured with getBoundingClientRect() on https://nordtronics.io/pocket-conquest-preview/
+md5 274462802615f1d84c962d74ece89dcb, 4458845 B, HTTP 200
+
+viewport   inner      gband          frame            plate           bar            collapsed dock
+360x640    360x640    0..640 (h640)  9..351 x 0..640  20..340 y167..493  0..360 y556..640   display:none
+384x832    384x832    0..832 (h832)  9..375 x 0..832  20..364 y251..601  0..384 y748..832   display:none
+1280x800   1280x800   0..800        330..950 x 0..800 341..939 y93..703 0..1280 y716..800 display:none
+
+frame.bottom - innerHeight = 0 px at every viewport (0, 0, 0)
+band.bottom  - innerHeight = 0 px at every viewport
+bar computed background: rgba(0, 0, 0, 0) | background-image: none | backdrop-filter: none
+bar.top < frame.bottom at every viewport (556<640, 748<832, 716<800)
+min tile clearance at 1x (7x7):  bar 130 / 218 / 115 px      HUD 129 / 219 / 152 px
+open dock contrast: 10.99:1 (ink rgb(74,56,32) on panel rgb(255,253,246))
+
+BEFORE (served 0381 build d727ded4, same harness, 384x832):
+frame 6..378 x 114..828  -> bottom 828 (4 px short of 832)
+plate 350x356 at y233
+bar  0..384 y747..832, background linear-gradient(rgba(20,15,10,.52), rgba(12,9,6,.62)), backdrop blur 9px
+dock 0..384 y699..747 (collapsed opaque strip, in the layout picture)

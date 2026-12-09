@@ -1,0 +1,8 @@
+preview  https://nordtronics.io/pocket-conquest-preview/
+HTTP 200, 4458845 bytes
+md5 274462802615f1d84c962d74ece89dcb   (equals the branch artifact pocket-conquest-page/index.html)
+backup kept on the host: /var/www/nordtronics/pocket-conquest-preview/index.html.bak-0382
+
+live 0.8 https://nordtronics.io/pocket-conquest/
+before: HTTP 200, 2338238 bytes, md5 f39b193b423408d7c1c7218d82d5f3cc
+after : HTTP 200, 2338238 bytes, md5 f39b193b423408d7c1c7218d82d5f3cc   (unchanged)
