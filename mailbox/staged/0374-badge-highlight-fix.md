@@ -1,226 +1,188 @@
 ---
 task_id: "0374"
-title: "Pocket Conquest preview: badge overlap + black move highlights"
+title: "Pocket Conquest preview: badge overlap + black move highlights + board pieces + treasure chest"
 status: staged
-iteration: 2
+iteration: 6
+expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-09T12:01:59+00:00"
+lease_until: "2026-12-09T13:31:59+00:00"
 proof:
-  repository: pagosacabin/cabin-play
-  branch: hermes/0374-badge-highlight-fix
-  sha: 283d03d4f474952671fefc50b621ac3beb35a572
-  base: 000b340 (hermes/0373-preview-fix, the 0373 tip this task names)
-  run: none
-  run_reason: >-
-    cabin-play carries no CI: there is no `.github` directory in the worktree, so there is
-    no workflow, trigger list or branch allow-list to miss and no green run to cite
-    (0373's staged reply established the same for this repo). Proof is the branch tip
-    above, the eight suite logs under `evidence`, the before/after harness logs, the
-    measured numbers below, and the served-bytes md5 of the preview.
-  files:
-    - pocket-conquest-page/index.html
-    - pocket-conquest-page/tests/proof_0374_badges.py
-    - pocket-conquest-page/run_regressions_0374.sh
-  tests:
-    engine_0351: 34 PASS / 0 FAIL
-    undo_0354: 47 PASS / 0 FAIL
-    validation_0364: 24 PASS / 0 FAIL
-    drama_0367: 72 PASS / 0 FAIL
-    board_0369: 50 PASS / 0 FAIL
-    page_0372: 22 PASS / 0 FAIL
-    picks_0373: 25 PASS / 0 FAIL
-    badges_0374: 43 PASS / 0 FAIL
-    total: 317 checks / 0 FAIL
-  preview:
-    url: https://nordtronics.io/pocket-conquest-preview/index.html
+  - branch: "hermes/0374-badge-highlight-fix"
+    sha: "81a6b2400c1b4d068d00c18c5318ee3142a2605c"
+    base: "283d03d4"
+    verified: "git ls-remote origin refs/heads/hermes/0374-badge-highlight-fix = 81a6b240, equal to worktree HEAD and to the blob deployed to the preview (git show 81a6b24:pocket-conquest-page/index.html | md5sum = 5bd07aa032d29765244b4997260cd138)"
+  - run: "none"
+    run_reason: "cabin-play carries no CI: no .github directory in the tree at the branch tip, no workflow file, no branch allow-list or path filter to satisfy. Every check was run by hand against this tree; logs committed under ../files/0374/iter6-*."
+  - preview: "https://nordtronics.io/pocket-conquest-preview/index.html"
     http: 200
-    md5: e91bb4b75284dc4ebdb44ea82a7a41bd
-    bytes: 3386692
-    previous_md5: 2c55298aad14c13a54d691ab6e21cd3c
-    previous_bytes: 3381740
-    backout_file: index.html.bak-0373
-    live_0_8_md5_before: f39b193b423408d7c1c7218d82d5f3cc
-    live_0_8_md5_after: f39b193b423408d7c1c7218d82d5f3cc
-  evidence:
-    - mailbox/files/0374/before-2_5x-stacks.png
-    - mailbox/files/0374/after-2_5x-stacks.png
-    - mailbox/files/0374/before-1x-selected.png
-    - mailbox/files/0374/after-1x-selected.png
-    - mailbox/files/0374/harness-0373-tip.log
-    - mailbox/files/0374/harness-0374-tip.log
-    - mailbox/files/0374/suite-summary.txt
-    - mailbox/files/0374/suite-0374.log
-    - mailbox/files/0374/suite-drama.log
-    - mailbox/files/0374/suite-board.log
-    - mailbox/files/0374/suite-engine.log
-    - mailbox/files/0374/suite-undo.log
-    - mailbox/files/0374/suite-validation.log
-    - mailbox/files/0374/suite-0372.log
-    - mailbox/files/0374/suite-0373.log
-  ntfy: none
-  ntfy_reason: >-
-    No compiled artifact: the deliverable is one static HTML page deployed by scp and
-    verified by served-bytes md5, so there is no build topic to publish to.
-  nova:
-    verdict: SHIP
-    reviewed_sha: 283d03d4f474952671fefc50b621ac3beb35a572
-    note: >-
-      Two MINOR rounds, both real, both fixed before this SHA; the final pass returned
-      SHIP with one NIT that is accepted (see notes).
+    md5: "5bd07aa032d29765244b4997260cd138"
+    bytes: 3634303
+    previous_md5: "618a385b9d7d1ecba78e146364f34ecb"
+    previous_bytes: 3635602
+    backout_file: "index.html.bak-0374-iter6"
+    live_0_8_md5_before: "f39b193b423408d7c1c7218d82d5f3cc"
+    live_0_8_md5_after: "f39b193b423408d7c1c7218d82d5f3cc"
+  - tests: "396 PASS / 0 FAIL (engine 34, undo 47, validation 24, drama 72, board 50, page-0372 22, picks-0373 25, badges-0374 43, pieces-0374 79); counts from grep -c '^PASS' on the nine committed suite logs"
+  - review: "Nova (Copilot, t17) Verdict: SHIP at 81a6b240 -- SHIP at 2780953 with one NIT, NIT fixed at 81a6b24, re-read and re-verdicted SHIP"
+  - files:
+      - pocket-conquest-page/index.html
+      - pocket-conquest-page/tests/proof_0372_page.py
+      - pocket-conquest-page/tests/proof_0374_pieces.py
+      - pocket-conquest-page/tests/proof_0374_badges.py
+      - pocket-conquest-page/run_regressions_0374.sh
+      - pocket-conquest-page/art/unit-nord.webp
+      - pocket-conquest-page/art/unit-ember.webp
+      - pocket-conquest-page/art/treasure-chest.webp
+    commits: "e42af5a Part C; 5092c80 Part D; c1c8d0e Part D review fix; 2780953 Part E; 81a6b24 Part E review NIT"
+  - screenshots:
+      - ../files/0374/parte-number-badges-diamond-1x-pieces.png
+      - ../files/0374/parte-number-badges-diamond-2_5x-pieces.png
+      - ../files/0374/parte-number-badges-flat-1x-pieces.png
+      - ../files/0374/parte-number-badges-flat-2_5x-pieces.png
+      - ../files/0374/parte-chest-diamond-1x.png
+      - ../files/0374/parte-chest-diamond-2_5x.png
+      - ../files/0374/parte-chest-flat-1x.png
+      - ../files/0374/parte-selected-diamond-1x.png
+      - ../files/0374/parte-long-counts-1x.png
+      - ../files/0374/parte-long-counts-2_5x.png
+      - ../files/0374/chest-before-diamond-1x.webp
+      - ../files/0374/chest-after-diamond-1x.webp
+      - ../files/0374/pieces-before-flat-1x.webp
+      - ../files/0374/pieces-after-flat-1x.webp
+  - evidence:
+      - ../files/0374/iter6-suite-engine.log
+      - ../files/0374/iter6-suite-undo.log
+      - ../files/0374/iter6-suite-validation.log
+      - ../files/0374/iter6-suite-drama.log
+      - ../files/0374/iter6-suite-board.log
+      - ../files/0374/iter6-suite-0372.log
+      - ../files/0374/iter6-suite-0373.log
+      - ../files/0374/iter6-suite-0374.log
+      - ../files/0374/iter6-suite-0374-pieces.log
+      - ../files/0374/iter6-perf-base.log
+      - ../files/0374/iter6-perf-new.log
 cost:
   model: deepseek-flash
-  api_calls: unknown
-  input_tokens: unknown
-  input_cache_hit_tokens: unknown
-  input_cache_miss_tokens: unknown
-  output_tokens: unknown
-  total_tokens: unknown
+  api_calls: 52
+  input_tokens: 5088060
+  input_cache_hit_tokens: 5026048
+  input_cache_miss_tokens: 62012
+  output_tokens: 23264
+  total_tokens: 5111324
   search_requests: 0
   rate_window: off-peak
-  rates_used: "not applicable -- per-call usage is not visible to this harness"
-  cost_usd: unknown
-  note: >-
-    Tool calls go through the Hermes kernel, which exposes no per-call API usage objects,
-    so the token fields are unknown rather than estimated. No cost is presented as usage.
-notes: |
-  Both of Stephen's 03:29 items are fixed, measured, and on the preview at the SHA above.
-
-  PART A -- BADGES. Root cause: on the diamond every chip was anchored at the tile's
-  top-right corner, i.e. the narrowest part of the projected rhombus, and carried a
-  translateZ lift that the perspective turned into further drift. Measured on the 0373
-  tip with the same fixture: 185 badge pixels outside its own tile quad at 1x (worst
-  6.7 px), 551 at 1.5x, 911 at 2x, 1,420 at 2.5x (worst 16.2 px), with 11-14 badges
-  landing inside a neighbouring tile's quad at every zoom. After: 0 pixels outside its
-  own quad and 0 inside any neighbour's quad at 1x/1.5x/2x/2.5x, in both presentations.
-  Mechanism: one chip per tile, centred on the tile and sized to the diamond's inscribed
-  upright box (~23 x 13 px at phone width); the lift and the 138%-wide ground-shadow
-  ellipse are removed on the diamond because neither can stay inside the rhombus.
-  The flat board was already contained and is unchanged.
-
-  Two stated consequences, both deliberate: (1) a garrisoned town on the diamond shows
-  its militia and stack in ONE chip ("5+3" = stack 5, militia 3, militia defending
-  first) -- two chips cannot both fit the inscribed box, and the flat board keeps the
-  two separate chips; (2) a count past 999 prints "999" with the true number in the
-  chip's title (and the tile's own aria-label), which is what keeps every label inside
-  the tile without clipping any of it.
-
-  PART B -- HIGHLIGHT. Root cause, proven from computed style: the move ring was an
-  inset box-shadow on .tile.reachable, and .tile.owned-nord / .tile.owned-ember (plus
-  their .drama-on twins) are later in the cascade at the same specificity, so on any
-  destination this side already owned the bright band was replaced by the court ring
-  and only the near-black cut-line survived -- literally "they highlight in black".
-  The treatment is now a ::before ring (3 px #ffd75e, soft inner fill, 2 px bright
-  outline) that no ownership rule can override, and every pixel of it stays inside the
-  tile.
-
-  Measured contrast (same tile rendered with the class off = the art baseline):
-    diamond, neutral destination: 3.67:1 -> 12.00:1 vs the darkest tile art;
-      rim median luminance 0.021 (near-black) -> 0.572; bright coverage of the rim 0% -> 62%
-    flat, OWNED destination:      2.66:1 -> 12.92:1  (the case the old cascade broke)
-    diamond, OWNED destination:   9.73:1 -> 12.48:1
-  Method: luminance per WCAG 2.x on the rendered pixels, sampled along four rays from
-  the tile centre to its edge midpoints; the outer 12% of each ray is the rim, the
-  30-60% band is the art. Counts and artefacts are in the harness logs and the PNGs.
-
-  NOVA (Copilot, t17), on this branch:
-    pass 1 -- "1. MINOR ... The centered diamond chip has no width cap ... Three- or
-      four-digit stacks can exceed the tile's inscribed area ... Verdict: FIX"
-      Fixed at 2a27aa87 by stepping the type down with label length, plus a proof case
-      with armies 1234 / militia 999 / barbarians 123.
-    pass 2 -- "1. MINOR ... The backstop clips the exact merged 1234+999 label ...
-      The proof checks the inner .ucount instead, whose own dimensions don't reveal
-      that its parent clips it. Verdict: FIX"
-      Correct on both counts. The clipping cap is gone entirely (a chip that clips its
-      own number trades one defect for another); counts are now formatted in render so
-      a label is at most 4 characters and a merged one at most 5, and the proof measures
-      the chip's own scrollWidth/clientWidth. Fixed at 283d03d4.
-    pass 3 -- "1. NIT -- Barbarian counts above 999 render as b999, but the chip's title
-      remains generic ... The tile's accessible label still includes the full number.
-      Verdict: SHIP"
-      NIT accepted rather than patched, and declared here: the accessible label carries
-      the true count and a 1,000-barbarian stack cannot arise in play. Patching it would
-      move the branch off the reviewed SHA.
-
-  Scope extension: two new files beyond the page -- tests/proof_0374_badges.py (the
-  pixel-accurate harness this task's criteria need) and run_regressions_0374.sh (the
-  suite runner with the 0373 tip as the comparison base). Both are test-only.
-
-  One flake, declared: in the first full-suite run proof_0372_page C1 failed once
-  (13 added / 15 removed nodes against a 12 threshold, render 10.7 ms vs 1.3 ms in
-  isolation). It passes on the 0373 base and on this page in 3/3 isolated repeats and
-  in the two subsequent full runs; the check counts fog-veil node churn, which is
-  timing-dependent under load. Not attributable to this diff and not hidden.
-
-  Deploy: preview md5 e91bb4b75284dc4ebdb44ea82a7a41bd = `git show 283d03d4:...index.html`
-  = the file on the host = the served bytes (3,386,692 B; +4,952 B over the 0373 preview).
-  The previous preview was saved as index.html.bak-0373 (md5 2c55298a...). Live 0.8
-  (https://nordtronics.io/pocket-conquest/) is untouched at f39b193b423408d7c1c7218d82d5f3cc.
-
-  Not done by this tick: Stephen's phone playtest. It gates the close, and the preview at
-  the SHA above is what he needs to play.
+  rates_used: "$0.15/M input miss, $0.003/M input hit, $0.60/M output"
+  cost_usd: 0.038
+notes: >-
+  Parts C, D and E are built, tested, deployed to the preview and reviewed. Part C and D were
+  committed by the 05:30 tick, which died at its tool-iteration ceiling at 05:44:37 midway
+  through Part E; this run finished Part E, repaired one defect in its partial edit, re-proved
+  everything, took the NIT fix, redeployed and staged. Two of my own edits are declared in the
+  body: the D1 test change (a scope extension required by Part E) and the CSS comment repair
+  (self-caught damage in the dead tick's half-finished edit). Barbarians keep the chip-only
+  rendering -- no barbarian piece art exists -- and the chip is now text-only ("b" + count,
+  "camp" where it showed before). Nothing outside the preview was touched; live 0.8 md5 is
+  identical before and after. The iteration-2 staged 0374 that already sat in mailbox/staged/
+  is superseded by this reply and was replaced by it (its content is still in git history at
+  the commit before this staging commit); one staged file per task id is kept deliberately.
+  Stephen's phone playtest still gates the close.
 ---
 
-# 0374 — Pocket Conquest preview: badge overlap + black move highlights
+# 0374 — Parts C, D and E staged (iteration 6)
 
-## Result
+## What is on the branch
 
-Both 03:29 items are fixed on `hermes/0374-badge-highlight-fix` @ `283d03d4` and live on
-the preview. Nova reviewed the branch across three passes (two MINORs raised, both real,
-both fixed; final verdict **SHIP** with one accepted NIT).
+Branch `hermes/0374-badge-highlight-fix` off `283d03d4`, tip **`81a6b24`**, five commits
+on top of the iteration-1 tip:
 
-| | before (0373 tip) | after (`283d03d4`) |
-|---|---|---|
-| badge pixels outside its own tile, diamond 2.5x | 1,420 (worst 16.2 px) | 0 |
-| badges painting inside a neighbour's quad | 11-14 of 12, every zoom | 0 |
-| diamond highlight vs darkest art | 3.67:1 (rim median L 0.021) | 12.00:1 (median L 0.572) |
-| highlight on an OWNED destination, flat | 2.66:1 | 12.92:1 |
-| suites | 8 suites | 317 checks / 0 FAIL |
+| commit | part |
+|---|---|
+| `e42af5a` | C — board pieces, `--row` depth, no clipping |
+| `5092c80` | D — treasure chest piece on revealed treasure tiles |
+| `c1c8d0e` | D review fix — the chest keeps its caption (knights alone hide the tile name) |
+| `2780953` | E — number-only badges: troops pictogram and barbarian triangle dropped |
+| `81a6b24` | E review NIT — stale `BARB_ICON` comment and two dead `.barb svg` rules removed |
 
-## Part A — badges stay on their own tile
+Parts A and B from iteration 1 stand unchanged; every measurement below was re-run on the
+new tip rather than carried forward.
 
-On the diamond every chip sat at the tile's top-right corner — the narrowest part of the
-projected rhombus — and carried a `translateZ` lift that the perspective pushed further
-out. A projected cell is about 46 x 26 px on a phone, whose inscribed upright box is only
-about 23 x 13 px, so no corner-anchored chip of readable size can stay inside it.
+## Part C — pieces, depth, no clipping
 
-The fix keeps one chip per tile, centred, sized to that inscribed box; the lift and the
-138%-wide ground-shadow ellipse are gone on the diamond. A garrisoned town merges its
-militia and stack into the single chip ("5+3", militia defending first) because two chips
-cannot both fit; the flat board keeps its two chips, and its geometry was already clean.
-Counts past 999 print "999" with the true value in the title and the tile's aria-label,
-so a label never needs clipping to fit.
+- Each visible faction stack renders `<img class="unit-piece p-<owner>">` over the terrain
+  art, one per stack whatever its size, `alt=""` and `pointer-events: none`; the tile's
+  `aria-label` stays the accessible source of truth. Piece height is **128 % of the tile,
+  bottom-centred** (114 % under the diamond, where the tile is billboarded); the chest is
+  **58 %** (56 % diamond). Ratios chosen by measurement: at 128 % the piece reads as a body
+  at 1× (C1 "not a speck", min ratio 1.23–1.35) without swallowing the tile, and the chest
+  at 58 % leaves the count chip and the place name clear of it.
+- Row depth: `--row` is written per tile at render time (0 at the back row) and feeds
+  `z-index: calc(var(--row) + 1)` on the flat board and the drama board's `translateZ`.
+  Front-row pieces paint over back-row tiles and pieces; **hit-testing is unchanged** —
+  0373's geometric picking is still authoritative (picks suite 25/25, 245 taps × 8 states).
+- No clipped spears: tiles are `overflow: visible` at 1×, while `.board-frame.zoomed
+  .board-viewport { overflow: hidden }` keeps the 0373 zoom clip exactly as it was.
+- Barbarians: **chip-only**, stated as the task requires — no barbarian piece art exists.
 
-Containment is measured on the *painted pixels*: each chip is hidden alone, the two
-renders are differenced inside a tight window, and every differing pixel is tested against
-every tile's projected quad (1.5 px tolerance for edge antialiasing). Bounding boxes are
-useless here — a rotated, foreshortened chip's rect corners lie outside the shape it paints.
+## Part D — treasure chest
 
-## Part B — move highlights read on dark art
+`treasure-chest.webp` (Stephen's approved art, 512 px, transparent) replaces the flat chest
+glyph on **revealed** treasure tiles only: `.tile.fog .unit-piece, .tile.mapped .unit-piece
+{ display: none }` is the same fog gate the stack pieces use, so a face-down treasure still
+shows "?" and no chest, and the chest follows today's lifecycle on collect. It is terrain
+dressing: `z-index: 0`, written before the knight in the DOM, so a stack's piece stands in
+front of it and the badge sits on the figure. The dashed outline from 283d03d4 was kept.
 
-The ring was an inset `box-shadow`, and `.tile.owned-nord` / `.tile.owned-ember` (and
-their `.drama-on` twins) are later in the cascade at the same specificity — so on owned
-destinations the bright band was replaced by the court ring and only the near-black
-cut-line was left. That is the black highlight Stephen saw, and it is visible in
-`before-1x-selected.png` as a dark rim with no light band.
+## Part E — number-only badges
 
-The treatment is now a `::before` ring (3 px `#ffd75e`, soft inner fill, 2 px bright
-outline) that no ownership rule can override, and it is entirely inside the tile.
+- `UNIT_FIG` (troops pictogram) removed from faction chips; the badge is the count alone —
+  the diamond garrison merge ("5+3") and the `999+` formatting are untouched.
+- `BARB_ICON` (triangle) removed; the barbarian chip is `b` + count (+ `camp` where it
+  showed), keeping its colour and `b` prefix as the faction-distinct markers.
+- Dead CSS from both removals deleted (`.ufig` rules, `.barb svg` rules) and the `GLYPH`
+  comment that still named `BARB_ICON` rewritten (Nova's NIT).
+- Re-proved with number-only chips at 1×/1.5×/2×/2.5×, diamond and flat, selected and
+  unselected: **0 badge pixels outside the tile's own quad, 0 inside any neighbour's, 0
+  badge-on-badge overlap** in all 24 containment cases, including the stack-on-treasure
+  case. Long counts do not clip: `999+4` at 6.08 px in a 16.2 px chip, `b999 camp` at 9.28 px
+  in 16.8 px, at both 1× and 2.5×.
 
-Contrast is measured against the same tile rendered with the class off: 3.67:1 → 12.00:1
-on the diamond, 2.66:1 → 12.92:1 on an owned flat destination. Attack targets versus plain
-move targets are not distinguished today and this task did not invent a distinction; fog
-gating is unchanged — the class is applied by exactly the same pass as before.
+## Success criteria — measured on the new tip
 
-## Where to look
+1. **Pieces render** — C1 passes for every visible Nord and Ember stack at 1× and 2.5×, both
+   presentations, with the right art per faction (69,227 B nord / 70,963 B ember blobs).
+2. **Row depth + no clipping** — depth checks pass with pieces on consecutive rows; row-0
+   spears are unclipped at 1× and the zoomed board still clips to the frame.
+3. **Fog honesty** — fogged and mapped tiles draw no piece and no badge; revealed stacks draw
+   both.
+4. **Badge containment** — 24/24 cases at 0 px (above), including the Part D
+   stack-on-treasure case.
+5. **Highlight contrast held** — diamond 12.00:1 vs darkest tile art, owned destination
+   11.44:1; flat 12.50:1 and 13.58:1 (iteration 1: 12.48–12.92). Reachable ring over a
+   treasure tile: 4.90:1 diamond, 13.58:1 flat. Method unchanged: sampled ink vs the darkest
+   tile-art pixel under the highlight, both presentations.
+6. **Nova SHIP** — verdict above, at the staged SHA.
+7. **Deploy proof** — preview md5 `5bd07aa0…`, 3,634,303 B, HTTP 200; the served bytes' md5
+   equals `git show 81a6b24:pocket-conquest-page/index.html`; live 0.8 unchanged
+   (`f39b193b…` before and after). Size: iteration-1 tip 3,386,692 B → 3,634,303 B
+   (+247,611 B, all of it the three inlined webp assets: two knights and the chest).
 
-- `before-2_5x-stacks.png` / `after-2_5x-stacks.png` — the 03:29 case, two adjacent stacks
-  at 2.5x (plus the garrisoned town on C4).
-- `before-1x-selected.png` / `after-1x-selected.png` — a stack selected at 1x, destinations
-  highlighted.
-- `harness-0373-tip.log` (21 FAIL) / `harness-0374-tip.log` (0 FAIL) — the same 43-check
-  fixture run against both revisions.
-- `suite-summary.txt` and the eight suite logs.
+## Deviations (declared, not silent)
 
-## Reply format check
+1. **One test criterion moved with the design.** `proof_0372_page.py` case D1 asserted
+   "every stack chit carries a unit figure"; Part E deletes that figure by instruction. D1 now
+   asserts a legible count on every chip and **zero** `.ufig` elements, and its message reports
+   missing-count chips instead of bare ones. Same check count (22 → 22); nothing else in the
+   suite changed.
+2. **Self-caught damage in the dead tick's partial edit.** The 05:30 run's half-finished Part E
+   removed the opening `/*` of the following CSS comment (leaving an orphan `*/`, a parse
+   hazard) and left two `.ufig` rules behind. Both are repaired in `2780953`/`81a6b24` and the
+   CSS now balances 183/183 comments and 647/647 braces; the full suite was run after the repair.
+3. **This run's own tool-call ceiling.** No model-facing check here; noted only so the two
+   Part E commits (`2780953`, `81a6b24`) are not read as one long idle gap.
 
-`status: staged`, `proof` with branch/SHA/preview md5/suite counts/Nova verdict, and
-`notes` covering the mechanism chosen for each part, the measured numbers, the declared
-trade-offs, and the one flake that was not attributable to this diff.
+## What is not proved
+
+The aesthetic call — whether the knights read well on Stephen's phone at 1× — is his playtest,
+not something this run can measure. What is measured is containment (0 px), legibility (no
+clipping at either zoom, computed contrast), hit-test neutrality and suite parity.
