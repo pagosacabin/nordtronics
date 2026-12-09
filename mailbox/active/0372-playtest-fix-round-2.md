@@ -1,10 +1,13 @@
 ---
 task_id: "0372"
-status: filed
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Filed 2026-12-08 at Stephen's direction after his 0369 playtest (8x8, zoomed play). Five presentation/render items from his playtest notes, plus Part F added same day: Stephen approved the full 9-piece 0367 art set (his words: 'I like all the art that you had put up there'), so the swap rides in this round and discharges 0367 Part E."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-09T00:31:21+00:00"
+lease_until: "2026-12-09T02:01:21+00:00"
 ---
 
 # 0372 — Pocket Conquest: playtest fix round 2 (layering, clipping, render, readability, art swap)
