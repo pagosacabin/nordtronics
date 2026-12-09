@@ -1,10 +1,13 @@
 ---
 task_id: "0385"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Stephen playtest Dec 9 2026 (14:51-14:54 MST, screenshots, 7x7 vs Normal, fog on): Ember stalled — turn 3: 3 tiles/5 armies/11g (Nordhold 7/6/22); turn 8: 8 tiles/6 armies/25g banked (Nordhold 20/25/27, income +46 vs +19). Income per tile is even (2.3 vs 2.4 g/tile); the blowout is tile count compounding. Stephen's framing: snowball is the point of the game — do not nerf it; the fix is bot motivation: 'how to get him going, give him motivation — what motivates the AI to do what it needs to do.' Balance round resumes on this task (parked since 0362/Dec 8)."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-09T22:46:32+00:00"
+lease_until: "2026-12-10T00:16:32+00:00"
 ---
 
 # 0385 — Bot motivation: expansion, spend, pressure, recovery drives
