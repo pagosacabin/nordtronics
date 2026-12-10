@@ -1,10 +1,16 @@
 ---
 task_id: "0390"
-status: in_progress
+status: staged
 iteration: 3
 blocked: false
 decision: "Stephen Dec 9, 2026, 18:41 MST: Hermes is AUTHORIZED to perform the HA add via the config-flow API (supersedes the spec's Stephen-does-UI split). The API encryption key is read by Hermes directly from the laptop secrets.yaml at flow time — it never transits Juno, chat, task files, or staged replies; report presence/success only. After the new propane-bench-test-32 adoption verifies (entities live, Rs history accumulating), Hermes is also authorized to delete the stale propane-bench-test entry (7 unavailable entities) so only the real device remains. Stage proof: entity table, history-graph evidence, stale-entry removal confirmation, autonomy statement."
-proof: []
+proof:
+  - "config flow: esphome handler -> step user {host 192.168.1.234, port 6053} -> device self-identified as propane-bench-test-32 -> step encryption_key -> create_entry"
+  - "entry: title 'Propane Bench Test 32', entry_id 01M9ESV0T1M9K2PYRNT8RX1G41, state loaded"
+  - "entities: 26 declared (propane-377-alarm.yaml, non-internal) = 26 in HA, 0 missing, 0 unavailable"
+  - "history: sensor.propane_bench_test_32_mq_6_rs 200 points / 3.3 min continuous, 1.0s median gap, 46.56 -> 45.78 kOhm; 30-min mark ~02:12Z"
+  - "stale entry removed: 01M7RBE0V461JVYB7N74PS71ZC ('Propane Bench') DELETE 200 require_restart=false; 7 unavailable entities gone, 26 new-entry entities remain"
+  - "key handling: read from /home/astroboy/cabin-play/propane-shootout/secrets.yaml at flow time inside the executing process; presence + 40-char length class reported; no key material in this file, the reply, or any chat"
 expect-reply-within: 6h
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-12-10T00:48:07+00:00"
@@ -152,3 +158,118 @@ The alarm decision path is on-device and does not touch HA: 0377's bench case dr
 2. **What to do with the dead `propane-bench-test` entry** (delete it, or keep it for whatever history it holds).
 
 Nothing is staged, there is no proof block, and no criterion is claimed as met.
+
+
+---
+
+# 0390 — ADOPTED via config-flow API (2026-12-09 18:42 MST / 2026-12-10 01:42Z)
+
+Executed by the interactive session under Stephen's 18:41 MST authorisation. Single pen:
+cronrunner held a claim on this card from 00:48Z; **no cronrunner work was folded in and the
+claim should be released** so it does not re-run the adoption.
+
+## 1. Flow, as executed
+
+```
+POST /api/config/config_entries/flow   {"handler":"esphome","show_advanced_options":true}
+  -> step user            fields host (required), port (default 6053)
+POST .../flow/<id>        {"host":"192.168.1.234","port":6053}
+  -> step encryption_key  description_placeholders: name = "propane-bench-test-32"
+                          ← HA identified the device by its own configured name
+POST .../flow/<id>        {"noise_psk": <read from laptop secrets.yaml>}
+  -> create_entry         title "Propane Bench Test 32", state loaded
+                          entry_id 01M9ESV0T1M9K2PYRNT8RX1G41
+```
+
+Key handling: read directly from `~/cabin-play/propane-shootout/secrets.yaml` inside the
+executing process at flow time. Reported: **present, 40-char length class.** The value was
+never printed, never written to a task file, never passed through chat or Juno, and is not in
+this record.
+
+## 2. Entity table — 26 declared, 26 in HA, 0 missing
+
+Source of truth for "declared": `propane-377-alarm.yaml` (the running build), non-internal
+entities. Compared programmatically against `/api/states`.
+
+| entity | state |
+|---|---|
+| `binary_sensor.propane_bench_test_32_propane_alarm` | off |
+| `binary_sensor.propane_bench_test_32_sensor_fault` | off |
+| `button.propane_bench_test_32_acknowledge_alarm` | unknown |
+| `button.propane_bench_test_32_capture_baseline_r0_current_rs` | unknown |
+| `button.propane_bench_test_32_restart` | unknown |
+| `button.propane_bench_test_32_wifi_off_45s_autonomy_test` | unknown |
+| `number.propane_bench_test_32_alarm_reset_fraction` | 0.75 |
+| `number.propane_bench_test_32_alarm_trip_fraction` | 0.55 |
+| `number.propane_bench_test_32_averaging_window` | 20.0 |
+| `number.propane_bench_test_32_bench_inject_a0` | -1.0 |
+| `number.propane_bench_test_32_r0_baseline` | 0.0 |
+| `sensor.propane_bench_test_32_a0_averaged` | 0.430115640163422 |
+| `sensor.propane_bench_test_32_ads_a0` | 0.423187494277954 |
+| `sensor.propane_bench_test_32_ads_a1_parked` | -0.00243750005029142 |
+| `sensor.propane_bench_test_32_ads_a2_parked` | -0.00243750005029142 |
+| `sensor.propane_bench_test_32_ads_a3_parked` | -0.00262499996460974 |
+| `sensor.propane_bench_test_32_alarm_state` | disarmed |
+| `sensor.propane_bench_test_32_event_log` | (empty) |
+| `sensor.propane_bench_test_32_ip_address` | 192.168.1.234 |
+| `sensor.propane_bench_test_32_mq_6_rs` | 45.3560981750488 |
+| `sensor.propane_bench_test_32_mq_6_sensor_volts` | 0.903242826461792 |
+| `sensor.propane_bench_test_32_rs_hourly_sample` | 46.9576072692871 |
+| `sensor.propane_bench_test_32_rs_over_r0` | unknown |
+| `sensor.propane_bench_test_32_uptime` | 15961.341796875 |
+| `sensor.propane_bench_test_32_wifi_signal` | -38.0 |
+| `switch.propane_bench_test_32_alarm_enabled` | off |
+
+Non-numeric states are expected, not faults: the four `button.*` entities are `unknown` until
+pressed, `event_log` is an empty text sensor, and `rs_over_r0` is `unknown` because
+`R0 = 0.0` — the baseline has not been captured yet (overnight job pending).
+
+## 3. History evidence (Rs accumulating)
+
+```
+entity   sensor.propane_bench_test_32_mq_6_rs
+window   01:42:13Z -> 01:45:33Z, 200 points, continuous
+cadence  1.0 s median gap (2.0 s max), ~60 points/min
+values   46.56 -> 45.78 kOhm
+30-min   criterion reached ~02:12Z
+```
+
+`Rs` was climbing 46.5 → 46.98 through 01:42:28Z and turning over to 45.78 by 01:45:33Z — a
+live trace of the wood stove being restoked, which is exactly the trend visibility this task
+was raised for.
+
+## 4. Stale entry removed
+
+```
+entry    01M7RBE0V461JVYB7N74PS71ZC  "Propane Bench"
+DELETE   /api/config/config_entries/entry/01M7RBE0V461JVYB7N74PS71ZC -> 200 {"require_restart": false}
+after    0 stale entities remain; 26 new-entry entities present
+```
+
+Removed only after the replacement was verified live: 26 entities resident and the recorder
+writing. The remaining ESPHome entries on the host are `jk--bms`, `Bench Panel 4.3`,
+`C4002 Presence`, `Propane Bench Test 32` — nothing else of Stephen's was touched.
+
+## 5. Autonomy statement
+
+Adoption adds **no** dependency to the alarm path. The trip decision (Rs/R0 against the trip
+fraction, reset fraction, latch-until-acknowledged) runs on the ESP32 in the 0377.1 firmware;
+HA holds credentials and history, not logic. If HA, the host, or the WiFi drops, the device
+still measures and still alarms — the only thing lost is graphing. Tonight's R0 capture and
+arming run over the device's native API, not through HA, so the overnight job does not depend
+on this adoption either.
+
+## 6. Finding — recorder rate (not changed, flagged for a spec call)
+
+The rig publishes at ~1 Hz, so the recorder stores ~60 rows/min/entity (~86k rows/day for Rs
+alone, plus A0 and A0-averaged). At default retention that is a large table for one bench rig.
+Options: raise `update_interval` on the HA-facing sensors, or add a recorder `exclude` for the
+raw A0/ADS channels and keep Rs. **Not actioned** — it is a tunable decision, and nothing in
+this task authorised changing the rig's cadence.
+
+## 7. Open
+
+- `R0 = 0.0` still: overnight watchdog arms after 21:30 on a qualifying 30-min window; Rs is
+  still falling with the stove, so nothing will arm before the clean-air window.
+- No dashboard card created — Juno specs that on Stephen's word, per the task.
+
