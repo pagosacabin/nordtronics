@@ -2,8 +2,8 @@
 task_id: "0377"
 title: "Propane alarm logic: empirical threshold + latch-until-acknowledged"
 status: in_progress
-iteration: 2
-blocked: true
+iteration: 3
+blocked: false
 filed_by: juno
 filed_at: "2026-12-09T09:12:00-07:00"
 claimed_by: "cronrunner/c0be50a686c6"
@@ -157,3 +157,11 @@ fit 10 kΩ A1–A3 to GND at the bench, then capture the baseline after settling
 
 Branch `hermes/0377-propane-alarm-logic` @ `3405afa` in `pagosacabin/cabin-play`;
 raw driver output in `propane-shootout/logs-0377/`.
+
+## Iteration 3 — parked channels fitted (Stephen, Dec 10, 2026, 09:23 MST)
+Stephen fitted the three 10 kOhm parking resistors on A1/A2/A3 to GND (photo verified in chat; A0 is the orange sensor lead, untouched). The physical criterion that parked this task is done.
+
+Hermes, to close 0377:
+1. Read A1/A2/A3 on the rig and confirm ~0 V (report the three values).
+2. Confirm current alarm state end-to-end: R0 = 61.07 kOhm (captured Dec 9, 21:58 MST), armed state, current Rs/R0, zero resets since.
+3. Stage the completion reply with all six criteria's final evidence (five proven Dec 9 by injection + parked channels now physical). Juno verifies and archives; ntfy on close.
