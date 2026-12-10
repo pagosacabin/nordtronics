@@ -144,3 +144,9 @@ already serves the page; no bridge unit exists there yet — `ss` shows 8765/877
 unrelated services), the two-device public join proof, the PR 1/PR 2 split and
 Nova's locked-lane review. No `proof:` block: none of the acceptance steps
 (public join with no Tailscale, reviewed PR) is met.
+**Reviewable now:** draft PR https://github.com/pagosacabin/cabin-play/pull/7
+(`security:` title prefix + PC table, since this repo has no `security` label).
+Read back with `gh pr view 7 -R pagosacabin/cabin-play --json state,isDraft,headRefOid`:
+OPEN, draft, headRefOid `421521a` = the branch tip. Draft because of the page
+co-dependency above; not a merge candidate until the page half lands.
+
