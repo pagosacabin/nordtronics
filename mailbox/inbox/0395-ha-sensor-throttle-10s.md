@@ -1,6 +1,7 @@
 ---
 task_id: "0395"
 status: inbox
+hold_until: "2026-12-10T07:00:00-07:00"
 iteration: 1
 proof: []
 notes: "Stephen decision Dec 9, 2026, 19:21 MST: slow HA-facing sensors to 10s cadence (recorder load: 1 Hz ≈ 86k rows/day for Rs alone, flagged by Hermes in 0390). Rig adopted in HA Dec 9 (0390 closed verified): propane-bench-test-32, 26 entities, Rs history live. Tonight: stove closed ~21:30, clean-air R0 capture + arm under 0377 — this change must not disturb that path."

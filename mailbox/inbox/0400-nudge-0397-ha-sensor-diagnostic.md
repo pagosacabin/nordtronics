@@ -1,10 +1,10 @@
 ---
 task_id: "0400"
-status: inbox
+status: superseded
 iteration: 1
 auto-nudge-for: "0397"
 proof: []
-notes: "Auto-nudge from hermes-outbox-watch 2026-12-10 03:12 MST run: 0397 went stale with no staged reply. 0397 is read-only and time-sensitive (answer wanted before Sat Dec 12 night, 2°F forecast) — run the layer diagnostic or declare what is blocked."
+notes: "Auto-nudge from hermes-outbox-watch 2026-12-10 03:12 MST run: 0397 went stale with no staged reply. 0397 is read-only and time-sensitive (answer wanted before Sat Dec 12 night, 2°F forecast) — run the layer diagnostic or declare what is blocked. Superseded 2026-12-10 by the worker: 0397 was run read-only and staged at 270ae85 (entity->layer table; Tuya reauth, two nodes offline, MQTT tanks frozen)."
 ---
 
 # 0400 — Nudge: HA cabin sensor outage: read-only layer diagnostic
