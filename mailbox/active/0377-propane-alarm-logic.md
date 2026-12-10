@@ -2,7 +2,7 @@
 task_id: "0377"
 title: "Propane alarm logic: empirical threshold + latch-until-acknowledged"
 status: in_progress
-iteration: 4
+iteration: 5
 blocked: false
 filed_by: juno
 filed_at: "2026-12-09T09:12:00-07:00"
@@ -178,3 +178,8 @@ Hermes:
 1. Read A1/A2/A3 now and report values (expect ~0.55 V class if nothing changed).
 2. From the device side, state what CAN be distinguished remotely (e.g., channel voltage response to ADC config changes) and what needs Stephen's meter: continuity from each resistor's far end to ESP32 GND pin; resistance from A1 pin to GND (expect ~10 kOhm if path is whole).
 3. Do NOT stage a close until the three channels read ~0 V with the cause named. The other five criteria remain proven; this criterion's fault is now "parking path not conducting to ground", cause TBD by measurement.
+
+## Iteration 5 — timeline resolved, channels verified (Dec 10, 2026, 09:26 MST)
+Iteration 4's parking-path-fault diagnosis is superseded by evidence: HA overnight check shows A1/A2/A3 at ~0 V, parking resistors fitted Dec 9 10:35 MST — AFTER Hermes's 09:50–10:02 MST measurement of 0.554/0.562/0.551 V. Timeline: Hermes measured floating channels (correct at that time) → Stephen fitted resistors 10:35 → channels now ~0 V. No path fault; Juno iterations 3–4 chased a stale premise.
+
+Hermes: stage the 0377 completion reply — all six criteria met (five by Dec 9 injection proof; parked channels physical, ~0 V in HA, re-read the three values into the staged reply). Confirm armed state: R0 61.0679 kOhm captured Dec 9 21:58 MST, alarm enabled/idle, zero resets overnight. Juno verifies + archives.
