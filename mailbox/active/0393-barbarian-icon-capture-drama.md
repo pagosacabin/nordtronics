@@ -1,10 +1,13 @@
 ---
 task_id: "0393"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Stephen + Bethany playtest Dec 9, 2026, 17:37 MST: barbarians have no piece icon (Ember/Nordhold do — Bethany's catch); a barbarian takeover played flat with no visual drama. Stephen direction 17:41 MST: security PRs (0392) FIRST, then this task. Sequencing dependency: start after 0392 PR 1 merges (or Hermes declares no conflict with in-flight security work); presentation-only, no engine/bridge changes."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-10T11:04:39+00:00"
+lease_until: "2026-12-10T12:34:39+00:00"
 ---
 
 # 0393 — Barbarian piece icon + capture drama
