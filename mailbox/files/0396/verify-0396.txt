@@ -1,0 +1,15 @@
+  binary_sensor.propane_bench_test_32_propane_alarm    state=off        device_ok=True
+  number.propane_bench_test_32_alarm_reset_fraction    state=0.75       device_ok=True
+  number.propane_bench_test_32_alarm_trip_fraction     state=0.55       device_ok=True
+  number.propane_bench_test_32_averaging_window        state=20.0       device_ok=True
+  number.propane_bench_test_32_r0_baseline             state=61.0679    device_ok=True
+  sensor.propane_bench_test_32_alarm_state             state=idle       device_ok=True
+  sensor.propane_bench_test_32_mq_6_rs                 state=70.2300567626953 device_ok=True
+  sensor.propane_bench_test_32_rs_over_r0              state=1.15003228187561 device_ok=True
+  switch.propane_bench_test_32_alarm_enabled           state=on         device_ok=True
+
+note: original sections 0..5 byte-identical: True
+note: new section title='Propane — bench test 32' cards=6
+note: unique entities referenced: 9
+
+PASS — 7 sections, 0..5 unchanged, new section present, 9 entities resolve to the propane device and have live states

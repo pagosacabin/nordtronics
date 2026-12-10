@@ -1,0 +1,343 @@
+{
+ "title": "Overview",
+ "views": [
+  {
+   "title": "Overview",
+   "type": "sections",
+   "max_columns": 3,
+   "sections": [
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Right now"
+      },
+      {
+       "type": "markdown",
+       "content": "## {% if now().hour < 12 %}Good morning{% elif now().hour < 18 %}Good afternoon{% else %}Good evening{% endif %} \ud83d\udc4b\n**{{ now().strftime('%A, %B %-d') }}** \u00b7 {{ now().strftime('%-I:%M %p') }}\n\n{% set l = states.light | rejectattr('entity_id','in',['light.wled']) | selectattr('state','eq','on') | list | count %}{% set sw = states.switch | selectattr('state','eq','on') | list | count %}\ud83d\udca1 **{{ l }}** light{{ '' if l == 1 else 's' }} on \u00b7 \ud83d\udd0c **{{ sw }}** switch{{ '' if sw == 1 else 'es' }} on"
+      },
+      {
+       "type": "custom:mushroom-chips-card",
+       "chips": [
+        {
+         "type": "entity",
+         "entity": "person.me"
+        },
+        {
+         "type": "entity",
+         "entity": "sun.sun",
+         "content_info": "state"
+        },
+        {
+         "type": "template",
+         "icon": "mdi:package-up",
+         "content": "{{ states.update | selectattr('state','eq','on') | list | count }} updates"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Lights"
+      },
+      {
+       "type": "custom:mushroom-light-card",
+       "entity": "light.bedroom_light_local",
+       "name": "Bedroom Light",
+       "icon_color": "amber",
+       "use_light_color": true,
+       "show_brightness_control": true
+      },
+      {
+       "type": "custom:mushroom-light-card",
+       "entity": "light.entry_light",
+       "name": "Entry Light",
+       "icon_color": "red",
+       "use_light_color": true,
+       "show_brightness_control": true
+      },
+      {
+       "type": "custom:mushroom-light-card",
+       "entity": "light.wled",
+       "name": "WLED",
+       "icon_color": "purple",
+       "use_light_color": true,
+       "show_brightness_control": true,
+       "visibility": [
+        {
+         "condition": "state",
+         "entity": "light.wled",
+         "state_not": "unavailable"
+        },
+        {
+         "condition": "state",
+         "entity": "light.wled",
+         "state_not": "unknown"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Power & Outlets"
+      },
+      {
+       "type": "custom:mushroom-entity-card",
+       "entity": "switch.behind_tv_plug",
+       "name": "Behind TV plug",
+       "icon_color": "deep-purple",
+       "tap_action": {
+        "action": "toggle"
+       }
+      },
+      {
+       "type": "custom:mushroom-entity-card",
+       "entity": "switch.crockpot_outlet",
+       "name": "Crockpot outlet",
+       "icon_color": "deep-orange",
+       "tap_action": {
+        "action": "toggle"
+       }
+      },
+      {
+       "type": "custom:mushroom-entity-card",
+       "entity": "switch.fridge_outlet",
+       "name": "Fridge outlet",
+       "icon_color": "blue",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "visibility": [
+        {
+         "condition": "state",
+         "entity": "switch.fridge_outlet",
+         "state_not": "unavailable"
+        },
+        {
+         "condition": "state",
+         "entity": "switch.fridge_outlet",
+         "state_not": "unknown"
+        }
+       ]
+      },
+      {
+       "type": "custom:mushroom-entity-card",
+       "entity": "switch.tv",
+       "name": "TV outlet",
+       "icon_color": "indigo",
+       "tap_action": {
+        "action": "toggle"
+       },
+       "visibility": [
+        {
+         "condition": "state",
+         "entity": "switch.tv",
+         "state_not": "unavailable"
+        },
+        {
+         "condition": "state",
+         "entity": "switch.tv",
+         "state_not": "unknown"
+        }
+       ]
+      },
+      {
+       "type": "gauge",
+       "entity": "sensor.jk_bms_jk_bms_state_of_charge",
+       "name": "Battery",
+       "severity": {
+        "green": 50,
+        "yellow": 25,
+        "red": 0
+       },
+       "needle": true,
+       "visibility": [
+        {
+         "condition": "state",
+         "entity": "sensor.jk_bms_jk_bms_state_of_charge",
+         "state_not": "unavailable"
+        },
+        {
+         "condition": "state",
+         "entity": "sensor.jk_bms_jk_bms_state_of_charge",
+         "state_not": "unknown"
+        }
+       ]
+      },
+      {
+       "type": "custom:mushroom-entity-card",
+       "entity": "sensor.jk_bms_jk_bms_power",
+       "name": "Battery power",
+       "icon_color": "teal",
+       "icon": "mdi:flash",
+       "visibility": [
+        {
+         "condition": "state",
+         "entity": "sensor.jk_bms_jk_bms_power",
+         "state_not": "unavailable"
+        },
+        {
+         "condition": "state",
+         "entity": "sensor.jk_bms_jk_bms_power",
+         "state_not": "unknown"
+        }
+       ]
+      },
+      {
+       "type": "custom:mushroom-entity-card",
+       "entity": "sensor.jk_bms_jk_bms_total_voltage",
+       "name": "Pack voltage",
+       "icon_color": "cyan",
+       "icon": "mdi:sine-wave",
+       "visibility": [
+        {
+         "condition": "state",
+         "entity": "sensor.jk_bms_jk_bms_total_voltage",
+         "state_not": "unavailable"
+        },
+        {
+         "condition": "state",
+         "entity": "sensor.jk_bms_jk_bms_total_voltage",
+         "state_not": "unknown"
+        }
+       ]
+      },
+      {
+       "type": "custom:mushroom-entity-card",
+       "entity": "sensor.jk_bms_jk_bms_current",
+       "name": "Current",
+       "icon_color": "light-blue",
+       "icon": "mdi:current-dc",
+       "visibility": [
+        {
+         "condition": "state",
+         "entity": "sensor.jk_bms_jk_bms_current",
+         "state_not": "unavailable"
+        },
+        {
+         "condition": "state",
+         "entity": "sensor.jk_bms_jk_bms_current",
+         "state_not": "unknown"
+        }
+       ]
+      },
+      {
+       "type": "custom:mushroom-entity-card",
+       "entity": "sensor.jk_bms_jk_bms_power_tube_temperature",
+       "name": "BMS temp",
+       "icon_color": "deep-orange",
+       "icon": "mdi:thermometer",
+       "visibility": [
+        {
+         "condition": "state",
+         "entity": "sensor.jk_bms_jk_bms_power_tube_temperature",
+         "state_not": "unavailable"
+        },
+        {
+         "condition": "state",
+         "entity": "sensor.jk_bms_jk_bms_power_tube_temperature",
+         "state_not": "unknown"
+        }
+       ]
+      },
+      {
+       "type": "custom:mushroom-entity-card",
+       "entity": "sensor.jk_bms_jk_bms_delta_cell_voltage",
+       "name": "Cell delta",
+       "icon_color": "purple",
+       "icon": "mdi:scale-balance",
+       "visibility": [
+        {
+         "condition": "state",
+         "entity": "sensor.jk_bms_jk_bms_delta_cell_voltage",
+         "state_not": "unavailable"
+        },
+        {
+         "condition": "state",
+         "entity": "sensor.jk_bms_jk_bms_delta_cell_voltage",
+         "state_not": "unknown"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "tile",
+       "entity": "sensor.pump_house_humidity"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.pump_house_illuminance"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.pump_house_temperature"
+      }
+     ],
+     "title": "Pump House"
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Climate & Presence"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.bathroom_temperature",
+       "name": "Bathroom"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.bathroom_humidity",
+       "name": "Bathroom humidity"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.bathroom_illuminance",
+       "name": "Bathroom light"
+      },
+      {
+       "type": "tile",
+       "entity": "binary_sensor.c4002_presence_presence",
+       "name": "Presence"
+      },
+      {
+       "type": "tile",
+       "entity": "sensor.c4002_presence_range",
+       "name": "Distance"
+      }
+     ]
+    },
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Living Room"
+      },
+      {
+       "type": "media-control",
+       "entity": "media_player.43_hisense_roku_tv"
+      }
+     ]
+    }
+   ],
+   "path": "home",
+   "icon": "mdi:home-assistant"
+  }
+ ]
+}

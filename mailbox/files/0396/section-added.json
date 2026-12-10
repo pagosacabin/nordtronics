@@ -1,0 +1,65 @@
+{
+ "type": "grid",
+ "title": "Propane — bench test 32",
+ "cards": [
+  {
+   "type": "tile",
+   "entity": "binary_sensor.propane_bench_test_32_propane_alarm",
+   "name": "Propane alarm",
+   "vertical": false
+  },
+  {
+   "type": "tile",
+   "entity": "sensor.propane_bench_test_32_alarm_state",
+   "name": "Alarm state"
+  },
+  {
+   "type": "tile",
+   "entity": "sensor.propane_bench_test_32_rs_over_r0",
+   "name": "Rs / R0"
+  },
+  {
+   "type": "tile",
+   "entity": "number.propane_bench_test_32_r0_baseline",
+   "name": "R0 baseline"
+  },
+  {
+   "type": "history-graph",
+   "title": "Rs — last 24 h",
+   "hours_to_show": 24,
+   "entities": [
+    {
+     "entity": "sensor.propane_bench_test_32_mq_6_rs",
+     "name": "Rs"
+    },
+    {
+     "entity": "sensor.propane_bench_test_32_rs_over_r0",
+     "name": "Rs / R0"
+    }
+   ]
+  },
+  {
+   "type": "entities",
+   "title": "Alarm tunables (0377)",
+   "state_color": true,
+   "entities": [
+    {
+     "entity": "number.propane_bench_test_32_alarm_trip_fraction",
+     "name": "Trip fraction"
+    },
+    {
+     "entity": "number.propane_bench_test_32_alarm_reset_fraction",
+     "name": "Reset fraction"
+    },
+    {
+     "entity": "number.propane_bench_test_32_averaging_window",
+     "name": "Averaging window (s)"
+    },
+    {
+     "entity": "switch.propane_bench_test_32_alarm_enabled",
+     "name": "Alarm enabled"
+    }
+   ]
+  }
+ ]
+}
