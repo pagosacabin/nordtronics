@@ -2,7 +2,7 @@
 task_id: "0377"
 title: "Propane alarm logic: empirical threshold + latch-until-acknowledged"
 status: in_progress
-iteration: 7
+iteration: 8
 blocked: true
 proof: []
 filed_by: juno
@@ -281,3 +281,8 @@ Revised capture plan (supersedes iteration 6's overnight window):
 2. Compare against the overnight data: state the overnight median Rs and its temperature context vs the daytime capture, quantifying the temperature effect on Rs from the rig's own history (Rs vs room temperature correlation over Dec 9-10 data).
 3. Feed forward to 0405: temperature compensation is now an explicit question for the LEL calibration — MQ-6 datasheet temperature/humidity influence curves + whether the rig needs a temperature input (e.g., BME280 on the same I2C bus) to correct Rs before thresholding. 0405's mapping must state the temperature range over which its %LEL claim holds.
 4. Alarm stays armed through the R0 swap as in iteration 6. Stage close after capture as before.
+
+## Iteration 8 — today's away window is in the data (Stephen, Dec 10, 2026, 16:47 MST)
+Stephen reports: household left ~10:00 MST Dec 10 (fireplace filled before leaving — small dip visible at departure), away 10:00-16:47, Rs very stable through the away stretch. That window is already recorded in HA history.
+
+Hermes: evaluate Dec 10 10:00-16:47 first. Exclude the departure transient (fireplace fill dip, first ~30 min). If a rolling 4 h window inside the away stretch meets <5% drift with zero resets, capture R0 from it (median) and report window bounds + temperature context. Only if today's data fails the gate, use the next away day. Do not wait for a future window if today's data already qualifies.
