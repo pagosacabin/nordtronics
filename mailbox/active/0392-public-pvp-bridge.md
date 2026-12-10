@@ -506,3 +506,59 @@ Acceptance for PC-02 closure:
 4. Two-profile browser proof: full game over the public bridge with server validation on; a deliberately forged move from one profile is rejected live.
 5. Delivered as security PR #10 (stacked on main post-#8/#9), Nova locked-lane review, Juno independent verification (diff + test runs + live forged-move probe), Stephen merges.
 6. Solo play unaffected: local engine uses the same PRNG; existing solo saves either migrate or are declared incompatible with a stated reason (no silent breakage).
+
+## Progress 9 (2026-12-10 11:30-13:05 MST — PC-02 started: shared dice stream + server replay; NOT staged)
+
+**PC-02 is built to the point where the dice agree on both sides and the server refuses a board they
+cannot produce; the end-to-end page↔bridge proof and the solo-save declaration are what remain.**
+
+**Branch `hermes/0392-pc02-shared-rng` @ `1652ed15be5eeeb5da21c7e9e70a94429c03fe11`** (tip verified with
+`git ls-remote --heads origin hermes/0392-pc02-shared-rng`), stacked on merged `main` `a7bc271`.
+Draft PR **https://github.com/pagosacabin/cabin-play/pull/11** — read back with
+`gh pr view 11 -R pagosacabin/cabin-play --json state,isDraft,headRefName,headRefOid` → OPEN, draft,
+head `hermes/0392-pc02-shared-rng`, `1652ed1`.
+
+**What was built (Stephen's option b, 08:47 MST).**
+1. `pocket-conquest-bridge/shared_rng.py` — one 32-bit mulberry32 whose every step is an unsigned
+   32-bit add / xor / `Math.imul`, so JavaScript reproduces it exactly; seed = FNV-1a over
+   `"<SIDE>;<tile>=<owner>:<armies>,..."` (tiles sorted, ASCII only) prefixed by the order string.
+   The seed is taken from the board **before** the order, so the dice are a function of the position
+   the server also holds.
+2. Engine: combat (`M` orders), the barbarian phase (`BARBARIANS`) and move selection (`CHOOSE`) now
+   draw from that stream instead of `random.Random`.
+3. Page: an inline `pcRng*` block mirrors the module; `d6()` draws from a stream seeded per order;
+   the online side records its orders in engine grammar (`B <tile> <n>`, `T <tech>`, `M <src> <dst>
+   <n> [+ <sup> <n>]`, `END`) and posts them as `moves` with the turn; Undo rewinds the recorded list
+   with the board (otherwise an undone order would be replayed and read as forged).
+4. Server: a friend turn carrying `moves` is replayed with `apply_move` on the stored position; a
+   board the rules+dice cannot produce is refused **422** with a per-tile diff, and the stored game is
+   left byte-identical. No `moves` list → pre-PC-02 behaviour, so an un-updated page keeps working.
+
+**Verified this tick.**
+- `node pocket-conquest-bridge/tests/pc02_rng_check.mjs` → `all 5 vectors match`. The harness lifts
+  the marked block out of `index.html` and runs it, so this is the page's own code, not a copy.
+- `/usr/bin/python3 pocket-conquest-bridge/tests/proof_pc02.py` → **0 failures**: same five vectors in
+  python; `apply_move` deterministic per board+order; a real friend turn posted with `moves` accepted
+  (200, ply 2); a tampered tile refused
+  `422 submitted board does not match the server replay: F5: posted ('plain','R',4,0,0,False) != replayed ('plain','R',1,0,0,False)`;
+  an illegal order refused `422 illegal order in submitted turn`; the stored game byte-identical after
+  both refusals; no-`moves` turn still 200.
+- Regressions on the branch: `proof_0392.py` 15/0, `proof_0392_pr2.py` 0 failures, `proof_friends.py`
+  all checks, `game_state.py` 0 failures, `proof_bridge_fog.py` 0 failures, `proof_0328.py` ALL PASS,
+  `pocket_conquest.py` rc 0. Page suites against the branch: `proof_0354_undo.py` ALL PASS,
+  `proof_0367_drama.py` ALL CHECKS PASS; both inline script blocks pass `node --check`.
+
+**Remaining (why there is still no `proof:` block).**
+1. **Acceptance 4 — two-profile browser proof with a forged move rejected live.** The page-side
+   recording is proven only at the unit level. `proof_0340_page.py` (the harness that drives the real
+   page through a friend game) is stale against the 0391 UI — it waits for `#onlineStartBtn`, which now
+   resolves hidden — so it cannot be the vehicle without a repair first.
+2. **Acceptance 6 — solo saves.** The seed change alters solo dice outcomes for a save taken mid-turn.
+   Needs either a migration or an explicit "incompatible" declaration; not chosen in this pass.
+3. Nova's locked-lane review of PR #11 (not requested yet — the branch is a draft and the browser
+   proof is the acceptance step that decides whether it is the PC-02 close).
+4. Bethany's phone join (original criterion 5) is Stephen's and still unreported.
+
+Declared, not hidden: the VPS bridge is **not** redeployed from this branch, so the live preview still
+takes the pre-PC-02 path; `shared_rng.py` must be rsync'd with `server.py` when it is. No `security`
+label exists in `cabin-play`, so the title prefix carries the flag as with #8/#9.
