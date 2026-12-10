@@ -1,0 +1,51 @@
+0377 iteration-5 run evidence — 2026-12-10 (MST), collected by the cronrunner worker
+
+== aioesphomeapi live read (encrypted native API, port 6053) ==
+device_info: DeviceInfo(uses_password=False, name='propane-bench-test-32', friendly_name='Propane Bench Test 32', mac_address='4C:C3:82:DA:D5:68', compilation_time='2026-12-09 09:49:18 -0700', model='esp32doit-devkit-v1', manufacturer='Espressif', has_deep_sleep=False, esphome_version='2026.9.1', project_name='nordtronics.propane', project_version='0377.1', webserver_port=0, legacy_voice_assistant_version=0, voice_assistant_feature_flags=0, legacy_bluetooth_proxy_version=0, bluetooth_proxy_feature_flags=0, zwave_proxy_feature_flags=0, zwave_home_id=0, suggested_area='', bluetooth_mac_address='', api_encryption_supported=True, api_encryption_provisionable=False, api_outgoing_connection_supported=False, devices=[], areas=[], area=AreaInfo(area_id=0, name=''), serial_proxies=[])
+A0 Averaged                      | SensorInfo     | 0.37028437852859497
+ADS A0                           | SensorInfo     | 0.3620625138282776
+ADS A1 (parked)                  | SensorInfo     | 0.04518749937415123
+ADS A2 (parked)                  | SensorInfo     | 0.04481250047683716
+ADS A3 (parked)                  | SensorInfo     | 0.047062501311302185
+Alarm Enabled                    | SwitchInfo     | True
+Alarm Reset Fraction             | NumberInfo     | 0.75
+Alarm State                      | TextSensorInfo | idle
+Alarm Trip Fraction              | NumberInfo     | 0.55
+Averaging Window                 | NumberInfo     | 20.0
+Event Log                        | TextSensorInfo | 21:58:09 baseline captured R0=61.1 kOhm | 
+MQ-6 Rs                          | SensorInfo     | 54.28437423706055
+Propane Alarm                    | BinarySensorInfo | False
+R0 Baseline                      | NumberInfo     | 61.0679
+Restart                          | ButtonInfo     | NO-STATE
+Rs over R0                       | SensorInfo     | 0.8889183402061462
+Sensor Fault                     | BinarySensorInfo | False
+Uptime                           | SensorInfo     | 75541.3515625
+WiFi Signal                      | SensorInfo     | -43.0
+
+== Home Assistant /api/states snapshot ==
+binary_sensor.propane_bench_test_32_propane_alarm            off                    2026-12-10T01:42:13.811313+00:00
+binary_sensor.propane_bench_test_32_sensor_fault             off                    2026-12-10T01:42:13.811523+00:00
+button.propane_bench_test_32_acknowledge_alarm               unknown                2026-12-10T01:42:13.786225+00:00
+button.propane_bench_test_32_capture_baseline_r0_current_rs  unknown                2026-12-10T01:42:13.785848+00:00
+button.propane_bench_test_32_restart                         unknown                2026-12-10T01:42:13.785009+00:00
+button.propane_bench_test_32_wifi_off_45s_autonomy_test      unknown                2026-12-10T01:42:13.785452+00:00
+number.propane_bench_test_32_alarm_reset_fraction            0.75                   2026-12-10T01:42:13.813198+00:00
+number.propane_bench_test_32_alarm_trip_fraction             0.55                   2026-12-10T01:42:13.813094+00:00
+number.propane_bench_test_32_averaging_window                20.0                   2026-12-10T01:42:13.813285+00:00
+number.propane_bench_test_32_bench_inject_a0                 -1.0                   2026-12-10T01:42:13.813461+00:00
+number.propane_bench_test_32_r0_baseline                     61.0679                2026-12-10T04:58:09.560165+00:00
+sensor.propane_bench_test_32_a0_averaged                     0.370284378528595      2026-12-10T18:18:34.656507+00:00
+sensor.propane_bench_test_32_ads_a0                          0.362062513828278      2026-12-10T18:18:34.656218+00:00
+sensor.propane_bench_test_32_ads_a1_parked                   0.0451874993741512     2026-12-10T18:18:32.938622+00:00
+sensor.propane_bench_test_32_ads_a2_parked                   0.0448125004768372     2026-12-10T18:18:25.526348+00:00
+sensor.propane_bench_test_32_ads_a3_parked                   0.0470625013113022     2026-12-10T18:18:25.342489+00:00
+sensor.propane_bench_test_32_alarm_state                     idle                   2026-12-10T04:58:18.447893+00:00
+sensor.propane_bench_test_32_event_log                       21:58:09 baseline captured R0=61.1 kOhm |  2026-12-10T04:58:13.022889+00:00
+sensor.propane_bench_test_32_ip_address                      192.168.1.234          2026-12-10T01:42:13.812774+00:00
+sensor.propane_bench_test_32_mq_6_rs                         54.2843742370605       2026-12-10T18:18:33.998305+00:00
+sensor.propane_bench_test_32_mq_6_sensor_volts               0.777597188949585      2026-12-10T18:18:34.820089+00:00
+sensor.propane_bench_test_32_rs_hourly_sample                53.228084564209        2026-12-10T17:19:34.476257+00:00
+sensor.propane_bench_test_32_rs_over_r0                      0.888918340206146      2026-12-10T18:18:33.998604+00:00
+sensor.propane_bench_test_32_uptime                          75541.3515625          2026-12-10T18:18:33.641457+00:00
+sensor.propane_bench_test_32_wifi_signal                     -43.0                  2026-12-10T18:18:33.414954+00:00
+switch.propane_bench_test_32_alarm_enabled                   on                     2026-12-10T04:58:17.451062+00:00

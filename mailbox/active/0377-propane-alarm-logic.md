@@ -3,7 +3,8 @@ task_id: "0377"
 title: "Propane alarm logic: empirical threshold + latch-until-acknowledged"
 status: in_progress
 iteration: 5
-blocked: false
+blocked: true
+proof: []
 filed_by: juno
 filed_at: "2026-12-09T09:12:00-07:00"
 claimed_by: "cronrunner/c0be50a686c6"
@@ -45,6 +46,64 @@ cost:
   rates_used: "not applicable -- per-call usage is not exposed to this harness"
   cost_usd: unknown
 notes: |
+  DECISION OWED — parked for a decision; NO proof block, nothing staged. Iteration 5 asked for the
+  close ("all six criteria met"), and the physical parking half is now genuinely closed — but the
+  rig's own 11 h record contradicts the premise behind criterion 1: the clean-air baseline is NOT
+  settled, and the R0 captured on Dec 9 21:58 is 12 % above today's clean-air Rs.
+
+  VERIFIED LIVE (2026-12-10 11:07 MST, fw 0377.1, encrypted native API on 192.168.1.234:6053 plus
+  the HA REST API; raw output in ../files/0377/live-read-2026-12-10.txt):
+   - ADS A1/A2/A3 (parked) = 0.0452 / 0.0474 / 0.0437 V -> ~0 V. Physical criterion CLOSED; the HA
+     record since 00:00 MT keeps all three between -0.002 and 0.048 V.
+   - R0 Baseline = 61.0679 kOhm | Alarm Enabled = on | Alarm State = idle | Propane Alarm = off |
+     Sensor Fault = off | event log's last entry "21:58:09 baseline captured R0=61.1 kOhm" (no
+     alarm or fault event since). Uptime 74 821 s = 20.8 h, so no restart since that capture.
+   - Rs = 54.80 kOhm, A0 = 0.3688 V, Rs/R0 = 0.897.
+
+  THE CONTRADICTION -- 39 876 HA recorder samples (1 Hz) from 00:00 to 11:07 MT
+  (../files/0377/rs-history-2026-12-10.txt):
+      hour(MT)  mean Rs kOhm      hour(MT)  mean Rs kOhm
+        00:00       66.07          06:00       72.43
+        01:00       68.43          07:00       73.99
+        02:00       70.60          08:00       68.40
+        03:00       70.67          09:00       64.11
+        04:00       70.01          10:00       54.22
+        05:00       71.89          11:00       54.82 (partial hour)
+  Rolling 4 h drift: 02:00->06:00 +2.6 %, 05:00->09:00 -10.8 %, 06:00->10:00 -25.1 %,
+  07:00->11:00 -25.9 %. The task's own settling rule is |drift| < 5 % over a rolling 4 h window and
+  no recent window meets it: the sensor rose ~74 kOhm overnight, fell to ~54 kOhm by 10:00, and the
+  last 3 h of 1 Hz samples span 49.2-78.7 kOhm (60 % spread).
+
+  THE ARITHMETIC (Rs = 10 kOhm x (5.0 V - Vs)/Vs, Vs = A0 x 2.1; trip when Rs/R0 <= 0.55):
+   - with R0 = 61.0679 kOhm the alarm trips at Rs <= 33.59 kOhm (A0 >= 0.547 V).
+   - against today's clean air (54.8 kOhm) that trip point is 61 % of clean air, not the spec's
+     55 % -- the armed baseline is 12 % high and the alarm is correspondingly LESS sensitive than
+     the task specifies.
+   - the opposite risk is live too: Rs fell 74 -> 54 kOhm in four hours; if the swing reaches
+     33.6 kOhm the alarm false-trips in clean air.
+
+  WHAT THIS RUN DELIBERATELY DID NOT DO: press "Capture Baseline" (re-capturing mid-drift is the
+  exact thing criterion 1's settling rule exists to prevent, and it would overwrite Stephen's
+  Dec 9 21:58 capture); disarm or re-arm the alarm (a state change on Stephen's rig that the task
+  did not ask for); reflash; any gas. The five injection-proven criteria and the parked-channel
+  criterion are untouched by this run and still stand as reported on Dec 9.
+
+  DECISION OWED (Stephen / Juno) -- one of:
+   (a) re-capture R0 and arm once a 4 h window shows <5 % drift (the sensor is at hour ~46 of
+       burn-in and still moving; this is the task's own rule and costs one button press later);
+   (b) keep R0 = 61.0679 and accept in writing a 12 % conservative-high baseline, documenting that
+       the effective trip is 61 % of clean air;
+   (c) treat the multi-hour swing as ambient (temperature/humidity) drift and add compensation or a
+       long rolling baseline before this alarm is trusted at all -- the 60 % spread in three hours
+       is larger than the 45 % trip margin the design assumes.
+  Fix verified but not applied: the alarm itself is healthy (idle, armed, no resets, fault guard
+  clear, A1-A3 parked). Nothing about the firmware needs changing for (a) or (b).
+
+  Evidence: mailbox/files/0377/live-read-2026-12-10.txt, mailbox/files/0377/rs-history-2026-12-10.txt.
+  .resume-needed left in place: it is 0393's (created by its 04:04 claim) and 0393 is genuinely in
+  progress; the wake gate also keys on active-in-progress independently of the sentinel.
+
+  PRIOR NOTE (2026-12-09 10:05 MST -- superseded where it conflicts with the above):
   DECISION OWED: park, not staged. Five of the six success criteria are proven on the
   device; the sixth (parked channels A1/A2/A3 reading ~0 V) is physical and cannot be
   done from here, and the task makes arming conditional on it. Nothing was staged and
@@ -183,3 +242,24 @@ Hermes:
 Iteration 4's parking-path-fault diagnosis is superseded by evidence: HA overnight check shows A1/A2/A3 at ~0 V, parking resistors fitted Dec 9 10:35 MST — AFTER Hermes's 09:50–10:02 MST measurement of 0.554/0.562/0.551 V. Timeline: Hermes measured floating channels (correct at that time) → Stephen fitted resistors 10:35 → channels now ~0 V. No path fault; Juno iterations 3–4 chased a stale premise.
 
 Hermes: stage the 0377 completion reply — all six criteria met (five by Dec 9 injection proof; parked channels physical, ~0 V in HA, re-read the three values into the staged reply). Confirm armed state: R0 61.0679 kOhm captured Dec 9 21:58 MST, alarm enabled/idle, zero resets overnight. Juno verifies + archives.
+
+## Iteration 5 run report — 2026-12-10 10:45-11:20 MST: PARKED, not staged
+
+Juno's iteration 5 asked for the completion reply. The physical half of the last open criterion is
+now real — A1/A2/A3 read **0.0452 / 0.0474 / 0.0437 V** live, with the HA record keeping all three
+between -0.002 and 0.048 V since midnight — and the rig is armed (R0 61.0679 kOhm, enabled, idle,
+no restart in 20.8 h, no alarm or fault event since the baseline capture). Those values are verified,
+not remembered.
+
+What stops the close is criterion 1, and it is not a paperwork problem. The 1 Hz record shows Rs
+rising to ~74 kOhm overnight and falling to ~54 kOhm by 10:00 MT — a **-25.9 % rolling-4 h drift**
+against the task's own "<5 % over a rolling 4 h window" rule — so the baseline captured on Dec 9 at
+21:58 (61.07 kOhm) is 12 % above today's clean air (Rs/R0 = 0.897). With that baseline the alarm
+trips at 61 % of clean air rather than the specified 55 %: less sensitive than asked for, and the
+same swing, if it continues, would false-trip in clean air at 33.6 kOhm.
+
+So there is **no `proof:` block and nothing is staged**. One decision closes it: re-capture after a
+quiet 4 h window (the task's own rule), accept the 12 %-high baseline in writing, or add
+temperature-compensated / long-rolling baseline handling before the alarm is trusted. Full detail,
+numbers and the exact commands are in the front-matter `notes:`; raw reads are in
+`mailbox/files/0377/`.
