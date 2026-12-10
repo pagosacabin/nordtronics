@@ -1,10 +1,13 @@
 ---
 task_id: "0396"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Stephen direction Dec 9, 2026, 19:22 MST: add the propane rig to HA's main overview page so he can click in and view it through time. Rig adopted Dec 9 (0390): propane-bench-test-32, 26 entities, Rs history live (sensor.propane_bench_test_32_mq_6_rs). 0395 throttles HA publish to 10 s — card must read well at that cadence."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-10T10:53:12+00:00"
+lease_until: "2026-12-10T12:23:12+00:00"
 ---
 
 # 0396 — Propane rig on HA main overview (history card)
