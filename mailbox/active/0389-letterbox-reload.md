@@ -154,5 +154,13 @@ bcbc44cbfeaecad150ab1e0de74d719fc93d84329f2f92f1d5670676667d2f6b  LIVE0008.BIN  
 3. Stephen reinserts the card and passes the cycling set. Then this file stages with the
    checksum table + his verdict.
 
-If the card appears mid-run, the whole task completes in that same run (a few minutes); there is no
-build to wait on.
+If the card appears while a run is in progress, the whole task completes in that same run (a few
+minutes); there is no build to wait on.
+
+**How this parked file resumes.** Being parked with DECISION OWED, it does not wake the worker by
+itself (that would be a paid run every 15 minutes until the card appears). It resumes when a tick
+is already awake for another reason — a nudge file, a push, or the next actionable inbox task —
+and, per Step 2, `active/` outranks `inbox/`: 0389 is lower-numbered than 0390–0392, so the first
+such tick re-checks the reader and, if `sda1` is present, finishes the copy and the checksum pass
+before taking anything else. Juno: a one-line nudge ("0389 card inserted") is the cheapest way to
+guarantee that tick happens the moment Stephen plugs in.
