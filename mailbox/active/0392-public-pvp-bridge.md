@@ -293,3 +293,26 @@ health all still 200. `proof_0392_public.py` re-run against the live endpoint: 2
 3. The PR 1 / PR 2 split (PC-02 server-authoritative turns, PC-06 proxy/connection
    limits) and the security checklist table in the PR body.
 4. Whether the VPS instance should ever hold a model key.
+
+## Progress 5 (2026-12-09 22:45-22:55 MST, iteration 6 — fifth worker pass; NOT staged)
+
+**Review surface repointed to the branch that actually carries the work.** PR #7 still headed the
+superseded `hermes/0392-seat-tokens` @ `421521a` (a comment told the reviewer to look elsewhere, which
+is not a reviewable surface). Opened **PR #8** from `hermes/0392-public-bridge` @ `5e62192` — the tip
+verified with `git ls-remote --heads origin` — as a draft, `security:` title prefix, with the
+PC-01..PC-08 findings table mapping each finding to its code site and its status (fixed here vs
+deferred to PR 2), plus the verification list and an explicit "not claimed" section (Nova's review not
+yet recorded, Bethany's phone test = Stephen's, PR 2 split not in this branch). Read back with
+`gh pr view 8 -R pagosacabin/cabin-play --json state,isDraft,headRefName,headRefOid`: OPEN, draft,
+head `hermes/0392-public-bridge`, `5e62192` = the branch tip.
+https://github.com/pagosacabin/cabin-play/pull/8
+
+**PR #7 closed**, with a comment recording why: its head forked below the 0340 friend-session line, so
+merging it would have removed `/friends`, and its enforcement sat on a server that is not the deployed
+one. Nothing from #7 was merged; the branch remains on origin for the record.
+
+Still open, unchanged: Nova's locked-lane review against PR #8, Bethany's phone join, the PR 1 / PR 2
+split (PC-02 server-authoritative turns, PC-06 proxy/connection limits, AI budget cap), and the
+model-key decision. This pass stopped at the off-peak boundary (06:00 UTC = 23:00 MST) rather than
+starting the interactive pane review inside DeepSeek's peak window — the review is the next pass's
+work, not half-started here.
