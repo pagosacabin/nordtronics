@@ -316,3 +316,54 @@ split (PC-02 server-authoritative turns, PC-06 proxy/connection limits, AI budge
 model-key decision. This pass stopped at the off-peak boundary (06:00 UTC = 23:00 MST) rather than
 starting the interactive pane review inside DeepSeek's peak window — the review is the next pass's
 work, not half-started here.
+
+## Progress 6 (2026-12-10 03:00-05:25 MST, iteration 6 — sixth worker pass; NOT staged)
+
+**Nova's locked-lane review ran on PR #8, found three real defects, and is now SHIP at the
+branch tip `0651680`.** Comments on https://github.com/pagosacabin/cabin-play/pull/8:
+first review `7582745470` (Verdict: FIX, 2 MAJOR + 1 MINOR), follow-up `7583162214`
+(Verdict: FIX, one new MAJOR), third pass `7583231840` (**Verdict: SHIP**, "no remaining
+defects found in this narrow fix"). Each verdict was read back from GitHub, not the pane.
+
+**Findings and fixes (branch `hermes/0392-public-bridge`, tip `0651680`):**
+1. *PC-04 MAJOR — friend reads returned the unfogged board.* `GET /friends/{id}` now requires
+   the caller's own play token (`X-Seat-Token`), answers 401 for unknown id / wrong token /
+   non-friend game, returns that seat's fogged view, and is charged to the per-IP and
+   per-game GET buckets. create/join/move replies are seat-filtered.
+2. *PC-05 MAJOR — the per-IP bucket keyed every public caller on the nginx peer.*
+   `_client_ip()` now trusts `X-Forwarded-For` only when the peer is loopback and only its
+   LAST (proxy-appended) hop, validated with `ipaddress`; a non-loopback peer keeps its
+   socket address. Proven by unit checks in `proof_0392.py`.
+3. *MINOR — join answered 404 for an unknown id vs 403 for a bad invite.* Both now answer the
+   same 403 (friend move too), so neither is an id oracle.
+4. *Follow-up MAJOR — the new merge dropped the engine `moved` flag.* `merge_unseen_tiles`
+   now restores `moved` with `spent`, and `proof_0392` asserts both survive.
+
+**The fog fix needed a protocol note, declared here.** The friend board is still
+client-authoritative (PC-02 deferred), so a seat echoes the board it holds back on its move.
+With seat-filtered replies that round trip would erase the opponent's hidden armies, so
+`merge_unseen_tiles()` keeps the stored contents of every tile the posting seat has not
+revealed, and the page skips `hidden` tiles on adopt. The join reply additionally carries the
+creation-time capital map — the joiner's client must build both capitals, and capital fog
+hides the foe capital; reviewers accepted it as narrow (invite-authenticated, absent from
+polls). PC-02 remains the real fix for that surface.
+
+**Verification run this tick:** `proof_0392.py` 15 checks 0 failures · `proof_friends.py`
+all 38 checks pass · `game_state.py` 21 checks 0 failures · `proof_0392_public.py` against the
+live endpoint 20/20 (a second back-to-back run hit the POST bucket with 429s — the bucket
+behaves as designed, so the live proof is quoted from the single run). **Browser two-profile
+proof re-run against the new build: 15/15** (`mailbox/files/0392/browser-proof-0392.json`
+refreshed; the two defects it caught in this pass are the capital-map plumbing described
+above).
+
+**Deployed:** VPS `/home/deploy/pocket-conquest-bridge/app/{server.py,game_state.py}`
+byte-equal to the branch (sha256 matched), unit restarted and active;
+`/var/www/nordtronics/pocket-conquest-preview/index.html` sha256 `10d20f73…ad9c` (previous
+at `index.html.bak-0392c`), re-fetched through Cloudflare. Main site, `/chess/`, preview and
+bridge health all 200.
+
+**Still open, unchanged:** Bethany's phone join (criterion 5 — Stephen's), the PR 1 / PR 2
+split (PR #8 carries PC-01..PC-05, PC-07, PC-08; PC-06 bounded concurrency/proxy limits and
+the AI budget cap are PR 2), and whether the VPS instance should ever hold a model key.
+PR #8 is still a draft; merge approval is Stephen's. No `proof:` block: criterion 5 has not
+been reported and PR 2 is not written.
