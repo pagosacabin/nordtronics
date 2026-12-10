@@ -233,3 +233,63 @@ untouched, same reason.
    limits) and the security checklist table.
 5. Decide whether the VPS instance should ever hold a model key (Juno-mode moves are the only
    thing that needs one).
+
+## Progress 4 (2026-12-09 22:15-23:00 MST, iteration 6 — fourth worker pass; NOT staged)
+
+**The browser two-profile join proof (criterion 1) is now done — and it found two
+defects that the API-level proof could not see, both fixed and deployed.**
+
+Evidence: `mailbox/files/0392/browser-proof-0392.json` (15 checks, 0 failed),
+`mailbox/files/0392/a0..a5-*.png` (creator profile), `b1..b4-*.png` (opponent
+profile), `browser_proof_0392.py` (the harness), and
+`mailbox/files/0392/vps-journal-browser-proof.txt` (the bridge's own log for the
+proof's game). Two independent Chromium contexts, empty storage, no stored base,
+against `https://nordtronics.io/pocket-conquest-preview/` over the public internet:
+creator creates a friend game, copies the link, taps a tile and ends the turn; a
+second clean profile opens the link and is joined at ply 2 as Ember with no base
+entry; it taps a tile and ends its turn; it reloads and resumes the same session
+from its save; the creator's own 5 s poll then picks the move up ("Your opponent
+moved. Your turn.", ply 3, Nord to move). No request in either profile touches a
+tailnet host, and the served page contains no `ts.net`.
+
+**Defect 1 — the join link died on the creator's first turn (commit `f8ccd10`,
+pushed).** `GameStore.friend_move` rebuilt the session meta from four keys, which
+dropped `invite`. The page's own instruction is "Send the link. Play Nord's turn,
+then End turn", so the opponent normally opens the link *after* ply 2 — and every
+such link answered **409 "this game has already been joined"**. `join` also derived
+the joiner's seat from `side_to_move`, so once a move had happened the joiner was
+handed the **creator's** seat (overwriting the creator's token hash) instead of the
+free one. Fix: carry the meta forward (only `ply`/`side_to_move` change) and give
+the joiner the seat nobody holds. Proven by a before/after control on the base
+revision (`OLD: REFUSED 409` / `NEW: OK side=ember ply=2`), two new `game_state`
+selftests (21 checks, 0 failures) and a new late-join section in `proof_friends`
+(all checks pass, incl. single-use still 409 and the creator's token still valid).
+
+**Defect 2 — the page's own poll was 403 on the deployed instance (commit
+`5e62192`, pushed).** The VPS unit pins `PC_BRIDGE_ALLOWED_ORIGINS`, and
+`origin_allowed("")` refused an absent Origin. A browser omits Origin on a
+same-origin GET, so every poll was refused: the journal shows the 5 s cadence of
+`GET /friends/<id> status=403 source=none` for 40+ entries, i.e. the opponent's move
+could never arrive. Fix: an absent Origin is allowed (a cross-site browser request
+always carries Origin on POST and non-simple GETs; every state-changing call still
+needs a seat token, and foreign origins still 403). `proof_0392` gains a
+pinned-allowlist case (no-Origin poll 200, foreign GET/POST 403) — 11 checks, 0
+failures. The page itself is byte-unchanged (served sha256 `200b1c96…0b43`).
+
+**Deployed and verified on the VPS.** `game_state.py` and `server.py` were scp'd to
+`/home/deploy/pocket-conquest-bridge/app` (previous copies kept as
+`*.bak-0392b`), the unit restarted (`active`, `/health` `{"ok": true, "version":
+"1.1"}` locally and through nginx), and main site / `/chess/` / preview / bridge
+health all still 200. `proof_0392_public.py` re-run against the live endpoint: 20/20.
+
+**Suites on `hermes/0392-public-bridge` @ `5e62192`:** `game_state.py` 0 failures
+(21 checks) · `proof_friends.py` all checks passed · `proof_0392.py` 0 failures
+(11 checks) · `proof_0328.py` ALL PASS · `proof_bridge_fog.py` 0 failures.
+
+**Still open (so still no `proof:` block, still `active/` at iteration 6):**
+1. Nova's locked-lane review — PR #7 still heads the superseded branch; comment
+   7575770530 redirects the reviewer to `hermes/0392-public-bridge` @ `5e62192`.
+2. Bethany's phone join (criterion 5) — Stephen's.
+3. The PR 1 / PR 2 split (PC-02 server-authoritative turns, PC-06 proxy/connection
+   limits) and the security checklist table in the PR body.
+4. Whether the VPS instance should ever hold a model key.

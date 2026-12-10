@@ -1,0 +1,10 @@
+# VPS journal for the browser proof's game bca13ff95620db17 (two clean Chromium
+# profiles, 2026-12-09 23:31 MST). Before this run's fixes the join answered 409
+# and every poll answered 403; both now 200.
+
+Dec 10 06:31:00 vmi3606861 python3[51805]: pocket-conquest-move method=POST path=/friends status=201 source=friend elapsed_ms=19 event=friend_create game=bca13ff95620db17
+Dec 10 06:31:02 vmi3606861 python3[51805]: pocket-conquest-move method=POST path=/friends/bca13ff95620db17/move status=200 source=friend elapsed_ms=13 event=friend_move game=bca13ff95620db17 ply=2 side=nord
+Dec 10 06:31:03 vmi3606861 python3[51805]: pocket-conquest-move method=POST path=/friends/bca13ff95620db17/join status=200 source=friend elapsed_ms=14 event=friend_join game=bca13ff95620db17 side=ember
+Dec 10 06:31:07 vmi3606861 python3[51805]: pocket-conquest-move method=GET path=/friends/bca13ff95620db17 status=200 source=friend elapsed_ms=0 event=friend_poll game=bca13ff95620db17 ply=2
+Dec 10 06:31:07 vmi3606861 python3[51805]: pocket-conquest-move method=POST path=/friends/bca13ff95620db17/move status=200 source=friend elapsed_ms=14 event=friend_move game=bca13ff95620db17 ply=3 side=ember
+Dec 10 06:31:12 vmi3606861 python3[51805]: pocket-conquest-move method=GET path=/friends/bca13ff95620db17 status=200 source=friend elapsed_ms=0 event=friend_poll game=bca13ff95620db17 ply=3

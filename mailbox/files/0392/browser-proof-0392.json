@@ -1,0 +1,157 @@
+{
+ "started_utc": "2026-12-10T05:30:56Z",
+ "checks": [
+  {
+   "check": "A fresh profile has no stored bridge base",
+   "ok": true,
+   "detail": [
+    "pc-muted"
+   ]
+  },
+  {
+   "check": "A created a friend game on the public bridge",
+   "ok": true,
+   "detail": "Game bca13ff95620db17 created. Send the link. Play Nord's turn, then End turn."
+  },
+  {
+   "check": "A join link is same-origin (no tailnet host)",
+   "ok": true,
+   "detail": "https://nordtronics.io/pocket-conquest-preview/?online=bca13ff95620db17&invite=<redacted>&bridge=https%3A%2F%2Fnordtronics.io%2Fpocket-conquest-preview%2Fbridge"
+  },
+  {
+   "check": "A (Nord) claimed a tile by tapping the board",
+   "ok": true,
+   "detail": {
+    "from": "G1",
+    "to": "F1",
+    "owner": "nord"
+   }
+  },
+  {
+   "check": "A ended its turn and the bridge accepted it",
+   "ok": true,
+   "detail": {
+    "status": "Turn sent. Waiting for Ember Court\u2026",
+    "ply": 2,
+    "before": {
+     "ply": 1,
+     "turn": "nord"
+    }
+   }
+  },
+  {
+   "check": "B joined from the link with no manual base entry",
+   "ok": true,
+   "detail": {
+    "status": "Online game bca13ff95620db17 loaded. You play Ember Court.",
+    "side": "ember",
+    "base": "https://nordtronics.io/pocket-conquest-preview/bridge"
+   }
+  },
+  {
+   "check": "B's session bridge is the same-origin public path",
+   "ok": true,
+   "detail": "https://nordtronics.io/pocket-conquest-preview/bridge"
+  },
+  {
+   "check": "B sees the creator's board at ply 2 with Ember to move",
+   "ok": true,
+   "detail": {
+    "ply": 2,
+    "turn": "ember"
+   }
+  },
+  {
+   "check": "B (Ember) claimed a tile by tapping the board",
+   "ok": true,
+   "detail": {
+    "from": "A6",
+    "to": "A5",
+    "owner": "ember"
+   }
+  },
+  {
+   "check": "B ended its turn and the bridge accepted it",
+   "ok": true,
+   "detail": {
+    "status": "Turn sent. Waiting for Nordhold\u2026",
+    "ply": 3,
+    "before": {
+     "ply": 2,
+     "turn": "ember"
+    }
+   }
+  },
+  {
+   "check": "B reloaded and resumed the same online game from its save",
+   "ok": true,
+   "detail": {
+    "id_same": true,
+    "ply": 3,
+    "game_screen": true
+   }
+  },
+  {
+   "check": "A's tab is visible so its poll timer is live",
+   "ok": true,
+   "detail": "visible"
+  },
+  {
+   "check": "A's poll picked up B's move and handed the turn back to Nord",
+   "ok": true,
+   "detail": {
+    "ply": 3,
+    "turn": "nord",
+    "status": "Your opponent moved. Your turn."
+   }
+  },
+  {
+   "check": "served page contains no ts.net reference",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "check": "no request in either profile went to a tailnet host",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "requests_a": [
+  "POST https://nordtronics.io/pocket-conquest-preview/bridge/friends",
+  "POST https://nordtronics.io/pocket-conquest-preview/bridge/friends/bca13ff95620db17/move",
+  "GET https://nordtronics.io/pocket-conquest-preview/bridge/friends/bca13ff95620db17",
+  "GET https://nordtronics.io/pocket-conquest-preview/bridge/friends/bca13ff95620db17"
+ ],
+ "requests_b": [
+  "GET https://nordtronics.io/pocket-conquest-preview/?online=bca13ff95620db17&invite=<redacted>&bridge=https%3A%2F%2Fnordtronics.io%2Fpocket-conquest-preview%2Fbridge",
+  "POST https://nordtronics.io/pocket-conquest-preview/bridge/friends/bca13ff95620db17/join",
+  "POST https://nordtronics.io/pocket-conquest-preview/bridge/friends/bca13ff95620db17/move"
+ ],
+ "console_errors": [],
+ "join_link_redacted": "https://nordtronics.io/pocket-conquest-preview/?online=bca13ff95620db17&invite=<redacted>&bridge=https%3A%2F%2Fnordtronics.io%2Fpocket-conquest-preview%2Fbridge",
+ "A_turn": {
+  "status": "Turn sent. Waiting for Ember Court\u2026",
+  "ply": 2,
+  "before": {
+   "ply": 1,
+   "turn": "nord"
+  }
+ },
+ "B_turn": {
+  "status": "Turn sent. Waiting for Nordhold\u2026",
+  "ply": 3,
+  "before": {
+   "ply": 2,
+   "turn": "ember"
+  }
+ },
+ "bridge_requests": [
+  "GET https://nordtronics.io/pocket-conquest-preview/bridge/friends/bca13ff95620db17",
+  "POST https://nordtronics.io/pocket-conquest-preview/bridge/friends",
+  "POST https://nordtronics.io/pocket-conquest-preview/bridge/friends/bca13ff95620db17/join",
+  "POST https://nordtronics.io/pocket-conquest-preview/bridge/friends/bca13ff95620db17/move"
+ ],
+ "finished_utc": "2026-12-10T05:31:13Z",
+ "passes": 15,
+ "fails": 0
+}
