@@ -1,0 +1,103 @@
+PASS  menu sheet is open
+PASS  exactly one control reads "Menu" in the open-menu state  [[{"tag": "button", "id": "barMenuBtn", "cls": "gbtn", "text": "Menu", "label": "Menu"}]]
+PASS  that control is the bottom-bar menu button  [[{"tag": "button", "id": "barMenuBtn", "cls": "gbtn", "text": "Menu", "label": "Menu"}]]
+PASS  inner button names its destination (not "Menu")  [Title screen]
+PASS  sheet heading still reads Menu  [Menu]
+PASS  New game untouched
+PASS  360x640: sheet reopens from the bottom bar
+
+-- 360x640  brightest tile behind sheet: [244, 248, 253]
+   warlog-stamp   Nordhold · turn 4                              rgb(220, 202, 164)     painted=[25, 18, 10] actual=11.51 worst=10.05
+   warlog-stamp   Ember Court · turn 4                           rgb(220, 202, 164)     painted=[37, 21, 12] actual=10.94 worst=10.05
+   warlog-stamp   Nordhold · turn 3                              rgb(220, 202, 164)     painted=[25, 18, 11] actual=11.50 worst=10.05
+   warlog-stamp   Juno                                           rgb(207, 224, 255)     painted=[28, 34, 45] actual=11.97 worst=10.34
+   legend         ◆                                              rgb(244, 207, 122)     painted=None actual=0.00 worst=10.84
+   button         New game                                       rgb(243, 230, 201)     painted=[62, 45, 30] actual=10.62 worst=11.11
+   group button         n= 2  min worst-case 11.11
+   group heading        n= 1  min worst-case 14.66
+   group legend         n= 8  min worst-case 10.84
+   group warlog-battle  n= 1  min worst-case 13.93
+   group warlog-body    n= 2  min worst-case 13.93
+   group warlog-comment n= 1  min worst-case 11.85
+   group warlog-flavor  n= 1  min worst-case 12.40
+   group warlog-stamp   n= 4  min worst-case 10.05
+PASS  360x640: warlog-body >= 4.5:1 (worst case over brightest tile)  [min 13.93]
+PASS  360x640: warlog-stamp >= 4.5:1 (worst case over brightest tile)  [min 10.05]
+PASS  360x640: warlog-battle >= 4.5:1 (worst case over brightest tile)  [min 13.93]
+PASS  360x640: warlog-flavor >= 4.5:1 (worst case over brightest tile)  [min 12.40]
+PASS  360x640: warlog-comment >= 4.5:1 (worst case over brightest tile)  [min 11.85]
+PASS  360x640: legend >= 4.5:1 (worst case over brightest tile)  [min 10.84]
+PASS  360x640: heading >= 4.5:1 (worst case over brightest tile)  [min 14.66]
+PASS  360x640: button >= 4.5:1 (worst case over brightest tile)  [min 11.11]
+PASS  360x640: every measured element >= 4.5:1 against the pixels as painted  [min 10.62]
+   (all-element minimum worst case 10.05 at warlog-stamp 'Nordhold · turn 4')
+PASS  360x640: no page scroll (width)  [360 > 360]
+PASS  360x640: no page scroll (height)  [640 > 640]
+PASS  360x640: every control >= 44x44
+PASS  384x832: sheet reopens from the bottom bar
+
+-- 384x832  brightest tile behind sheet: [253, 246, 230]
+   warlog-stamp   Nordhold · turn 4                              rgb(220, 202, 164)     painted=[25, 18, 10] actual=11.51 worst=10.05
+   warlog-stamp   Ember Court · turn 4                           rgb(220, 202, 164)     painted=[35, 20, 12] actual=11.07 worst=10.05
+   warlog-stamp   Nordhold · turn 3                              rgb(220, 202, 164)     painted=[25, 18, 10] actual=11.51 worst=10.05
+   warlog-stamp   Juno                                           rgb(207, 224, 255)     painted=[27, 34, 45] actual=12.00 worst=10.36
+   legend         ◆                                              rgb(244, 207, 122)     painted=None actual=0.00 worst=10.84
+   button         New game                                       rgb(243, 230, 201)     painted=[62, 45, 30] actual=10.62 worst=11.11
+   group button         n= 2  min worst-case 11.11
+   group heading        n= 1  min worst-case 14.67
+   group legend         n= 8  min worst-case 10.84
+   group warlog-battle  n= 1  min worst-case 13.93
+   group warlog-body    n= 2  min worst-case 13.93
+   group warlog-comment n= 1  min worst-case 11.87
+   group warlog-flavor  n= 1  min worst-case 12.41
+   group warlog-stamp   n= 4  min worst-case 10.05
+PASS  384x832: warlog-body >= 4.5:1 (worst case over brightest tile)  [min 13.93]
+PASS  384x832: warlog-stamp >= 4.5:1 (worst case over brightest tile)  [min 10.05]
+PASS  384x832: warlog-battle >= 4.5:1 (worst case over brightest tile)  [min 13.93]
+PASS  384x832: warlog-flavor >= 4.5:1 (worst case over brightest tile)  [min 12.41]
+PASS  384x832: warlog-comment >= 4.5:1 (worst case over brightest tile)  [min 11.87]
+PASS  384x832: legend >= 4.5:1 (worst case over brightest tile)  [min 10.84]
+PASS  384x832: heading >= 4.5:1 (worst case over brightest tile)  [min 14.67]
+PASS  384x832: button >= 4.5:1 (worst case over brightest tile)  [min 11.11]
+PASS  384x832: every measured element >= 4.5:1 against the pixels as painted  [min 10.62]
+   (all-element minimum worst case 10.05 at warlog-stamp 'Nordhold · turn 4')
+PASS  384x832: no page scroll (width)  [384 > 384]
+PASS  384x832: no page scroll (height)  [832 > 832]
+PASS  384x832: every control >= 44x44
+PASS  1280x800: sheet reopens from the bottom bar
+
+-- 1280x800  brightest tile behind sheet: [253, 246, 230]
+   warlog-stamp   Nordhold · turn 4                              rgb(220, 202, 164)     painted=[23, 16, 10] actual=11.68 worst=10.05
+   warlog-stamp   Ember Court · turn 4                           rgb(220, 202, 164)     painted=[34, 19, 12] actual=11.17 worst=10.05
+   warlog-stamp   Nordhold · turn 3                              rgb(220, 202, 164)     painted=[23, 16, 10] actual=11.68 worst=10.05
+   warlog-stamp   Juno                                           rgb(207, 224, 255)     painted=[26, 33, 44] actual=12.14 worst=10.36
+   legend         ◆                                              rgb(244, 207, 122)     painted=None actual=0.00 worst=10.84
+   button         New game                                       rgb(243, 230, 201)     painted=[62, 45, 30] actual=10.62 worst=11.11
+   group button         n= 2  min worst-case 11.11
+   group heading        n= 1  min worst-case 14.67
+   group legend         n= 8  min worst-case 10.84
+   group warlog-battle  n= 1  min worst-case 13.93
+   group warlog-body    n= 2  min worst-case 13.93
+   group warlog-comment n= 1  min worst-case 11.87
+   group warlog-flavor  n= 1  min worst-case 12.41
+   group warlog-stamp   n= 4  min worst-case 10.05
+PASS  1280x800: warlog-body >= 4.5:1 (worst case over brightest tile)  [min 13.93]
+PASS  1280x800: warlog-stamp >= 4.5:1 (worst case over brightest tile)  [min 10.05]
+PASS  1280x800: warlog-battle >= 4.5:1 (worst case over brightest tile)  [min 13.93]
+PASS  1280x800: warlog-flavor >= 4.5:1 (worst case over brightest tile)  [min 12.41]
+PASS  1280x800: warlog-comment >= 4.5:1 (worst case over brightest tile)  [min 11.87]
+PASS  1280x800: legend >= 4.5:1 (worst case over brightest tile)  [min 10.84]
+PASS  1280x800: heading >= 4.5:1 (worst case over brightest tile)  [min 14.67]
+PASS  1280x800: button >= 4.5:1 (worst case over brightest tile)  [min 11.11]
+PASS  1280x800: every measured element >= 4.5:1 against the pixels as painted  [min 10.62]
+   (all-element minimum worst case 10.05 at warlog-stamp 'Nordhold · turn 4')
+PASS  1280x800: no page scroll (width)  [1280 > 1280]
+PASS  1280x800: no page scroll (height)  [800 > 800]
+PASS  1280x800: every control >= 44x44
+
+summary:
+  360x640   worst 10.05  brightest [244, 248, 253]  sheetBg rgba(38, 27, 17, 0.7)  backdrop blur(12px) saturate(1.12)
+  384x832   worst 10.05  brightest [253, 246, 230]  sheetBg rgba(38, 27, 17, 0.7)  backdrop blur(12px) saturate(1.12)
+  1280x800  worst 10.05  brightest [253, 246, 230]  sheetBg rgba(38, 27, 17, 0.7)  backdrop blur(12px) saturate(1.12)
+
+45 checks, 0 FAIL

@@ -1,0 +1,109 @@
+PASS  menu sheet is open
+FAIL  exactly one control reads "Menu" in the open-menu state  [[{"tag": "button", "id": "gameMenuBtn", "cls": "btn", "text": "Menu", "label": ""}, {"tag": "button", "id": "barMenuBtn", "cls": "gbtn", "text": "Menu", "label": "Menu"}]]
+FAIL  that control is the bottom-bar menu button  [[{"tag": "button", "id": "gameMenuBtn", "cls": "btn", "text": "Menu", "label": ""}, {"tag": "button", "id": "barMenuBtn", "cls": "gbtn", "text": "Menu", "label": "Menu"}]]
+FAIL  inner button names its destination (not "Menu")  [Menu]
+PASS  sheet heading still reads Menu  [Menu]
+PASS  New game untouched
+PASS  360x640: sheet reopens from the bottom bar
+
+-- 360x640  brightest tile behind sheet: [255, 255, 255]
+   legend         ◆                                              rgb(244, 207, 122)     painted=None actual=0.00 worst=4.17
+   legend         b2                                             rgb(255, 208, 196)     painted=None actual=0.00 worst=4.47
+   legend         ?                                              rgb(232, 220, 196)     painted=None actual=0.00 worst=4.59
+   legend         ▲ hills — defender +1 ⌂ town — 4 gold ★ capita rgb(243, 230, 201)     painted=[35, 26, 17] actual=13.83 worst=5.03
+   legend         other tiles — 2 gold                           rgb(243, 230, 201)     painted=[36, 28, 16] actual=13.59 worst=5.03
+   legend         ▲                                              rgb(255, 243, 211)     painted=None actual=0.00 worst=5.64
+   group button         n= 2  min worst-case 11.11
+   group heading        n= 1  min worst-case 9.99
+   group legend         n= 8  min worst-case 4.17
+   group warlog-battle  n= 1  min worst-case 9.74
+   group warlog-body    n= 2  min worst-case 9.74
+   group warlog-comment n= 1  min worst-case 9.74
+   group warlog-flavor  n= 1  min worst-case 9.74
+   group warlog-stamp   n= 4  min worst-case 6.21
+PASS  360x640: warlog-body >= 4.5:1 (worst case over brightest tile)  [min 9.74]
+PASS  360x640: warlog-stamp >= 4.5:1 (worst case over brightest tile)  [min 6.21]
+PASS  360x640: warlog-battle >= 4.5:1 (worst case over brightest tile)  [min 9.74]
+PASS  360x640: warlog-flavor >= 4.5:1 (worst case over brightest tile)  [min 9.74]
+PASS  360x640: warlog-comment >= 4.5:1 (worst case over brightest tile)  [min 9.74]
+FAIL  360x640: legend >= 4.5:1 (worst case over brightest tile)  [min 4.17]
+PASS  360x640: heading >= 4.5:1 (worst case over brightest tile)  [min 9.99]
+PASS  360x640: button >= 4.5:1 (worst case over brightest tile)  [min 11.11]
+PASS  360x640: every measured element >= 4.5:1 against the pixels as painted  [min 8.51]
+   (all-element minimum worst case 4.17 at legend '◆')
+PASS  360x640: no page scroll (width)  [360 > 360]
+PASS  360x640: no page scroll (height)  [640 > 640]
+PASS  360x640: every control >= 44x44
+PASS  384x832: sheet reopens from the bottom bar
+
+-- 384x832  brightest tile behind sheet: [253, 246, 230]
+   legend         ◆                                              rgb(244, 207, 122)     painted=None actual=0.00 worst=4.33
+   legend         b2                                             rgb(255, 208, 196)     painted=None actual=0.00 worst=4.65
+   legend         ?                                              rgb(232, 220, 196)     painted=None actual=0.00 worst=4.77
+   legend         ▲ hills — defender +1 ⌂ town — 4 gold ★ capita rgb(243, 230, 201)     painted=[35, 26, 17] actual=13.83 worst=5.23
+   legend         other tiles — 2 gold                           rgb(243, 230, 201)     painted=[35, 26, 17] actual=13.83 worst=5.23
+   legend         ▲                                              rgb(255, 243, 211)     painted=None actual=0.00 worst=5.86
+   group button         n= 2  min worst-case 11.11
+   group heading        n= 1  min worst-case 10.16
+   group legend         n= 8  min worst-case 4.33
+   group warlog-battle  n= 1  min worst-case 9.90
+   group warlog-body    n= 2  min worst-case 9.90
+   group warlog-comment n= 1  min worst-case 9.90
+   group warlog-flavor  n= 1  min worst-case 9.90
+   group warlog-stamp   n= 4  min worst-case 6.31
+PASS  384x832: warlog-body >= 4.5:1 (worst case over brightest tile)  [min 9.90]
+PASS  384x832: warlog-stamp >= 4.5:1 (worst case over brightest tile)  [min 6.31]
+PASS  384x832: warlog-battle >= 4.5:1 (worst case over brightest tile)  [min 9.90]
+PASS  384x832: warlog-flavor >= 4.5:1 (worst case over brightest tile)  [min 9.90]
+PASS  384x832: warlog-comment >= 4.5:1 (worst case over brightest tile)  [min 9.90]
+FAIL  384x832: legend >= 4.5:1 (worst case over brightest tile)  [min 4.33]
+PASS  384x832: heading >= 4.5:1 (worst case over brightest tile)  [min 10.16]
+PASS  384x832: button >= 4.5:1 (worst case over brightest tile)  [min 11.11]
+PASS  384x832: every measured element >= 4.5:1 against the pixels as painted  [min 8.54]
+   (all-element minimum worst case 4.33 at legend '◆')
+PASS  384x832: no page scroll (width)  [384 > 384]
+PASS  384x832: no page scroll (height)  [832 > 832]
+PASS  384x832: every control >= 44x44
+PASS  1280x800: sheet reopens from the bottom bar
+
+-- 1280x800  brightest tile behind sheet: [253, 246, 230]
+   legend         ◆                                              rgb(244, 207, 122)     painted=None actual=0.00 worst=4.33
+   legend         b2                                             rgb(255, 208, 196)     painted=None actual=0.00 worst=4.65
+   legend         ?                                              rgb(232, 220, 196)     painted=None actual=0.00 worst=4.77
+   legend         ▲ hills — defender +1 ⌂ town — 4 gold ★ capita rgb(243, 230, 201)     painted=[33, 25, 16] actual=14.01 worst=5.23
+   legend         other tiles — 2 gold                           rgb(243, 230, 201)     painted=[33, 25, 16] actual=14.01 worst=5.23
+   legend         ▲                                              rgb(255, 243, 211)     painted=None actual=0.00 worst=5.86
+   group button         n= 2  min worst-case 11.11
+   group heading        n= 1  min worst-case 10.16
+   group legend         n= 8  min worst-case 4.33
+   group warlog-battle  n= 1  min worst-case 9.90
+   group warlog-body    n= 2  min worst-case 9.90
+   group warlog-comment n= 1  min worst-case 9.90
+   group warlog-flavor  n= 1  min worst-case 9.90
+   group warlog-stamp   n= 4  min worst-case 6.31
+PASS  1280x800: warlog-body >= 4.5:1 (worst case over brightest tile)  [min 9.90]
+PASS  1280x800: warlog-stamp >= 4.5:1 (worst case over brightest tile)  [min 6.31]
+PASS  1280x800: warlog-battle >= 4.5:1 (worst case over brightest tile)  [min 9.90]
+PASS  1280x800: warlog-flavor >= 4.5:1 (worst case over brightest tile)  [min 9.90]
+PASS  1280x800: warlog-comment >= 4.5:1 (worst case over brightest tile)  [min 9.90]
+FAIL  1280x800: legend >= 4.5:1 (worst case over brightest tile)  [min 4.33]
+PASS  1280x800: heading >= 4.5:1 (worst case over brightest tile)  [min 10.16]
+PASS  1280x800: button >= 4.5:1 (worst case over brightest tile)  [min 11.11]
+PASS  1280x800: every measured element >= 4.5:1 against the pixels as painted  [min 8.81]
+   (all-element minimum worst case 4.33 at legend '◆')
+PASS  1280x800: no page scroll (width)  [1280 > 1280]
+PASS  1280x800: no page scroll (height)  [800 > 800]
+PASS  1280x800: every control >= 44x44
+
+summary:
+  360x640   worst 4.17  brightest [255, 255, 255]  sheetBg rgba(38, 27, 17, 0.7)  backdrop blur(12px) saturate(1.12)
+  384x832   worst 4.33  brightest [253, 246, 230]  sheetBg rgba(38, 27, 17, 0.7)  backdrop blur(12px) saturate(1.12)
+  1280x800  worst 4.33  brightest [253, 246, 230]  sheetBg rgba(38, 27, 17, 0.7)  backdrop blur(12px) saturate(1.12)
+
+45 checks, 6 FAIL
+  FAIL exactly one control reads "Menu" in the open-menu state
+  FAIL that control is the bottom-bar menu button
+  FAIL inner button names its destination (not "Menu")
+  FAIL 360x640: legend >= 4.5:1 (worst case over brightest tile)
+  FAIL 384x832: legend >= 4.5:1 (worst case over brightest tile)
+  FAIL 1280x800: legend >= 4.5:1 (worst case over brightest tile)
