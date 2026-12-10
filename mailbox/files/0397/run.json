@@ -1,0 +1,12 @@
+{
+ "core": {
+  "location_name": "Home",
+  "state": "RUNNING",
+  "time_zone": "America/Denver",
+  "version": "2026.11.1"
+ },
+ "env": {
+  "hass_url_host": "192.168.1.132",
+  "probe_started": "2026-12-10T10:50:37.046243+00:00"
+ }
+}

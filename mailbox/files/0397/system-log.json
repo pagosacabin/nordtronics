@@ -1,0 +1,127 @@
+[
+ {
+  "count": 1,
+  "exception": "",
+  "first_occurred": 1796899768.0845852,
+  "level": "ERROR",
+  "message": [
+   "[548220209776] Error handling message: expected 'sum' or 'mean' at 'statistic_type'. Got 'measurement' (invalid_format) Me from 192.168.1.65 (Python/3.14 websockets/15.0.1)"
+  ],
+  "name": "homeassistant.components.websocket_api.http.connection",
+  "source": [
+   "components/websocket_api/connection.py",
+   413
+  ],
+  "timestamp": 1796899768.0845852
+ },
+ {
+  "count": 1,
+  "exception": "",
+  "first_occurred": 1796887119.6806295,
+  "level": "ERROR",
+  "message": [
+   "Error fetching core-whisper:10300 data: Unable to get info from core-whisper:10300"
+  ],
+  "name": "homeassistant.components.wyoming.coordinator",
+  "source": [
+   "helpers/update_coordinator.py",
+   527
+  ],
+  "timestamp": 1796887119.6806295
+ },
+ {
+  "count": 2,
+  "exception": "",
+  "first_occurred": 1796789846.4140322,
+  "level": "ERROR",
+  "message": [
+   "Error fetching roku data: Invalid response from API: Timeout occurred while connecting to device"
+  ],
+  "name": "homeassistant.components.roku.coordinator",
+  "source": [
+   "helpers/update_coordinator.py",
+   527
+  ],
+  "timestamp": 1796877203.4129403
+ },
+ {
+  "count": 2,
+  "exception": "",
+  "first_occurred": 1796866929.1126513,
+  "level": "WARNING",
+  "message": [
+   "192.168.1.234: Connection error occurred: 192.168.1.234: Connection requires encryption",
+   "192.168.1.234: Connection error occurred: 192.168.1.234: Invalid encryption key: received_name=propane-bench-test-32, received_mac=4cc382dad568"
+  ],
+  "name": "aioesphomeapi.connection",
+  "source": [
+   "runner.py",
+   280
+  ],
+  "timestamp": 1796866929.3061416
+ },
+ {
+  "count": 3,
+  "exception": "",
+  "first_occurred": 1796771580.1125245,
+  "level": "WARNING",
+  "message": [
+   "Login attempt or request with invalid authentication from 192.168.1.65 (192.168.1.65). Requested URL: '/api/states/binary_sensor.rpi_power_status'. (curl/8.18.0)",
+   "Login attempt or request with invalid authentication from 192.168.1.65 (192.168.1.65). Requested URL: '/api/'. (curl/8.18.0)"
+  ],
+  "name": "homeassistant.components.http.ban",
+  "source": [
+   "components/http/ban.py",
+   146
+  ],
+  "timestamp": 1796834780.0471718
+ },
+ {
+  "count": 4,
+  "exception": "",
+  "first_occurred": 1796771544.2681835,
+  "level": "WARNING",
+  "message": [
+   "Can't connect to ESPHome API for jc4827w543 @ 192.168.1.72: Error connecting to [AddrInfo(family=<AddressFamily.AF_INET: 2>, type=<SocketKind.SOCK_STREAM: 1>, proto=6, sockaddr=IPv4Sockaddr(address='192.168.1.72', port=6053))]: [Errno 113] Connect call failed ('192.168.1.72', 6053) (SocketAPIError)",
+   "Can't connect to ESPHome API for propane-bench @ 192.168.1.130: Error connecting to [AddrInfo(family=<AddressFamily.AF_INET: 2>, type=<SocketKind.SOCK_STREAM: 1>, proto=6, sockaddr=IPv4Sockaddr(address='192.168.1.130', port=6053))]: [Errno 113] Connect call failed ('192.168.1.130', 6053) (SocketAPIError)",
+   "Can't connect to ESPHome API for c4002-presence @ 192.168.1.155: Error connecting to [AddrInfo(family=<AddressFamily.AF_INET: 2>, type=<SocketKind.SOCK_STREAM: 1>, proto=6, sockaddr=IPv4Sockaddr(address='192.168.1.155', port=6053))]: [Errno 113] Connect call failed ('192.168.1.155', 6053) (SocketAPIError)",
+   "Can't connect to ESPHome API for jk--bms @ 192.168.1.56: Error connecting to [AddrInfo(family=<AddressFamily.AF_INET: 2>, type=<SocketKind.SOCK_STREAM: 1>, proto=6, sockaddr=IPv4Sockaddr(address='192.168.1.56', port=6053))]: [Errno 113] Connect call failed ('192.168.1.56', 6053) (SocketAPIError)"
+  ],
+  "name": "aioesphomeapi.reconnect_logic",
+  "source": [
+   "runner.py",
+   280
+  ],
+  "timestamp": 1796771544.2999945
+ },
+ {
+  "count": 1,
+  "exception": "",
+  "first_occurred": 1796771538.3715239,
+  "level": "WARNING",
+  "message": [
+   "The deprecated constant CONN_CLASS_LOCAL_PUSH was used from tuya_local. It will be removed in HA Core 2027.5.0. Please report it to the author of the 'tuya_local' custom integration"
+  ],
+  "name": "homeassistant.config_entries",
+  "source": [
+   "helpers/deprecation.py",
+   297
+  ],
+  "timestamp": 1796771538.3715239
+ },
+ {
+  "count": 1,
+  "exception": "",
+  "first_occurred": 1796771535.2493792,
+  "level": "WARNING",
+  "message": [
+   "Config entry 'nordlus@gmail.com' for tuya integration could not authenticate: Authentication failed. Please re-authenticate"
+  ],
+  "name": "homeassistant.config_entries",
+  "source": [
+   "config_entries.py",
+   813
+  ],
+  "timestamp": 1796771535.2493792
+ }
+]

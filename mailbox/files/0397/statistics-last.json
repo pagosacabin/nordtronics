@@ -1,0 +1,74 @@
+{
+ "binary_sensor.c4002_presence_presence": {
+  "note": "no long-term statistics for this id",
+  "points": 0
+ },
+ "sensor.bathroom_humidity": {
+  "last_hour": 1795122000000,
+  "last_local": "2026-11-19 14:00 MST",
+  "max": 71.0,
+  "mean": 71.0,
+  "min": 71.0,
+  "points": 1205
+ },
+ "sensor.bathroom_temperature": {
+  "last_hour": 1795122000000,
+  "last_local": "2026-11-19 14:00 MST",
+  "max": 40.1,
+  "mean": 40.1,
+  "min": 40.1,
+  "points": 1205
+ },
+ "sensor.fill_level": {
+  "note": "no long-term statistics for this id",
+  "points": 0
+ },
+ "sensor.fill_level_2": {
+  "note": "no long-term statistics for this id",
+  "points": 0
+ },
+ "sensor.fill_level_3": {
+  "note": "no long-term statistics for this id",
+  "points": 0
+ },
+ "sensor.fill_level_4": {
+  "note": "no long-term statistics for this id",
+  "points": 0
+ },
+ "sensor.fill_level_5": {
+  "note": "no long-term statistics for this id",
+  "points": 0
+ },
+ "sensor.fill_level_6": {
+  "note": "no long-term statistics for this id",
+  "points": 0
+ },
+ "sensor.fill_level_7": {
+  "note": "no long-term statistics for this id",
+  "points": 0
+ },
+ "sensor.jk_bms_jk_bms_state_of_charge": {
+  "last_hour": 1795492800000,
+  "last_local": "2026-11-23 21:00 MST",
+  "max": 60.0,
+  "mean": 59.56537502555555,
+  "min": 59.0,
+  "points": 1269
+ },
+ "sensor.pump_house_humidity": {
+  "last_hour": 1795122000000,
+  "last_local": "2026-11-19 14:00 MST",
+  "max": 45.0,
+  "mean": 45.0,
+  "min": 45.0,
+  "points": 1205
+ },
+ "sensor.pump_house_temperature": {
+  "last_hour": 1795122000000,
+  "last_local": "2026-11-19 14:00 MST",
+  "max": 54.32,
+  "mean": 54.32000000000001,
+  "min": 54.32,
+  "points": 1205
+ }
+}

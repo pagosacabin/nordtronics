@@ -1,0 +1,53 @@
+{
+ "issues": [
+  {
+   "breaks_in_ha_version": "2026.9.0",
+   "created": "2026-09-28T00:59:46.659527+00:00",
+   "dismissed_version": "2026.9.4",
+   "domain": "influxdb",
+   "ignored": true,
+   "is_fixable": false,
+   "issue_domain": "influxdb",
+   "issue_id": "deprecated_yaml",
+   "learn_more_url": null,
+   "severity": "warning",
+   "translation_key": "deprecated_yaml",
+   "translation_placeholders": {
+    "domain": "influxdb",
+    "url": "/config/integrations/dashboard/add?domain=influxdb"
+   }
+  },
+  {
+   "breaks_in_ha_version": null,
+   "created": "2026-11-16T14:08:59.068597+00:00",
+   "dismissed_version": null,
+   "domain": "hassio",
+   "ignored": false,
+   "is_fixable": true,
+   "issue_domain": null,
+   "issue_id": "e7a4937beaac581f9af5bf2f50daf2f6",
+   "learn_more_url": null,
+   "severity": "warning",
+   "translation_key": "issue_addon_boot_fail",
+   "translation_placeholders": {
+    "reference": "a0d7b954_nodered"
+   }
+  },
+  {
+   "breaks_in_ha_version": null,
+   "created": "2026-11-20T15:11:21.852585+00:00",
+   "dismissed_version": null,
+   "domain": "homeassistant",
+   "ignored": false,
+   "is_fixable": false,
+   "issue_domain": "tuya",
+   "issue_id": "config_entry_reauth_tuya_01M3SQFKGK34E9F0HP4YS6Q738",
+   "learn_more_url": null,
+   "severity": "error",
+   "translation_key": "config_entry_reauth",
+   "translation_placeholders": {
+    "name": "nordlus@gmail.com"
+   }
+  }
+ ]
+}
