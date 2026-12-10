@@ -431,9 +431,11 @@ existing success/refusal status is unchanged — the new statuses are 503 on a s
 or a refused connection, and 429 from the proxy.
 
 **Still open (unchanged, so still no `proof:` block):**
-1. **Nova's locked-lane review of PR #9** — not started this tick; PR #8's review consumed a
-   whole pass and PR #9 landed with ~15 minutes left in the window. PR #9 is a draft for
-   exactly that reason.
+1. **Nova's locked-lane review of PR #9: SHIP** (comment `7587709677` on
+   https://github.com/pagosacabin/cabin-play/pull/9, read back from GitHub, not the pane):
+   "Findings: None. The PR 2 hardening changes are clean in scope", and it re-ran
+   `proof_0392_pr2.py` itself (8 checks, 0 failures) before posting. PR #9 stays a **draft**
+   because merge is Stephen's and it is stacked on #8.
 2. **PC-02 (server-authoritative turns)** — the last launch-blocker item from the ChatGPT
    review; deliberately not bundled into a limits PR.
 3. Bethany's phone join (criterion 5) — Stephen's; PR #8 still awaits his merge.
