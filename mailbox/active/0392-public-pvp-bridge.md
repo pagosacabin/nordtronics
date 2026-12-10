@@ -367,3 +367,74 @@ split (PR #8 carries PC-01..PC-05, PC-07, PC-08; PC-06 bounded concurrency/proxy
 the AI budget cap are PR 2), and whether the VPS instance should ever hold a model key.
 PR #8 is still a draft; merge approval is Stephen's. No `proof:` block: criterion 5 has not
 been reported and PR 2 is not written.
+
+## Progress 7 (2026-12-10 05:00-05:45 MST, iteration 6 — seventh worker pass; NOT staged)
+
+**PR 2 is written, deployed and proven: Phase 3 hardening (PC-06 connection/proxy limits +
+the AI budget cap).** Branch `hermes/0392-pr2-hardening` @
+`f3832791e1444800316b4bc83c71803c7ac5071a`, stacked on PR #8's head `0651680`, opened as
+**draft PR #9** with base `hermes/0392-public-bridge` (GitHub retargets it to main when #8
+merges): https://github.com/pagosacabin/cabin-play/pull/9 — read back with
+`gh pr view 9 -R pagosacabin/cabin-play --json state,isDraft,baseRefName,headRefOid` →
+OPEN, draft, base `hermes/0392-public-bridge`, head `f383279`.
+
+**What it closes.**
+1. *PC-06, connections:* `BoundedThreadingHTTPServer` caps live connections at
+   `PC_BRIDGE_MAX_CONNECTIONS` (32) and answers the excess 503 + `Retry-After` **before a
+   thread is spawned** — `ThreadingHTTPServer` had no ceiling, so sockets could be held
+   without ever reaching `SLOTS`/the rate buckets. Slots release exactly once per admitted
+   connection; `Handler.timeout` (5 s) stays the idle/keep-alive bound.
+2. *PC-06, proxy:* nginx gained `limit_conn pcbridge_conn 8`, `limit_req zone=pcbridge_req
+   burst=30 nodelay` (20 r/s) and `limit_conn_status/limit_req_status 429` on the preview
+   bridge location only, and `client_max_body_size` 64k → **16k** to match the bridge's own
+   `MAX_BODY`. Backup `/etc/nginx/backups/nordtronics.io.bak-0392pr2` — outside
+   `sites-enabled/`, so a wildcard include cannot pick it up — and `nginx -t` succeeded
+   before the reload.
+3. *AI budget cap:* `CallBudget` — rolling hour (120) + day (2000) cap on **model calls**,
+   `PC_BRIDGE_AI_BUDGET=0` disables. `take()` is atomic and happens *before* the request, so
+   an exhausted budget spends nothing and answers 503 + `Retry-After: 120` (the page's own
+   "play the computer" fallback), never a 500. In-memory counters: a restart can only
+   under-count. Unused-call reservation is why the reservation sits after the deadline
+   check.
+
+**Verification (all run this tick).** New `proof_0392_pr2.py` **8 checks, 0 failures**:
+hour window rolls, day window binds, 0 = unlimited, 200 concurrent `take()`s against a cap
+of 10 give exactly 10 `True`, a spent budget refuses `/games/{id}/move` with 503 +
+`Retry-After: 120` **without calling the model** and without advancing the rev, the disable
+flag works, the connection cap refuses the 3rd connection with 503 and recovers after the
+held sockets close, and a silent socket is closed by the handler timeout.
+Regressions green on the branch: `proof_0392.py` 15/0 · `proof_friends.py` all pass
+(incl. the 100-session store bound) · `game_state.py` 0 failures · `proof_0328.py` ALL PASS
+· `proof_bridge_fog.py` 0 failures.
+
+**Live proof on the deployed preview.** `server.py` sha256
+`f9f2b26ca9f53b646edf0d7a85a4b903ee3248d5af727a83b48707e725645e3a` on both sides (byte-equal
+to the branch file), unit restarted and active, `/health` `{"ok": true, "version": "1.1"}`;
+startup line reports `max_connections=32 … ai_budget=120/h 2000/d`. 40 held idle sockets on
+loopback made the next `/health` answer **503** and the journal logged
+`refused connection (max 32 live, 1 refused so far)`. An 80-request concurrent burst through
+Cloudflare got **4×429**, and the nginx error log names the zone
+(`limiting requests, excess: 30.36 by zone "pcbridge_req"`), so the refusal is nginx's, not
+the edge's. `/`, `/chess/` and `/pocket-conquest-preview/` all still 200 after the reload.
+`proof_0392_public.py` against the new build: **20 PASS, 0 FAIL** (single run; a second
+back-to-back run still hits the POST bucket, which is the bucket behaving).
+Evidence: `mailbox/files/0392/pr2/` — `proof_0392_pr2.log`, `public-proof-pr2.log`,
+`live-probes.txt`, `vps-journal-pr2.txt`, `nginx-limits.diff`, and the two probe scripts.
+
+**Declared, not hidden.** (a) The AI budget cap cannot be proven live on the VPS: that
+instance has no model key, so every `/games` move already answers 503 — the cap is proven
+in-process against the shipped handler and that is the whole claim. (b) `$binary_remote_addr`
+behind Cloudflare is an **edge** address, so the proxy limits bound one edge's pile-up, not
+one end user; the per-user limit remains the bridge's X-Forwarded-For-scoped buckets, and the
+config comment says so. (c) No wire change: same routes, same payload shapes, and every
+existing success/refusal status is unchanged — the new statuses are 503 on a spent budget
+or a refused connection, and 429 from the proxy.
+
+**Still open (unchanged, so still no `proof:` block):**
+1. **Nova's locked-lane review of PR #9** — not started this tick; PR #8's review consumed a
+   whole pass and PR #9 landed with ~15 minutes left in the window. PR #9 is a draft for
+   exactly that reason.
+2. **PC-02 (server-authoritative turns)** — the last launch-blocker item from the ChatGPT
+   review; deliberately not bundled into a limits PR.
+3. Bethany's phone join (criterion 5) — Stephen's; PR #8 still awaits his merge.
+4. Whether the VPS instance should ever hold a model key (it does not today).

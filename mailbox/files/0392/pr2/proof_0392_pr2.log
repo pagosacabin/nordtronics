@@ -1,0 +1,14 @@
+pocket-conquest-move method=POST path=/games status=200 source=engine elapsed_ms=4 event=create game=11e27ef4b9c2df06
+pocket-conquest-move method=POST path=/games/11e27ef4b9c2df06/move status=503 source=model elapsed_ms=1 event=budget_exhausted detail=model call budget spent
+pocket-conquest-bridge: refused connection (max 2 live, 1 refused so far)
+pocket-conquest-move method=GET path=/health status=200 source=none elapsed_ms=0
+ok   rate-hour-window-rolls
+ok   rate-day-window-binds
+ok   rate-zero-is-unlimited
+ok   rate-is-atomic-under-concurrency
+ok   spent-budget-refuses-without-model-call
+ok   budget-disabled-by-flag
+ok   connection-cap-refuses-and-recovers
+ok   silent-socket-closed-by-timeout
+
+0 failures

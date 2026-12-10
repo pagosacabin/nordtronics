@@ -1,0 +1,4 @@
+Dec 10 14:14:31 vmi3606861 systemd[1]: Started pocket-conquest-bridge-vps.service - Pocket Conquest public bridge (nordtronics.io preview).
+Dec 10 14:14:32 vmi3606861 python3[70716]: pocket-conquest-bridge: running WITHOUT a model key: friend sessions are served, /games moves answer 503
+Dec 10 14:14:32 vmi3606861 python3[70716]: pocket-conquest-bridge: listening on http://127.0.0.1:8768 (model=deepseek-flash, max_concurrency=4, max_connections=32, rate=60/min burst=10, origins=https://nordtronics.io,https://www.nordtronics.io, ai_budget=120/h 2000/d)
+Dec 10 14:24:52 vmi3606861 python3[70716]: pocket-conquest-bridge: refused connection (max 32 live, 1 refused so far)
