@@ -1,10 +1,13 @@
 ---
 task_id: "0397"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Stephen lifted the Dec 8 outbound hold for THIS filing only, Dec 9, 2026, 20:54 MST, after the Sat Dec 12 2°F forecast (town; cabin colder). Draft origin: ha-sensor-outage-diagnostic-draft-dec5.md. Updates since draft: HA verified UP Dec 9 (laptop vantage, Core 200) — fault is nodes not reporting, not HA down. Hermes now has HA flow-API access proven (0390 adoption). Sensors blind 12+ days: 8/8 site entities unavailable, tanks 18% is stale Nov 27. Deadline value: answer in hand before Sat Dec 12 night (2°F); Stephen cooks Sat/Sun 08:00-16:00, so daylight hand-checks ride Thu/Fri."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-10T10:46:49+00:00"
+lease_until: "2026-12-10T12:16:49+00:00"
 ---
 
 # 0397 — HA cabin sensor outage: read-only layer diagnostic
