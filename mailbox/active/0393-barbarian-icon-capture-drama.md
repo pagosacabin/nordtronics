@@ -107,3 +107,70 @@ verification; (d) Stephen's phone playtest and Juno's verification.
 **Decision owed:** whether to (i) land this beat on the preview now and let Stephen playtest
 without the piece, or (ii) hold the whole task until the art arrives. If art is days away, (i)
 gives him the drama he asked for; the piece is a separate, additive change.
+
+## Progress 2 (2026-12-10 08:20-09:55 MST, iteration 3 — continuation of this claim; NOT staged)
+
+The art arrived (Juno, approved by Stephen, `mailbox/files/0393/barbarian-piece.webp`, commit
+`cd4b0093`), so criterion 1's blocker is gone and the piece is integrated. Branch tip
+**`44d8ca5`** on `hermes/0393-barbarian-capture-drama`, rebased onto the now-merged `main`
+(`a7bc271`, PRs #8/#9), so the preview lineage is clean — the branch is `main` + 3 commits and
+touches only `pocket-conquest-page/`.
+
+**The art is a painted scene, not a pre-cut figure — declared, because it changes the 0374 step.**
+The source is 1120x2240 on a flat `(28,24,19)` plate. Every absolute-distance key from that plate
+selects the *whole* lens-shaped content area (43 % of the frame) as one connected blob: the
+vignette is content, so there is no silhouette to key. The "figure-only" step here is therefore
+plate removal plus a feathered alpha edge (ellipse matched to the content box, 18 % feather), and a
+measured gamma lift (0.653) that puts the piece in the shipped knights' tonal range:
+`art/unit-barbarian.webp` 312x512, 47 190 B, opaque fraction 0.65 (knights 0.55/0.55), mean
+luminance of opaque px **68** (ember 73, nord 91), clipped-high fraction 0.0008. So the result is
+*figure-and-its-ground-only*. A true hand-cut silhouette would be new art, not a code change;
+that is the call for Juno/Stephen, and the screenshots are committed for it.
+
+**Render rules, all asserted (not eyeballed):** the piece is drawn from the SAME `seen` gate as the
+barbarian chip and before it in the DOM, so an unrevealed tile draws nothing (`.tile.fog`/`.mapped`
+hide it again in CSS); `.tile:has(.unit-piece) .barb` re-anchors the count chip to the figure's
+shoulder with the same values a stack's `.armies` badge uses, flat and diamond. Measured on a
+390 px phone: the piece paints **1121 px of a 44x45 tile box (56.8 %)**, max channel delta 207.
+
+**Verification, all run this tick.** `proof_0374_pieces` **93 checks 0 FAIL** — locally and again
+against the deployed public URL; it now asserts the barbarian piece (art URI, `p-barb`, chip still
+`b2 camp`) and adds a fog control (an unrevealed camp draws no piece and no chip; the same camp
+revealed draws both). `proof_0393_drama` **0 failures** (takeover fires `barbTake` once, wash/ring/
+banner ≤ 0.6 s, fog case, log marks; frame time plain 0.80 ms vs takeover 0.65 ms median).
+Regressions green: `proof_0367_drama` ALL PASS · `proof_0354_undo` ALL PASS · `proof_0374_badges`
+43/0 · `proof_0379_icons` 26/0 · `proof_0391_menu` 45/0 · `proof_0384_frosted` 124/0. Logs, the
+extraction/build scripts and the screenshots are under `mailbox/files/0393/{logs,tools,screenshots}/`
+plus `piece-on-checker.png` / `piece-on-tile.png`.
+
+**Nova's locked-lane review — PR #10, FIX → SHIP, then a NIT fixed.**
+https://github.com/pagosacabin/cabin-play/pull/10 (head `44d8ca5`, base `main`).
+Comment `7592946219` (Verdict: FIX) — one MINOR: the capture-log regex accepted only a one-word
+faction name, so `Ember Court` captures missed the new `.capture` styling. Fixed at `869512c`
+(`capSide` now tests the `SIDE_NAME` values the line is attributed with); proven both ways — a node
+check gives old regex `false` / new `true` on `Ember Court takes B4 with 4 armies!`, and a new case
+6d covers it. Comment `7593045210` (**Verdict: SHIP**) — one NIT: case 6d selected "the first
+`.capture`", which `LOG_MARKS`' Nordhold line could satisfy on its own. Fixed at `44d8ca5` (row
+selected by its text) with a **negative control**: the same case **FAILs** (`cls: 'battle'`) on a
+scratch copy carrying the old one-word token and PASSes here. Follow-up comment `7593365572`.
+
+**Preview deployed and byte-verified.** `https://nordtronics.io/pocket-conquest-preview/` serves
+sha256 `b424a44f…8542`, byte-equal to this branch's `index.html` (fetched back through Cloudflare,
+4 561 830 B); previous file kept as `index.html.bak-0393b` (and `.bak-0393` for the first deploy).
+Main site and `/chess/` still 200; the bridge `/health` still 200.
+
+**⚠️ PR numbering collision, declared.** Juno's 0392 iteration-7 note (Stephen's PC-02 decision)
+says PC-02 is to be delivered as "security PR #10". This PR took **#10** first (it is the next
+number in `cabin-play`, and 0393 is the task I was continuing), so **0392's PC-02 PR will be #11**.
+Nothing about 0392's content changes; the number in that note is now stale.
+
+**Still open, so still no `proof:` block and still `active/` at iteration 3:**
+1. Stephen's phone playtest with sound off (criterion 2's human half) — his.
+2. The aesthetic call on the piece (figure-and-ground vs a hand-cut silhouette) — Juno/Stephen,
+   from `mailbox/files/0393/screenshots/` + the montage.
+3. Juno's independent verification (branch + preview md5 + the fog screenshots).
+4. Merge of PR #10 — Stephen's, after Juno's verify; the branch sits on `main` and the preview
+   currently serves it.
+5. CI: this repo has **no** `.github/workflows/` (`ls` → absent; `git ls-tree -r --name-only
+   origin/main | grep workflow` → empty), so a push starts no run at all. The test output above is
+   the evidence and `run: none` is earned by that enumeration, not assumed.
