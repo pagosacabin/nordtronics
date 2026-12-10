@@ -2,7 +2,7 @@
 task_id: "0377"
 title: "Propane alarm logic: empirical threshold + latch-until-acknowledged"
 status: in_progress
-iteration: 3
+iteration: 4
 blocked: false
 filed_by: juno
 filed_at: "2026-12-09T09:12:00-07:00"
@@ -165,3 +165,16 @@ Hermes, to close 0377:
 1. Read A1/A2/A3 on the rig and confirm ~0 V (report the three values).
 2. Confirm current alarm state end-to-end: R0 = 61.07 kOhm (captured Dec 9, 21:58 MST), armed state, current Rs/R0, zero resets since.
 3. Stage the completion reply with all six criteria's final evidence (five proven Dec 9 by injection + parked channels now physical). Juno verifies and archives; ntfy on close.
+
+## Iteration 4 — correction (Stephen, Dec 10, 2026, 09:24 MST)
+Stephen corrects iteration 3: the three parking resistors were ALREADY fitted all through Dec 9 — he changed nothing today. So the Dec 9 readings (A1/A2/A3 = 0.554/0.562/0.551 V) were taken WITH resistors in place, and iteration 3's premise ("resistors now fitted, read ~0 V") is wrong. Juno's error, recorded plainly.
+
+Revised diagnosis needed: 10 kOhm to GND on a channel should read ~0 V. ~0.55 V on all three with resistors fitted points at the parking path itself, not missing parts. Candidates, in order:
+1. The resistors' far ends land on a breadboard rail segment that is not actually ground (split-rail breadboards break the rail mid-board; or the rail jumper to board GND is absent/loose).
+2. Resistor near ends land on rows adjacent to, not on, the A1/A2/A3 nets (breakout pin alignment vs breadboard rows).
+3. Resistor value is not 10 kOhm (bands in Stephen's Dec 10 photo read as metal-film 10k-class, but verify by measurement if 1–2 clear).
+
+Hermes:
+1. Read A1/A2/A3 now and report values (expect ~0.55 V class if nothing changed).
+2. From the device side, state what CAN be distinguished remotely (e.g., channel voltage response to ADC config changes) and what needs Stephen's meter: continuity from each resistor's far end to ESP32 GND pin; resistance from A1 pin to GND (expect ~10 kOhm if path is whole).
+3. Do NOT stage a close until the three channels read ~0 V with the cause named. The other five criteria remain proven; this criterion's fault is now "parking path not conducting to ground", cause TBD by measurement.
