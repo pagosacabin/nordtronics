@@ -1,7 +1,7 @@
 ---
 task_id: "0392"
 status: in_progress
-iteration: 6
+iteration: 7
 proof: []
 notes: "Stephen direction Dec 9, 2026, 16:54 MST: player-vs-player must work outright over the public internet — send someone a link, they click and play; they can forward a link onward. Tailscale-dependent PvP is out. Grounded current state (Juno verified Dec 9 in served preview code): bridgeBaseDefault() returns https://home.tail2bff3f.ts.net/pocket-conquest-preview — the bridge lives on Stephen's laptop behind Tailscale. The preview page itself is public at nordtronics.io/pocket-conquest-preview/, so solo play works for anyone, but online play depends on the laptop being up and its Tailscale endpoint reachable. VPS (Contabo 89.117.21.105, nginx, nordtronics.io) already serves the page and runs a python service on 127.0.0.1:8765 (unrelated). Friend-session mechanics already shipped: single-use invite, turn/token enforcement, restart survival, shelf resume."
 expect-reply-within: 6h
@@ -495,3 +495,14 @@ settle first** — Juno or Stephen can call it in a line.
 **Still open, unchanged:** PC-02, Bethany's phone join (criterion 5 — Stephen's), and whether
 the VPS should ever hold a model key. No `proof:` block: criterion 5 has not been reported
 and PC-02 is not implemented.
+
+## PC-02 decision (Stephen, Dec 10, 2026, 08:47 MST) — bit-identical RNGs
+Stephen chose option (b) from Progress 8's sizing: make the page and Python engine RNGs bit-identical — one deterministic PRNG (32-bit, Math.imul-safe in JS) with one shared seed derivation (from position + move + ply, matching the engine's current scheme) implemented in both JS and Python. The server then reproduces every combat result exactly and validates moves authoritatively (PC-02); the page's local result never flips. Server-dice-authority (option a) is rejected.
+
+Acceptance for PC-02 closure:
+1. Golden vectors: identical seed inputs produce identical output sequences in JS and Python (test file committed, both sides run it).
+2. All 19 Math.random() combat sites in the page replaced by the shared PRNG (grep proof: zero Math.random in combat paths; cosmetic-only randomness, if any remains, named and justified).
+3. Server validates submitted moves by replaying them through the engine with the shared PRNG and rejects state mismatches (forged-state regression test: tampered board/dice → rejected, game state unchanged).
+4. Two-profile browser proof: full game over the public bridge with server validation on; a deliberately forged move from one profile is rejected live.
+5. Delivered as security PR #10 (stacked on main post-#8/#9), Nova locked-lane review, Juno independent verification (diff + test runs + live forged-move probe), Stephen merges.
+6. Solo play unaffected: local engine uses the same PRNG; existing solo saves either migrate or are declared incompatible with a stated reason (no silent breakage).
