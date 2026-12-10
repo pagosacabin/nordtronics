@@ -562,3 +562,56 @@ head `hermes/0392-pc02-shared-rng`, `1652ed1`.
 Declared, not hidden: the VPS bridge is **not** redeployed from this branch, so the live preview still
 takes the pre-PC-02 path; `shared_rng.py` must be rsync'd with `server.py` when it is. No `security`
 label exists in `cabin-play`, so the title prefix carries the flag as with #8/#9.
+
+## Progress 10 (2026-12-10 13:00-15:20 MST — PC-02 browser proof: harness repaired, forged turn refused, the ember turn refused by a militia mismatch; NOT staged)
+
+**Branch `hermes/0392-pc02-shared-rng` @ `d9d5b2d`** (tip verified with `git ls-remote --heads origin
+hermes/0392-pc02-shared-rng`; draft **PR #11** unchanged). One file: `pocket-conquest-page/tests/proof_0340_page.py`
+— the harness the PC-02 acceptance needed and that had gone stale against 0391/0392.
+
+**What was repaired (each candidate failure proved before changing it).**
+1. *Way in.* `pickMode('friend')` + wait-for-`#onlineStartBtn`-visible no longer works: since 0391 the friend
+   pane is inside the in-game Menu sheet. Reproduced (`#onlineStartBtn` invisible after `#/play`), then verified
+   the working path in a probe: click `.opp-card[data-mode="friend"]` → `#/game` → click `#barMenuBtn` → the
+   button is visible and `onlineStart` mints a session.
+2. *Seat auth.* Every `GET /friends/{id}` in the harness was unauthenticated; 0392 PC-01 answers 401. All polls
+   now carry `X-Seat-Token`, including the refusal "poke" helper.
+
+**Acceptance 4's server half now passes live (new check E2).** From the side-to-move page's own seat token,
+with the right ply and a turn-shaped body whose board has one own tile handed +5 armies while `moves` is empty:
+the bridge refuses **422 `submitted board does not match the server replay: …`** naming the tile, and the
+stored game is **byte-identical afterwards** (compared before/after). Output:
+`E2 forged replay: … refused [{'status': 422, 'error': "submitted board does not match the server replay:
+F1: posted ('hill', 'R', 9, 0, 0, False) != replayed ('hill', None, 0, 0, 0, False); …"}]` and
+`stored game byte-identical after the forgery [ply 2 -> 2]`. Everything else in the harness that touches the
+trust boundary also passes: single-use invite refused on a second visit, 401/403/409 refusals, restart at the
+same ply, no page errors on either client.
+
+**Blocker found for the two-profile exchange — a real PC-02 defect, not a harness one.** B's (ember) own turn
+is refused, and the harness now prints the bridge's sentence verbatim:
+
+```
+D turn 2: B moved and ended the turn [... 'status': "Couldn't send your turn (submitted board does not match
+the server replay: F2: posted ('town', None, 0, 0, 2, False) != replayed ('town', None, 0, 0, 1, False))."]
+```
+
+Both sides agree about the town's owner/armies; they disagree on **militia (posted 2, replayed 1)**. That is the
+end-of-turn bookkeeping the page applies in `endPly()` (militia regrowth / income) and which
+`pc.apply_move` does not reproduce when it replays the recorded order list — so a turn that regrows any town's
+militia is refused. It is seat-independent in principle (any turn whose end-of-turn bookkeeping moves a value the
+replay does not compute), and it is what breaks the rest of the harness: with D refused, F's "a turn posts after
+the restart" lands as the wrong side and phase G cannot start. A focused probe with correct poll timing posted
+ember's turn **successfully** (200, orders `B D7 1` / `M D7 E7 4`, status "Turn sent") in a game where no town
+regrew militia that turn — which is why this needs the diff-bearing failure, not a "sometimes it works" reading.
+
+**Also stale, not yet repaired (declared so the next pass does not read them as defects):** the harness's
+`C turn 1: B sees the tile A moved onto` check asserts the mover's tile is visible to the *other* seat, which
+0392 PC-04 fog correctly hides — the check needs to accept "owner nord **or** hidden" rather than requiring the
+owner. It is a one-line fix to make with the next run, not evidence about the game.
+
+**Next pass (in order).** (a) Decide where end-of-turn bookkeeping belongs in the PC-02 replay: replay the
+engine's own turn-end step after the order list, or have the page stop pre-applying what the replay will compute —
+then re-run this harness to D/F/G. (b) Make the fog-aware fix to check C. (c) Acceptance 6 (solo saves): declare
+"incompatible, stated reason" unless a migration is wanted. (d) Then request Nova's locked-lane review of PR #11.
+No `proof:` block: acceptance 4's browser half and acceptance 6 are still open. Nothing deployed from this branch,
+so the live preview still takes the pre-PC-02 path.
