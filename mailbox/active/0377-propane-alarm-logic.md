@@ -2,7 +2,7 @@
 task_id: "0377"
 title: "Propane alarm logic: empirical threshold + latch-until-acknowledged"
 status: in_progress
-iteration: 6
+iteration: 7
 blocked: true
 proof: []
 filed_by: juno
@@ -272,3 +272,12 @@ Hermes:
 2. Set R0 to the new value (HA tunable / capture mechanism), confirm effective trip fraction = 0.55 of the new R0 and the absolute trip Rs. Alarm stays armed throughout — swap R0 atomically, no disarmed gap beyond the write.
 3. If no overnight window meets <5%/4h, report the best window's numbers instead of forcing it — Stephen decides next step; do not silently widen the gate.
 4. Then stage the 0377 completion reply: all six criteria (five injection-proven Dec 9, parked channels physical ~0 V + Stephen's 10 kOhm/0.7 mV meter proofs), new R0 evidence, armed state. Note that 0405 (LEL calibration) will re-anchor thresholds to %LEL next; this capture makes the interim 0.55 honest.
+
+## Iteration 7 — baseline window revised (Stephen, Dec 10, 2026, 16:44 MST)
+Stephen's correction to iteration 6: the sensor is very temperature-sensitive, and the overnight window carries a systematic temperature drift as the stove dies down. The honest baseline window is DAYTIME while the house is empty and indoor temperature is normal/stable — no stove cycling, no occupants, no door events.
+
+Revised capture plan (supersedes iteration 6's overnight window):
+1. Capture window: a daytime away stretch (house empty, temperature plateaued). Gate unchanged: rolling 4 h drift <5%, zero resets. R0 = window median. If HA temperature history is available for the room, report the temperature band during the window alongside Rs — the pair (R0, T) is the baseline record.
+2. Compare against the overnight data: state the overnight median Rs and its temperature context vs the daytime capture, quantifying the temperature effect on Rs from the rig's own history (Rs vs room temperature correlation over Dec 9-10 data).
+3. Feed forward to 0405: temperature compensation is now an explicit question for the LEL calibration — MQ-6 datasheet temperature/humidity influence curves + whether the rig needs a temperature input (e.g., BME280 on the same I2C bus) to correct Rs before thresholding. 0405's mapping must state the temperature range over which its %LEL claim holds.
+4. Alarm stays armed through the R0 swap as in iteration 6. Stage close after capture as before.
