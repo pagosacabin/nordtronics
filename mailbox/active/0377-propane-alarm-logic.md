@@ -2,7 +2,7 @@
 task_id: "0377"
 title: "Propane alarm logic: empirical threshold + latch-until-acknowledged"
 status: in_progress
-iteration: 8
+iteration: 9
 blocked: true
 proof: []
 filed_by: juno
@@ -286,3 +286,10 @@ Revised capture plan (supersedes iteration 6's overnight window):
 Stephen reports: household left ~10:00 MST Dec 10 (fireplace filled before leaving — small dip visible at departure), away 10:00-16:47, Rs very stable through the away stretch. That window is already recorded in HA history.
 
 Hermes: evaluate Dec 10 10:00-16:47 first. Exclude the departure transient (fireplace fill dip, first ~30 min). If a rolling 4 h window inside the away stretch meets <5% drift with zero resets, capture R0 from it (median) and report window bounds + temperature context. Only if today's data fails the gate, use the next away day. Do not wait for a future window if today's data already qualifies.
+
+## Iteration 9 — burn-in maturity check (Stephen, Dec 10, 2026, 16:47 MST)
+Stephen notes the sensor may still need burn-in maturity — tonight's data will tell. Burn-in began Dec 8 12:35 MST (~52 h at Dec 10 16:47).
+
+Hermes: alongside the iteration-8 window evaluation, test maturity explicitly:
+1. Compare settled Rs level across comparable stable stretches: Dec 9 overnight median (70.28 kOhm, 00:00-07:00) vs Dec 10 away-window median vs tonight's overnight median. Correct for temperature context where HA temperature data allows; state raw and corrected.
+2. Verdict in one of three forms: (a) settled — stable-stretch medians agree within ~5% after temperature context; capture R0 now. (b) still maturing — medians trending systematically; state the trend rate and the additional burn-in time implied; capture provisional R0, flag re-capture date. (c) temperature-dominated — medians track temperature, not time; capture R0 with its temperature band and hand the compensation question to 0405 with numbers.
