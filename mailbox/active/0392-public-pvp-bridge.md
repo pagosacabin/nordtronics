@@ -150,3 +150,86 @@ Read back with `gh pr view 7 -R pagosacabin/cabin-play --json state,isDraft,head
 OPEN, draft, headRefOid `421521a` = the branch tip. Draft because of the page
 co-dependency above; not a merge candidate until the page half lands.
 
+## Progress 3 (2026-12-09 22:00-23:15 MST, iteration 6 — third worker pass; NOT staged)
+
+**Correction to the "decision owed" in Progress 2, and it is the important one.** The
+served page and the served bridge are both *in this repo* — on the preview branch chain,
+not on main. Proven by hashing, not by reading:
+
+* `sha256(git show origin/hermes/0391-menu-sheet:pocket-conquest-page/index.html)` =
+  `a05d80ff0aa7a39bebbf40b78e2a095d6fb070cc2da1d888e6428f8311132c7f` = the file under
+  `/var/www/nordtronics/pocket-conquest-preview/index.html` before this run.
+* the same branch's `pocket-conquest-bridge/server.py` and `game_state.py` are byte-equal to
+  the deployed copy under `~/.local/share/pocket-conquest-preview/app/` (identical sha256).
+
+So the page half was never blocked; what was wrong is the branch. `hermes/0392-seat-tokens`
+forked at `9237f40` (below 0340), so it predates friend sessions: merging it would have
+**removed** `/friends`, the very PvP surface this task is about, and its enforcement sat on a
+server that is not the deployed one. The work is now rebased onto `hermes/0391-menu-sheet`
+as **`hermes/0392-public-bridge` @ `aef3409`**, with 0340's friend sessions kept and the
+0392 seat-token/CAS/limits added alongside them (one hand-resolved conflict in
+`game_state.py`: both sides added a store, both kept).
+
+**VPS hosting (task step 2) — done and live.**
+* `/home/deploy/pocket-conquest-bridge/app` (rsync of the branch's bridge files),
+  system unit `pocket-conquest-bridge-vps.service` (User=deploy, ProtectSystem=strict,
+  PrivateTmp, StateDirectory, no model key on the host).
+* nginx: `location /pocket-conquest-preview/bridge/ { proxy_pass http://127.0.0.1:8768/; }`
+  inserted by a scoped editor that refuses if the anchor is not unique; the previous config
+  is at `/etc/nginx/backups/nordtronics.io.bak-0392`. `nginx -t` clean, reloaded. (First
+  attempt failed `limit_req_zone "nordtronics" is already bound` because the backup had been
+  written *inside* `sites-enabled/`, which nginx includes — the backup was moved out and the
+  test re-run. Nothing was reloaded on the failed test.)
+* `https://nordtronics.io/pocket-conquest-preview/bridge/health` → `{"ok": true, "version":
+  "1.1"}`. Main site, preview page and `/chess/` all still 200.
+* The instance has **no DeepSeek key**: the friend path never calls the model, and putting
+  Stephen's paid key behind a public endpoint is not a decision for the worker. `server.py`
+  now accepts a keyless start (`PC_BRIDGE_REQUIRE_MODEL=1` restores the old fail-closed
+  start); `/games` moves answer 5xx and the page falls back to its built-in computer, which
+  is its documented behaviour for that case. Declared, not accidental.
+
+**Page repoint (task step 3) — done and deployed.**
+`bridgeBaseDefault()` returns `location.origin + "/pocket-conquest-preview/bridge"` for the
+preview mount and `location.origin + "/pocket-conquest/bridge"` for the live one; the string
+`ts.net` no longer occurs anywhere in the file (0 occurrences, was 3). Juno mode now keeps
+`seatToken` and echoes `rev` on every move and poll; friend mode needed no change beyond the
+base. A base saved before this change that names the old laptop bridge host is dropped on
+boot instead of pinning a dead address. Deployed to
+`/var/www/nordtronics/pocket-conquest-preview/index.html`, sha256
+`200b1c96596eb65949d203a6bb3d37450a7bbd56d9923f5e91ad23be9afa0b43` (branch file byte-equal,
+re-fetched through Cloudflare), previous file at `index.html.bak-0392`. Inline JS passes
+`node --check` (two script blocks, 1.49 MB).
+
+**Public two-player proof (task step 4) — API-level, passed.**
+`proof_0392_public.py` drives the deployed bridge exactly as the page does — same-origin base,
+`Origin: https://nordtronics.io` — and **20/20 checks pass**: create 201 with creator token +
+one invite and *no* opponent token; wrong invite 403; join 200 (ember, ply 1, board); second
+join 409 (single-use); Nord posts ply 2 → 200; Ember's poll sees it; out-of-turn post 409;
+wrong play token 403; Ember replies ply 3 → 200; Nord's poll sees the turn back; `GET
+/games/<unknown>` 401 (no id oracle); a friend id is not readable through `/games/<id>` (401);
+`POST /games/<id>/move` without a seat token 401.
+**Restart survival:** `systemctl restart` moved MainPID 49712 → 50117 and
+`--resume` re-read the same game at the same ply 3 with its board intact.
+One client-side finding worth keeping: Cloudflare answers urllib's default User-Agent with
+`403 error code: 1010` before nginx is reached, so the proof sends a browser-shaped UA —
+that is a property of the site's edge, not of the bridge.
+
+**Regression suites on the rebased branch** (`/home/astroboy/wt/0392v2/pocket-conquest-bridge`):
+`proof_0392.py` 0 failures (10 checks) · `proof_friends.py` all checks passed ·
+`proof_0328.py` ALL PASS · `proof_bridge_fog.py` 0 failures · `game_state.py` 0 failures.
+`proof_games.py` has **1 pre-existing failure** ("polled state has 49 tiles") that fails
+identically on the 0391 baseline — it is not caused by this change and was left alone.
+`proof_0340.py` also fails at baseline (stale against the shipped create/join reply shape);
+untouched, same reason.
+
+**Still open (no acceptance step met, so still no `proof:` block):**
+1. A **browser** two-profile join proof (criterion 1 asks for a fresh profile, a copied link
+   and a moved game). The API-level proof above is the same protocol but not the same claim.
+2. Bethany's phone test (criterion 5) — Stephen's.
+3. Nova's locked-lane review. PR https://github.com/pagosacabin/cabin-play/pull/7 still points
+   at the superseded branch; a comment was posted telling the reviewer to review
+   `hermes/0392-public-bridge` @ `aef3409` instead. Comment id 7575770530.
+4. PR 1 / PR 2 split (Phase 3: PC-02 server-authoritative turns, PC-06 proxy/connection
+   limits) and the security checklist table.
+5. Decide whether the VPS instance should ever hold a model key (Juno-mode moves are the only
+   thing that needs one).
