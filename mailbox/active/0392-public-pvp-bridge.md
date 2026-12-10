@@ -1,10 +1,13 @@
 ---
 task_id: "0392"
-status: inbox
-iteration: 5
+status: in_progress
+iteration: 6
 proof: []
 notes: "Stephen direction Dec 9, 2026, 16:54 MST: player-vs-player must work outright over the public internet — send someone a link, they click and play; they can forward a link onward. Tailscale-dependent PvP is out. Grounded current state (Juno verified Dec 9 in served preview code): bridgeBaseDefault() returns https://home.tail2bff3f.ts.net/pocket-conquest-preview — the bridge lives on Stephen's laptop behind Tailscale. The preview page itself is public at nordtronics.io/pocket-conquest-preview/, so solo play works for anyone, but online play depends on the laptop being up and its Tailscale endpoint reachable. VPS (Contabo 89.117.21.105, nginx, nordtronics.io) already serves the page and runs a python service on 127.0.0.1:8765 (unrelated). Friend-session mechanics already shipped: single-use invite, turn/token enforcement, restart survival, shelf resume."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-10T04:31:14+00:00"
+lease_until: "2026-12-10T06:01:14+00:00"
 ---
 
 # 0392 — Public PvP bridge on the VPS (no Tailscale)
