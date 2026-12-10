@@ -1,10 +1,13 @@
 ---
 task_id: "0391"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Stephen playtest Dec 9, 2026, 16:45 MST (0385 preview, 8x8 Normal): Menu sheet shows (1) a double menu — bottom-bar Menu opens a sheet titled 'Menu' containing 'New game' and a second 'Menu' button; (2) war-log body text pale beige on white, effectively unreadable; legend text below also dim. Juno read: 0384's frosted-dark unification covered selection/attack sheets; the menu sheet's war-log and legend panels still render light-on-light. Stephen directed filing Dec 9, 16:46 MST."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-10T04:01:23+00:00"
+lease_until: "2026-12-10T05:31:23+00:00"
 ---
 
 # 0391 — Menu sheet: dedupe Menu label, fix war-log/legend contrast
