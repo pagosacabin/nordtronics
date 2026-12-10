@@ -1,0 +1,43 @@
+BEFORE TABLE
+   {"z": 1.5, "start": 0.0, "dy": -284, "ty0": -462, "down": 178, "up": -178, "top0": -198.1, "bot0": 336.1, "topDn": -20.1, "botDn": 514.1, "frame": [0, 844], "range_lo": -178, "range_hi": 0, "offBelow": false, "offAbove": true}
+   {"z": 1.5, "start": 0.0, "dy": 0, "ty0": -178, "down": 178, "up": -178, "top0": 85.9, "bot0": 620.1, "topDn": 263.9, "botDn": 798.1, "frame": [0, 844], "range_lo": -178, "range_hi": 0, "offBelow": false, "offAbove": false}
+   {"z": 1.5, "start": 0.0, "dy": 115, "ty0": -63, "down": 178, "up": -178, "top0": 200.9, "bot0": 735.1, "topDn": 378.9, "botDn": 913.1, "frame": [0, 844], "range_lo": -178, "range_hi": 0, "offBelow": false, "offAbove": false}
+   {"z": 1.5, "start": 1.0, "dy": -284, "ty0": -284, "down": 0, "up": -178, "top0": -20.1, "bot0": 514.1, "topDn": -20.1, "botDn": 514.1, "frame": [0, 844], "range_lo": -178, "range_hi": 0, "offBelow": false, "offAbove": true}
+   {"z": 1.5, "start": 1.0, "dy": 0, "ty0": 0, "down": 0, "up": -178, "top0": 263.9, "bot0": 798.1, "topDn": 263.9, "botDn": 798.1, "frame": [0, 844], "range_lo": -178, "range_hi": 0, "offBelow": false, "offAbove": false}
+   {"z": 1.5, "start": 1.0, "dy": 115, "ty0": 115, "down": 0, "up": -178, "top0": 378.9, "bot0": 913.1, "topDn": 378.9, "botDn": 913.1, "frame": [0, 844], "range_lo": -178, "range_hi": 0, "offBelow": true, "offAbove": false}
+   {"z": 2.5, "start": 0.0, "dy": -284, "ty0": -818, "down": 300, "up": -300, "top0": -554.1, "bot0": 336.3, "topDn": -254.1, "botDn": 636.3, "frame": [0, 844], "range_lo": -534, "range_hi": 0, "offBelow": false, "offAbove": true}
+   {"z": 2.5, "start": 0.0, "dy": 0, "ty0": -534, "down": 300, "up": -300, "top0": -270.1, "bot0": 620.3, "topDn": 29.9, "botDn": 920.3, "frame": [0, 844], "range_lo": -534, "range_hi": 0, "offBelow": false, "offAbove": true}
+   {"z": 2.5, "start": 0.0, "dy": 115, "ty0": -419, "down": 300, "up": -300, "top0": -155.1, "bot0": 735.3, "topDn": 144.9, "botDn": 1035.3, "frame": [0, 844], "range_lo": -534, "range_hi": 0, "offBelow": false, "offAbove": true}
+   {"z": 2.5, "start": 1.0, "dy": -284, "ty0": -284, "down": 0, "up": -300, "top0": -20.1, "bot0": 870.3, "topDn": -20.1, "botDn": 870.3, "frame": [0, 844], "range_lo": -534, "range_hi": 0, "offBelow": true, "offAbove": true}
+   {"z": 2.5, "start": 1.0, "dy": 0, "ty0": 0, "down": 0, "up": -300, "top0": 263.9, "bot0": 1154.3, "topDn": 263.9, "botDn": 1154.3, "frame": [0, 844], "range_lo": -534, "range_hi": 0, "offBelow": true, "offAbove": false}
+   {"z": 2.5, "start": 1.0, "dy": 115, "ty0": 115, "down": 0, "up": -300, "top0": 378.9, "bot0": 1269.3, "topDn": 378.9, "botDn": 1269.3, "frame": [0, 844], "range_lo": -534, "range_hi": 0, "offBelow": true, "offAbove": false}
+PASS  R1 the BEFORE page shows the trap: with an auto-pan offset the pan window is shifted, so one direction loses its whole range (a 260 px drag moves the board 0 px)  [4 trapped state(s): z1.5 start1.0 dy-284 down=0 up=-178; z1.5 start1.0 dy115 down=0 up=-178; z2.5 start1.0 dy-284 down=0 up=-300; z2.5 start1.0 dy115 down=0 up=-300]
+PASS  R2 the BEFORE page fails the finger-following rule of case 1a (negative control for the same assertion)  [7 of 12 states diverge by > 1 px]
+PASS  R3 the BEFORE page has no page errors
+AFTER TABLE
+   {"z": 1.5, "start": 0.0, "dy": -284, "ty0": -178, "down": 178, "up": -178, "top0": 85.9, "bot0": 620.1, "topDn": 263.9, "botDn": 798.1, "frame": [0, 844], "range_lo": -178, "range_hi": 0, "offBelow": false, "offAbove": false}
+   {"z": 1.5, "start": 0.0, "dy": 0, "ty0": -178, "down": 178, "up": -178, "top0": 85.9, "bot0": 620.1, "topDn": 263.9, "botDn": 798.1, "frame": [0, 844], "range_lo": -178, "range_hi": 0, "offBelow": false, "offAbove": false}
+   {"z": 1.5, "start": 0.0, "dy": 115, "ty0": -63, "down": 63, "up": -178, "top0": 200.9, "bot0": 735.1, "topDn": 263.9, "botDn": 798.1, "frame": [0, 844], "range_lo": -178, "range_hi": 0, "offBelow": false, "offAbove": false}
+   {"z": 1.5, "start": 1.0, "dy": -284, "ty0": -178, "down": 178, "up": -178, "top0": 85.9, "bot0": 620.1, "topDn": 263.9, "botDn": 798.1, "frame": [0, 844], "range_lo": -178, "range_hi": 0, "offBelow": false, "offAbove": false}
+   {"z": 1.5, "start": 1.0, "dy": 0, "ty0": 0, "down": 0, "up": -178, "top0": 263.9, "bot0": 798.1, "topDn": 263.9, "botDn": 798.1, "frame": [0, 844], "range_lo": -178, "range_hi": 0, "offBelow": false, "offAbove": false}
+   {"z": 1.5, "start": 1.0, "dy": 115, "ty0": 0, "down": 0, "up": -178, "top0": 263.9, "bot0": 798.1, "topDn": 263.9, "botDn": 798.1, "frame": [0, 844], "range_lo": -178, "range_hi": 0, "offBelow": false, "offAbove": false}
+   {"z": 2.5, "start": 0.0, "dy": -284, "ty0": -534, "down": 300, "up": -300, "top0": -270.1, "bot0": 620.3, "topDn": 29.9, "botDn": 920.3, "frame": [0, 844], "range_lo": -534, "range_hi": 0, "offBelow": false, "offAbove": true}
+   {"z": 2.5, "start": 0.0, "dy": 0, "ty0": -534, "down": 300, "up": -300, "top0": -270.1, "bot0": 620.3, "topDn": 29.9, "botDn": 920.3, "frame": [0, 844], "range_lo": -534, "range_hi": 0, "offBelow": false, "offAbove": true}
+   {"z": 2.5, "start": 0.0, "dy": 115, "ty0": -419, "down": 300, "up": -300, "top0": -155.1, "bot0": 735.3, "topDn": 144.9, "botDn": 1035.3, "frame": [0, 844], "range_lo": -534, "range_hi": 0, "offBelow": false, "offAbove": true}
+   {"z": 2.5, "start": 1.0, "dy": -284, "ty0": -284, "down": 284, "up": -300, "top0": -20.1, "bot0": 870.3, "topDn": 263.9, "botDn": 1154.3, "frame": [0, 844], "range_lo": -534, "range_hi": 0, "offBelow": true, "offAbove": true}
+   {"z": 2.5, "start": 1.0, "dy": 0, "ty0": 0, "down": 0, "up": -300, "top0": 263.9, "bot0": 1154.3, "topDn": 263.9, "botDn": 1154.3, "frame": [0, 844], "range_lo": -534, "range_hi": 0, "offBelow": true, "offAbove": false}
+   {"z": 2.5, "start": 1.0, "dy": 115, "ty0": 0, "down": 0, "up": -300, "top0": 263.9, "bot0": 1154.3, "topDn": 263.9, "botDn": 1154.3, "frame": [0, 844], "range_lo": -534, "range_hi": 0, "offBelow": true, "offAbove": false}
+PASS  1a the board follows the finger in both directions at every auto-pan offset  [12 states]
+PASS  1b a hard drag reaches both ends of the window with dy active  [down end ty=0 (hi 0), up end ty=-534 (lo -534), dy=-284]
+PASS  1c no page errors on the AFTER page
+PASS  2a every extreme reaches the frame edge where content is off-screen  [108 viewport/board/zoom/mode states]
+PASS  3a Stephen's state is reproduced: 7x7 at 2.5x, bottom tile selected, dy < 0  [z=2.50 dy=-129]
+PASS  3b panning down moves the board (not 0 px)  [ty -396 -> 0 (dy -129)]
+PASS  3c panning down reaches the window end and covers the frame bottom  [ty 0 (hi 0), plate bottom 1154.3 vs frame 844]
+PASS  3d the board was above the lower band before the drag  [plate bottom 758.3 vs frame 844]
+PASS  4a clearing the selection folds the auto-pan offset away  [dy -152 -> 0]
+PASS  4b clearing the selection does not move the board  [plate top 111.9 -> 111.9]
+PASS  4c the folded offset is inside the pan window at 2.5x  [ty=-419 window=[-534, 0]]
+
+14 checks, 0 FAIL
+rc=0

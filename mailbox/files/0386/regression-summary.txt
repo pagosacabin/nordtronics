@@ -1,0 +1,15 @@
+0386 regression sweep: 909 checks, 13 suites, 0 FAIL (base 5d9208e)
+
+suite-0382.log                102 PASS    0 FAIL
+suite-0384.log                132 PASS    0 FAIL
+suite-board.log                50 PASS    0 FAIL
+suite-compact0383.log         150 PASS    0 FAIL
+suite-engine.log               34 PASS    0 FAIL
+suite-icons0379.log            26 PASS    0 FAIL
+suite-merge0378.log            52 PASS    0 FAIL
+suite-picks0373.log            26 PASS    0 FAIL
+suite-sheet0380.log           136 PASS    0 FAIL
+suite-shell0375.log            32 PASS    0 FAIL
+suite-shell0381.log            98 PASS    0 FAIL
+suite-undo.log                 47 PASS    0 FAIL
+suite-validation.log           24 PASS    0 FAIL
