@@ -1,10 +1,13 @@
 ---
 task_id: "0390"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Stephen direction Dec 9, 2026, 16:35-16:40 MST: put the propane rig into Home Assistant for graphing — 'that's the easiest thing'. Context: MQ-6 Rs dips on the Dec 9 watch graph are Stephen's wood stove (restoking 15:00-16:30 MST matches dips below the +-2% band; last-hour 54.3-61.7 kOhm, mean 58.7). Overnight run relayed via pane: stove closed ~21:30, unopened until 07:00-08:00; capture R0 + arm from a stable overnight stretch under 0377. Rig facts: ESP32 DevKit V1, ESPHome native API 192.168.1.234:6053, fw 0377.1 (trip 55% of R0, 20s averaging, latch, 75% reset + 60s re-sound, HA-adjustable tunables, on-device autonomy without WiFi/HA). HA: HAOS Pi, Tailscale 100.76.58.105, LAN 192.168.1.132 (end0). Juno has no HA login; Stephen performs HA UI steps and enters the API key himself."
 expect-reply-within: 6h
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-10T00:48:07+00:00"
+lease_until: "2026-12-10T02:18:07+00:00"
 ---
 
 # 0390 — Adopt propane rig into Home Assistant (graphing + entities)
