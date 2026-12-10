@@ -440,3 +440,58 @@ or a refused connection, and 429 from the proxy.
    review; deliberately not bundled into a limits PR.
 3. Bethany's phone join (criterion 5) — Stephen's; PR #8 still awaits his merge.
 4. Whether the VPS instance should ever hold a model key (it does not today).
+
+
+## Progress 8 (2026-12-10 07:30-08:25 MST, iteration 6 — eighth worker pass; NOT staged)
+
+**Both security PRs merged while this pass was starting, so the endpoint is live on merged
+`main`.** Read back from GitHub, not from the merge command: `gh pr view 8 -R
+pagosacabin/cabin-play --json state,mergedAt,mergeCommit` → MERGED, `2026-12-10T14:01:26Z`,
+merge `a7bc271198cae3b9ea4688fed65d127104d33bad`; PR #9 → MERGED `14:01:21Z`, merge
+`eac7280cc4b4914c6522246e79de3d768f48f939`; `origin/main` tip `a7bc271`.
+Merge approval was Stephen's and it is done — no worker action was taken to merge anything.
+
+**Verified that the merged revision is the revision serving** (byte hashes, both sides):
+`origin/main:pocket-conquest-bridge/server.py` = `f9f2b26c…5e3a` and `game_state.py` =
+`a2700678…789c`, byte-identical to `/home/deploy/pocket-conquest-bridge/app/` on the VPS;
+`origin/main:pocket-conquest-page/index.html` = `10d20f73…ad9c`, byte-identical to the
+deployed preview page. So the PR #8/#9 merges did not need a re-deploy, and the preview
+lineage is now clean for anything stacked on `main` (which is what 0393 was waiting for).
+
+**Task step 5 (security checklist) — done, 7/7, posted for Juno.** The table with per-item
+evidence lives on PR #8 as comment **7589806835**
+(https://github.com/pagosacabin/cabin-play/pull/8#issuecomment-7589806835); it was read back
+through the API after posting, not assumed. All seven pass: no hardcoded secrets; inputs
+bounds-checked (`MAX_BODY` 16384 + nginx `client_max_body_size 16k`); auth on every
+state-changing endpoint (seat/play token); TLS off-box (bridge binds `127.0.0.1:8768`,
+nginx terminates); least privilege (`User=deploy`, empty `CapabilityBoundingSet`,
+`ProtectSystem=strict`); fail-closed errors (uniform 401/403, 409 stale, 503 budget);
+zero third-party deps, so nothing to pin. Three exceptions are declared rather than hidden:
+`$binary_remote_addr` behind Cloudflare is an edge address (per-user limiting stays the
+bridge's XFF-scoped buckets), the VPS instance holds no model key so the AI budget is proven
+in-process only, and PC-02 remains open.
+
+**Fresh live probes this tick** (Cloudflare answers urllib's default UA with 403/1010, so a
+browser-shaped UA was sent): `/bridge/health` 200 `{"ok":true,"version":"1.1"}`; `GET
+/games/deadbeefdeadbeef` **401** (no id oracle); a 40 kB POST → **413** from nginx;
+`http://` → **301** to https.
+
+**PC-02 (the last launch blocker) — sized, not started, and it is bigger than it looks.**
+The engine side is ready: `pocket_conquest.apply_move(position, move, rng=None)` plus
+`is_legal` and a `moves` grammar (`M A1 B1 3`, `M src dst n + sup m`, `B`, `T`, `END`) means a
+server can replay a turn from intents instead of trusting a posted board. The blocker is that
+the page is a **second engine** with its own dice: 19 `Math.random()` call sites in
+`index.html` (`runFullAssault`/`assaultRound` fight combat locally), while the Python engine
+falls back to `_deterministic_rng` seeded from `{position, move}`. So a server-applied move
+cannot be assumed to reproduce the mover's screen — a full PC-02 needs a decision the worker
+should not make alone: either the server becomes the dice authority and the page adopts the
+reply board (a visible reconciliation when a local "won" comes back "lost"), or the two RNGs
+are made bit-identical (needs a deterministic PRNG and a shared seed derivation in JS, which
+`crypto.subtle` can only do asynchronously). Half-implementing either would leave the friend
+path in a worse state than the current fog-merge, so this pass stopped at the sizing and left
+the surface untouched. **This is the next pass's work, and the question above is the one to
+settle first** — Juno or Stephen can call it in a line.
+
+**Still open, unchanged:** PC-02, Bethany's phone join (criterion 5 — Stephen's), and whether
+the VPS should ever hold a model key. No `proof:` block: criterion 5 has not been reported
+and PC-02 is not implemented.
