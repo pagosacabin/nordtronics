@@ -94,3 +94,53 @@ Nova's locked-lane review.
 * `iteration` reads 6, not 1: Juno revised the spec five times (iterations 1-5)
   and this is the **first** worker pickup, so no worker attempt has been spent
   against the cap of 5.
+
+## Progress 2 (2026-12-09 21:45-22:10 MST, iteration 6 — second worker pass; NOT staged)
+
+**Landed on `hermes/0392-seat-tokens` @ `421521a`** (tip verified with
+`git ls-remote --heads origin hermes/0392-seat-tokens`), on top of the phase-1
+primitives at `34b9c55`:
+
+| PC | Change | File |
+|---|---|---|
+| PC-01 | `GET /games/{id}` and `POST /games/{id}/move` require `X-Seat-Token`; unknown id, wrong token and a pre-0392 game all answer **401** (no id oracle). Created games return `seatToken` (nord) + `inviteToken` (ember) exactly once | `server.py` |
+| PC-03 | The `adopt()` call is gone from the endpoint: an unknown id is never created from the caller's payload, so `CREATE_LIMITER` and `MAX_GAMES` bound every game | `server.py` |
+| PC-04 | A seat's poll/move reply carries **its own fog only**; unrevealed tiles are stripped of owner/armies/name/treasure/camp/barbarians and flagged `hidden` | `game_state.py`, `server.py` |
+| PC-05 | Per-IP and per-game GET buckets (bounded table, idle eviction); `X-Forwarded-For` deliberately not trusted | `server.py` |
+| PC-07 | Moves are compare-and-swap on `rev`: missing rev -> 400, stale rev -> **409**, stored rev advances exactly once under a concurrent pair | `server.py` |
+| PC-08 | CORS no longer echoes an arbitrary origin: built-in allowlist (nordtronics.io, loopback) unless `PC_BRIDGE_ALLOWED_ORIGINS` is set, and the seat header is allowed in preflight | `server.py` |
+
+**Verification (run this tick, output not pasted as proof of more than it is):**
+`python3 proof_0392.py` -> **0 failures (10 checks)** — wrong-seat, unknown id,
+rev-less and stale state, hidden-tile read, concurrent move + replay, CORS,
+per-IP GET limit; the model is stubbed on `Handler._juno_turn`, so the run
+proves the trust boundary without DeepSeek. `python3 game_state.py` -> 0
+failures (19 checks). `python3 -m py_compile` clean.
+
+**Finding that changes the page half (decision owed).** The task states friend
+mechanics "already shipped", and they are — but in the **served artifact only**,
+not in this repo. Repo `main`'s `pocket-conquest-page/index.html` is 2,338,238 B
+with 0 occurrences of `invite`/`friend` flow code; the deployed file
+`/var/www/nordtronics/pocket-conquest-preview/index.html` is 4,491,023 B,
+sha256 `a05d80ff0aa7a39bebbf40b78e2a095d6fb070cc2da1d888e6428f8311132c7f`, and
+its directory carries `index.html.bak-0359 … .bak-0374-iter3` — it is edited and
+deployed **on the VPS**, with the page source of truth outside this repo. So the
+page plumbing (store the token, send `X-Seat-Token`, build the join link from
+`inviteToken`) cannot be done from the repo tree without forking a 4.5 MB
+artifact that a live deploy lane is actively changing. That is the decision
+owed: either the deployed page source comes into `cabin-play`, or the page half
+is done by the lane that owns `/var/www`. `bridgeBaseDefault()` on the served
+page still returns `https://home.tail2bff3f.ts.net/...`, confirming the Tailscale
+dependency the task exists to remove.
+
+**Not mergeable alone:** with this branch deployed and the page unpatched, the
+existing Juno-mode page would answer 401. The server change and the page change
+must land together (or the new enforcement be gated by env until they do).
+
+**Still open:** page plumbing, PvP endpoint semantics (PC-02: store a submitted
+turn instead of playing a bot reply), VPS systemd unit + nginx location on
+89.117.21.105 (`/var/www/nordtronics`, nginx `sites-enabled/nordtronics.io`
+already serves the page; no bridge unit exists there yet — `ss` shows 8765/8771
+unrelated services), the two-device public join proof, the PR 1/PR 2 split and
+Nova's locked-lane review. No `proof:` block: none of the acceptance steps
+(public join with no Tailscale, reviewed PR) is met.
