@@ -1,9 +1,9 @@
 ---
 task_id: "0390"
 status: in_progress
-iteration: 2
-blocked: true
-blocked_reason: "HA adoption is Stephen's UI step per the task's own role split; Hermes has verified everything reachable read-only and did not add the config entry on its own authority."
+iteration: 3
+blocked: false
+decision: "Stephen Dec 9, 2026, 18:41 MST: Hermes is AUTHORIZED to perform the HA add via the config-flow API (supersedes the spec's Stephen-does-UI split). The API encryption key is read by Hermes directly from the laptop secrets.yaml at flow time — it never transits Juno, chat, task files, or staged replies; report presence/success only. After the new propane-bench-test-32 adoption verifies (entities live, Rs history accumulating), Hermes is also authorized to delete the stale propane-bench-test entry (7 unavailable entities) so only the real device remains. Stage proof: entity table, history-graph evidence, stale-entry removal confirmation, autonomy statement."
 proof: []
 expect-reply-within: 6h
 claimed_by: "cronrunner/c0be50a686c6"
