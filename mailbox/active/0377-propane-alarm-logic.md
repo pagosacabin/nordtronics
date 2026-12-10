@@ -2,7 +2,7 @@
 task_id: "0377"
 title: "Propane alarm logic: empirical threshold + latch-until-acknowledged"
 status: in_progress
-iteration: 5
+iteration: 6
 blocked: true
 proof: []
 filed_by: juno
@@ -263,3 +263,12 @@ quiet 4 h window (the task's own rule), accept the 12 %-high baseline in writing
 temperature-compensated / long-rolling baseline handling before the alarm is trusted. Full detail,
 numbers and the exact commands are in the front-matter `notes:`; raw reads are in
 `mailbox/files/0377/`.
+
+## Iteration 6 — R0 re-capture decision (Stephen, Dec 10, 2026, 12:23 MST)
+Stephen chose option (a): re-capture R0 from an overnight stable window. Options (b) accept-in-writing and (c) drift compensation are rejected. Juno's framing, adopted: the rolling-4h -25.9% figure is dominated by the stove's diurnal cycle (sensor ~6 ft from stove), so the settled test applies within overnight door-closed hours, not across the full day.
+
+Hermes:
+1. Tonight (Dec 10-11), identify the quietest overnight stretch (door closed ~21:30-07:00): rolling 4 h window with drift <5% and zero resets. R0 = median Rs over that window. Report window bounds, median, drift %, reset count.
+2. Set R0 to the new value (HA tunable / capture mechanism), confirm effective trip fraction = 0.55 of the new R0 and the absolute trip Rs. Alarm stays armed throughout — swap R0 atomically, no disarmed gap beyond the write.
+3. If no overnight window meets <5%/4h, report the best window's numbers instead of forcing it — Stephen decides next step; do not silently widen the gate.
+4. Then stage the 0377 completion reply: all six criteria (five injection-proven Dec 9, parked channels physical ~0 V + Stephen's 10 kOhm/0.7 mV meter proofs), new R0 evidence, armed state. Note that 0405 (LEL calibration) will re-anchor thresholds to %LEL next; this capture makes the interim 0.55 honest.
