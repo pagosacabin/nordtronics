@@ -615,3 +615,65 @@ then re-run this harness to D/F/G. (b) Make the fog-aware fix to check C. (c) Ac
 "incompatible, stated reason" unless a migration is wanted. (d) Then request Nova's locked-lane review of PR #11.
 No `proof:` block: acceptance 4's browser half and acceptance 6 are still open. Nothing deployed from this branch,
 so the live preview still takes the pre-PC-02 path.
+
+
+## Progress 11 (2026-12-10 15:30-17:10 MST — PC-02 end-of-turn alignment: growth cadence, militia, unknown tiles; NOT staged)
+
+**Branch `hermes/0392-pc02-shared-rng` @ `3d70f76`** (tip verified with `git ls-remote --heads origin
+hermes/0392-pc02-shared-rng`; draft **PR #11** unchanged). Three files: `pocket-conquest-page/index.html`,
+`pocket-conquest-bridge/game_state.py`, `pocket-conquest-page/tests/proof_0340_page.py`.
+
+**What the militia refusal actually was — three separate page↔engine divergences, each proved before
+it was changed.** The last tick's `militia posted 2 != replayed 1` was the first symptom of all three.
+
+1. **Town growth cadence (rules, user-visible).** The page grew at `S.ply % 3` → plies 3, 6, 9 …,
+   twice as often as the rules allow and half of the time mid-round; the engine grows at `turn % 3`
+   → plies 5, 11, 17. Measured with the page's own `growTownsIfDue()` in Chromium against the engine's
+   `apply_move("END")` loop: **before** page `[3, 6, 9, 12, 15, 18]` vs engine `[5, 11]`; **after** page
+   `[5, 11, 17]` == engine `[5, 11, 17]`. New `growthDue(ply)` grows on the first (nord) ply of rounds
+   3, 6, 9 — which is what `rules.md` ("at the start of turns 3, 6, 9") and the page's own header turn
+   counter (`ceil(ply/2)`, line 6060) both say. The three bot heuristics that predict "this town grows
+   next ply" now call `growthDue(S.ply + 1)`. **This changes solo play**: towns regrow once per three
+   rounds instead of every three half-turns. Declared, not slipped in.
+2. **`adoptState()` never copied a town's militia.** A page built on a different (randomised) layout
+   kept its own garrison and posted it, so the replay refused a legitimate turn
+   (`Crossroads/E6 posted 1 != replayed 2`). `game_state.page_state_from_engine` now emits `militia`
+   per tile and the page adopts it. `proof_0340_page.py`'s forged-replay check E2 also confirmed the
+   bridge still refuses a tampered board (422 naming the tile, stored game byte-identical).
+3. **The page invented content for tiles it had never been sent, and posted blanks as claims.**
+   `newState()` fabricates v1.1 camps/militia/treasure from the page's own layout; on an online board
+   that content is not the game's. Worse, a tile the page reveals locally (a move *adjacent* to it)
+   shows up in its fog set before the next poll brings the contents, so the page posted a blank town
+   as a claim (next failure: `C7/C1 militia posted 0 != replayed 1`; a barbarian-camp mismatch on
+   D1/D3 the run before). Online boards now blank that content, mark each such tile `unknown`, and
+   `merge_unseen_tiles` keeps the **stored** value for an `unknown` tile even when the posted fog says
+   the tile is revealed. A page cannot widen its own write permission by claiming a bigger fog set.
+
+**Also fixed (declared by the last tick, not done then):** check C of `proof_0340_page.py` required B
+to see the tile A moved onto with its new owner; under PC-04 fog a tile B cannot see is legitimate, so
+the check now accepts "visible to B **or** fogged from B" (`isRevealed('ember', id)`).
+
+**Verified this tick.** `proof_0340_page.py` (branch bridge, branch page): **A, B, C, D, E, E2, F all
+PASS** — the ember turn posts (`Turn sent. Waiting for Nordhold…`), A's poll sees it in 0.76 s, the
+restart test resumes at the same ply and a turn posts after it. **G still fails**, at ply 7, on a
+*combat dice* divergence: the page captured F3 with 2 armies, the replay produced 3 — same orders,
+different rolls. Cause is structural, not a new defect: `shared_rng.dice_seed` fingerprints the **whole
+board** (`tile=owner:armies` for every tile), which a fogged page cannot reproduce once any hidden
+tile's contents differ from its local copy. The next fix is to make the seed fog-independent (own-side
+tiles + ply + the order string, or `ply|side|order`), which keeps the stream unsteerable while both
+sides can compute it; then re-run G.
+
+Bridge regressions on the branch: `pocket_conquest.py` rc 0, `game_state.py` 0 failures,
+`proof_v11_board` 0 failures, `proof_v11_fog` 0, `proof_bridge_fog` 0, `proof_friends` all checks,
+`proof_0392` 15/0, `proof_0392_pr2` 0, `tests/proof_pc02.py` 0 failures, `tests/pc02_rng_check.mjs`
+all 5 vectors. Page: both inline script blocks pass `node --check`; `proof_0351_engine`,
+`proof_0354_undo`, `proof_0367_drama` pass. `proof_0369_board` fails one bot-balance case
+(`D3a no 8x8 cell puts a seat above 65%`) **identically at the base commit `d9d5b2d`** (served from a
+`git archive` copy) — pre-existing, not this change.
+
+**Remaining, in order.** (a) Fog-independent dice seed, then G to a winner on both clients. (b)
+Acceptance 6 (solo saves): the growth change alters solo outcomes for a save taken mid-game — declare
+"incompatible, stated reason" unless a migration is wanted. (c) Nova's locked-lane review of PR #11.
+(d) Bethany's phone join (Stephen, unreported). No `proof:` block. Nothing deployed from this branch,
+so the live preview still takes the pre-PC-02 path; `shared_rng.py` must be rsync'd with `server.py`
+when it is.
