@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# ntfy-build-publish -- publish to the build ntfy topic WITHOUT hardcoding its name.
+# The topic name lives only in $NTFY_BUILD_TOPIC_FILE (default ~/.hermes/ntfy-build-topic.txt),
+# which is outside every repository. Refuses loudly when the file is missing/empty/invalid,
+# so a rotation can never silently fall back to a dead public topic.
+set -euo pipefail
+
+TOPIC_FILE="${NTFY_BUILD_TOPIC_FILE:-$HOME/.hermes/ntfy-build-topic.txt}"
+
+if [[ ! -f "$TOPIC_FILE" ]]; then
+  echo "ntfy-build-publish: topic file not staged: $TOPIC_FILE" >&2
+  echo "ntfy-build-publish: Stephen stages the rotated topic name there; not sending." >&2
+  exit 3
+fi
+
+topic="$(head -n1 "$TOPIC_FILE" | tr -d '[:space:]')"
+
+if [[ -z "$topic" ]]; then
+  echo "ntfy-build-publish: topic file is empty: $TOPIC_FILE" >&2
+  exit 4
+fi
+if ! [[ "$topic" =~ ^[A-Za-z0-9_-]{8,64}$ ]]; then
+  echo "ntfy-build-publish: topic name fails the charset/length check ([A-Za-z0-9_-]{8,64})" >&2
+  exit 5
+fi
+
+title="${NTFY_TITLE:-Build notice}"
+body="${NTFY_BODY:-}"
+
+if [[ "${NTFY_DRY_RUN:-0}" == "1" ]]; then
+  printf 'DRY-RUN would publish to topic=%s title=%q bytes=%s\n' "$topic" "$title" "${#body}"
+  exit 0
+fi
+
+# Preferred path (task 0410): the Hermes native ntfy adapter, push-only, via `hermes send`.
+# The topic is exported from the validated file (so a rotation still needs no config edit) and
+# the adapter's standalone sender publishes out-of-process -- no gateway subscription is
+# involved, so this is a push-only path. Output is redacted: the adapter echoes chat_id.
+if command -v hermes >/dev/null 2>&1; then
+  if out="$(NTFY_TOPIC="$topic" NTFY_SERVER_URL="${NTFY_SERVER_URL:-https://ntfy.sh}" \
+             hermes send --to ntfy --json --subject "$title" "$body" 2>/dev/null)"; then
+    printf '%s\n' "$out" | sed "s/$topic/<topic>/g"
+    exit 0
+  fi
+  echo "ntfy-build-publish: adapter send failed; falling back to curl" >&2
+fi
+
+url="https://ntfy.sh/$topic"
+curl -fsS --max-time 20 -H "Title: $title" -d "$body" "$url"
+echo

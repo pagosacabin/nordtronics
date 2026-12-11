@@ -1,0 +1,18 @@
+# 0410 proof — adapter push-only, two real sends + independent read-back (2026-12-11T23:19:48Z)
+
+1) direct adapter send: hermes send --to ntfy --json --subject ...
+{"success": true, "platform": "ntfy", "chat_id": "<topic>", "message_id": "dRgTidHPxEOQ"}
+   sent_at_utc=2026-12-11T23:03:27Z
+
+2) through the switched publisher (~/.hermes/bin/ntfy-build-publish), receipt-format body:
+{"success": true, "platform": "ntfy", "chat_id": "<topic>", "message_id": "DVSj25QuvZL1"}
+   sent_at_utc=2026-12-11T23:14:04Z
+
+independent read-back from the topic (curl poll), topic redacted:
+{"id":"dRgTidHPxEOQ","time":1797030211,"expires":1797073411,"event":"message","topic":"<topic>","message":"0410 push-only proof\n\nHermes native ntfy adapter push-only test (task 0410). No action needed.","tags":["hermes-agent"]}
+{"id":"DVSj25QuvZL1","time":1797030847,"expires":1797074047,"event":"message","topic":"<topic>","message":"0410 adapter path receipt\n\nBranch: (none - config task)\nSHA: n/a\nWorkflow: n/a\nArtifacts: n/a\nStatus: adapter-path proof, no build","tags":["hermes-agent"]}
+
+push-only evidence: no inbound subscription.
+  $ grep -n ntfy ~/.hermes/config.yaml ~/.hermes/profiles/cronrunner/config.yaml  -> (no matches: platforms.ntfy is not configured, so no adapter subscribes)
+  $ ps -ef | grep ntfy  -> only the grep itself
+  delivery path: gateway/outbound/send.py -> _send_only_pconfig/_resolve_platform_config -> plugin _standalone_send (out-of-process publish; no gateway needed)

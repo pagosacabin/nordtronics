@@ -1,0 +1,27 @@
+# 0410 version check — 2026-12-11T23:19:48Z
+$ hermes --version
+Hermes Agent v1.0.2 (2026.9.24) · stable · local 750c82d8c6ea
+Install directory: /home/astroboy/.hermes/hermes-agent
+Install method: git
+
+$ ls plugins/platforms/ntfy/
+total 28
+-rw-r--r--. 1 astroboy astroboy 18007 Nov 11 09:01 adapter.py
+-rw-r--r--. 1 astroboy astroboy    54 Sep 11 12:32 __init__.py
+-rw-r--r--. 1 astroboy astroboy  2264 Sep 11 12:32 plugin.yaml
+drwxr-xr-x. 1 astroboy astroboy    94 Dec 11 08:47 __pycache__
+
+$ grep -n "standalone_sender_fn|cron_deliver_env_var|standalone_send(" adapter.py
+325:async def _standalone_send(
+369:        cron_deliver_env_var="NTFY_HOME_CHANNEL",
+370:        standalone_sender_fn=_standalone_send,  # out-of-process cron delivery
+
+$ head -8 adapter.py (config surface docstring)
+"""ntfy platform adapter: HTTP-streaming subscription (``/json``, ``poll=false``) in, POST out.
+
+config.yaml ``platforms.ntfy.extra``: ``server`` (default https://ntfy.sh), ``topic`` (required),
+``publish_topic`` (defaults to topic), ``token`` (Bearer or ``user:pass`` Basic), ``markdown``
+(default false). Env (read at construct time; ``extra`` wins over env): NTFY_TOPIC, NTFY_SERVER_URL,
+NTFY_TOKEN, NTFY_PUBLISH_TOPIC, NTFY_MARKDOWN ("true"/"1"/"yes"), NTFY_ALLOWED_USERS (topic names),
+NTFY_ALLOW_ALL_USERS (dev only), NTFY_HOME_CHANNEL, NTFY_HOME_CHANNEL_NAME.
+Identity: ntfy has no authenticated user; ``title`` is publisher-controlled and NOT used for

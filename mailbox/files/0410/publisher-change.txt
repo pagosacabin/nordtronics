@@ -1,0 +1,27 @@
+# 0410 — publisher switched to the adapter, curl kept as fallback (host file, no topic values)
+# No .bak of the pre-change script was kept (declared): the pre-change form is the 'before' side
+# of this diff, reconstructed by deleting the added block; the applied file is quoted in full
+# in ntfy-build-publish.applied.txt.
+
+--- ntfy-build-publish (before: 37 lines, reconstructed by deleting the added block)
++++ ntfy-build-publish (applied)
+@@ -32,6 +32,19 @@
+   exit 0
+ fi
+ 
++# Preferred path (task 0410): the Hermes native ntfy adapter, push-only, via `hermes send`.
++# The topic is exported from the validated file (so a rotation still needs no config edit) and
++# the adapter's standalone sender publishes out-of-process -- no gateway subscription is
++# involved, so this is a push-only path. Output is redacted: the adapter echoes chat_id.
++if command -v hermes >/dev/null 2>&1; then
++  if out="$(NTFY_TOPIC="$topic" NTFY_SERVER_URL="${NTFY_SERVER_URL:-https://ntfy.sh}" \
++             hermes send --to ntfy --json --subject "$title" "$body" 2>/dev/null)"; then
++    printf '%s\n' "$out" | sed "s/$topic/<topic>/g"
++    exit 0
++  fi
++  echo "ntfy-build-publish: adapter send failed; falling back to curl" >&2
++fi
++
+ url="https://ntfy.sh/$topic"
+ curl -fsS --max-time 20 -H "Title: $title" -d "$body" "$url"
+ echo
