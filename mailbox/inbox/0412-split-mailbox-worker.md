@@ -1,16 +1,17 @@
 ---
 task_id: "0412"
 status: inbox
-iteration: 3
+iteration: 4
 expect-reply-within: 6h
 proof: []
-notes: "Iteration 3 (Dec 11, 2026, 12:28 MST, Stephen): FULLY AUTOMATED free-model rotation — no manual switchovers, ever. Worker-B token-slices across the available OpenRouter free models (rotate per task or per N requests so no single model is hammered; per-model rate limits make spreading worthwhile even though the 1,000/day ceiling is per-account). When the daily free budget is spent, DeepSeek Flash automatically resumes for the rest of the day; next day resets to free rotation. Use the openrouter/free router or an explicit rotation list refreshed from the live model list at worker start — either way, roster changes require zero human action. Juno's morning briefing reports which models served (visibility only, no action). Iteration 2 stands: 300 s stale timeout on cronrunner; worker-A DeepSeek Flash; OpenRouter trial via OpenCode runs interactively in parallel (Stephen approved Dec 11, 12:23 MST) and its measurements inform worker-B's final shape."
+notes: "Iteration 4 (Dec 11, 2026, 13:58 MST, Stephen): NEWTON builds the structural package. Stephen: 'can we get Newton to do the structural fixes to make this whole thing work better? That's really what I'd like to see.' Newton queue: 0412 FIRST, then 0401, then 0394 review. Iteration 3 design stands: fully automated free-model rotation (token-slice, roster refreshed at worker start), DeepSeek Flash resumes at the daily ceiling, no manual switchovers; 300 s stale timeout already set on cronrunner (verified line 379); worker-A DeepSeek Flash. Hermes installs Newton's package on cronrunner and proves concurrent claiming; Juno verifies."
 ---
 
 # 0412 — Split the mailbox worker into two parallel jobs
 
 ## Assignment
-- Hermes: design + implement the split on the cronrunner profile (or a second profile if that's cleaner), prove parallel claiming.
+- Newton (iteration 4, Stephen's direction): builds the structural package — second worker job config, free-model rotation + ceiling fallback logic, claim discipline. Hermes drives him via Herdr.
+- Hermes: installs Newton's package on the cronrunner profile, proves parallel claiming, stages proof.
 - Juno: verifies job config + a two-task parallel proof from the log.
 - Stephen: no action; informed of the new shape.
 
