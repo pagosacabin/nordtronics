@@ -812,3 +812,52 @@ explicitly rather than left silent.
 **Still outstanding:** the phase-G flake, Nova's locked-lane review of PR #11, Juno's independent
 verification, Stephen's merge call. No `proof:` block, no deploy. The live preview still serves the
 pre-PC-02 page.
+
+
+## Progress 14 (2026-12-11 12:30-13:45 MST — phase-G refusal captured: it is a combat-outcome divergence on one revealed town, not a missing move; NOT staged)
+
+**Branch `hermes/0392-pc02-shared-rng` @ `718e242`** (read back with `git ls-remote --heads origin`;
+draft **PR #11** `headRefOid` == `718e242`). One file: `pocket-conquest-page/tests/proof_0340_page.py`
+(+19 lines, diagnostic only — a Playwright `request` hook keeps the last `/move` body per page and the
+failure dump now also carries `turnMoves`, `turnMovesLocal` and `posted`). Nothing deployed.
+
+**Reproduction.** Two harness runs at `fc44c4a` against the 0392 bridge tree
+(`PC_BRIDGE_CWD=…/wt/0392pc02/pocket-conquest-bridge`, page served on :8994, bridge on :8770):
+run 1 **ALL PASS** (34 checks, full game to a capital fall, winner nord, 24 plies); run 2 **FAIL** at
+ply 23 (30 checks) with the 422 the earlier ticks saw. So the flake persists at the same rate as
+before (2 of 3 observed failures in the last three runs) and it is reproducible inside ~90 s.
+
+**The failing POST is now captured, and last tick's reading of it was wrong.** The poster's board is
+*complete*: `moves` = `["B G2 1" ×7, "M G2 G3 9", "M D3 D4 12", "M G4 F4 7", "END"]`, ply 24, and every
+one of those orders is applied to `S.tiles` (D3 0 / D4 12, G2 7+7 immobile / G3 9, G4 7 spent). The
+refusal is:
+
+    F4: posted ('town', 'R', 11, 0, 0, False) != replayed ('town', 'S', 7, 0, 0, False)
+    G4: posted ('plain', 'S', 7, 0, 0, False) != replayed ('plain', 'S', 0, 0, 0, False)
+
+i.e. the page resolved `M G4 F4 7` as an assault that **broke off** (attacker held at G4, spent 7;
+defender untouched at 11), while the server's replay **captured** F4 with 7. The delta is the combat
+outcome, not a dropped order.
+
+**Decisive measurement — the page and the bridge disagree on one field, and only on revealed tiles.**
+Diffing the page's `S.tiles` against the bridge's own seat view of the same stored position
+(`page_state_from_engine(position, seat="nord")` on `/tmp/bridge8770-state-g2.json`), the only
+non-`unknown` divergence is **F4's militia: bridge view 1, page 0** (armies 11 == 11 on both sides).
+Every other difference is this turn's own moves (D3/D4, G2/G3/G4) or a correctly-blanked hidden tile.
+With militia 0 the page defends F4 at 11; the bridge's stored board defends at 12 — a different assault
+round, a different outcome, and a refused turn. The hidden-tile handling itself is working: B5 (camp,
+2 barbarians), C7 (ember 4), E6 and G7 (neutral militia 1) are held locally with `unknown: true` and
+posted the same way, so the bridge keeps its stored values for them.
+
+**So the remaining defect is narrower than "phase G is flaky": the page's adopted copy of a *revealed*
+town's garrison can be stale by the militia count.** Two candidate mechanisms, distinguishable next
+tick with the instrumentation now on the branch: (a) the reply that carried F4 was built before the
+militia regrew (END ordering: regrowth applied after `page_state_from_engine` is called), or (b)
+`adoptState` skipped the field for that tick for the reason the `hidden`/`unknown` branch documents and
+the tile was later re-marked known without a fresh militia. The dump to add is the reply body of every
+adoption with F4's `{owner, armies, militia, hidden}` per reply, plus the bridge's stored militia for
+the same ply — that isolates the ply at which the two copies part.
+
+**Not staged.** No `proof:` block: acceptance 4's browser half (phase G deterministic) still fails, and
+staging this would read as completion of a criterion that did not pass. No deploy; the live preview
+still serves the pre-PC-02 page. Acceptance 6 remains declared as no-format-change (Progress 13).
