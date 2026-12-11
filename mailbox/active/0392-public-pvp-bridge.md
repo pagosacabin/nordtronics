@@ -750,3 +750,65 @@ Design to implement:
 4. Replay validation: a forged or altered END result must still be refused (422) — extend the proof suite: tampered END state refused; legitimate END moving a hidden barbarian stack accepted; phase G (full game to a winner) passes deterministically across repeated runs (run it at least 10x, all pass — luck-dependence is the defect being closed).
 5. Acceptance 6 (solo saves) still owed: declare migration or incompatibility explicitly in the staged reply.
 6. Delivery unchanged: PR #11, Nova locked-lane review, Juno verification, Stephen merge call. No deploy until merge.
+
+
+## Progress 13 (2026-12-11 12:10 MST — PC-02 END is server-computed; API-proven, browser phase G still flaky 5/8; NOT staged)
+
+**Branch `hermes/0392-pc02-shared-rng` @ `fc44c4a`** (tip read back with
+`git ls-remote --heads origin hermes/0392-pc02-shared-rng`; draft **PR #11** body updated with an
+"Iteration 8" section). Eight files. Nothing deployed.
+
+**What Stephen's decision was implemented as.** The page posts the board as it stood *before*
+end-of-turn with `END` still last in `moves`; the bridge strips that `END`, replays the player's
+orders, compares, and then applies the END phase itself (income, militia regrowth, town growth, the
+barbarian march) on the full board with the shared dice stream, returning the seat-filtered result
+for the mover to adopt. A pre-change page that posts a post-END board is still accepted, but only
+when the server's own END replay reproduces it exactly — the legacy path cannot launder a tampered
+phase.
+
+- `pocket_conquest.barbarian_turn` now moves **every** stack, not only revealed ones (the rule that
+  moved different stacks on the page and the server whenever the two disagreed about a reveal set).
+  `rules.md` and the page's `rules:` string updated; the page's local `barbarianPhase()` drops the
+  same skip, so solo and server play share one rulebook.
+- `server.friend_move`: the END branch above; `position_new` after END is what is stored and what
+  the reply is built from.
+- `index.html`: in an online game `onEndTurn` no longer runs `endPly()`; it posts the pre-END board,
+  adopts the reply, and if the reply carries no usable board it polls before any further turn can be
+  planned. `TURN_MOVES` survives a failed send so a retry carries the same orders and exactly one
+  `END`.
+- `tests/proof_pc02_end.py` (new, 13 checks): a pre-END turn is accepted and the stored game equals
+  the engine's END replay (board, side, gold, turn); a tampered END result is refused 422 with the
+  stored game byte-identical; an END that moves a stack neither seat has revealed is accepted, the
+  stack really moves in the stored game, and the mover's view still hides it; a full game to a
+  winner played **10×** ends in the same position/winner/ply every run.
+- `proof_v11_fog.py` / `proof_v11_board.py`: the two assertions that encoded "a hidden camp stays
+  put" now encode the new rule; the two town-growth tests clear the camps so they still test growth
+  cadence rather than barbarian arrival.
+
+**Evidence (local, `fc44c4a`).** `proof_pc02_end.py` 13/13 · `proof_pc02.py` 0 failures ·
+`proof_v11_fog.py` 0 · `proof_v11_board.py` 0 · `proof_friends.py` 0 · `proof_0392.py` 15/0 ·
+`proof_0392_pr2.py` 0 · `proof_bridge_fog.py` 0 · `proof_0328.py` ALL PASS · page proofs
+`proof_0351_engine`, `proof_0354_undo`, `proof_0367_drama` ALL PASS · `node --check` clean on both
+inline script blocks.
+
+**Open defect (why this is not staged). `proof_0340_page.py` phase G is 5 pass / 3 fail in 8 runs.**
+The passes are full games to a capital fall with both clients showing the same winner. The failures
+are `422 submitted board does not match the server replay` at plies 19, 27 and 29, and the board dump
+shows the poster's board missing a *move* its own order list contains (source tile still holding the
+stack that the replay moved) — not a barbarian or END difference, so the END change is not the
+cause. Two earlier artefacts were fixed on the way: a 429 mid-game (the harness's bridge only raised
+the global bucket, not the per-IP GET/game buckets) and a possible stale board after a reply that
+carries no board (the page now polls before it can plan another turn). The remaining divergence is
+undiagnosed; a fogged-adoption interaction is the leading candidate (a tile the page holds as
+revealed but whose contents came from an earlier adoption). Next iteration should dump, at the
+failing turn, the page's fog membership and `unknown` flag for each differing tile plus the bridge's
+previous stored board for the same tiles, to settle whether the page is one move behind or one
+adoption behind.
+
+**Acceptance 6 (solo saves): no format change.** A save written before this revision resumes and
+continues under the new barbarian rule; nothing is dropped and no migration is needed. Declared
+explicitly rather than left silent.
+
+**Still outstanding:** the phase-G flake, Nova's locked-lane review of PR #11, Juno's independent
+verification, Stephen's merge call. No `proof:` block, no deploy. The live preview still serves the
+pre-PC-02 page.
