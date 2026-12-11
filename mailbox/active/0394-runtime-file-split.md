@@ -1,7 +1,7 @@
 ---
 task_id: "0394"
 status: in_progress
-iteration: 2
+iteration: 3
 proof: []
 notes: |
   Stephen playtest Dec 9, 2026, 17:44 MST: after large updates the game lags and shows visual artifacts while caches rebuild — every single-file deploy forces a full ~4.5 MB re-download including embedded art. Stephen direction: break into multiple files. Juno design (agreed in chat): runtime split on the server (art assets cached long-term, code modules small), while the build can still assemble the standalone single-file zip as a release artifact. Sequencing: after 0392 PR 1 merges (it rewrites the page's online-play code; splitting first would conflict).
@@ -74,3 +74,12 @@ Source layout, nginx header config, manifest sample, before/after transfer + tim
 
 ## Reply format
 Standard staged reply with proof pointers.
+
+## Iteration 3 — Newton substitutes for Nova review (Stephen, Dec 11, 2026, 09:34 MST)
+Copilot Free included credits are 100% used; quota resets Jan 2, 2027, 09:31 MST (verified on GitHub dashboard Dec 11). Stephen's direction: run PR reviews through Newton while Nova is quota-blocked.
+
+For 0394 now:
+1. Route the final peer review of PR #12 (branch hermes/0394-runtime-split @ d7608ba) to Newton via Herdr, same review brief Nova would get: round-2 findings resolved, file-split correctness, asset-caching headers, no behavior change. Newton returns SHIP or findings with file/line pointers.
+2. Newton is reviewer, never proof — Juno's independent verification still applies on top (branch SHA vs origin, preview behavior, cache headers). Stephen's merge call still gates.
+3. Record Newton's verdict in the staged reply with the substitution noted (Nova quota reset Jan 2, 2027).
+4. Standing substitution until Jan 2, 2027: GitHub-bound peer reviews go to Newton; Nova resumes on quota reset. Locked-lane security checklist reviews still require the 7-item checklist answered item by item, whoever reviews.
