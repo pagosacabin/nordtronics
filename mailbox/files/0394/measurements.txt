@@ -1,0 +1,26 @@
+# 0394 — transfer measurements
+
+Method: `tools/measure_0394.py`, Chromium via Playwright, persistent profile so the
+browser cache carries between runs; bytes are WIRE bytes (`request.sizes()` ->
+responseBodySize), so a cache hit counts 0. Viewport 390x844 (phone class).
+URL: https://nordtronics.io/pocket-conquest-preview/
+
+## before the split (served by 0393's build, one file)
+single document: 4,561,830 bytes (curl, matches the deployed sha256 b424a44f...);
+no Cache-Control header at all -- last-modified only, so every visit re-fetched it.
+gzip -9 of that file: 3,196,615 bytes.
+
+## after the split
+cold (empty cache)               total 886,764 B   document 272,616 / css 39,581 / js 125,211 / image 449,356
+repeat load (nothing changed)    total 791 B       (shell revalidated; every hashed asset served from cache, no request)
+post-deploy load (one module changed) total 285,610 B  document 272,619 / js 12,991 (the changed module only)
+post-deploy load (ALL TEN modules changed, the strict-mode fix)
+                                 total 343,435 B   document 272,619 / js 70,816
+                                   -> in both cases 0 bytes of art and 0 bytes of css.
+
+Reproduction: tools/measure_0394.py --profile <dir> --label cold|warm|after-deploy
+
+## frame time (pre/post, same page and tap sequence)
+tests/perf_0372_frames.py, CPU throttled 4x, median of 12 taps:
+base  1x  sync 13.9 ms  paint 49.7 ms   2.5x sync 13.9 ms  paint 53.6 ms
+split 1x  sync  6.0 ms  paint 29.1 ms   2.5x sync  5.15 ms paint 33.65 ms

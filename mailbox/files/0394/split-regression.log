@@ -1,0 +1,70 @@
+===== proof_0351_engine
+PASS  t10 the step moves one tile closer to the target  [{'step': 'D5', 'tieStep': 'D5', 'capId': 'B2', 'capStep': 'C3', 'capStepIsCapital': False, 'stepDist': 2, 'startDist': 3}]
+PASS  t10 a tied step goes to the lower tile name  [{'step': 'D5', 'tieStep': 'D5', 'capId': 'B2', 'capStep': 'C3', 'capStepIsCapital': False, 'stepDist': 2, 'startDist': 3}]
+PASS  t10 a barbarian never steps onto a capital  [{'step': 'D5', 'tieStep': 'D5', 'capId': 'B2', 'capStep': 'C3', 'capStepIsCapital': False, 'stepDist': 2, 'startDist': 3}]
+PASS  no page errors
+
+RESULT: ALL PASS
+===== proof_0354_undo
+  File "/home/astroboy/.local/lib/python3.14/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.evaluate: TypeError: Cannot read properties of null (reading 'from')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:37)
+    at UtilityScript.evaluate (<anonymous>:318:18)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+===== proof_0367_drama
+PASS  12g the far-row tile is tappable through the perspective (G7 selected)  [G7]
+PASS  12h the diamond still fits at 360 and 320 px  [[(360, 360, 360), (320, 320, 320)]]
+PASS  12i drama off is a FLAT board: no transform, no counter-rotation, not a diamond  [{'transform': 'none', 'tileTransform': 'none', 'ratio': 0.9805013927576601, 'coordTf': 'none'}]
+PASS  7 no uncaught page error during any of it  [[]]
+
+ALL CHECKS PASS
+===== proof_0374_pieces
+PASS  D4 flat: a treasure tile can be a legal destination  [{'reachable': True, 'id': 'C5'}]
+      flat: treasure-tile ring bright L=0.742 vs art L=0.010 -> 13.22:1
+PASS  D4 flat: the reachable ring over a treasure tile reads at >= 4.5:1  [ratio=13.22]
+PASS  no page errors  [[]]
+
+93 checks, 0 FAIL
+===== proof_0374_badges
+PASS  B flat: an owned destination exists in this state  [C4]
+      flat: owned destination C4 bright L=0.742 vs art L=0.008 -> 13.70:1
+PASS  B flat: an OWNED destination reads at >= 4.5:1 too  [C4 ratio=13.70]
+PASS  no page errors  [[]]
+
+43 checks, 0 FAIL
+===== proof_0379_icons
+PASS  4a a stack on a hills tile hides the icon (the piece carries it)  [{'icon': True, 'iconVisible': False, 'stack': True, 'militia': False, 'barb': False}]
+PASS  4b a town's militia chip coexists with the town icon  [{'icon': True, 'iconVisible': True, 'stack': False, 'militia': True, 'barb': False}]
+PASS  4c a barbarian chip hides the terrain icon  [{'icon': True, 'iconVisible': False, 'stack': False, 'militia': False, 'barb': True}]
+PASS  4d the diamond board renders the terrain icons  [{'hills': True, 'town': True, 'capital': True}]
+
+26 checks, 0 FAIL
+===== proof_0382_fullviewport
+PASS  1280x800: at 2.5x the board is behind the bar strip  [{'n': 32, 'best': {'id': 'A8', 'bottom': 1458}, 'barTop': 716}]
+PASS  1280x800: a tap between bar buttons lands on a board tile  [gap=22 hit={'tile': 'D5', 'el': 'tile plains'}]
+PASS  1280x800: tapping between bar buttons selects the tile beneath  [want=D5 got=D5]
+PASS  1280x800: no page errors  [[]]
+
+102 case(s), 0 failed
+===== proof_0384_frosted
+PASS  1280x800: sel controls are >=44px
+PASS  1280x800: sel every text element >= 4.5:1 over the brightest tile  [n=8 worst=5.87 'Build 1 · 5g'; ]
+  contrast 1280x800 sel: n=8 worst=5.87:1 ('Build 1 · 5g') base tile rgb(253, 246, 230)
+  frames 1280x800 sheet-open@2.5x: 92 frames in 1516 ms (60.7 fps)
+
+124 checks, 0 FAIL
+===== proof_0391_menu
+summary:
+  360x640   worst 10.05  brightest [244, 248, 253]  sheetBg rgba(38, 27, 17, 0.7)  backdrop blur(12px) saturate(1.12)
+  384x832   worst 10.05  brightest [253, 246, 230]  sheetBg rgba(38, 27, 17, 0.7)  backdrop blur(12px) saturate(1.12)
+  1280x800  worst 10.05  brightest [253, 246, 230]  sheetBg rgba(38, 27, 17, 0.7)  backdrop blur(12px) saturate(1.12)
+
+45 checks, 0 FAIL
+===== proof_0393_drama
+PASS  7a after the beat the tile still names its holder and its garrison in the DOM  [{'ownerClass': 'tile town', 'badgeText': 'b12', 'aria': 'C1 Northford — 12 barbarians'}]
+PASS  8a a takeover render is within noise of a plain render (< 8 ms median delta)  [plain median=0.40 ms, takeover median=0.40 ms]
+      frame time: plain [0.5, 0.39999985694885254, 0.5, 0.40000009536743164, 0.20000004768371582, 1.8999998569488525, 0.6000001430511475, 0.39999985694885254, 0.40000009536743164, 0.2999999523162842, 0.40000009536743164, 0.2999999523162842, 0.2999999523162842, 0.40000009536743164, 0.39999985694885254]
+      frame time: takeover [0.40000009536743164, 0.9000000953674316, 0.6999998092651367, 0.39999985694885254, 0.3000001907348633, 0.2999999523162842, 0.2999999523162842, 0.40000009536743164, 0.19999980926513672, 0.40000009536743164]
+
+0 failure(s)

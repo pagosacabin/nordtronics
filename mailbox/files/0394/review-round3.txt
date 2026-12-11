@@ -1,0 +1,32 @@
+# 0394 — review round 3 (2026-12-11, d7608ba)
+
+## branch
+head: d7608ba  (previous tip 36c8256; base hermes/0393-barbarian-capture-drama)
+diff 36c8256..d7608ba: README.md +4, js/10-wireup.js -3, tools/build_standalone.py +4/-1
+
+## standalone check against the pre-split page (b424a44f…, what the preview served before the split)
+$ /usr/bin/python3 tools/build_standalone.py --out /tmp/pc-standalone.html --check /tmp/pc-pre-split.html
+built ../../../../../tmp/pc-standalone.html  bytes=4562078  sha256=8c71cb8d8024f001b4cc61dea4c02a4b027898caed2a8abe55f9c3123ead3301
+reference /tmp/pc-pre-split.html  bytes=4561830  sha256=b424a44f2bd05cf12e52ab0a3d1e2ffbe41fda811fc4f22ba7b88e8ed7348542  DIFFERS
+EQUAL MODULO 8 script seams + 10 use-strict directives (was 2): a5a66e9449c8aeca302a3bc405ecdd4b4a6b1f363361516d28b344703f6857b9
+rc=0
+
+## negative control (the check discriminates)
+reference + one appended comment line  -> rc=1
+
+## tests at d7608ba (local dist/runtime on 127.0.0.1:8999)
+proof_0379_icons.py  -> 26 checks, 0 FAIL
+proof_0351_engine.py -> RESULT: ALL PASS
+
+## deploy
+stamp 20261211T131022Z-313050: ASSETS-OK, SHELL-TMP-OK, atomic flip of index.html + manifest.json
+live manifest.json source_sha = d7608ba
+live index.html sha256 25dd773d8d2adf9f3f8254f28c9c51a9c9dcee9c27b0230ea4cfd960227341fb
+  == manifest files["index.html"] == local dist/runtime/index.html (391,655 bytes)
+js/10-wireup.c07f3bb6df.js -> HTTP/2 200, content-length 36967, cache-control: public, max-age=31536000, immutable
+
+## review gate — BLOCKED (Copilot monthly quota)
+pane t17: "You have exceeded your monthly quota (Request ID: 00000-c574ac86-cdf0-4b68-b2f8-3e6528946109)"
+pane t42: "You have exceeded your monthly quota (Request ID: 00000-477bae85-f4f9-429f-944d-f23c379fda19)"
+last posted review on PR #12: comment 7621475503 (13:08:21Z) — findings 1,2,4 RESOLVED, finding 3 PARTLY RESOLVED, Verdict: FIX
+no SHIP verdict produced => no proof block, task stays in active/

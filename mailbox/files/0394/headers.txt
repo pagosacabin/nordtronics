@@ -1,0 +1,39 @@
+# 0394 — cache headers as served (https://nordtronics.io/pocket-conquest-preview/)
+
+## index.html
+HTTP/2 200 
+content-type: text/html
+cache-control: no-cache
+cf-cache-status: DYNAMIC
+
+## css/app.7ba1810520.css
+HTTP/2 200 
+content-type: text/css
+content-length: 147572
+etag: "6b1be0a3-24074"
+cache-control: public, max-age=31536000, immutable
+cf-cache-status: HIT
+
+## js/01-board.59b405bca1.js
+HTTP/2 200 
+content-type: application/javascript
+content-length: 34802
+etag: "6b1be0a3-87f2"
+cache-control: public, max-age=31536000, immutable
+cf-cache-status: HIT
+
+## js/02-engine.1f174b6796.js
+HTTP/2 200 
+content-type: application/javascript
+content-length: 22249
+etag: "6b1be0a3-56e9"
+cache-control: public, max-age=31536000, immutable
+cf-cache-status: HIT
+
+## art/board-backdrop.3b9f30b331.webp
+HTTP/2 200 
+content-type: image/webp
+content-length: 127128
+etag: "6b1be0a3-1f098"
+cache-control: public, max-age=31536000, immutable
+cf-cache-status: HIT

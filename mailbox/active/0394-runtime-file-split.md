@@ -3,7 +3,41 @@ task_id: "0394"
 status: in_progress
 iteration: 2
 proof: []
-notes: "Stephen playtest Dec 9, 2026, 17:44 MST: after large updates the game lags and shows visual artifacts while caches rebuild — every single-file deploy forces a full ~4.5 MB re-download including embedded art. Stephen direction: break into multiple files. Juno design (agreed in chat): runtime split on the server (art assets cached long-term, code modules small), while the build can still assemble the standalone single-file zip as a release artifact. Sequencing: after 0392 PR 1 merges (it rewrites the page's online-play code; splitting first would conflict)."
+notes: |
+  Stephen playtest Dec 9, 2026, 17:44 MST: after large updates the game lags and shows visual artifacts while caches rebuild — every single-file deploy forces a full ~4.5 MB re-download including embedded art. Stephen direction: break into multiple files. Juno design (agreed in chat): runtime split on the server (art assets cached long-term, code modules small), while the build can still assemble the standalone single-file zip as a release artifact. Sequencing: after 0392 PR 1 merges (it rewrites the page's online-play code; splitting first would conflict).
+
+  REVIEW ROUND 3 (2026-12-11 06:20 MST) — every review finding is now resolved at the
+  branch tip d7608ba, but the task CANNOT be staged: Nova's final verdict is unattainable
+  this run because both Copilot panes are out of monthly quota.
+
+  Round-2 reviewer (PR #12 comment 7621475503, 13:08Z) marked findings 1, 2 and 4 RESOLVED
+  and left only finding 3 open: `build_standalone.py --check` still differed from the
+  pre-split page by the module-order comment added to js/10-wireup.js. Fixed at d7608ba:
+   - the comment is removed from js/10-wireup.js; the load-order invariant is documented
+     in pocket-conquest-page/README.md ("Module load order is load-bearing");
+   - tools/build_standalone.py normalises the re-declared `"use strict";` together with the
+     line break it carries, which was the remaining blank-line residue at each seam.
+  Proof of the check at d7608ba, against the pre-split page (sha256 b424a44f…8542, the
+  file the live preview served before the split):
+     $ python3 tools/build_standalone.py --out /tmp/pc-standalone.html --check /tmp/pc-pre-split.html
+     reference … DIFFERS
+     EQUAL MODULO 8 script seams + 10 use-strict directives (was 2): a5a66e94…f6857b9
+     rc=0
+  The check is not vacuous: appending one comment line to the reference returns rc=1.
+  Tests at the new tip: proof_0379_icons 26/26, proof_0351_engine ALL PASS (local dist).
+
+  Live preview redeployed to d7608ba (deploy stamp 20261211T131022Z-313050; ASSETS-OK,
+  SHELL-TMP-OK, atomic flip). Verified from outside: manifest.json source_sha=d7608ba,
+  index.html sha256 25dd773d8a2adf9f… == manifest entry == local dist shell (391,655 B),
+  js/10-wireup.c07f3bb6df.js served 200 with `cache-control: public, max-age=31536000,
+  immutable`.
+
+  BLOCKER (environment, re-probeable): the review gate cannot run. Pane t17 (copilot-main)
+  answered `✗ You have exceeded your monthly quota (Request ID: 00000-c574ac86-cdf0-4b68-b2f8-3e6528946109)`
+  and pane t42 (second copilot) the same with Request ID 00000-477bae85-f4f9-429f-944d-f23c379fda19.
+  No `Verdict: SHIP` was produced, so there is NO proof block and the task stays in
+  `active/` at iteration 2 (no re-pickup). Next tick: re-probe the pane with a one-word
+  prompt; if quota is back, ask for the final pass at d7608ba and stage on SHIP.
 expect-reply-within: 6h
 ---
 

@@ -1,0 +1,6 @@
+# 0394 — standalone reassembly from the split sources, vs the pre-split page at 44d8ca5
+
+built ../../standalone-check.html  bytes=4561966  sha256=77261fe56bc8ae98d848a12e082a446a4db09e3e63cefdb69db1b8fa56662445
+reference /tmp/base-index.html  bytes=4561830  sha256=b424a44f2bd05cf12e52ab0a3d1e2ffbe41fda811fc4f22ba7b88e8ed7348542  DIFFERS
+EQUAL MODULO 8 internal script seams: 7488eb239ce887cf25fceb08239f3ba9cf137d24728e9b87bb4150aae3b8aede
+exit=0
