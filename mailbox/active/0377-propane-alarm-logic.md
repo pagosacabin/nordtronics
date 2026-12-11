@@ -2,7 +2,7 @@
 task_id: "0377"
 title: "Propane alarm logic: empirical threshold + latch-until-acknowledged"
 status: in_progress
-iteration: 9
+iteration: 10
 blocked: true
 proof: []
 filed_by: juno
@@ -293,3 +293,18 @@ Stephen notes the sensor may still need burn-in maturity — tonight's data will
 Hermes: alongside the iteration-8 window evaluation, test maturity explicitly:
 1. Compare settled Rs level across comparable stable stretches: Dec 9 overnight median (70.28 kOhm, 00:00-07:00) vs Dec 10 away-window median vs tonight's overnight median. Correct for temperature context where HA temperature data allows; state raw and corrected.
 2. Verdict in one of three forms: (a) settled — stable-stretch medians agree within ~5% after temperature context; capture R0 now. (b) still maturing — medians trending systematically; state the trend rate and the additional burn-in time implied; capture provisional R0, flag re-capture date. (c) temperature-dominated — medians track temperature, not time; capture R0 with its temperature band and hand the compensation question to 0405 with numbers.
+
+## Iteration 10 — alarm nuisance trip + hysteresis (Stephen, Dec 11, 2026, 09:21 MST)
+Stephen reports: Rs took a bump down to ~16 (kΩ, his words "16 ohms or something like that"), the alarm sounded, and he shut the alarm off (07:23 MST disarm confirmed as his action). His direction: "build in a little hysteresis into it if it's not already there."
+
+Do this, in order:
+1. Find the event in HA history (Dec 11, 2026 morning, before 07:23 MST disarm): exact timestamp, minimum Rs, Rs/R0 at minimum, duration below the 0.55 trip line, and the shape (single-sample spike vs sustained sag vs step). State what the 20 s averaging actually computes (mean vs median vs other) from the shipped YAML — a mean lets a deep short spike pull the average across the line; a median does not.
+2. Classify the event: real atmosphere change (propane/smoke — correlate with household activity if visible in other entities) vs electrical transient (single-point outlier, ADC glitch, supply dip — check the other ADS channels and uptime/reset counters at that timestamp). Report the evidence, not a guess.
+3. Hysteresis hardening, matched to the classification:
+   - If transient: add spike rejection — median-of-N or a persistence requirement (below threshold for K consecutive seconds before trip), sized so a real sustained release still trips within the LEL warn/alarm intent (0405 owns the ppm thresholds; keep the time-to-trip honest and state it).
+   - If real atmosphere: widen the trip/reset hysteresis band and/or raise persistence so a brief whiff warns without latching the full alarm; state the new numbers and the nuisance margin they buy, with the tank-change event (Rs/R0 ~0.85, Dec 10) as the reference non-trip.
+   - Either way: keep trip/reset hysteresis explicit in the YAML (trip 0.55 / reset 0.75 today) and report the final band.
+4. Proof: replay the captured event shape through the new logic (offline simulation from the HA history export) showing no trip on the transient case and trip on a sustained-release shape; plus the standard injection test on the rig. Alarm stays disarmed until Stephen re-arms after this lands.
+5. R0 verdict from iteration 9 is still owed — deliver it with this iteration or state why it waits.
+
+Constraints: no threshold changes that weaken the LEL intent without stating the ppm consequence (coordinate numbers with 0405). Firmware change goes through the normal build/flash path; report the new version string.
