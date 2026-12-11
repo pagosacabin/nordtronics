@@ -1,10 +1,10 @@
 ---
 task_id: "0412"
 status: inbox
-iteration: 1
+iteration: 2
 expect-reply-within: 6h
 proof: []
-notes: "Filed Dec 11, 2026, 12:11 MST on Stephen's word ('File it: split the mailbox worker into two parallel jobs'). Trigger: the Fri mailbox worker run (job 7aff6948c2c1, started 09:00 MST) ground PC-02 for 2.5+ h (137+ API calls by 12:00), holding the tick lock; 0401/0403/0404/0405/0410/0411 sat unclaimed behind it. Juno verified in v1.0.2 scheduler code: cron.max_parallel_jobs exists per profile, unset in cronrunner config = unbounded pool — but one job = one run, nothing to parallelize."
+notes: "Iteration 2 (Dec 11, 2026, 12:17 MST, Stephen's decision): (1) Lever A approved — set providers.deepseek.models.deepseek-flash.stale_timeout_seconds to 300 on the cronrunner profile (interactive default untouched). Mechanism confirmed by Hermes's own analysis (12:09 MST): 55 dead-stream stalls Dec 11, 95 Dec 10, each costing up to the 600 s watchdog; network to DeepSeek healthy. (2) Worker-B runs on OpenRouter: Stephen wants OpenRouter used more under real load ('a thousand requests per day... start using open router a bit more to see what we can do'). Worker-A stays DeepSeek Flash. OpenRouter free ceiling is 1,000 requests/day with the $10 credit on the account; candidate model nvidia/nemotron-3-ultra-550b:free (proven Nov 30, 2026: 7-turn tool-calling run, 20,217 tokens, $0, vault answers matched). Free roster rotates weekly — verify the model is still listed before wiring; if gone, pick the current free tool-calling equivalent and say which. Report per-run: provider, requests used, stalls observed, task outcome — so Stephen can judge OpenRouter on evidence. Watch the 1,000/day ceiling: if worker-B approaches it, fall back to DeepSeek Flash for the rest of the day rather than failing tasks."
 ---
 
 # 0412 — Split the mailbox worker into two parallel jobs
@@ -19,6 +19,7 @@ Current shape: one mailbox-worker job per weekday on the cronrunner profile (Fri
 
 ## Task
 1. Add a second mailbox-worker job on the cronrunner profile (same schedule family as the weekday workers), OR a second profile with its own worker job — your call, state why. Name them so logs distinguish them (e.g. worker-A / worker-B).
+1b. Providers (iteration 2): worker-A stays DeepSeek Flash; worker-B runs on OpenRouter (free model, nemotron-3-ultra-550b:free if still listed — verify first). Set deepseek-flash stale_timeout_seconds to 300 on cronrunner. Worker-B reports provider/requests/stalls/outcome per run; on approaching the 1,000/day free ceiling, fall back to DeepSeek Flash for the rest of the day.
 2. Claim discipline: each run picks the highest-priority UNCLAIMED inbox task; the inbox→active move is the claim; if a task is already in active/, the other run skips it. Guard against both runs grabbing the same file in the same minute (claim by move + re-list before starting work; if the move fails because the file vanished, pick the next).
 3. Lane split (soft, not hard): prefer game/Pocket-Conquest tasks in one lane and infra/propane/HA tasks in the other, so a PC-02-class build can't starve bench work; either lane may take any task when its lane is empty.
 4. Keep the cost guard and wake gate behavior identical for both (status: inbox wake, off-peak skip).
@@ -33,7 +34,7 @@ Current shape: one mailbox-worker job per weekday on the cronrunner profile (Fri
 
 ## Constraints
 - Do not disturb the currently running PC-02 run — implement around it; the new job picks up other tasks.
-- No model/provider change (DeepSeek Flash fast tier stays; cost guard stays).
+- No provider change for worker-A (DeepSeek Flash fast tier stays; cost guard stays). Worker-B on OpenRouter free per iteration 2 — $0 spend; the $10 credit is a ceiling-raiser, not a budget to burn: no paid models without Stephen's word.
 - Newton/Nova routing unchanged.
 
 ## Proof
