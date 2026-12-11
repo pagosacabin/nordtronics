@@ -1,10 +1,10 @@
 ---
 task_id: "0412"
 status: inbox
-iteration: 4
+iteration: 5
 expect-reply-within: 6h
 proof: []
-notes: "Iteration 4 (Dec 11, 2026, 13:58 MST, Stephen): NEWTON builds the structural package. Stephen: 'can we get Newton to do the structural fixes to make this whole thing work better? That's really what I'd like to see.' Newton queue: 0412 FIRST, then 0401, then 0394 review. Iteration 3 design stands: fully automated free-model rotation (token-slice, roster refreshed at worker start), DeepSeek Flash resumes at the daily ceiling, no manual switchovers; 300 s stale timeout already set on cronrunner (verified line 379); worker-A DeepSeek Flash. Hermes installs Newton's package on cronrunner and proves concurrent claiming; Juno verifies."
+notes: "Iteration 5 (Dec 11, 2026, 14:43 MST, Stephen): wire in all five OpenRouter controls from the Nov 23, 2026 onboarding email ('Set your cost and provider rules once'). HARD RULE: the $10 OpenRouter balance is never spent — it stays forever as the lifetime-purchase deposit unlocking 1,000 free requests/day. Design: (1) per-workload keys via management API (Hermes interactive, worker-B, OpenCode), each with a $0 credit limit so paid models 402 instantly while free models serve — VERIFY a $0-limit key still serves :free models before relying on it; (2) models-array fallbacks across the free roster (native failover on 429/downtime/context errors) + provider rules require_parameters=true, data_collection=deny; token-slice rotation still spreads load; reasoning-only free models excluded or budget-guarded (empty-content failure seen Dec 11); (3) watch GET /api/v1/key free_model_daily_requests — at the 1,000/day ceiling flip to DeepSeek Flash automatically for the rest of the UTC day; (4) no auto top-up, no paid routing without Stephen's word. Iteration 4 stands: Newton builds, Hermes installs + proves concurrent claiming, Juno verifies; 300 s stale timeout wherever DeepSeek Flash runs."
 ---
 
 # 0412 — Split the mailbox worker into two parallel jobs
