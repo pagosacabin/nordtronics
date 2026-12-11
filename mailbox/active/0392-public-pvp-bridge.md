@@ -861,3 +861,57 @@ the same ply — that isolates the ply at which the two copies part.
 **Not staged.** No `proof:` block: acceptance 4's browser half (phase G deterministic) still fails, and
 staging this would read as completion of a criterion that did not pass. No deploy; the live preview
 still serves the pre-PC-02 page. Acceptance 6 remains declared as no-format-change (Progress 13).
+
+## Progress 15 (2026-12-11 13:15-14:20 MST — phase-G defect FOUND and FIXED: the page fought a town's stack after its militia fell; harness now 5/5 ALL PASS; NOT staged)
+
+**Branch `hermes/0392-pc02-shared-rng` @ `085b732`** (read back with `git ls-remote --heads origin`;
+draft **PR #11** `headRefOid` == `085b732`). One file: `pocket-conquest-page/index.html` (+51/−10).
+Nothing deployed; the live preview still serves the pre-PC-02 page.
+
+**Root cause (proved, not inferred).** Progress 14 narrowed the phase-G refusal to "F4's militia is 0 on
+the page, 1 on the bridge", with two candidate mechanisms (growth ordering vs a skipped adoption). Both
+were wrong: the militia was *correctly* 1 on the page until the assault in that very turn resolved it.
+Replaying the posted orders on the saved position (`pocket_conquest.apply_move` over
+`/tmp/bridge8770-state-g2.json`, side S, turn 12) reproduces the server exactly — F4 becomes
+`S 7, militia 0`, G4 becomes empty — and the same dice (`dice_seed("M G4 F4 7", 12, "S")` → 6,3,4,3)
+kill the militia on round 1. The page then asked `defenseOf(F4)` again, which with militia 0 falls back
+to the town's **stack** (11 armies), so it logged "breaks off" and posted F4 still `ember 11`. The engine
+(`pocket_conquest.py:1156-1174`) fights ONE ordered group list — militia first, then occupying
+barbarians, and the stack only when the town has **no** militia — so its replay captured the tile.
+`rules.md` is explicit: "A town with militia fights with its militia, not with the owner's stack. A
+neutral town is defended by its militia alone; taking it leaves you owning the town with 0 militia."
+The page was the outlier; the engine is right.
+
+**Fix.** `defenseGroups(t)` takes the defender list once, at `makeAssault()` — militia, then barbarians,
+stack only when neither is present. `assaultRound()` fights `a.defs[a.defIdx]` instead of re-reading
+`defenseOf()`, charges each loss to the group being fought (the old `applyDefenseLoss()` tests
+barbarians first, so a militia group in a barbarian-held town was charged against the barbs), advances to
+the next group when one is cleared, and returns `captured` only when every group is gone.
+`runFullAssault()`'s break-off rule reads the current group. Rolls, order, bonuses, pips and the
+break-off margin rule are unchanged.
+
+**Verified.** `proof_0340_page.py` (real page UI, two browser contexts, live bridge, phases A-H) run five
+times at the fixed tree: **ALL PASS 5/5**, phase G reaching a capital fall at plies 25, 26, 25, 19 and 27
+— against 5 pass / 3 fail at `718e242`. Full transcript of run 5 at `../files/0392/phaseG-run5.log`
+(33 PASS, 0 FAIL, `H no page errors` clean). Supporting suites against the same page: `proof_0351_engine`
+34 PASS rc 0; `proof_0378_merge` 52 PASS rc 0; `proof_0332` "G Normal turns are byte-identical to the base
+page" PASS (2371 vs 2371 chars) and "H no page errors" PASS.
+
+**Two declared findings from `proof_0332` (neither is caused by the fix alone):**
+- `A conqueror's first tech is smithing` FAILs identically on the pre-fix page (`718e242`, served from
+  `/tmp/pc-base-718e242`) — pre-existing, not this change.
+- `E Economist >= its 0331 baseline (55.0%)` is a real consequence of applying the rule: deterministic
+  across repeats, the fixed page scores **53.3%** where the pre-fix page scores **56.7%** on the same
+  seeded 60 layouts (base re-run twice: 56.7, 56.7; fixed re-run twice: 53.3, 53.3). A town that used to
+  keep fighting with its stack after the militia fell is now taken, which costs the defensive
+  (Economist) archetype ~3 points in bot-vs-bot. The guard's 55.0 baseline was calibrated on the buggy
+  rule, so the assertion needs Juno/Stephen's call — **not** edited here, because moving a balance
+  baseline to make a run green is not evidence.
+
+**Where the task now stands.** PC-02's browser half (acceptance 4's deterministic phase G) is green.
+Still outstanding before any `proof:` block: the public join-link proof from a clean profile against the
+VPS-hosted bridge (acceptance 1: hosting + nginx + repoint), the 7/7 security checklist with Nova's
+locked-lane SHIP (acceptance 3), the served-preview `ts.net` grep (acceptance 4 rest), and Stephen's
+Bethany phone test (acceptance 5). Progress 13's acceptance-6 (no wire-format change) still stands.
+
+**Not staged.**
