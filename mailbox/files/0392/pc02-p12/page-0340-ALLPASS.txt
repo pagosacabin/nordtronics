@@ -1,0 +1,35 @@
+PASS  A create: session minted on the bridge  [id=7a95cd5fc1e9ffdb]
+PASS  A create: join link carries a single-use invite, not a play token  [http://127.0.0.1:8994/index.html?online=7a95cd5fc1e9ffdb&invite=XVrxPBNPlZWdZgHvmcQw8J_EYavskJoE&bridge=http%3...]
+PASS  A create: the creator's own token is live (it can post its turn)
+PASS  A create: badge says online  [vs Friend · online]
+PASS  B join: session loaded from the link  [side=ember id=7a95cd5fc1e9ffdb]
+PASS  B join: same board (both see Nord to move at ply 1)  [turn=nord ply=1]
+PASS  B join: invite dropped from the URL bar  [http://127.0.0.1:8994/index.html#/game]
+PASS  B join: a second visitor with the same link is refused  [Couldn't open that online game (this game has already been joined).]
+PASS  B join: the refused visitor has no session
+PASS  C turn 1: A moved a stack and ended the turn  [{"from": "B6", "to": "C6", "moved": true, "built": 1, "side": "nord", "turnBefore": "nord"}]
+PASS  C turn 1: bridge advanced to ply 2  [ply=2 side=ember]
+PASS  C turn 1: B's poll showed it within one cycle (<10 s)  [4.31s ply=2 turn=ember]
+PASS  C turn 1: B is unlocked and told it is their turn  [Your opponent moved. Your turn.]
+PASS  C turn 1: B sees the tile A moved onto (visible, or fogged from B)
+PASS  D turn 2: B moved and ended the turn  [{'from': 'A2', 'to': 'B2', 'moved': True, 'built': 1, 'side': 'ember', 'turnBefore': 'ember', 'status': 'Turn sent. Waiting for Nordhold…'}]
+PASS  D turn 2: A's poll saw B's move within one cycle (<10 s)  [0.76s ply=3]
+PASS  D turn 2: A is unlocked again
+PASS  E refusal: stale ply from the side to move is 409  [{'status': 409, 'error': 'expected ply 4', 'ply': 3}]
+PASS  E refusal: out-of-turn post with a real token is 409  [{'status': 409, 'error': "it is not that side's turn", 'ply': 3}]
+PASS  E refusal: forged token is 403  [{'status': 403, 'error': 'that token does not belong to this game', 'ply': 3}]
+PASS  E refusal: stored game unchanged after all refusals  [ply 3 -> 3]
+PASS  E2 forged replay: a tampered board with the right token/ply is refused  [{'status': 422, 'error': "submitted board does not match the server replay: B6: posted ('capital', 'S', 6, 0, 0, False) != replayed ('capital', 'S', 1, 0, 0, False)", 'tile': 'B6', 'ply': 3}]
+PASS  E2 forged replay: the refusal names the replayed tile  [submitted board does not match the server replay: B6: posted ('capital', 'S', 6, 0, 0, False) != replayed ('capital', 'S', 1, 0, 0, False)]
+PASS  E2 forged replay: stored game byte-identical after the forgery  [ply 3 -> 3]
+PASS  F restart: same game back at the same ply  [ply=3 expected=3]
+PASS  F restart: a turn posts after the restart  [{'from': 'C6', 'to': 'D6', 'moved': True, 'built': 1, 'side': 'nord'}]
+PASS  F restart: B resumes and sees it  [ply=4]
+PASS  G finish: a capital fell and one side won  [winner=ember plies=19]
+PASS  G finish: both clients show the same winner  [A=ember B=ember]
+PASS  G finish: both show the result banner  [A='Ember Court wins — Frosthold has fallen. The final board was' B='Ember Court wins — Frosthold has fallen. The final board was']
+PASS  G finish: the bridge's stored board carries the same winner  [bridge winner=ember]
+PASS  H no page errors (A)  [[]]
+PASS  H no page errors (B)  [[]]
+
+RESULT: ALL PASS

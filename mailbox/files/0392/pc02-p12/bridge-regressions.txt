@@ -1,0 +1,10 @@
+== proof_0392.py rc=0 failures (15 checks)
+== proof_0392_pr2.py rc=0 failures
+== proof_friends.py rc=all checks passed
+== proof_bridge_fog.py rc=bridge fog proof failures: 0
+== proof_0328.py rc=RESULT: ALL PASS
+== proof_v11_board.py rc=proof_v11_board total failures: 0
+== proof_v11_fog.py rc=proof total failures: 0
+== proof_0351_engine.py rc=RESULT: ALL PASS
+== proof_0354_undo.py rc=RESULT: ALL PASS
+== proof_0367_drama.py rc=ALL CHECKS PASS

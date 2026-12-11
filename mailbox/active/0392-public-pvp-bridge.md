@@ -677,3 +677,65 @@ Acceptance 6 (solo saves): the growth change alters solo outcomes for a save tak
 (d) Bethany's phone join (Stephen, unreported). No `proof:` block. Nothing deployed from this branch,
 so the live preview still takes the pre-PC-02 path; `shared_rng.py` must be rsync'd with `server.py`
 when it is.
+
+## Progress 12 (2026-12-10 21:00-23:50 MST — fog-independent dice seed, unknown tiles are not claims, owned-town militia; G passes once and fails on barbarians the next run; NOT staged)
+
+**Branch `hermes/0392-pc02-shared-rng` @ `1413925`** (tip read back with
+`git ls-remote --heads origin hermes/0392-pc02-shared-rng`; draft **PR #11** unchanged).
+Seven files. Nothing deployed. Evidence: `mailbox/files/0392/pc02-p12/` (README + four logs).
+
+**1. The dice seed was fog-dependent — that was last tick's "G fails on combat dice".** `dice_seed`
+fingerprinted the whole board (`tile=owner:armies`), which a fogged page cannot reproduce once any
+hidden tile differs from its local copy. Seed is now `"<SIDE>|<round>|<MOVE>"` (round = the engine's
+`turn` = the page's `ceil(ply/2)`; `pcDiceBegin` computes it). Golden vectors regenerated for five
+cases including round 12 and 100 (so a two/three-digit round is pinned across both languages), and
+one seed was re-derived with an independent FNV-1a implementation before being frozen. Stated in the
+module docstring, because it is the honest limit: this does *not* hide the dice from the client —
+PC-02 guarantees the server will not accept a board the rules+dice cannot produce, not that a roll
+is unpredictable.
+
+**2. Three board-claim defects were behind the refusals that followed, each proved before changed.**
+- **`unknown` never reached the server.** `pc.normalise_position` rebuilds every tile from its own
+  key list, so the marker the page sends was dropped in conversion and *every* `tile.get("unknown")`
+  check in `game_state` read False. A hidden town posted militia 0 against the replay's grown value
+  and the turn was refused. `unknown_tiles()` now reads the **page payload** (not the converted
+  position); an unknown tile is excluded from `board_diff` and settled to the replay's value, so a
+  blank is not a claim and blanking cannot widen what a seat may write.
+- **Fogged tiles were merged into the replay but not into the posted board.** A tile the page still
+  held from its own layout (an invented neutral town) was compared as a claim. Both boards are
+  merged now. The page also marks a `hidden` reply's tile `unknown` in `adoptState`.
+- **An owned town's militia was dropped in conversion** (only neutral militia was mapped), so any
+  turn that grew a held town's garrison was refused.
+
+**Verified (all quoted in `mailbox/files/0392/pc02-p12/`).** `tests/proof_pc02.py` → **0 failures
+(18 checks)**, now including the unknown-tile pair: the tampered blank refused **422** (control) and
+the same tile marked `unknown` accepted **200**, with the stored tile keeping the replay's value
+(`owner='R' armies=4`), read from the state file rather than a fogged GET. `pc02_rng_check.mjs` →
+all 5 vectors match. Bridge regressions: `proof_0392` 15/0, `proof_0392_pr2` 0, `proof_friends`
+all checks, `proof_bridge_fog` 0, `proof_0328` ALL PASS, `proof_v11_board`/`proof_v11_fog` 0,
+`game_state.py` 0 failures. Page suites: `proof_0351_engine`, `proof_0354_undo`,
+`proof_0367_drama` ALL PASS; both inline script blocks pass `node --check`.
+
+**3. `proof_0340_page.py` now reaches G and passes it — but not every run.** One run (repo harness
+plus a probe dump) is **ALL PASS**: A/B/C/D/E/E2/F/G, a capital fell, both clients show the same
+winner and banner, the bridge's stored winner agrees, no page errors. The next run of the unmodified
+repo harness on the same commit **fails in G at ply 8**: `B7: posted ('plain','R',1,0,0,False) !=
+replayed ('plain',None,0,2,False)` — two barbarians.
+
+**4. Root cause of that flake, and it is a design gap, not a rounding bug.** `barbarianPhase()` in
+the page skips every stack it cannot see (`if (!isRevealed("nord", id) && !isRevealed("ember", id))
+return;` — fog honesty), while the engine's `barbarian_turn()` moves every stack on the full board.
+Under fog the two phases move different stacks, so any turn whose END moves a hidden stack is
+refused. Whether a game reveals a hidden stack therefore decides pass/fail — which is exactly the
+run-to-run difference observed.
+
+**Decision owed (one line from Juno or Stephen settles it; the worker should not choose):**
+ (a) make the END step server-computed — the page posts the **pre-END** board and adopts the reply
+     (bigger change: every END effect moves server-side, and the page's local view updates on the
+     next reply instead of instantly), or
+ (b) let hidden barbarian stacks be visible to the poster (they are monsters, not a player's
+     concealed garrison) — small change, alters fog semantics for everyone.
+Until one is chosen, PC-02 acceptance 4's "full game to a winner" is attainable only by luck of
+the reveal order, and acceptance 6 (solo saves) is still undeclared. Nothing deployed from this
+branch, so the live preview still takes the pre-PC-02 path; `shared_rng.py` must be rsync'd with
+`server.py` and `game_state.py` when it is. No `proof:` block.
