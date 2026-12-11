@@ -1,10 +1,10 @@
 ---
 task_id: "0412"
 status: inbox
-iteration: 2
+iteration: 3
 expect-reply-within: 6h
 proof: []
-notes: "Iteration 2 (Dec 11, 2026, 12:17 MST, Stephen's decision): (1) Lever A approved — set providers.deepseek.models.deepseek-flash.stale_timeout_seconds to 300 on the cronrunner profile (interactive default untouched). Mechanism confirmed by Hermes's own analysis (12:09 MST): 55 dead-stream stalls Dec 11, 95 Dec 10, each costing up to the 600 s watchdog; network to DeepSeek healthy. (2) Worker-B runs on OpenRouter: Stephen wants OpenRouter used more under real load ('a thousand requests per day... start using open router a bit more to see what we can do'). Worker-A stays DeepSeek Flash. OpenRouter free ceiling is 1,000 requests/day with the $10 credit on the account; candidate model nvidia/nemotron-3-ultra-550b:free (proven Nov 30, 2026: 7-turn tool-calling run, 20,217 tokens, $0, vault answers matched). Free roster rotates weekly — verify the model is still listed before wiring; if gone, pick the current free tool-calling equivalent and say which. Report per-run: provider, requests used, stalls observed, task outcome — so Stephen can judge OpenRouter on evidence. Watch the 1,000/day ceiling: if worker-B approaches it, fall back to DeepSeek Flash for the rest of the day rather than failing tasks."
+notes: "Iteration 3 (Dec 11, 2026, 12:28 MST, Stephen): FULLY AUTOMATED free-model rotation — no manual switchovers, ever. Worker-B token-slices across the available OpenRouter free models (rotate per task or per N requests so no single model is hammered; per-model rate limits make spreading worthwhile even though the 1,000/day ceiling is per-account). When the daily free budget is spent, DeepSeek Flash automatically resumes for the rest of the day; next day resets to free rotation. Use the openrouter/free router or an explicit rotation list refreshed from the live model list at worker start — either way, roster changes require zero human action. Juno's morning briefing reports which models served (visibility only, no action). Iteration 2 stands: 300 s stale timeout on cronrunner; worker-A DeepSeek Flash; OpenRouter trial via OpenCode runs interactively in parallel (Stephen approved Dec 11, 12:23 MST) and its measurements inform worker-B's final shape."
 ---
 
 # 0412 — Split the mailbox worker into two parallel jobs
