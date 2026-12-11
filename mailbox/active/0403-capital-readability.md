@@ -1,7 +1,7 @@
 ---
 task_id: "0403"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Stephen playtest screenshot Dec 10 2026 07:18 MST: Emberhold capital unreadable under stacked knight icons. Stephen direction: grander 3/4 ISO capital art (approved Dec 10 07:28 MST) + Juno's above-stacks identity marker. Art staged at mailbox/files/0403/capital-emberhold.webp and capital-frosthold.webp (Juno-generated, Stephen-approved Emberhold; Frosthold same set)."
 expect-reply-within: 6h
