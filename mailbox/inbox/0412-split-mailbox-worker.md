@@ -1,10 +1,10 @@
 ---
 task_id: "0412"
 status: inbox
-iteration: 6
+iteration: 7
 expect-reply-within: 6h
 proof: []
-notes: "Iteration 6 (Dec 11, 2026, 14:55 MST, Stephen): OpenCode runs Zen free models FIRST, OpenRouter as fallback. Zen free needs no account (OpenCode v2, 11 free models, unpublished dynamic daily limit, client-only — no API, so Hermes/worker-B cannot use it). Prefer DeepSeek V4.1 Flash Free (zero retention) or Nemotron free; some Zen free models may train on submitted code (repos are public). Two stacked free buckets: Zen for OpenCode; OpenRouter 1,000/day for Hermes + worker-B. Prove: one small OpenCode task on Zen free, report serving model + latency + $0 cost. Iteration 5 stands: all five OpenRouter controls; $10 never spent; per-workload $0-limit keys (verify free serving); models-array fallbacks; require_parameters + data_collection deny; flip to DeepSeek at the 1,000/day ceiling. Iteration 4 stands: Newton builds, Hermes installs + proves concurrent claiming, Juno verifies; 300 s stale timeout wherever DeepSeek Flash runs."
+notes: "Iteration 7 (Dec 11, 2026, 14:58 MST): Newton quota hit mid-build ('Individual quota reached', resets in 69h22m → Mon Dec 14, 2026 ~12:20 MST); Nova monthly quota out until Jan 2, 2027. OPENCODE takes the software seat: (1) pick up Newton worktree ~/wt/0412-worker-split (files edited: jobs-worker-b.json, README.md, test_cronrunner.py; state midstream — inspect before assuming), finish incl. empty-content-retry unit test (Hermes addendum), run tests, commit, push, report tip; (2) then 0401 fog fix; (3) reviews 0394 + PR #11 locked-lane SHIP via OpenCode as reviewer (never proof; Juno verifies). OpenCode on Zen free (iteration 6). Newton resumes on quota reset. Iterations 5–6 stand: $10 never spent; per-workload $0-limit keys; models-array fallbacks; require_parameters + data_collection deny; flip to DeepSeek at 1,000/day; two stacked free buckets. 300 s stale timeout wherever DeepSeek Flash runs."
 ---
 
 # 0412 — Split the mailbox worker into two parallel jobs
