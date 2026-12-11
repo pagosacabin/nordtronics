@@ -1,0 +1,30 @@
+# 26-entity check — device propane-bench-test-32
+# read at 2026-12-11T14:46:31.645564+00:00
+# count=26 unavailable_or_unknown=[('sensor.propane_bench_test_32_rs_hourly_sample', 'unknown'), ('button.propane_bench_test_32_restart', 'unknown'), ('button.propane_bench_test_32_wifi_off_45s_autonomy_test', 'unknown'), ('button.propane_bench_test_32_capture_baseline_r0_current_rs', 'unknown')]  (buttons report 'unknown' by design; rs_hourly until its first 1 h tick)
+
+binary_sensor.propane_bench_test_32_propane_alarm                      off
+binary_sensor.propane_bench_test_32_sensor_fault                       off
+button.propane_bench_test_32_acknowledge_alarm                         2026-12-11T14:22:41.389372+00:00
+button.propane_bench_test_32_capture_baseline_r0_current_rs            unknown
+button.propane_bench_test_32_restart                                   unknown
+button.propane_bench_test_32_wifi_off_45s_autonomy_test                unknown
+number.propane_bench_test_32_alarm_reset_fraction                      0.75
+number.propane_bench_test_32_alarm_trip_fraction                       0.55
+number.propane_bench_test_32_averaging_window                          20.0
+number.propane_bench_test_32_bench_inject_a0                           -1.0
+number.propane_bench_test_32_r0_baseline                               0.0
+sensor.propane_bench_test_32_a0_averaged                               0.399365603923798
+sensor.propane_bench_test_32_ads_a0                                    0.388125002384186
+sensor.propane_bench_test_32_ads_a1_parked                             0.0335625000298023
+sensor.propane_bench_test_32_ads_a2_parked                             0.0337500013411045
+sensor.propane_bench_test_32_ads_a3_parked                             0.0337500013411045
+sensor.propane_bench_test_32_alarm_state                               disarmed
+sensor.propane_bench_test_32_event_log                                 07:22:13 ALARM trip: ratio 0.54 <= 0.55 | 07:
+sensor.propane_bench_test_32_ip_address                                192.168.1.234
+sensor.propane_bench_test_32_mq_6_rs                                   49.6183662414551
+sensor.propane_bench_test_32_mq_6_sensor_volts                         0.839199364185333
+sensor.propane_bench_test_32_rs_hourly_sample                          unknown
+sensor.propane_bench_test_32_rs_over_r0                                0.809472858905792
+sensor.propane_bench_test_32_uptime                                    2463.01000976562
+sensor.propane_bench_test_32_wifi_signal                               -43.0
+switch.propane_bench_test_32_alarm_enabled                             off

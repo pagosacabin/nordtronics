@@ -1,0 +1,2 @@
+globals/interval alarm core (from "interval:" to text_sensor:): base sha256=b0726fd338041d85… tip sha256=b0726fd338041d85… identical=True bytes=9356
+alarm buttons (Capture Baseline .. WiFi Off): base sha256=cad76df139cd8df0… tip sha256=cad76df139cd8df0… identical=True bytes=2258

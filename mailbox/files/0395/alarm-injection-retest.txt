@@ -1,0 +1,32 @@
+# 0395 alarm invariance — live injection re-test on the flashed build
+# Build: config_hash 0x4b5fbd46, flashed 2026-12-11 07:04 MST (OTA)
+# Sequence driven over the HA REST API (services number/set_value, switch/turn_on,
+# button/press) — no wires moved.
+
+1. number.bench_inject_a0 = 0.9 V   (logic override; ADC untouched)
+2. switch.alarm_enabled = on
+   -> within ~25 s: binary_sensor.propane_alarm = on, sensor.alarm_state = "alarming",
+      event log "ALARM trip: ratio 0.54 <= 0.55"
+3. button.acknowledge_alarm pressed while gas present
+   -> binary_sensor.propane_alarm = off, alarm_state = "quiet (acked, gas present)"
+4. waited 60 s
+   -> event log "quiet ended, gas still present: RE-SOUND ratio 0.27" (latch behaviour intact)
+5. number.bench_inject_a0 = -1 (back to ADC), alarm left off
+   -> Rs 63.1 kOhm, ratio 1.04, sensor_fault off
+
+## Event log verbatim
+07:22:13 ALARM trip: ratio 0.54 <= 0.55 | 07:22:41 ACK while gas present (0.27): quiet 60 s | 07:23:41 quiet ended, gas still present: RE-SOUND ratio 0.27 | 
+
+## Parameters read back after the test
+trip_fraction = 0.55, reset_fraction = 0.75, averaging_window = 20 s (0377.1 unchanged)
+
+## Uptime
+sensor.uptime = 2523.01000976562 s at read time, monotonic since the OTA boot (~07:04 MST);
+no reset or brownout observed after the flash.
+
+## Switch state note
+switch.alarm_enabled = off. It was turned off at 14:23:47Z, 6 s after the RE-SOUND
+line, by an HA service call from the same HA user account this test's token belongs to
+(logbook: switch.turn_off / call_service). This run issued only turn_on (14:22:10Z)
+and the ack press (14:22:41Z); it did not issue turn_off. Disarmed is also the
+firmware's power-on default (RESTORE_DEFAULT_OFF), so the rig is left as found.

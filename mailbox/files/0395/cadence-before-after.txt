@@ -1,0 +1,17 @@
+# 0395 cadence — measured from the HA recorder via /api/history/period
+# before: old firmware (1 s publish), window ending 2026-12-11T13:52:30Z
+
+## BEFORE
+sensor.propane_bench_test_32_mq_6_rs: {'n': 1090, 'span_min': 19.93, 'median': 1.0, 'mean': 1.1, 'min': 0.72, 'max': 4.01, 'rows_per_day': 78761, 'first': '2026-12-11T13:32:50+00:00', 'last': '2026-12-11T13:52:45.721545+00:00'}
+sensor.propane_bench_test_32_ads_a0: {'n': 991, 'span_min': 19.92, 'median': 1.0, 'mean': 1.21, 'min': 0.36, 'max': 6.01, 'rows_per_day': 71628, 'first': '2026-12-11T13:32:50+00:00', 'last': '2026-12-11T13:52:45.384055+00:00'}
+
+## AFTER (post-OTA boot, window 14:04:30Z..14:11:36Z)
+sensor.propane_bench_test_32_mq_6_rs: {'n': 44, 'span_min': 7.08, 'median': 10.0, 'mean': 9.88, 'min': 6.46, 'max': 10.01, 'rows_per_day': 8951, 'first': '2026-12-11T14:04:31.130619+00:00', 'last': '2026-12-11T14:11:35.854607+00:00'}
+sensor.propane_bench_test_32_ads_a0: {'n': 38, 'span_min': 7.03, 'median': 10.0, 'mean': 11.4, 'min': 5.23, 'max': 20.01, 'rows_per_day': 7786, 'first': '2026-12-11T14:04:31.131209+00:00', 'last': '2026-12-11T14:11:32.835158+00:00'}
+sensor.propane_bench_test_32_a0_averaged: {'n': 44, 'span_min': 7.06, 'median': 10.0, 'mean': 9.85, 'min': 6.46, 'max': 10.0, 'rows_per_day': 8972, 'first': '2026-12-11T14:04:31.131075+00:00', 'last': '2026-12-11T14:11:34.833351+00:00'}
+sensor.propane_bench_test_32_mq_6_sensor_volts: {'n': 43, 'span_min': 6.93, 'median': 10.0, 'mean': 9.89, 'min': 6.46, 'max': 10.02, 'rows_per_day': 8941, 'first': '2026-12-11T14:04:31.130815+00:00', 'last': '2026-12-11T14:11:26.656426+00:00'}
+sensor.propane_bench_test_32_rs_over_r0: {'n': 44, 'span_min': 7.02, 'median': 10.0, 'mean': 9.8, 'min': 5.02, 'max': 10.01, 'rows_per_day': 9019, 'first': '2026-12-11T14:04:31.130686+00:00', 'last': '2026-12-11T14:11:32.626633+00:00'}
+
+## ratio (rows/day)
+sensor.propane_bench_test_32_mq_6_rs: 78761 -> 8951  (8.80x)
+sensor.propane_bench_test_32_ads_a0: 71628 -> 7786  (9.20x)

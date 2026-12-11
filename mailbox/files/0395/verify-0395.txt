@@ -1,0 +1,10 @@
+# cadence over the last 10 min (recorder history)
+sensor.propane_bench_test_32_ads_a0                     n=  61 median=10.00s rows/day=  8859 OK
+sensor.propane_bench_test_32_a0_averaged                n=  61 median=10.00s rows/day=  8829 OK
+sensor.propane_bench_test_32_mq_6_sensor_volts          n=  61 median=10.00s rows/day=  8803 OK
+sensor.propane_bench_test_32_mq_6_rs                    n=  61 median=10.00s rows/day=  8814 OK
+sensor.propane_bench_test_32_rs_over_r0                 n=  61 median=10.00s rows/day=  8862 OK
+
+# device entities: 26 total, 0 unavailable
+
+RESULT: PASS
