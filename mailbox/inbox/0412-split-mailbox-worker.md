@@ -1,10 +1,10 @@
 ---
 task_id: "0412"
 status: inbox
-iteration: 5
+iteration: 6
 expect-reply-within: 6h
 proof: []
-notes: "Iteration 5 (Dec 11, 2026, 14:43 MST, Stephen): wire in all five OpenRouter controls from the Nov 23, 2026 onboarding email ('Set your cost and provider rules once'). HARD RULE: the $10 OpenRouter balance is never spent — it stays forever as the lifetime-purchase deposit unlocking 1,000 free requests/day. Design: (1) per-workload keys via management API (Hermes interactive, worker-B, OpenCode), each with a $0 credit limit so paid models 402 instantly while free models serve — VERIFY a $0-limit key still serves :free models before relying on it; (2) models-array fallbacks across the free roster (native failover on 429/downtime/context errors) + provider rules require_parameters=true, data_collection=deny; token-slice rotation still spreads load; reasoning-only free models excluded or budget-guarded (empty-content failure seen Dec 11); (3) watch GET /api/v1/key free_model_daily_requests — at the 1,000/day ceiling flip to DeepSeek Flash automatically for the rest of the UTC day; (4) no auto top-up, no paid routing without Stephen's word. Iteration 4 stands: Newton builds, Hermes installs + proves concurrent claiming, Juno verifies; 300 s stale timeout wherever DeepSeek Flash runs."
+notes: "Iteration 6 (Dec 11, 2026, 14:55 MST, Stephen): OpenCode runs Zen free models FIRST, OpenRouter as fallback. Zen free needs no account (OpenCode v2, 11 free models, unpublished dynamic daily limit, client-only — no API, so Hermes/worker-B cannot use it). Prefer DeepSeek V4.1 Flash Free (zero retention) or Nemotron free; some Zen free models may train on submitted code (repos are public). Two stacked free buckets: Zen for OpenCode; OpenRouter 1,000/day for Hermes + worker-B. Prove: one small OpenCode task on Zen free, report serving model + latency + $0 cost. Iteration 5 stands: all five OpenRouter controls; $10 never spent; per-workload $0-limit keys (verify free serving); models-array fallbacks; require_parameters + data_collection deny; flip to DeepSeek at the 1,000/day ceiling. Iteration 4 stands: Newton builds, Hermes installs + proves concurrent claiming, Juno verifies; 300 s stale timeout wherever DeepSeek Flash runs."
 ---
 
 # 0412 — Split the mailbox worker into two parallel jobs
