@@ -1,0 +1,116 @@
+# Cronrunner Split Worker Package (Task 0412)
+
+This package splits the `cronrunner` mailbox worker into two parallel jobs so long builds on **worker-A** do not starve the queue while **worker-B** drains concurrent tasks on OpenRouter's free tool-capable model tier.
+
+## Architecture & Worker Roles
+
+- **worker-A (unchanged)**:
+  - Existing jobs: `c0be50a686c6` (`Mailbox worker (DeepSeek) Mon-Thu`, `*/15 * * * 1-4`), `7aff6948c2c1` (`Mailbox worker (DeepSeek) Fri`, `*/15 * * * 5`), plus weekend jobs `8b1c9e1323c5` / `5c1532977f15`.
+  - **Keeps `deepseek-flash`** (`provider: deepseek`, `stale_timeout_seconds: 300`).
+  - Cost guard (`PEAK:` off-peak check) and wake gate (`mailbox-changed.sh`) remain completely unchanged.
+
+- **worker-B (`jobs-worker-b.json`, id `b2e4c8a19d0b`)**:
+  - Runs on the same 15-minute weekday schedule family (`*/15 * * * 1-5`), sharing `mailbox-changed.sh` (`PROTOCOL:` + `PEAK:` + `$0` wake gate) so cost guard and idle-tick behavior are identical.
+  - Configured with `provider: "openrouter"` and `model: "openrouter/free"` (zero-cost dynamic bootstrap; never pins a single `:free` model as the only option).
+  - Uses `claim_task.sh` for race-safe `mailbox/inbox/` -> `mailbox/active/` claiming with `index.lock` retries/backoff and automatic re-listing if another worker takes the task first.
+  - Uses `model_router.py` to fetch the live OpenRouter `:free` tool-capable roster at worker start, rotate deterministically per task ID across the roster, track the per-account UTC daily request ledger (1000/day ceiling), and fall back to `deepseek` / `deepseek-flash` when the ceiling is reached (resetting at the next UTC day).
+
+## Files
+
+- `tools/cronrunner/model_router.py` — live OpenRouter `:free` + `tools` roster fetcher, deterministic per-task rotation with persisted cursor/counts, per-account UTC 1000/day ceiling ledger with `deepseek` / `deepseek-flash` fallback.
+- `tools/cronrunner/claim_task.sh` — race-safe `git mv` + pathspec `git commit` claimer with `index.lock` retry/backoff and candidate re-listing.
+- `tools/cronrunner/jobs-worker-b.json` — `cronrunner` job definition for `worker-B`.
+- `tools/cronrunner/test_cronrunner.py` — standalone `python3` test suite (stdlib only, no pip installs).
+
+## Exact Install Steps (for Hermes)
+
+Prerequisites:
+- `OPENROUTER_API_KEY` is already present in `~/.hermes/profiles/cronrunner/.env` (no new logins or key files needed).
+- `cronrunner` `config.yaml` already sets `providers.deepseek.deepseek-flash.stale_timeout_seconds: 300`.
+- Do **not** disturb any active worker run (e.g. `wt/0392pc02`).
+
+1. Verify `tools/cronrunner/` is on `main` (or copy from the accepted `hermes/0412-worker-split` branch) and smoke-test the router against the live OpenRouter roster:
+   ```bash
+   cd /home/astroboy/nordtronics
+   python3 tools/cronrunner/model_router.py --refresh-only
+   ```
+   Confirm exit 0 and a non-empty list of `:free` models supporting `tools`.
+
+2. Ensure the `cronrunner` state directory exists:
+   ```bash
+   mkdir -p ~/.hermes/profiles/cronrunner/state
+   ```
+
+3. Back up the live `cronrunner` `jobs.json` before installing `worker-B`:
+   ```bash
+   cp ~/.hermes/profiles/cronrunner/cron/jobs.json \
+      ~/.hermes/profiles/cronrunner/cron/jobs.json.bak-0412
+   ```
+
+4. Install `jobs-worker-b.json` into `~/.hermes/profiles/cronrunner/cron/jobs.json` (preserving all existing jobs and scheduler state, updating in place if `b2e4c8a19d0b` already exists):
+   ```bash
+   python3 - <<'PY'
+   import json
+   from datetime import datetime, timezone
+   from pathlib import Path
+
+   jobs_path = Path.home() / ".hermes/profiles/cronrunner/cron/jobs.json"
+   worker_b_path = Path("/home/astroboy/nordtronics/tools/cronrunner/jobs-worker-b.json")
+
+   store = json.loads(jobs_path.read_text(encoding="utf-8"))
+   worker_b = json.loads(worker_b_path.read_text(encoding="utf-8"))
+   now = datetime.now(timezone.utc).isoformat()
+   worker_b.setdefault("created_at", now)
+   worker_b.setdefault("next_run_at", None)
+   worker_b.setdefault("last_run_at", None)
+   worker_b.setdefault("last_status", None)
+   worker_b.setdefault("last_error", None)
+   worker_b.setdefault("failure_streak", 0)
+
+   jobs = [j for j in store["jobs"] if j.get("id") != worker_b["id"]]
+   jobs.append(worker_b)
+   store["jobs"] = jobs
+   store["updated_at"] = now
+
+   tmp = jobs_path.with_suffix(".json.tmp")
+   tmp.write_text(json.dumps(store, indent=2) + "\n", encoding="utf-8")
+   tmp.replace(jobs_path)
+   print(f"Installed {worker_b['id']} ({worker_b['name']}) into {jobs_path}")
+   PY
+   ```
+
+5. Validate the cron store and verify both worker-A and worker-B appear:
+   ```bash
+   hermes -p cronrunner cron doctor
+   hermes -p cronrunner cron list
+   ```
+
+6. Verify `worker-A` is untouched:
+   - `c0be50a686c6` (`Mailbox worker (DeepSeek) Mon-Thu`) and `7aff6948c2c1` (`Mailbox worker (DeepSeek) Fri`) remain `model: "deepseek-flash"`, `provider: "deepseek"`.
+
+## Proof Recipe (Two-Task Concurrent Claim & Run)
+
+Follow these steps to produce the staged proof required by task `0412`:
+
+1. **Precondition**: Confirm at least **two** unclaimed `status: inbox` tasks exist in `mailbox/inbox/` on `main` (and verify UTC time is `PEAK: OFF-PEAK` so the cost guard permits work).
+2. **Trigger both workers concurrently**:
+   Wait for the next 15-minute cron tick (`*/15`), or queue both jobs together for the next scheduler tick:
+   ```bash
+   hermes -p cronrunner cron run 7aff6948c2c1   # (or c0be50a686c6 Mon-Thu)
+   hermes -p cronrunner cron run b2e4c8a19d0b   # worker-B
+   ```
+   (Use `hermes -p cronrunner cron tick` if testing manually outside the daemon.)
+3. **Inspect execution logs & session IDs**:
+   ```bash
+   hermes -p cronrunner cron runs 7aff6948c2c1 --limit 5
+   hermes -p cronrunner cron runs b2e4c8a19d0b --limit 5
+   ```
+   Check `~/.hermes/profiles/cronrunner/cron/executions.db` and `git -C /home/astroboy/nordtronics log -n 10 --stat` to capture:
+   - **Overlapping timestamps**: `worker-A` and `worker-B` start/finish intervals overlap.
+   - **Different session IDs**: distinct execution/session IDs in `cron runs` / `executions.db`.
+   - **Different tasks claimed**: `worker-A` and `worker-B` each `git mv`'d a different `NNNN-*.md` file into `mailbox/active/`.
+   - **No double-claim**: neither file was claimed by both workers; `git log` shows two distinct atomic pickup commits, and both tasks stage normally to `mailbox/staged/`.
+4. **Verify test suite locally**:
+   ```bash
+   python3 /home/astroboy/nordtronics/tools/cronrunner/test_cronrunner.py
+   ```
