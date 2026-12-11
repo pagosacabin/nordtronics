@@ -1,7 +1,7 @@
 ---
 task_id: "0392"
 status: in_progress
-iteration: 7
+iteration: 8
 proof: []
 notes: "Stephen direction Dec 9, 2026, 16:54 MST: player-vs-player must work outright over the public internet — send someone a link, they click and play; they can forward a link onward. Tailscale-dependent PvP is out. Grounded current state (Juno verified Dec 9 in served preview code): bridgeBaseDefault() returns https://home.tail2bff3f.ts.net/pocket-conquest-preview — the bridge lives on Stephen's laptop behind Tailscale. The preview page itself is public at nordtronics.io/pocket-conquest-preview/, so solo play works for anyone, but online play depends on the laptop being up and its Tailscale endpoint reachable. VPS (Contabo 89.117.21.105, nginx, nordtronics.io) already serves the page and runs a python service on 127.0.0.1:8765 (unrelated). Friend-session mechanics already shipped: single-use invite, turn/token enforcement, restart survival, shelf resume."
 expect-reply-within: 6h
@@ -739,3 +739,14 @@ Until one is chosen, PC-02 acceptance 4's "full game to a winner" is attainable 
 the reveal order, and acceptance 6 (solo saves) is still undeclared. Nothing deployed from this
 branch, so the live preview still takes the pre-PC-02 path; `shared_rng.py` must be rsync'd with
 `server.py` and `game_state.py` when it is. No `proof:` block.
+
+## Iteration 8 — PC-02 END decision: server-computed END (Stephen, Dec 11, 2026, 07:11 MST)
+Stephen chose option (a): server-computed END. Fog honesty is preserved; hidden barbarian stacks stay hidden.
+
+Design to implement:
+1. On END (and any turn-boundary the replay currently recomputes), the server computes the full end-of-turn phase authoritatively: barbarian movement for ALL stacks (seen and unseen), militia regrowth, town growth, income — using the shared seeded RNG stream so replay remains deterministic.
+2. The server returns the authoritative post-END state to the mover, fog-filtered per seat (existing PR #8 filtering). The page applies the returned state instead of computing barbarianPhase() locally in PvP. Solo mode keeps the local path unchanged.
+3. The page's local barbarianPhase() skip-unseen behavior must not diverge from the server result: in PvP the page renders only what the server's fog-filtered state contains. Any client-side prediction/animation must reconcile to the server state on reply.
+4. Replay validation: a forged or altered END result must still be refused (422) — extend the proof suite: tampered END state refused; legitimate END moving a hidden barbarian stack accepted; phase G (full game to a winner) passes deterministically across repeated runs (run it at least 10x, all pass — luck-dependence is the defect being closed).
+5. Acceptance 6 (solo saves) still owed: declare migration or incompatibility explicitly in the staged reply.
+6. Delivery unchanged: PR #11, Nova locked-lane review, Juno verification, Stephen merge call. No deploy until merge.
