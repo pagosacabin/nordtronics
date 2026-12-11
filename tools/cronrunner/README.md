@@ -35,10 +35,26 @@ Live verification showed that reasoning-capable `:free` models can share identic
 - `tools/cronrunner/jobs-worker-b.json` — `cronrunner` job definition for `worker-B`.
 - `tools/cronrunner/test_cronrunner.py` — standalone `python3` test suite (stdlib only, no pip installs).
 
+## Per-Workload API Keys (OpenRouter Controls Addendum, Dec 11 2026)
+
+`model_router.py` resolves the API key per workload via a new `--workload` argument:
+
+| `--workload` value | Primary env var                  | Fallback             |
+|--------------------|----------------------------------|----------------------|
+| `interactive`      | `OPENROUTER_API_KEY_INTERACTIVE` | `OPENROUTER_API_KEY` |
+| `worker-b`         | `OPENROUTER_API_KEY_WORKER_B`    | `OPENROUTER_API_KEY` |
+| `opencode`         | `OPENROUTER_API_KEY_OPENCODE`    | `OPENROUTER_API_KEY` |
+| `default`          | —                                | `OPENROUTER_API_KEY` |
+
+- Keys are **never printed, logged, or persisted**.
+- If no key resolves, the router **fails closed** with a clear error.
+- The dedicated per-workload keys (`*_INTERACTIVE`, `*_WORKER_B`, `*_OPENCODE`) do not exist yet; they must be created in the OpenRouter dashboard with a **$0 limit**. The code works correctly today with only the single shared `OPENROUTER_API_KEY`.
+
 ## Exact Install Steps (for Hermes)
 
 Prerequisites:
 - `OPENROUTER_API_KEY` is already present in `~/.hermes/profiles/cronrunner/.env` (no new logins or key files needed).
+- For workload isolation, optionally create `OPENROUTER_API_KEY_WORKER_B` (and `*_INTERACTIVE`, `*_OPENCODE`) in the OpenRouter dashboard with a **$0 limit** and add to the `.env` file.
 - `cronrunner` `config.yaml` already sets `providers.deepseek.deepseek-flash.stale_timeout_seconds: 300`.
 - Do **not** disturb any active worker run (e.g. `wt/0392pc02`).
 
