@@ -9,11 +9,20 @@ Selects a model for a mailbox worker run:
    per-task assignments so selection is deterministic per task id (retries reuse
    the same model while that model remains in the roster) and evenly spread
    across tasks. Persisted state in JSON requires no network to rotate.
-3. Tracks a per-account UTC daily request ledger across all free models. When
+3. Guards against empty completions from reasoning models (0412 addendum):
+   - Exposes a metadata-derived `budget_guard` hint (recommending >=1024
+     max_tokens / disabling optional reasoning where supported) so reasoning
+     cannot consume the entire completion budget.
+   - Provides `is_empty_completion()` and `run_with_empty_retry()` (plus CLI
+     `--exclude` / `--max-empty-retries`) to detect empty completions (empty/
+     whitespace content with no tool_calls, e.g. finish_reason=length) and
+     retry on a DIFFERENT model from the roster, bounded (default max 2
+     retries), counting every attempt in the per-account UTC daily ledger.
+4. Tracks a per-account UTC daily request ledger across all free models. When
    requests for the current UTC day reach or exceed the ceiling (default 1000),
    routes to deepseek / deepseek-flash for the remainder of that UTC day and
    resets automatically on the next UTC day.
-4. Prints machine-readable JSON (containing provider and model) to stdout and
+5. Prints machine-readable JSON (containing provider and model) to stdout and
    diagnostics to stderr. Never logs or persists API keys.
 """
 
@@ -28,7 +37,7 @@ import json
 import os
 from pathlib import Path
 import sys
-from typing import Any, Iterator
+from typing import Any, Callable, Iterable, Iterator
 import urllib.error
 import urllib.request
 
@@ -43,6 +52,8 @@ DEFAULT_STATE_DIR = os.environ.get(
 STATE_FILENAME = "model_router_state.json"
 LOCK_FILENAME = "model_router_state.lock"
 DEFAULT_DAILY_CEILING = int(os.environ.get("OPENROUTER_DAILY_CEILING", "1000"))
+DEFAULT_MAX_EMPTY_RETRIES = 2
+DEFAULT_REASONING_MIN_MAX_TOKENS = 1024
 
 FALLBACK_PROVIDER = "deepseek"
 FALLBACK_MODEL = "deepseek-flash"
@@ -52,18 +63,23 @@ MAX_LEDGER_DAYS = 30
 MAX_TASK_HISTORY = 500
 
 
+class EmptyCompletionError(RuntimeError):
+    """Raised when all bounded retry attempts return empty completions."""
+
+
 def log_diag(msg: str) -> None:
     """Emit diagnostic information to stderr only."""
     print(f"[model_router] {msg}", file=sys.stderr)
 
 
-def filter_free_tool_models(payload: dict[str, Any]) -> list[str]:
-    """Extract sorted model ids ending ':free' that support 'tools'."""
+def _extract_roster_and_meta(payload: dict[str, Any]) -> tuple[list[str], dict[str, dict[str, Any]]]:
+    """Return sorted ':free' tool-capable model ids and their reasoning metadata."""
     data = payload.get("data")
     if not isinstance(data, list):
         raise ValueError("OpenRouter models payload missing 'data' list")
 
     selected: set[str] = set()
+    meta: dict[str, dict[str, Any]] = {}
     for entry in data:
         if not isinstance(entry, dict):
             continue
@@ -73,15 +89,25 @@ def filter_free_tool_models(payload: dict[str, Any]) -> list[str]:
         params = entry.get("supported_parameters") or []
         if isinstance(params, list) and "tools" in params:
             selected.add(model_id)
-    return sorted(selected)
+            reasoning = entry.get("reasoning")
+            meta[model_id] = {
+                "reasoning": reasoning if isinstance(reasoning, dict) else None,
+            }
+    return sorted(selected), meta
 
 
-def fetch_live_roster(
+def filter_free_tool_models(payload: dict[str, Any]) -> list[str]:
+    """Extract sorted model ids ending ':free' that support 'tools'."""
+    roster, _ = _extract_roster_and_meta(payload)
+    return roster
+
+
+def fetch_live_roster_with_meta(
     models_url: str = DEFAULT_MODELS_URL,
     api_key: str | None = None,
     timeout: float = 15.0,
-) -> list[str]:
-    """Fetch and filter the live OpenRouter model roster."""
+) -> tuple[list[str], dict[str, dict[str, Any]]]:
+    """Fetch and filter the live OpenRouter model roster plus metadata."""
     headers = {
         "Accept": "application/json",
         "User-Agent": "nordtronics-cronrunner-model-router/1.0",
@@ -93,7 +119,75 @@ def fetch_live_roster(
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         raw = resp.read().decode("utf-8")
     payload = json.loads(raw)
-    return filter_free_tool_models(payload)
+    return _extract_roster_and_meta(payload)
+
+
+def fetch_live_roster(
+    models_url: str = DEFAULT_MODELS_URL,
+    api_key: str | None = None,
+    timeout: float = 15.0,
+) -> list[str]:
+    """Fetch and filter the live OpenRouter model roster."""
+    roster, _ = fetch_live_roster_with_meta(
+        models_url=models_url,
+        api_key=api_key,
+        timeout=timeout,
+    )
+    return roster
+
+
+def build_budget_guard(model_meta: dict[str, Any] | None) -> dict[str, Any]:
+    """Build output budget guard hints from model reasoning metadata."""
+    reasoning = (model_meta or {}).get("reasoning")
+    if not isinstance(reasoning, dict):
+        return {"reasoning_active": False}
+
+    mandatory = bool(reasoning.get("mandatory"))
+    default_enabled = bool(reasoning.get("default_enabled"))
+    if not (mandatory or default_enabled):
+        return {"reasoning_active": False}
+
+    guard: dict[str, Any] = {
+        "reasoning_active": True,
+        "mandatory": mandatory,
+        "min_max_tokens": DEFAULT_REASONING_MIN_MAX_TOKENS,
+    }
+    efforts = reasoning.get("supported_efforts")
+    if isinstance(efforts, list):
+        if "none" in efforts and not mandatory:
+            guard["recommended_reasoning_effort"] = "none"
+        elif "minimal" in efforts:
+            guard["recommended_reasoning_effort"] = "minimal"
+        elif "low" in efforts:
+            guard["recommended_reasoning_effort"] = "low"
+    return guard
+
+
+def is_empty_completion(response: dict[str, Any]) -> bool:
+    """Return True if an OpenAI/OpenRouter chat completion produced no usable turn.
+
+    A turn is empty when the first choice has neither non-whitespace `content`
+    nor non-empty `tool_calls` (for example when a reasoning model hits
+    `finish_reason == "length"` after spending all tokens on reasoning).
+    """
+    if not isinstance(response, dict):
+        return True
+    choices = response.get("choices")
+    if not isinstance(choices, list) or not choices:
+        return True
+    first = choices[0]
+    if not isinstance(first, dict):
+        return True
+    msg = first.get("message")
+    if not isinstance(msg, dict):
+        msg = {}
+    tool_calls = msg.get("tool_calls")
+    if isinstance(tool_calls, list) and len(tool_calls) > 0:
+        return False
+    content = msg.get("content")
+    if isinstance(content, str) and content.strip():
+        return False
+    return True
 
 
 def derive_account_id(account: str | None = None, api_key: str | None = None) -> str:
@@ -132,9 +226,11 @@ def _default_state() -> dict[str, Any]:
     return {
         "version": 1,
         "roster": [],
+        "roster_meta": {},
         "roster_updated_at": None,
         "cursor": 0,
         "model_counts": {},
+        "empty_completion_counts": {},
         "task_assignments": {},
         "daily_ledger": {},
         "fallback_counts": {},
@@ -151,7 +247,14 @@ def _normalize_state(raw: Any) -> dict[str, Any]:
         state["roster_updated_at"] = raw.get("roster_updated_at")
     if isinstance(raw.get("cursor"), int) and raw["cursor"] >= 0:
         state["cursor"] = raw["cursor"]
-    for dict_key in ("model_counts", "task_assignments", "daily_ledger", "fallback_counts"):
+    for dict_key in (
+        "roster_meta",
+        "model_counts",
+        "empty_completion_counts",
+        "task_assignments",
+        "daily_ledger",
+        "fallback_counts",
+    ):
         val = raw.get(dict_key)
         if isinstance(val, dict):
             state[dict_key] = dict(val)
@@ -214,10 +317,15 @@ def refresh_roster(
 ) -> list[str]:
     """Fetch the live OpenRouter free tool-capable roster and persist it."""
     state_path = Path(state_dir) / STATE_FILENAME
-    roster = fetch_live_roster(models_url=models_url, api_key=api_key, timeout=timeout)
+    roster, roster_meta = fetch_live_roster_with_meta(
+        models_url=models_url,
+        api_key=api_key,
+        timeout=timeout,
+    )
     with _state_lock(Path(state_dir)):
         state = _read_state_unlocked(state_path)
         state["roster"] = roster
+        state["roster_meta"] = roster_meta
         state["roster_updated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
         if roster:
             state["cursor"] = state["cursor"] % len(roster)
@@ -226,6 +334,26 @@ def refresh_roster(
         _write_state_unlocked(state_path, state)
     log_diag(f"refreshed live roster: {len(roster)} free tool-capable models")
     return roster
+
+
+def _fallback_result(
+    reason: str,
+    task_id: str,
+    day_key: str,
+    used_today: int,
+    ceiling: int,
+) -> dict[str, Any]:
+    return {
+        "provider": FALLBACK_PROVIDER,
+        "model": FALLBACK_MODEL,
+        "fallback": True,
+        "reason": reason,
+        "task_id": task_id,
+        "account_day": day_key,
+        "daily_requests": used_today,
+        "daily_ceiling": ceiling,
+        "budget_guard": {"reasoning_active": False},
+    }
 
 
 def select_model(
@@ -237,6 +365,8 @@ def select_model(
     strict_refresh: bool = False,
     ceiling: int = DEFAULT_DAILY_CEILING,
     increment: int = 1,
+    exclude_models: Iterable[str] | None = None,
+    max_empty_retries: int = DEFAULT_MAX_EMPTY_RETRIES,
     account: str | None = None,
     api_key: str | None = None,
     models_url: str = DEFAULT_MODELS_URL,
@@ -252,7 +382,10 @@ def select_model(
         raise ValueError("ceiling must be >= 0")
     if increment < 0:
         raise ValueError("increment must be >= 0")
+    if max_empty_retries < 0:
+        raise ValueError("max_empty_retries must be >= 0")
 
+    excluded = {str(m).strip() for m in (exclude_models or ()) if str(m).strip()}
     state_dir_path = Path(state_dir)
     state_path = state_dir_path / STATE_FILENAME
     acct = derive_account_id(account=account, api_key=api_key)
@@ -261,16 +394,18 @@ def select_model(
     with _state_lock(state_dir_path):
         state = _read_state_unlocked(state_path)
         roster: list[str] = list(state.get("roster") or [])
+        roster_meta: dict[str, dict[str, Any]] = dict(state.get("roster_meta") or {})
 
         should_fetch = (refresh or not roster) and not no_network
         if should_fetch:
             try:
-                roster = fetch_live_roster(
+                roster, roster_meta = fetch_live_roster_with_meta(
                     models_url=models_url,
                     api_key=api_key,
                     timeout=timeout,
                 )
                 state["roster"] = roster
+                state["roster_meta"] = roster_meta
                 state["roster_updated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
                 if roster:
                     state["cursor"] = state["cursor"] % len(roster)
@@ -291,16 +426,16 @@ def select_model(
                 f"daily ceiling reached for {day_key} ({used_today}/{ceiling}); "
                 f"routing task={norm_task} to {FALLBACK_PROVIDER}/{FALLBACK_MODEL}"
             )
-            return {
-                "provider": FALLBACK_PROVIDER,
-                "model": FALLBACK_MODEL,
-                "fallback": True,
-                "reason": "daily_ceiling_reached",
-                "task_id": norm_task,
-                "account_day": day_key,
-                "daily_requests": used_today,
-                "daily_ceiling": ceiling,
-            }
+            return _fallback_result("daily_ceiling_reached", norm_task, day_key, used_today, ceiling)
+
+        if len(excluded) > max_empty_retries:
+            state["fallback_counts"][day_key] = int(state["fallback_counts"].get(day_key, 0)) + 1
+            _write_state_unlocked(state_path, state)
+            log_diag(
+                f"empty-completion retry cap ({max_empty_retries}) exceeded for task={norm_task}; "
+                f"routing to {FALLBACK_PROVIDER}/{FALLBACK_MODEL}"
+            )
+            return _fallback_result("empty_retry_limit_reached", norm_task, day_key, used_today, ceiling)
 
         if not roster:
             state["fallback_counts"][day_key] = int(state["fallback_counts"].get(day_key, 0)) + 1
@@ -309,26 +444,27 @@ def select_model(
                 f"empty free tool-capable roster for task={norm_task}; "
                 f"falling back to {FALLBACK_PROVIDER}/{FALLBACK_MODEL}"
             )
-            return {
-                "provider": FALLBACK_PROVIDER,
-                "model": FALLBACK_MODEL,
-                "fallback": True,
-                "reason": "empty_roster",
-                "task_id": norm_task,
-                "account_day": day_key,
-                "daily_requests": used_today,
-                "daily_ceiling": ceiling,
-            }
+            return _fallback_result("empty_roster", norm_task, day_key, used_today, ceiling)
 
         assignments: dict[str, str] = state["task_assignments"]
         existing = assignments.get(norm_task)
-        if isinstance(existing, str) and existing in roster:
+        if isinstance(existing, str) and existing in roster and existing not in excluded:
             chosen = existing
             reused = True
         else:
-            idx = int(state.get("cursor", 0)) % len(roster)
-            chosen = roster[idx]
-            state["cursor"] = (idx + 1) % len(roster)
+            start_cursor = int(state.get("cursor", 0)) % len(roster)
+            ordered = [roster[(start_cursor + offset) % len(roster)] for offset in range(len(roster))]
+            eligible = [m for m in ordered if m not in excluded]
+            if not eligible:
+                state["fallback_counts"][day_key] = int(state["fallback_counts"].get(day_key, 0)) + 1
+                _write_state_unlocked(state_path, state)
+                log_diag(
+                    f"no remaining non-excluded roster models for task={norm_task}; "
+                    f"falling back to {FALLBACK_PROVIDER}/{FALLBACK_MODEL}"
+                )
+                return _fallback_result("no_non_excluded_roster_models", norm_task, day_key, used_today, ceiling)
+            chosen = eligible[0]
+            state["cursor"] = (roster.index(chosen) + 1) % len(roster)
             assignments[norm_task] = chosen
             reused = False
 
@@ -340,12 +476,13 @@ def select_model(
 
         _write_state_unlocked(state_path, state)
 
+    guard = build_budget_guard(roster_meta.get(chosen))
     log_diag(
         f"task={norm_task} provider={PRIMARY_PROVIDER} model={chosen} "
         f"reused={reused} cursor={state['cursor']}/{len(roster)} "
         f"ledger={day_key}:{used_today}/{ceiling}"
     )
-    return {
+    result: dict[str, Any] = {
         "provider": PRIMARY_PROVIDER,
         "model": chosen,
         "fallback": False,
@@ -354,7 +491,129 @@ def select_model(
         "account_day": day_key,
         "daily_requests": used_today,
         "daily_ceiling": ceiling,
+        "budget_guard": guard,
     }
+    if excluded:
+        result["excluded_models"] = sorted(excluded)
+    return result
+
+
+def record_empty_completion(
+    model: str,
+    *,
+    state_dir: Path | str = DEFAULT_STATE_DIR,
+) -> int:
+    """Increment empty-completion counter for `model` and return the new count."""
+    state_dir_path = Path(state_dir)
+    state_path = state_dir_path / STATE_FILENAME
+    with _state_lock(state_dir_path):
+        state = _read_state_unlocked(state_path)
+        counts = state["empty_completion_counts"]
+        new_count = int(counts.get(model, 0)) + 1
+        counts[model] = new_count
+        _write_state_unlocked(state_path, state)
+    return new_count
+
+
+def run_with_empty_retry(
+    task_id: str,
+    call_fn: Callable[[str, str, dict[str, Any]], dict[str, Any]],
+    *,
+    max_retries: int = DEFAULT_MAX_EMPTY_RETRIES,
+    fallback_on_exhausted: bool = False,
+    state_dir: Path | str = DEFAULT_STATE_DIR,
+    refresh: bool = False,
+    no_network: bool = False,
+    ceiling: int = DEFAULT_DAILY_CEILING,
+    account: str | None = None,
+    api_key: str | None = None,
+    models_url: str = DEFAULT_MODELS_URL,
+    now_utc: datetime | None = None,
+    utc_date: str | None = None,
+) -> dict[str, Any]:
+    """Select a model, invoke `call_fn`, and retry on a different model if completion is empty.
+
+    Each attempt (initial + each retry) is counted in the per-account UTC daily ledger.
+    Retries are bounded by `max_retries` (default 2).
+    """
+    if max_retries < 0:
+        raise ValueError("max_retries must be >= 0")
+
+    excluded: list[str] = []
+    tried_models: list[str] = []
+    attempts = 0
+
+    for retry_num in range(max_retries + 1):
+        selection = select_model(
+            task_id,
+            state_dir=state_dir,
+            refresh=refresh if retry_num == 0 else False,
+            no_network=no_network if retry_num == 0 else True,
+            ceiling=ceiling,
+            increment=1,
+            exclude_models=excluded,
+            max_empty_retries=max_retries,
+            account=account,
+            api_key=api_key,
+            models_url=models_url,
+            now_utc=now_utc,
+            utc_date=utc_date,
+        )
+        attempts += 1
+        provider = selection["provider"]
+        model = selection["model"]
+        tried_models.append(model)
+
+        response = call_fn(provider, model, selection)
+        if not is_empty_completion(response):
+            return {
+                "selection": selection,
+                "response": response,
+                "attempts": attempts,
+                "tried_models": tried_models,
+            }
+
+        finish_reason = None
+        if isinstance(response, dict) and isinstance(response.get("choices"), list) and response["choices"]:
+            finish_reason = response["choices"][0].get("finish_reason")
+        record_empty_completion(model, state_dir=state_dir)
+        log_diag(
+            f"empty completion from {provider}/{model} (finish_reason={finish_reason}); "
+            f"attempt {attempts}/{max_retries + 1}"
+        )
+
+        if provider != PRIMARY_PROVIDER:
+            break
+        excluded.append(model)
+
+    if fallback_on_exhausted:
+        fb = select_model(
+            task_id,
+            state_dir=state_dir,
+            no_network=True,
+            ceiling=ceiling,
+            increment=0,
+            exclude_models=excluded,
+            max_empty_retries=max_retries,
+            account=account,
+            api_key=api_key,
+            now_utc=now_utc,
+            utc_date=utc_date,
+        )
+        fb_resp = call_fn(fb["provider"], fb["model"], fb)
+        attempts += 1
+        tried_models.append(fb["model"])
+        if not is_empty_completion(fb_resp):
+            return {
+                "selection": fb,
+                "response": fb_resp,
+                "attempts": attempts,
+                "tried_models": tried_models,
+            }
+
+    raise EmptyCompletionError(
+        f"empty completion after {attempts} attempt(s) on task={task_id}: tried={tried_models}"
+    )
 
 
 def record_requests(
@@ -408,6 +667,8 @@ def _build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--strict-refresh", action="store_true", help="Fail if live roster fetch errors")
     ap.add_argument("--ceiling", type=int, default=DEFAULT_DAILY_CEILING, help="Daily free request ceiling per account (UTC)")
     ap.add_argument("--increment", type=int, default=1, help="Request count to debit on free-model selection")
+    ap.add_argument("--exclude", action="append", default=[], help="Model id to exclude (e.g. after empty completion; repeatable)")
+    ap.add_argument("--max-empty-retries", type=int, default=DEFAULT_MAX_EMPTY_RETRIES, help="Max empty-completion retries before deepseek-flash fallback")
     ap.add_argument("--record-requests", type=int, default=None, help="Record N requests into the UTC daily ledger")
     ap.add_argument("--model", default=None, help="Model name to credit when using --record-requests")
     ap.add_argument("--account", default=None, help="Optional account label for daily ledger key")
@@ -460,6 +721,8 @@ def main(argv: list[str] | None = None) -> int:
             strict_refresh=args.strict_refresh,
             ceiling=args.ceiling,
             increment=args.increment,
+            exclude_models=args.exclude,
+            max_empty_retries=args.max_empty_retries,
             account=args.account,
             api_key=api_key,
             models_url=args.models_url,

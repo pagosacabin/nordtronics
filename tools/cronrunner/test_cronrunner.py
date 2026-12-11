@@ -262,6 +262,178 @@ class TestModelRouter(unittest.TestCase):
             raw_state = (state_dir / model_router.STATE_FILENAME).read_text(encoding="utf-8")
             self.assertNotIn(secret_key, raw_state)
 
+    def test_empty_completion_retries_different_model_and_counts_both_attempts(self):
+        reasoning_payload = {
+            "data": [
+                {
+                    "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+                    "supported_parameters": ["tools", "reasoning"],
+                    "reasoning": {"mandatory": False, "default_enabled": True},
+                },
+                {
+                    "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+                    "supported_parameters": ["tools", "reasoning", "reasoning_effort"],
+                    "reasoning": {
+                        "mandatory": False,
+                        "default_enabled": True,
+                        "supported_efforts": ["high", "medium", "none"],
+                        "default_effort": "high",
+                    },
+                },
+                {
+                    "id": "google/gemma-4-26b-a4b-it:free",
+                    "supported_parameters": ["tools", "reasoning"],
+                    "reasoning": {"mandatory": False, "default_enabled": False},
+                },
+            ]
+        }
+        server, url = start_mock_openrouter(reasoning_payload)
+        with tempfile.TemporaryDirectory() as tmp:
+            state_dir = Path(tmp) / "state"
+            try:
+                model_router.refresh_roster(state_dir=state_dir, models_url=url)
+            finally:
+                server.shutdown()
+                server.server_close()
+
+            # Force cursor to pick nemotron-3-nano-omni-30b-a3b-reasoning:free first (index 1)
+            # by selecting one unrelated task first.
+            pre = model_router.select_model(
+                "0700",
+                state_dir=state_dir,
+                no_network=True,
+                utc_date="2026-12-11",
+            )
+            self.assertEqual(pre["model"], "google/gemma-4-26b-a4b-it:free")
+            self.assertFalse(pre["budget_guard"]["reasoning_active"])
+
+            seen_calls = []
+
+            def simulated_completion(provider: str, model: str, selection: dict) -> dict:
+                seen_calls.append((provider, model, selection["budget_guard"]))
+                if model == "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free":
+                    # Simulate observed live failure: reasoning consumed max_tokens=50
+                    return {
+                        "choices": [
+                            {
+                                "finish_reason": "length",
+                                "message": {
+                                    "role": "assistant",
+                                    "content": "",
+                                    "reasoning": "long chain of thought truncated...",
+                                },
+                            }
+                        ]
+                    }
+                return {
+                    "choices": [
+                        {
+                            "finish_reason": "stop",
+                            "message": {"role": "assistant", "content": "PRIMARY_OK"},
+                        }
+                    ]
+                }
+
+            outcome = model_router.run_with_empty_retry(
+                "0701",
+                simulated_completion,
+                max_retries=2,
+                state_dir=state_dir,
+                no_network=True,
+                utc_date="2026-12-11",
+            )
+
+            self.assertEqual(outcome["attempts"], 2)
+            self.assertEqual(
+                outcome["tried_models"],
+                [
+                    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+                    "nvidia/nemotron-3-ultra-550b-a55b:free",
+                ],
+            )
+            self.assertEqual(
+                outcome["response"]["choices"][0]["message"]["content"],
+                "PRIMARY_OK",
+            )
+            # Both reasoning models received budget_guard hints
+            self.assertTrue(seen_calls[0][2]["reasoning_active"])
+            self.assertGreaterEqual(seen_calls[0][2]["min_max_tokens"], 1024)
+            self.assertEqual(seen_calls[1][2].get("recommended_reasoning_effort"), "none")
+
+            # Ledger counted initial pre-call (1) + both retry-loop attempts (2) = 3 total
+            persisted = model_router.show_state(state_dir)
+            self.assertEqual(persisted["daily_ledger"]["default:2026-12-11"], 3)
+            self.assertEqual(
+                persisted["model_counts"]["nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"],
+                1,
+            )
+            self.assertEqual(
+                persisted["model_counts"]["nvidia/nemotron-3-ultra-550b-a55b:free"],
+                1,
+            )
+            self.assertEqual(
+                persisted["empty_completion_counts"]["nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"],
+                1,
+            )
+            # Subsequent retry of 0701 sticks to the working model (ultra)
+            sticky = model_router.select_model(
+                "0701",
+                state_dir=state_dir,
+                no_network=True,
+                utc_date="2026-12-11",
+            )
+            self.assertEqual(sticky["model"], "nvidia/nemotron-3-ultra-550b-a55b:free")
+            self.assertTrue(sticky["reused"])
+
+    def test_empty_completion_bounded_retries_and_tool_calls_not_empty(self):
+        # Tool call with empty content must NOT be treated as empty completion
+        self.assertFalse(
+            model_router.is_empty_completion(
+                {
+                    "choices": [
+                        {
+                            "finish_reason": "tool_calls",
+                            "message": {
+                                "role": "assistant",
+                                "content": "",
+                                "tool_calls": [{"id": "call_1", "type": "function"}],
+                            },
+                        }
+                    ]
+                }
+            )
+        )
+        self.assertTrue(
+            model_router.is_empty_completion(
+                {"choices": [{"finish_reason": "length", "message": {"content": "   "}}]}
+            )
+        )
+
+        server, url = start_mock_openrouter(self.SAMPLE_PAYLOAD)
+        with tempfile.TemporaryDirectory() as tmp:
+            state_dir = Path(tmp) / "state"
+            try:
+                model_router.refresh_roster(state_dir=state_dir, models_url=url)
+            finally:
+                server.shutdown()
+                server.server_close()
+
+            always_empty = lambda p, m, s: {
+                "choices": [{"finish_reason": "length", "message": {"content": ""}}]
+            }
+            with self.assertRaises(model_router.EmptyCompletionError):
+                model_router.run_with_empty_retry(
+                    "0702",
+                    always_empty,
+                    max_retries=2,
+                    state_dir=state_dir,
+                    no_network=True,
+                    utc_date="2026-12-11",
+                )
+            persisted = model_router.show_state(state_dir)
+            # 1 initial + 2 bounded retries = 3 attempts logged
+            self.assertEqual(persisted["daily_ledger"]["default:2026-12-11"], 3)
+
 
 class TestClaimTaskAndJobDefinition(unittest.TestCase):
     def test_concurrent_claim_race_claims_each_task_once(self):

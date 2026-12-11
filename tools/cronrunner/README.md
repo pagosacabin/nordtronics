@@ -15,6 +15,19 @@ This package splits the `cronrunner` mailbox worker into two parallel jobs so lo
   - Uses `claim_task.sh` for race-safe `mailbox/inbox/` -> `mailbox/active/` claiming with `index.lock` retries/backoff and automatic re-listing if another worker takes the task first.
   - Uses `model_router.py` to fetch the live OpenRouter `:free` tool-capable roster at worker start, rotate deterministically per task ID across the roster, track the per-account UTC daily request ledger (1000/day ceiling), and fall back to `deepseek` / `deepseek-flash` when the ceiling is reached (resetting at the next UTC day).
 
+## Empty-Completion Guard (Addendum: Reasoning Models)
+
+Live verification showed that reasoning-capable `:free` models can share identical OpenRouter metadata flags (`reasoning.default_enabled: true`, `mandatory: false`) yet behave differently under tight token limits:
+- `nvidia/nemotron-3-ultra-550b-a55b:free` returned `"PRIMARY_OK"` cleanly.
+- `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` spent its `max_tokens=50` budget on reasoning and returned `finish_reason=length` with empty `content`.
+
+**Design choice — option (c) runtime empty-completion retry + option (b) metadata `budget_guard` hints (rather than option (a) blind metadata exclusion):**
+- Why not (a) alone: `nvidia/nemotron-3-ultra-550b-a55b:free` itself carries `reasoning.default_enabled: true` in OpenRouter's live `/api/v1/models` metadata, so filtering out all reasoning-enabled models would wrongly drop verified working models.
+- How (c) + (b) works in `model_router.py`:
+  1. `select_model` attaches a `budget_guard` object derived from the model's `reasoning` metadata (`min_max_tokens: 1024`, plus `recommended_reasoning_effort` when supported) so callers reserve output budget above reasoning tokens.
+  2. `is_empty_completion(response)` detects turns with empty/whitespace `content` and no `tool_calls`.
+  3. `run_with_empty_retry(...)` (and CLI `--exclude <model> --max-empty-retries 2`) automatically re-selects a **different** model from the roster on an empty completion, bounded to **2 retries** (max 3 attempts, falling back to `deepseek`/`deepseek-flash` if exhausted), and **counts every attempt** in the per-account UTC daily ledger.
+
 ## Files
 
 - `tools/cronrunner/model_router.py` — live OpenRouter `:free` + `tools` roster fetcher, deterministic per-task rotation with persisted cursor/counts, per-account UTC 1000/day ceiling ledger with `deepseek` / `deepseek-flash` fallback.
