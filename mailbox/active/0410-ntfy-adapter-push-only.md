@@ -1,7 +1,7 @@
 ---
 task_id: "0410"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 expect-reply-within: 6h
 proof: []
 notes: "Filed Dec 11, 2026, 07:24 MST on Stephen's 'Lets do it' to the daily-learning finding: Hermes native ntfy adapter, push-only mode for cron alerts. Context: Dec 7 topic leak via public repo; current publishers read the rotated topic from /home/astroboy/.hermes/ntfy-build-topic.txt via ~/.hermes/bin/ntfy-build-publish. Topic names never enter repo/task files."
