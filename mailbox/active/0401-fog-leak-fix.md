@@ -1,9 +1,11 @@
 ---
 task_id: "0401"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Stephen playtest find, Dec 10 2026 07:07 MST: select your town (order mode), then select a fogged tile — the tile's contents under fog are revealed. Fog-honesty leak in the client selection/inspector path. Filed on Stephen's explicit word 07:08 MST."
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-11T21:47:36+00:00"
 expect-reply-within: 6h
 ---
 
