@@ -939,3 +939,69 @@ proof against the VPS build, 7/7 checklist with the reviewer's SHIP, served-prev
 grep, Bethany's phone), and Stephen's merge call. No deploy from this branch; nothing in the tree
 changed this tick.
 
+## Progress 17 (2026-12-12 06:45-07:25 UTC — join path re-verified at the served build + restart survival re-proven; NOT staged)
+
+**Branch `hermes/0392-pc02-shared-rng` @ `73b8db4`**, read back twice this tick
+(`git ls-remote --heads origin` → 73b8db449f00…; `gh pr view 11 -R pagosacabin/cabin-play
+--json headRefOid,state,isDraft` → same SHA, OPEN, draft). No code change, no deploy, no nginx
+edit this tick; the only host change is the bridge service restart that task step 2 requires.
+
+**1. Transport, against the live public base.** `proof_0392_public.py` over
+`https://nordtronics.io/pocket-conquest-preview/bridge` (browser Origin, no Tailscale):
+**20/20 PASS** — `/health` `{ok, version 1.1}`; `POST /friends` 201 with the creator's token and
+one invite and **no** opponent token; wrong invite 403; join 200 as `ember` at ply 1 with a board;
+the invite is single-use 409; per-seat reads 200; Nord's ply 2 and Ember's ply 3 both accepted and
+visible in the other seat's poll; out-of-turn 409; wrong play token 403; unknown id 401 (no
+oracle); a friend id is not readable through `/games/{id}` (401); `/games/{id}/move` without a seat
+token 401. Log: `../files/0392/public-bridge-2026-12-12.log`.
+
+**2. Restart survival, re-proven today.** `sudo systemctl restart
+pocket-conquest-bridge-vps.service` at 07:59:22 CET; unit back `active`, journal
+`gamestore: loaded 1 game(s) from /var/lib/pocket-conquest-bridge/games.json`; the same session
+then read back **at the same ply 3 with its board** (3/3 PASS in `--resume`). `ActiveEnterTimestamp`
+moved 2026-12-10 14:14:31 → 2026-12-12 07:59:22 CET; `NRestarts` stays 0 because the restart is
+manual, so the timestamp, not that counter, is the evidence. Other routes unchanged after the
+restart: `/` 200, `/chess/` 200, `/pocket-conquest-preview/` 200, bridge `/health` 200.
+Log: `../files/0392/restart-restore-2026-12-12.log`.
+
+**3. Served page (criterion 4).** The preview today serves **md5
+`22365d16471d7187046976e5b9c11b35`, 391,655 B** — the 0403 lineage's deploy manifest, i.e. *not*
+this branch; this criterion is about the page actually served, so that is the right object. Across
+all 13 files the page loads (index + css + 10 js): **0 occurrences of `ts.net`**, and
+`bridgeBaseDefault()` returns `location.origin + "/pocket-conquest-preview/bridge"`.
+Log: `../files/0392/served-tsnet-2026-12-12.log`.
+
+**4. Browser, two fresh profiles (criterion 1).** `browser_join_proof_2026-12-12.py`
+(committed beside the log): **19/19 PASS, 0 FAIL** — desktop 1440×900 and mobile 390×844 with
+`storage_state` empty (no cookies, no origins); A creates the game through the UI (New Game →
+Friend → Menu → Start online game) and the link carries the **same-origin** bridge and no tailnet
+host; B opens the link alone (no code, no manual base) and lands on `#/game` as **Ember, ply 1, 49
+tiles**; A's **End turn** publishes ply 2 and B's own 5 s poll adopts it with the turn flipped to
+Ember; B's **End turn** publishes ply 3 and A's poll adopts it with the turn back on Nord; B is
+closed and reopened, the shelf row reads `vs Friend — online … ply 3`, and resuming it lands at
+**ply 3 on `#/game`**. Screenshots: `../files/0392/browser-A-created.png`, `browser-B-joined.png`,
+`browser-B-adopted-nord-move.png`, `browser-A-after-reply.png`, `browser-B-shelf.png`,
+`browser-B-resumed.png`. Log: `../files/0392/browser-join-proof-2026-12-12.log`.
+
+**Honest scope (rule 5).** A previous run already proved this path — commit `55a5863`,
+`browser-proof-0392.json`, 15/15 on Dec 10, and that run drove **real tile taps** both ways, which
+this one does not. So items 1-4 above **re-verify** the join link, hosting and restart at today's
+served build rather than discovering them; the new material this tick is the served-tree `ts.net`
+grep at the current md5, the restart re-proof after 11 days of uptime, and this run's own API-level
+army moves both ways (browser turn publication here is the page's End-turn button, not a tap).
+
+**Declared finding, not fixed.** The unit's own startup line reads
+`running WITHOUT a model key: friend sessions are served, /games moves answer 503`. Friend PvP is
+unaffected, but the public bridge cannot serve Juno-mode (`/games`) games — the harness's own
+`/games` checks hit 401s for unknown ids, so that path is not exercised by this proof. Supplying a
+model key on the VPS is a credentials + AI-budget decision (Stephen's/Juno's), not an edit this run
+may make.
+
+**Still open, unchanged.** Acceptance 3's locked-lane **7/7 verdict on the current tip `73b8db4`**
+(the last SHIP was at `0651680`; Nova resets 2027-01-02, Newton's Gemini pool 2026-12-14T19:18Z,
+and 0403's iteration 3 names **OpenCode** as the reviewer when both are out — Juno has used that
+substitution once, so re-pointing the *security* lane is a decision to confirm, not one this run
+should self-assign); acceptance 5 Bethany's phone; Juno's independent verify; Stephen's merge call.
+**No `proof:` block and nothing staged** — the close gate is a human's.
+
+

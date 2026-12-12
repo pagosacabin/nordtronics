@@ -1,0 +1,7 @@
+# served preview tree, fetched 2026-12-12T07:15:41Z
+index.html: 391655 B  md5 22365d16471d7187046976e5b9c11b35
+assets fetched: 13
+files containing 'ts.net': 0
+total 'ts.net' occurrences: 0
+bridgeBaseDefault in served js:
+221:    return location.origin + "/pocket-conquest-preview/bridge";

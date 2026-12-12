@@ -1,0 +1,21 @@
+PASS  the public bridge answers /health over https  [200]
+PASS  health reports the bridge version  [{'ok': True, 'version': '1.1'}]
+PASS  POST /friends from a browser origin is accepted  [201 {'id': '4ae2feae40ee376b', 'game': 'pocket-conquest', 'kind': 'friend', 'ply': 1, 'side_to_move': 'nord', 'tokens': {'nord': 'aZ7LbQ_XmXwtcWOpr4tAjRXMqHMylVQL'}, 'invite': 'Y4o-1SVmVT389aQwEU-R0sNQNio]
+PASS  create returns a game id, the creator's token and one invite
+PASS  create withholds the opponent's token
+PASS  a wrong invite is refused  [403]
+PASS  the join link's invite exchanges for the opponent's token  [200]
+PASS  the joiner is Ember, ply 1  [ember/1]
+PASS  the joiner receives a board
+PASS  the invite is single-use (a forwarded second join is refused)  [409]
+PASS  Nord's own view reads (per-seat read)  [200]
+PASS  Nord's turn posts (ply 2)  [200 {'id': '4ae2feae40ee376b', 'game': 'pocket-conquest', 'kind': 'friend', 'ply': 2, 'side_to_move': 'ember', 'state': {'game': 'pocket-conquest', 'turn': 'ember',]
+PASS  Ember's poll sees Nord's move  [200 ply=2 side=ember]
+PASS  an out-of-turn post is refused  [409]
+PASS  a wrong play token is refused  [403]
+PASS  Ember's reply posts (ply 3)  [200 {'id': '4ae2feae40ee376b', 'game': 'pocket-conquest', 'kind': 'friend', 'ply': 3, 'side_to_move': 'nord', 'state': {'game': 'pocket-conquest', 'turn': 'nord', ']
+PASS  Nord's poll sees the reply and the turn back  [200 ply=3 side=nord]
+PASS  GET /games/{unknown id} is 401, not an id oracle  [401]
+PASS  a friend id is not readable through the Juno game endpoint  [401]
+PASS  POST /games/{id}/move without a seat token is 401  [401]
+{"id": "4ae2feae40ee376b", "ply": 3, "token": "aZ7LbQ_XmXwtcWOpr4tAjRXMqHMylVQL"}
