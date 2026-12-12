@@ -331,17 +331,30 @@ DeepSeek as the floor.
 
 ## Parallel lane
 
-Documented in 1.3.0, **not enabled**. The current wiring starts exactly one worker; nothing reads
-`parallel_safe` yet, and no parallel pickup is performed.
+**Enabled 2026-12-11 by task 0412.** This supersedes the "not enabled" parenthetical under
+*Who does what*, which is left as written because that block is protocol-managed.
 
-- A second worker may take a task concurrently only when that task's front-matter carries
-  `parallel_safe: true`. A task without the key is single-lane by default.
-- A lane worker claims through an optimistic compare-and-swap on `refs/heads/main` —
-  fetch → reset → test → commit → push — retrying a rejected push with backoff and **never
-  force-pushing**. The claim records `claimed_by`, `claimed_at` and `lease_until` in the
-  front-matter, so a claim is visible on origin and expires on its own.
-- **Enablement trigger:** two weeks of drain measurements after 1.3.0, then a separate task that
-  turns it on. Until that task lands, this section is a specification only.
+Two worker jobs poll this mailbox on the same 15-minute family:
+
+| Worker | Job(s) | Schedule (MT) | Model |
+|---|---|---|---|
+| worker-A | `c0be50a686c6` Mon-Thu · `7aff6948c2c1` Fri · `8b1c9e1323c5` Sat · `5c1532977f15` Sun | `*/15` windows | `deepseek-flash` (unchanged) |
+| worker-B | `b2e4c8a19d0b` Mon-Fri | `*/15 * * * 1-5` | OpenRouter `:free` roster, `deepseek-flash` floor once the 1000/day UTC ceiling is reached |
+
+- **The claim is the move.** `tools/cronrunner/claim_task.sh` picks the lowest-numbered
+  *unclaimed* `mailbox/inbox/` task (soft lane bias via `--prefer game|infra`, but either worker
+  takes any task when its lane is empty) and claims it with `git mv` → commit → push. A task
+  already present in `mailbox/active/` is skipped, and a race on the same file is settled by git:
+  the losing run re-lists and takes the next candidate, with bounded `index.lock` retries and no
+  force-push. The claim records `claimed_by`, `claimed_at` and `lease_until` in the front-matter,
+  so it is visible on origin and expires on its own.
+- **What the claimer skips:** a task carrying `hold_until:`, and any front-matter `status:` other
+  than `inbox`, `pending`, `filed` or absent. `parallel_safe` is no longer what gates pickup.
+- **Shared guards.** Both jobs attach the same pre-run script (`mailbox-changed.sh`: `PROTOCOL:`
+  digest, `PEAK:` off-peak hard stop, `$0` wake gate), so cost guard and idle-tick behaviour are
+  identical for both workers — a run that finds nothing still costs nothing.
+- **Enablement history.** 1.3.0 specified this lane and left it off; 0412 turned it on after the
+  drain measurement.
 
 ## Rules
 
