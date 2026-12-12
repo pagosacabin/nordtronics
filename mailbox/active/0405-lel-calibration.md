@@ -1,10 +1,11 @@
 ---
 task_id: "0405"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Stephen direction Dec 10 2026 10:04 MST: find the alert point BEFORE the explosive range — alert before it gets explosive, not as it is explosive. Current trip (0.55 x R0) is empirical and uncalibrated. Propane LEL = 2.1% (21,000 ppm); detector practice: warn at 10% LEL (~2,100 ppm), alarm by 25% LEL (~5,250 ppm). Bench facts: R0 61.07 kOhm (Dec 9 21:58 MST), MQ-6 on A0 via 100k/100k divider, rig ~6 ft from wood stove; Dec 10 tank-change release + stove smoke pulled Rs/R0 only to ~0.85 (real nuisance data point)."
 expect-reply-within: 6h
+claimed_by: "worker-B"
 ---
 
 # 0405 — LEL calibration: map Rs/R0 to %LEL, two-stage warn/alarm
