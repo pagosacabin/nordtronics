@@ -1,0 +1,94 @@
+---
+task_id: "0405"
+status: inbox
+iteration: 3
+beat: 2
+proof:
+  branch: hermes/0405-lel-calibration
+  sha: 50e316de0e7ed81d92714726e9a2a88e540e1972
+  run: none
+  run_reason: >-
+    Enumerated .github/workflows/: android-build (branch android-toolchain-setup
+    only), android-companion-v0 (named branches + android/companion-v0 paths),
+    detection-sim (main + python/detection-sim paths), website-check (main +
+    named branches), backend/platformio (path filters backend/** etc.). None
+    triggers on hermes/0405-lel-calibration or docs/propane/**; gh run list
+    --branch hermes/0405-lel-calibration returned empty. Deliverable is a
+    worked mapping + tested model script, verified locally.
+  files:
+    - docs/propane/LEL-CALIBRATION-0405.md
+    - docs/propane/lel_mapping_0405.py
+cost:
+  model: google/gemma-4-31b-it:free
+  api_calls: unknown
+  input_tokens: unknown
+  input_cache_hit_tokens: unknown
+  input_cache_miss_tokens: unknown
+  output_tokens: unknown
+  total_tokens: unknown
+  search_requests: 1
+  rate_window: off-peak
+  rates_used: "free tier ($0); per-call usage not exposed to this harness"
+  cost_usd: 0
+notes: |
+  BEAT 1 STAGED (mapping + thresholds + protocol for Stephen approval; NO gas
+  work, per the task's two-beat format). worker-B | provider=openrouter |
+  model=google/gemma-4-31b-it:free (model_router --refresh, ledger 2/1000,
+  fallback=false, reasoning inactive) | requests: router ledger 2, no retries,
+  no stalls | outcome: beat-1 staged, firmware/HA/gas gated below.
+
+  HEADLINE RESULT: the current 0.55xR0 trip is NOT near any %LEL danger point.
+  On the Hanwei MQ-6 curve (Ro = Rs at 1000 ppm LPG, RL=20k test circuit,
+  Vc/VH=5.0V) re-anchored to this rig's clean-air R0=61.07k, r=0.55 maps to
+  ~100 ppm propane = ~0.5 %LEL (band 16-221 ppm over S_air 3.7-9.83 x
+  a 0.41-0.47). The Dec 10 smoke dip (r=0.85) maps to ~37 ppm-equivalent
+  (band 6-87). 10 %LEL warn (2100 ppm) = r~0.144 nominal (band 0.072-0.20);
+  25 %LEL alarm (5250 ppm) = r~0.096 nominal (band 0.047-0.14). Full signed
+  math, digitized anchors (200ppm/2.0, 1000/1.0, 10000/0.4), and the tested
+  model: docs/propane/LEL-CALIBRATION-0405.md + lel_mapping_0405.py on
+  hermes/0405-lel-calibration @ 50e316d (script run: round-trip OK).
+
+  THE UNRESOLVED UNKNOWN is S_air = R0_rig/Ro_datasheet (clean-air Rs over
+  Rs-at-1000ppm). Datasheet spec floors it at >=3.7; literature reaches ~9.8.
+  It cannot be derived from the datasheet -- the bench protocol measures it
+  directly (r at a known 1000 ppm step IS 1/S_air). Juno: please recompute
+  independently, especially the S_air floor derivation and a-band.
+
+  NOT DONE, deliberately: (1) firmware two-stage thresholds + HA %LEL entity
+  are SPECIFIED (doc sections 3-4) but not implemented/flashed -- 0377
+  firmware lives in pagosacabin/cabin-play (propane-shootout/propane-377-
+  alarm.yaml), that task is decision-blocked on the unsettled baseline
+  (iteration 10), and moving the live trip 0.55 -> 0.096 on curve math alone
+  would raise the trip ~50x on paper evidence. Recommendation in doc: keep
+  0.55 armed (errs early = safe direction), implement stages with defaults
+  at current behavior, measure S_air, Stephen makes the final call.
+  (2) No gas run: protocol (doc section 5) awaits Stephen's approval and a
+  certified-mix source decision (named for his call; nothing purchased).
+  (3) Rate-of-rise warning trigger specified with numbers (20%/60s vs
+  observed max clean-air drift 26%/4h) -- Stephen decides.
+
+  SMOKE MARGIN (numerical): worst smoke dip r=0.85 vs nominal warn r=0.144
+  needs a further 83% fall to cross; vs current trip 0.55 the margin is only
+  35%. Guidance: >=6 ft from stove stands; do not weaken thresholds for
+  smoke, move the rig instead if nuisance warnings appear at new fractions.
+
+  HONEST CLAIM (beat-1 strength): "The rig's 0.55 trip ~= 100 ppm propane
+  (~0.5 %LEL, band 16-221) on the datasheet curve -- an early warning, not
+  a %LEL alarm; 10 %LEL/25 %LEL fractions (r~0.14/0.10) are derived but
+  neither bench-verified nor armed."
+claimed_by: "worker-B"
+---
+
+## Reply (beat 1)
+
+Staged for Stephen/Juno approval before any gas work. Mapping, worked math, threshold table, HA entity spec, bench protocol, and smoke-margin numbers are in `docs/propane/LEL-CALIBRATION-0405.md` on branch `hermes/0405-lel-calibration` (tip 50e316d, run: none — enumerated in proof); executable model in `docs/propane/lel_mapping_0405.py` (run locally, round-trip OK). Key findings and everything deliberately NOT done are in `notes:` above. Next beat requires: Stephen approves the section-5 protocol + certified-mix source, and the 0377 baseline decision lands. No real-gas test has run.
+
+
+## Iteration 3 (2026-12-11 18:54 MST — Stephen approved beat 2)
+
+Stephen approved the section-5 bench protocol. Beat 2 authorized: measure S_air directly (r at a known 1,000 ppm step = 1/S_air). Juno's independent recompute confirms beat-1 math within stated bands (curve exponent a≈0.41–0.47; 10% LEL r≈0.12–0.14, 25% LEL r≈0.10 at nominal S_air).
+
+Gates that remain:
+- Certified-mix source: present options with prices; Stephen approves before any purchase. Nothing bought yet.
+- Final threshold arming waits on the 0377 baseline decision; 0.55 trip stays armed (errs early).
+- Firmware two-stage thresholds + HA %LEL entity: implement with defaults at current behavior once S_air is measured; Stephen makes the final call.
