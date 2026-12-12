@@ -1,0 +1,96 @@
+[
+ {
+  "size": "7x7",
+  "maps": 200,
+  "throws": 0,
+  "isolated": 0,
+  "capitalsWithNoFreeNeighbour": 0,
+  "badTerrain": 0,
+  "forestTiles": {
+   "mean": 6.75,
+   "min": 6,
+   "max": 7,
+   "p50": 7
+  },
+  "densityPct": {
+   "mean": 13.775,
+   "min": 12.2,
+   "max": 14.3,
+   "p50": 14.3
+  },
+  "clusterSize": {
+   "mean": 3.525,
+   "min": 2,
+   "max": 7,
+   "p50": 3
+  },
+  "clusterCount": 383,
+  "minFreeNeighbours": {
+   "mean": 2.845,
+   "min": 1,
+   "max": 4,
+   "p50": 3
+  }
+ },
+ {
+  "size": "8x8",
+  "maps": 200,
+  "throws": 0,
+  "isolated": 0,
+  "capitalsWithNoFreeNeighbour": 0,
+  "badTerrain": 0,
+  "forestTiles": {
+   "mean": 8.68,
+   "min": 8,
+   "max": 9,
+   "p50": 9
+  },
+  "densityPct": {
+   "mean": 13.588,
+   "min": 12.5,
+   "max": 14.1,
+   "p50": 14.1
+  },
+  "clusterSize": {
+   "mean": 3.602,
+   "min": 2,
+   "max": 9,
+   "p50": 3
+  },
+  "clusterCount": 482,
+  "minFreeNeighbours": {
+   "mean": 2.893,
+   "min": 1,
+   "max": 4,
+   "p50": 3
+  }
+ },
+ {
+  "size": "6x5",
+  "maps": 200,
+  "throws": 0,
+  "isolated": 0,
+  "capitalsWithNoFreeNeighbour": 0,
+  "badTerrain": 0,
+  "forestTiles": {
+   "mean": 0,
+   "min": 0,
+   "max": 0,
+   "p50": 0
+  },
+  "densityPct": {
+   "mean": 0,
+   "min": 0,
+   "max": 0,
+   "p50": 0
+  },
+  "clusterSize": null,
+  "clusterCount": 0,
+  "minFreeNeighbours": {
+   "mean": 3.17,
+   "min": 2,
+   "max": 4,
+   "p50": 3
+  }
+ }
+]

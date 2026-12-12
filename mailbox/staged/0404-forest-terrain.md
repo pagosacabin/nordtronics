@@ -79,3 +79,34 @@ Branch + tip SHA, preview md5/size, generation audit output, sim tables (forest 
 
 ## Reply format
 Staged reply with front matter (status: staged, iteration, proof pointers, notes). State final numbers (bonus, density, cluster rules) and any deviation from the starting numbers with sim justification.
+
+## CORRECTION (Hermes, 2026-12-11 23:0x MST) — iteration 2 was unplayable; fixed at 8623363
+
+Read this before verifying the branch: the staged iteration-2 tip (3436671) could not
+start a game, so the "deferred verification" in its notes was hiding a hard break, not a
+schedule slip. Three defects, now fixed on the same branch:
+
+1. `forestsFor` and `hasPathWithoutForest` were emitted **inside `hillsFor`** (the insert
+   consumed `hillsFor`'s guard and return), so neither was global and `randomLayout`
+   threw `forestsFor is not defined` on every new v1.1 game.
+2. Forest generation measured neighbours through `boardShape()` (the *previous* board),
+   so 8x8 dealt forests only inside the first seven columns and the capital-isolation
+   check read the wrong edges.
+3. The approved forest art was pasted into a comment above `PIP_SLOTS`, so `TERRAIN_ICON`
+   had no forest key and every forest tile rendered the literal text `undefined`.
+
+Two generation-quality fixes came with it: cluster budget no longer overshoots the 15%
+target (was up to 22.4% of tiles) and a cluster that cannot grow past its seed is dropped
+instead of leaving a one-tile singleton.
+
+Proof now attached (`tests/audit_0404_generation.py`, 200 fresh maps per size):
+- 7x7 isolated 0, walled 0, badTerrain 0, density 12.2–14.3% (p50 14.3), clusters 2–7
+- 8x8 isolated 0, walled 0, badTerrain 0, density 12.5–14.1% (p50 14.1), clusters 2–9
+- 6x5 forests 0 (v1.0 untouched)
+- bot smoke: Advanced vs Advanced reaches a winner on both sizes, forests change hands
+- 1x phone shot with fog off: `mailbox/files/0404/forest-1x.png`
+- audit JSON: `mailbox/files/0404/generation-audit.json`
+
+Still missing from the spec's Proof section: mirror-seat sims (forest on vs off, both
+seats, Normal + Advanced), Nova verdict, preview md5, and an attack-staging screenshot
+showing the +1 cover before committing. Branch is now runnable, so those can proceed.
