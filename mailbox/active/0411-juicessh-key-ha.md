@@ -86,3 +86,26 @@ the door actually reads it.
 `ha@192.168.1.132` (port 22) and `root@192.168.1.132` port 22222, with his JuiceSSH identity.
 His successful login closes the task; then this file stages with that confirmation added to
 the evidence above.
+
+## Status — DECISION OWED (Stephen's login), re-verified 2026-12-12 04:30 MST
+
+Nothing to do on the host side; the install is intact and the task is parked on the one gate
+that is not mine to run. Re-verified read-only this tick:
+
+- Door 22222 (`root@192.168.1.132`): `/root/.ssh/authorized_keys` has 3 lines, comments
+  `nordlus@gmail.com`, `juno@muse-vm-ha`, `JuiceSSH` (cut -d' ' -f3). Backups from the install
+  untouched.
+- Door 22 (`ha@192.168.1.132`): `ssh-keygen -lf /etc/ssh/authorized_keys` lists all three
+  fingerprints — `SHA256:6EtXtLADDPItdy6eLCVzxoIfOd6fzO7ef/g8lT2csBI` (nordlus),
+  `SHA256:l85pobWcdEI9GFUNerCyGBYN2xiolO45LtYVOVDV0Vo` (juno),
+  `SHA256:F0ZjTKN1j5/ZMnvElsHjmXZtyAwE+uT7mEOEh/ABiVE` (JuiceSSH).
+- **No JuiceSSH login has happened yet on either door.** `journalctl -t dropbear` on the host
+  shows only `6EtXt…` (from 192.168.1.65, this laptop) and `l85po…` (from 100.95.20.50);
+  `ha addons logs a0d7b954_ssh` shows only `/etc/ssh/authorized_keys:1` and `:2` accepted — the
+  JuiceSSH key is line 3 and has never been presented. So success criterion 3 stays open and
+  this file is not staged.
+
+DECISION OWED: Stephen, from JuiceSSH on the phone — `ha@192.168.1.132` (port 22) or
+`root@192.168.1.132` port 22222 with his JuiceSSH identity. One successful login closes the
+task; the next tick stages it with that log line added. Token recorded here so the mailbox
+wake gate treats this as parked instead of waking a paid run every 15 minutes.
