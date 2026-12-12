@@ -5,11 +5,17 @@ Selects a model for a mailbox worker run:
 1. Fetches the live OpenRouter model roster (GET https://openrouter.ai/api/v1/models)
    at worker start (--refresh), keeping only models whose id ends with ':free'
    and whose supported_parameters include 'tools'.
-2. Rotates across the filtered roster using a persisted rotation cursor and
+2. Resolves the API key per workload (--workload interactive|worker-b|opencode|
+   default): workload-specific env var first, then OPENROUTER_API_KEY. Fails
+   closed when no key resolves; keys are never logged or persisted.
+3. Rotates across the filtered roster using a persisted rotation cursor and
    per-task assignments so selection is deterministic per task id (retries reuse
    the same model while that model remains in the roster) and evenly spread
    across tasks. Persisted state in JSON requires no network to rotate.
-3. Guards against empty completions from reasoning models (0412 addendum):
+4. Emits a ready-to-send OpenRouter payload with an ordered `models` fallback
+   array and provider rules {"require_parameters": true, "data_collection":
+   "deny"}. A paid-model guard rejects any non-zero-priced id before sending.
+5. Guards against empty completions from reasoning models (0412 addendum):
    - Exposes a metadata-derived `budget_guard` hint (recommending >=1024
      max_tokens / disabling optional reasoning where supported) so reasoning
      cannot consume the entire completion budget.
@@ -18,12 +24,14 @@ Selects a model for a mailbox worker run:
      whitespace content with no tool_calls, e.g. finish_reason=length) and
      retry on a DIFFERENT model from the roster, bounded (default max 2
      retries), counting every attempt in the per-account UTC daily ledger.
-4. Tracks a per-account UTC daily request ledger across all free models. When
-   requests for the current UTC day reach or exceed the ceiling (default 1000),
-   routes to deepseek / deepseek-flash for the remainder of that UTC day and
-   resets automatically on the next UTC day.
-5. Prints machine-readable JSON (containing provider and model) to stdout and
-   diagnostics to stderr. Never logs or persists API keys.
+6. Tracks a per-account UTC daily request ledger across all free models. The
+   live GET /api/v1/key `free_model_daily_requests.remaining` counter is the
+   authority: when it reaches 0 (or the ledger ceiling is reached), routes to
+   deepseek / deepseek-flash for the remainder of that UTC day and resets at the
+   next UTC day. The last good reading is cached; fetch failures keep the last
+   known state and never route toward a paid model.
+7. Prints machine-readable JSON (containing provider, model and request payload)
+   to stdout and diagnostics to stderr. Never logs or persists API keys.
 """
 
 from __future__ import annotations
@@ -45,6 +53,10 @@ DEFAULT_MODELS_URL = os.environ.get(
     "OPENROUTER_MODELS_URL",
     "https://openrouter.ai/api/v1/models",
 )
+DEFAULT_KEY_URL = os.environ.get(
+    "OPENROUTER_KEY_URL",
+    "https://openrouter.ai/api/v1/key",
+)
 DEFAULT_STATE_DIR = os.environ.get(
     "MODEL_ROUTER_STATE_DIR",
     "/home/astroboy/.hermes/profiles/cronrunner/state",
@@ -59,12 +71,29 @@ FALLBACK_PROVIDER = "deepseek"
 FALLBACK_MODEL = "deepseek-flash"
 PRIMARY_PROVIDER = "openrouter"
 
+SHARED_API_KEY_ENV = "OPENROUTER_API_KEY"
+WORKLOAD_KEY_ENVS = {
+    "interactive": "OPENROUTER_API_KEY_INTERACTIVE",
+    "worker-b": "OPENROUTER_API_KEY_WORKER_B",
+    "opencode": "OPENROUTER_API_KEY_OPENCODE",
+    "default": None,
+}
+VALID_WORKLOADS = tuple(WORKLOAD_KEY_ENVS)
+
 MAX_LEDGER_DAYS = 30
 MAX_TASK_HISTORY = 500
 
 
 class EmptyCompletionError(RuntimeError):
     """Raised when all bounded retry attempts return empty completions."""
+
+
+class MissingApiKeyError(RuntimeError):
+    """Raised when no OpenRouter key resolves for the requested workload."""
+
+
+class PaidModelError(RuntimeError):
+    """Raised when a request payload contains a non-free model."""
 
 
 def log_diag(msg: str) -> None:
@@ -90,8 +119,10 @@ def _extract_roster_and_meta(payload: dict[str, Any]) -> tuple[list[str], dict[s
         if isinstance(params, list) and "tools" in params:
             selected.add(model_id)
             reasoning = entry.get("reasoning")
+            pricing = entry.get("pricing")
             meta[model_id] = {
                 "reasoning": reasoning if isinstance(reasoning, dict) else None,
+                "pricing": pricing if isinstance(pricing, dict) else None,
             }
     return sorted(selected), meta
 
@@ -134,6 +165,263 @@ def fetch_live_roster(
         timeout=timeout,
     )
     return roster
+
+
+def _pricing_is_zero(pricing: dict[str, Any] | None) -> bool:
+    """Return True when every numeric pricing field is exactly zero."""
+    if not isinstance(pricing, dict):
+        return False
+    seen_numeric = False
+    for value in pricing.values():
+        if isinstance(value, bool) or value is None:
+            continue
+        if isinstance(value, (int, float)):
+            seen_numeric = True
+            if float(value) != 0.0:
+                return False
+        elif isinstance(value, str):
+            text = value.strip()
+            if not text:
+                continue
+            try:
+                number = float(text)
+            except ValueError:
+                # Non-numeric pricing metadata (e.g. a unit label) is harmless.
+                continue
+            seen_numeric = True
+            if number != 0.0:
+                return False
+    return seen_numeric
+
+
+def is_free_model(model_id: str, pricing: dict[str, Any] | None = None) -> bool:
+    """Return True only for a ':free' model whose known pricing is all zero.
+
+    A missing pricing block is tolerated for ids ending in ':free' because the
+    live roster already filters on that suffix. Any supplied non-zero pricing is
+    a hard rejection so a paid model can never reach a request payload.
+    """
+    if not isinstance(model_id, str) or not model_id.strip():
+        return False
+    if not model_id.endswith(":free"):
+        return False
+    if isinstance(pricing, dict) and pricing:
+        return _pricing_is_zero(pricing)
+    return True
+
+
+def assert_models_free(
+    models: Iterable[str],
+    pricing_by_model: dict[str, dict[str, Any] | None] | None = None,
+) -> None:
+    """Reject any model in `models` that is not provably a free OpenRouter model."""
+    pricing_map = pricing_by_model or {}
+    for model_id in models:
+        if not is_free_model(model_id, pricing_map.get(model_id)):
+            raise PaidModelError(
+                f"refusing non-free model in request payload: {model_id!r}"
+            )
+
+
+def assert_payload_free(
+    payload: dict[str, Any],
+    pricing_by_model: dict[str, dict[str, Any] | None] | None = None,
+) -> None:
+    """Validate an already-built request payload before it is sent."""
+    if not isinstance(payload, dict):
+        raise PaidModelError("request payload must be an object")
+    models = payload.get("models")
+    if not isinstance(models, list) or not models:
+        raise PaidModelError("request payload must contain a non-empty 'models' array")
+    assert_models_free(models, pricing_by_model)
+
+
+def build_request_payload(
+    models: Iterable[str],
+    *,
+    pricing_by_model: dict[str, dict[str, Any] | None] | None = None,
+    extra: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Build an OpenRouter request payload with ordered free-model fallbacks.
+
+    The result is safe to pass straight through to the API: it uses a `models`
+    array (not a single `model`) and pins provider routing rules. The paid-model
+    guard runs here, before any caller can send the payload.
+    """
+    ordered: list[str] = []
+    for model_id in models:
+        if not isinstance(model_id, str) or not model_id.strip():
+            continue
+        model_id = model_id.strip()
+        if model_id not in ordered:
+            ordered.append(model_id)
+    assert_models_free(ordered, pricing_by_model)
+
+    payload: dict[str, Any] = {
+        "models": ordered,
+        "provider": {
+            "require_parameters": True,
+            "data_collection": "deny",
+        },
+    }
+    if extra:
+        for key, value in extra.items():
+            # Never let caller extras override the guarded model list or the
+            # single-model legacy field.
+            if key in {"models", "provider", "model"}:
+                continue
+            payload[key] = value
+    assert_payload_free(payload, pricing_by_model)
+    return payload
+
+
+def build_model_fallback_list(
+    chosen: str,
+    roster: Iterable[str],
+    excluded: Iterable[str] | None = None,
+) -> list[str]:
+    """Return the chosen model first, then the rest of the live free roster."""
+    excluded_set = {str(m).strip() for m in (excluded or ()) if str(m).strip()}
+    ordered = [chosen]
+    for model_id in roster:
+        if model_id == chosen or model_id in excluded_set:
+            continue
+        ordered.append(model_id)
+    return ordered
+
+
+def resolve_api_key(
+    workload: str = "default",
+    environ: dict[str, str] | None = None,
+) -> str:
+    """Resolve the OpenRouter key for a workload without logging it.
+
+    Order: workload-specific variable, then the shared OPENROUTER_API_KEY.
+    Raises MissingApiKeyError (fail closed) when neither is set.
+    """
+    env = os.environ if environ is None else environ
+    name = (workload or "default").strip().lower()
+    if name not in WORKLOAD_KEY_ENVS:
+        raise MissingApiKeyError(
+            f"unknown workload {workload!r}; expected one of {', '.join(VALID_WORKLOADS)}"
+        )
+
+    candidates: list[str] = []
+    workload_env = WORKLOAD_KEY_ENVS[name]
+    if workload_env:
+        candidates.append(workload_env)
+    candidates.append(SHARED_API_KEY_ENV)
+
+    for var_name in candidates:
+        value = (env.get(var_name) or "").strip()
+        if value:
+            return value
+
+    if workload_env:
+        raise MissingApiKeyError(
+            f"no OpenRouter API key for workload {name!r}: set {workload_env} "
+            f"or {SHARED_API_KEY_ENV}"
+        )
+    raise MissingApiKeyError(
+        f"no OpenRouter API key for workload {name!r}: set {SHARED_API_KEY_ENV}"
+    )
+
+
+def _as_int(value: Any, field: str) -> int:
+    if isinstance(value, bool):
+        raise ValueError(f"{field} must be an integer")
+    if isinstance(value, int):
+        return value
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    if isinstance(value, str) and value.strip():
+        try:
+            return int(value.strip())
+        except ValueError:
+            pass
+    raise ValueError(f"{field} must be an integer")
+
+
+def _as_float(value: Any, field: str) -> float | None:
+    if value is None:
+        return None
+    if isinstance(value, bool):
+        raise ValueError(f"{field} must be numeric")
+    if isinstance(value, (int, float)):
+        return float(value)
+    if isinstance(value, str) and value.strip():
+        try:
+            return float(value.strip())
+        except ValueError:
+            pass
+    raise ValueError(f"{field} must be numeric")
+
+
+def parse_key_status(payload: dict[str, Any]) -> dict[str, Any]:
+    """Normalize the /api/v1/key response to the fields the router uses."""
+    if not isinstance(payload, dict):
+        raise ValueError("OpenRouter key payload must be an object")
+    root = payload.get("data") if isinstance(payload.get("data"), dict) else payload
+
+    free = root.get("free_model_daily_requests")
+    if not isinstance(free, dict):
+        raise ValueError("key payload missing 'free_model_daily_requests'")
+    used = _as_int(free.get("used"), "free_model_daily_requests.used")
+    limit = _as_int(free.get("limit"), "free_model_daily_requests.limit")
+    remaining = _as_int(
+        free.get("remaining"), "free_model_daily_requests.remaining"
+    )
+    if used < 0 or limit < 0 or remaining < 0:
+        raise ValueError("free_model_daily_requests values must be non-negative")
+
+    budget_raw = root.get("effective_budget")
+    budget: dict[str, Any] = {
+        "limit_usd": None,
+        "spend_usd": None,
+        "remaining_usd": None,
+    }
+    if isinstance(budget_raw, dict):
+        budget = {
+            "limit_usd": _as_float(
+                budget_raw.get("limit_usd"), "effective_budget.limit_usd"
+            ),
+            "spend_usd": _as_float(
+                budget_raw.get("spend_usd"), "effective_budget.spend_usd"
+            ),
+            "remaining_usd": _as_float(
+                budget_raw.get("remaining_usd"), "effective_budget.remaining_usd"
+            ),
+        }
+
+    return {
+        "free_model_daily_requests": {
+            "used": used,
+            "limit": limit,
+            "remaining": remaining,
+        },
+        "effective_budget": budget,
+    }
+
+
+def fetch_key_status(
+    api_key: str,
+    key_url: str | None = None,
+    timeout: float = 15.0,
+) -> dict[str, Any]:
+    """Fetch the live daily free counter and credit budget from /api/v1/key."""
+    if not key_url:
+        key_url = os.environ.get("OPENROUTER_KEY_URL", DEFAULT_KEY_URL)
+    headers = {
+        "Accept": "application/json",
+        "User-Agent": "nordtronics-cronrunner-model-router/1.0",
+    }
+    if api_key:
+        headers["Authorization"] = f"Bearer {api_key}"
+
+    req = urllib.request.Request(key_url, headers=headers, method="GET")
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw = resp.read().decode("utf-8")
+    return parse_key_status(json.loads(raw))
 
 
 def build_budget_guard(model_meta: dict[str, Any] | None) -> dict[str, Any]:
@@ -234,6 +522,7 @@ def _default_state() -> dict[str, Any]:
         "task_assignments": {},
         "daily_ledger": {},
         "fallback_counts": {},
+        "key_status": {},
     }
 
 
@@ -254,6 +543,7 @@ def _normalize_state(raw: Any) -> dict[str, Any]:
         "task_assignments",
         "daily_ledger",
         "fallback_counts",
+        "key_status",
     ):
         val = raw.get(dict_key)
         if isinstance(val, dict):
@@ -292,7 +582,7 @@ def _prune_state(state: dict[str, Any]) -> None:
         for old_key in list(assignments.keys())[:excess]:
             del assignments[old_key]
 
-    for ledger_key in ("daily_ledger", "fallback_counts"):
+    for ledger_key in ("daily_ledger", "fallback_counts", "key_status"):
         ledger = state.get(ledger_key, {})
         if len(ledger) > MAX_LEDGER_DAYS * 4:
             sorted_keys = sorted(ledger.keys(), key=lambda k: k.rsplit(":", 1)[-1])
@@ -353,7 +643,51 @@ def _fallback_result(
         "daily_requests": used_today,
         "daily_ceiling": ceiling,
         "budget_guard": {"reasoning_active": False},
+        "models": [],
+        "request": None,
     }
+
+
+def _cached_key_remaining(state: dict[str, Any], day_key: str) -> int | None:
+    """Return the cached free-tier remaining for this account/day, if any.
+
+    Keying by account-day means yesterday's exhausted counter is ignored and the
+    free tier is treated as reset at the next UTC day.
+    """
+    cache = state.get("key_status")
+    if not isinstance(cache, dict):
+        return None
+    entry = cache.get(day_key)
+    if not isinstance(entry, dict):
+        return None
+    remaining = entry.get("remaining")
+    if isinstance(remaining, int) and not isinstance(remaining, bool):
+        return remaining
+    return None
+
+
+def _store_key_status(
+    state: dict[str, Any],
+    day_key: str,
+    status: dict[str, Any],
+) -> int:
+    """Cache the last good /api/v1/key reading (never stores the key itself)."""
+    free = status["free_model_daily_requests"]
+    entry = {
+        "day_key": day_key,
+        "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "used": free["used"],
+        "limit": free["limit"],
+        "remaining": free["remaining"],
+        "free_model_daily_requests": dict(free),
+        "effective_budget": dict(status.get("effective_budget") or {}),
+    }
+    cache = state.get("key_status")
+    if not isinstance(cache, dict):
+        cache = {}
+        state["key_status"] = cache
+    cache[day_key] = entry
+    return free["remaining"]
 
 
 def select_model(
@@ -370,6 +704,7 @@ def select_model(
     account: str | None = None,
     api_key: str | None = None,
     models_url: str = DEFAULT_MODELS_URL,
+    key_url: str | None = None,
     now_utc: datetime | None = None,
     utc_date: str | None = None,
     timeout: float = 15.0,
@@ -418,7 +753,45 @@ def select_model(
                 else:
                     log_diag(f"warning: roster fetch failed ({exc}); using cached roster ({len(roster)} models)")
 
+        # The live /api/v1/key daily free counter is the authority. Keep the last
+        # good reading on failure; never fall back toward a paid model.
+        remaining = _cached_key_remaining(state, day_key)
+        if not no_network and api_key:
+            try:
+                key_status = fetch_key_status(
+                    api_key=api_key,
+                    key_url=key_url,
+                    timeout=timeout,
+                )
+                remaining = _store_key_status(state, day_key, key_status)
+                log_diag(
+                    f"live free daily remaining for {day_key}: {remaining}/"
+                    f"{key_status['free_model_daily_requests']['limit']}"
+                )
+            except (urllib.error.URLError, TimeoutError, OSError, ValueError, json.JSONDecodeError) as exc:
+                if remaining is None:
+                    log_diag(
+                        f"warning: key status fetch failed ({exc}); no cached reading, "
+                        "treating free tier as available"
+                    )
+                else:
+                    log_diag(
+                        f"warning: key status fetch failed ({exc}); using cached "
+                        f"remaining={remaining}"
+                    )
+
         used_today = int(state["daily_ledger"].get(day_key, 0))
+        if remaining is not None and remaining <= 0:
+            state["fallback_counts"][day_key] = int(state["fallback_counts"].get(day_key, 0)) + 1
+            _write_state_unlocked(state_path, state)
+            log_diag(
+                f"live free daily counter exhausted for {day_key} (remaining={remaining}); "
+                f"routing task={norm_task} to {FALLBACK_PROVIDER}/{FALLBACK_MODEL}"
+            )
+            return _fallback_result(
+                "free_daily_remaining_exhausted", norm_task, day_key, used_today, ceiling
+            )
+
         if used_today >= ceiling:
             state["fallback_counts"][day_key] = int(state["fallback_counts"].get(day_key, 0)) + 1
             _write_state_unlocked(state_path, state)
@@ -477,6 +850,15 @@ def select_model(
         _write_state_unlocked(state_path, state)
 
     guard = build_budget_guard(roster_meta.get(chosen))
+    fallback_models = build_model_fallback_list(chosen, roster, excluded)
+    pricing_by_model = {
+        model_id: (roster_meta.get(model_id) or {}).get("pricing")
+        for model_id in fallback_models
+    }
+    request_payload = build_request_payload(
+        fallback_models,
+        pricing_by_model=pricing_by_model,
+    )
     log_diag(
         f"task={norm_task} provider={PRIMARY_PROVIDER} model={chosen} "
         f"reused={reused} cursor={state['cursor']}/{len(roster)} "
@@ -485,6 +867,8 @@ def select_model(
     result: dict[str, Any] = {
         "provider": PRIMARY_PROVIDER,
         "model": chosen,
+        "models": request_payload["models"],
+        "request": request_payload,
         "fallback": False,
         "reused": reused,
         "task_id": norm_task,
@@ -528,6 +912,7 @@ def run_with_empty_retry(
     account: str | None = None,
     api_key: str | None = None,
     models_url: str = DEFAULT_MODELS_URL,
+    key_url: str | None = None,
     now_utc: datetime | None = None,
     utc_date: str | None = None,
 ) -> dict[str, Any]:
@@ -556,6 +941,7 @@ def run_with_empty_retry(
             account=account,
             api_key=api_key,
             models_url=models_url,
+            key_url=key_url,
             now_utc=now_utc,
             utc_date=utc_date,
         )
@@ -597,6 +983,7 @@ def run_with_empty_retry(
             max_empty_retries=max_retries,
             account=account,
             api_key=api_key,
+            key_url=key_url,
             now_utc=now_utc,
             utc_date=utc_date,
         )
@@ -672,8 +1059,10 @@ def _build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--record-requests", type=int, default=None, help="Record N requests into the UTC daily ledger")
     ap.add_argument("--model", default=None, help="Model name to credit when using --record-requests")
     ap.add_argument("--account", default=None, help="Optional account label for daily ledger key")
+    ap.add_argument("--workload", choices=VALID_WORKLOADS, default="default", help="Key workload: interactive, worker-b, opencode, or default")
     ap.add_argument("--utc-date", default=None, help="Override UTC date (YYYY-MM-DD) for testing/backfill")
     ap.add_argument("--models-url", default=DEFAULT_MODELS_URL, help="Override OpenRouter models endpoint URL")
+    ap.add_argument("--key-url", default=DEFAULT_KEY_URL, help="Override OpenRouter key-status endpoint URL")
     ap.add_argument("--format", choices=["json", "shell"], default="json", help="Stdout output format")
     ap.add_argument("--show", action="store_true", help="Print persisted router state JSON and exit")
     return ap
@@ -682,12 +1071,13 @@ def _build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     ap = _build_parser()
     args = ap.parse_args(argv)
-    api_key = os.environ.get("OPENROUTER_API_KEY")
 
     try:
         if args.show:
             print(json.dumps(show_state(args.state_dir), indent=2, sort_keys=True))
             return 0
+
+        api_key = resolve_api_key(args.workload)
 
         if args.refresh_only:
             roster = refresh_roster(
@@ -726,6 +1116,7 @@ def main(argv: list[str] | None = None) -> int:
             account=args.account,
             api_key=api_key,
             models_url=args.models_url,
+            key_url=args.key_url,
             utc_date=args.utc_date,
         )
         if args.format == "shell":

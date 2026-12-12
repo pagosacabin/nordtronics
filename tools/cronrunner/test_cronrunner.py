@@ -53,6 +53,40 @@ def start_mock_openrouter(models_payload: dict) -> tuple[HTTPServer, str]:
     return server, f"http://127.0.0.1:{port}/api/v1/models"
 
 
+def start_mock_api(models_payload: dict, key_handler=None) -> tuple[HTTPServer, str, str]:
+    """Mock /api/v1/models plus /api/v1/key; key_handler returns (status, payload)."""
+    models_body = json.dumps(models_payload).encode("utf-8")
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            if self.path == "/api/v1/models":
+                status, body = 200, models_body
+            elif self.path == "/api/v1/key" and key_handler is not None:
+                try:
+                    status, payload = key_handler()
+                    body = json.dumps(payload).encode("utf-8")
+                except Exception:
+                    status, body = 500, b'{"error":"key endpoint unavailable"}'
+            else:
+                status, body = 404, b""
+
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, format, *args):
+            return
+
+    server = HTTPServer(("127.0.0.1", 0), Handler)
+    port = server.server_address[1]
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    base = f"http://127.0.0.1:{port}/api/v1"
+    return server, f"{base}/models", f"{base}/key"
+
+
 def git_run(repo: Path, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run(
         ["git", "-C", str(repo), *args],
@@ -261,6 +295,316 @@ class TestModelRouter(unittest.TestCase):
             self.assertNotIn(secret_key, cp.stderr)
             raw_state = (state_dir / model_router.STATE_FILENAME).read_text(encoding="utf-8")
             self.assertNotIn(secret_key, raw_state)
+
+    def test_workload_key_resolution_order_and_fail_closed(self):
+        full_env = {
+            "OPENROUTER_API_KEY_INTERACTIVE": "interactive-key",
+            "OPENROUTER_API_KEY_WORKER_B": "worker-b-key",
+            "OPENROUTER_API_KEY_OPENCODE": "opencode-key",
+            "OPENROUTER_API_KEY": "shared-key",
+        }
+        self.assertEqual(
+            model_router.resolve_api_key("interactive", full_env),
+            "interactive-key",
+        )
+        self.assertEqual(
+            model_router.resolve_api_key("worker-b", full_env),
+            "worker-b-key",
+        )
+        self.assertEqual(
+            model_router.resolve_api_key("opencode", full_env),
+            "opencode-key",
+        )
+        self.assertEqual(
+            model_router.resolve_api_key("default", full_env),
+            "shared-key",
+        )
+
+        # A missing/misnamed workload key falls back to the shared key, never
+        # to another workload's key.
+        self.assertEqual(
+            model_router.resolve_api_key(
+                "interactive",
+                {
+                    "OPENROUTER_API_KEY_WORKER_B": "worker-b-key",
+                    "OPENROUTER_API_KEY": "shared-key",
+                },
+            ),
+            "shared-key",
+        )
+        self.assertEqual(
+            model_router.resolve_api_key(
+                "worker-b", {"OPENROUTER_API_KEY": "shared-key"}
+            ),
+            "shared-key",
+        )
+
+        # Fail closed when nothing resolves.
+        with self.assertRaises(model_router.MissingApiKeyError):
+            model_router.resolve_api_key("worker-b", {})
+        with self.assertRaises(model_router.MissingApiKeyError):
+            model_router.resolve_api_key(
+                "interactive", {"OPENROUTER_API_KEY_WORKER_B": "wrong-workload"}
+            )
+
+        # CLI must fail closed with a clear error and must not print any key.
+        clean_env = {
+            key: value
+            for key, value in os.environ.items()
+            if key
+            not in {
+                "OPENROUTER_API_KEY",
+                "OPENROUTER_API_KEY_INTERACTIVE",
+                "OPENROUTER_API_KEY_WORKER_B",
+                "OPENROUTER_API_KEY_OPENCODE",
+            }
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            cp = subprocess.run(
+                [
+                    sys.executable,
+                    str(MODEL_ROUTER_SCRIPT),
+                    "--state-dir",
+                    str(Path(tmp) / "state"),
+                    "--no-network",
+                    "--task",
+                    "0999",
+                ],
+                env=clean_env,
+                capture_output=True,
+                text=True,
+            )
+        self.assertNotEqual(cp.returncode, 0)
+        self.assertIn("no OpenRouter API key", cp.stderr)
+        self.assertNotIn("shared-key", cp.stdout)
+        self.assertNotIn("shared-key", cp.stderr)
+
+    def test_request_payload_shape_uses_models_array_and_provider_rules(self):
+        payload = model_router.build_request_payload(
+            ["a/model:free", "b/model:free", "a/model:free"]
+        )
+        self.assertEqual(
+            payload,
+            {
+                "models": ["a/model:free", "b/model:free"],
+                "provider": {
+                    "require_parameters": True,
+                    "data_collection": "deny",
+                },
+            },
+        )
+        self.assertNotIn("model", payload)
+
+        server, url = start_mock_openrouter(self.SAMPLE_PAYLOAD)
+        with tempfile.TemporaryDirectory() as tmp:
+            state_dir = Path(tmp) / "state"
+            try:
+                model_router.refresh_roster(state_dir=state_dir, models_url=url)
+            finally:
+                server.shutdown()
+                server.server_close()
+
+            selected = model_router.select_model(
+                "0800",
+                state_dir=state_dir,
+                no_network=True,
+                utc_date="2026-12-11",
+            )
+
+        request = selected["request"]
+        self.assertEqual(request["models"][0], selected["model"])
+        self.assertEqual(selected["models"], request["models"])
+        self.assertEqual(
+            request["provider"],
+            {"require_parameters": True, "data_collection": "deny"},
+        )
+        self.assertTrue(all(m.endswith(":free") for m in request["models"]))
+
+    def test_live_daily_remaining_zero_routes_deepseek_then_resets_next_day(self):
+        key_reads = {"count": 0}
+
+        def key_handler():
+            key_reads["count"] += 1
+            remaining = 0 if key_reads["count"] == 1 else 1000
+            return 200, {
+                "free_model_daily_requests": {
+                    "used": 1000 - remaining,
+                    "limit": 1000,
+                    "remaining": remaining,
+                },
+                "effective_budget": {
+                    "limit_usd": 10,
+                    "spend_usd": 0.1211,
+                    "remaining_usd": 9.8789,
+                },
+            }
+
+        server, models_url, key_url = start_mock_api(self.SAMPLE_PAYLOAD, key_handler)
+        with tempfile.TemporaryDirectory() as tmp:
+            state_dir = Path(tmp) / "state"
+            try:
+                model_router.refresh_roster(
+                    state_dir=state_dir,
+                    models_url=models_url,
+                    api_key="test-key",
+                )
+
+                exhausted = model_router.select_model(
+                    "0801",
+                    state_dir=state_dir,
+                    account="acct-test",
+                    api_key="test-key",
+                    models_url=models_url,
+                    key_url=key_url,
+                    utc_date="2026-12-11",
+                )
+                self.assertEqual(exhausted["provider"], "deepseek")
+                self.assertEqual(exhausted["model"], "deepseek-flash")
+                self.assertTrue(exhausted["fallback"])
+                self.assertEqual(
+                    exhausted["reason"], "free_daily_remaining_exhausted"
+                )
+
+                # A retry later the same UTC day stays on deepseek even without
+                # another network call.
+                retry = model_router.select_model(
+                    "0802",
+                    state_dir=state_dir,
+                    account="acct-test",
+                    no_network=True,
+                    utc_date="2026-12-11",
+                )
+                self.assertEqual(retry["provider"], "deepseek")
+                self.assertEqual(retry["model"], "deepseek-flash")
+
+                # The cached zero from yesterday must not leak into the new UTC
+                # day: the free tier resets even if /api/v1/key is unreachable.
+                reset = model_router.select_model(
+                    "0803",
+                    state_dir=state_dir,
+                    account="acct-test",
+                    no_network=True,
+                    utc_date="2026-12-12",
+                )
+                self.assertEqual(reset["provider"], "openrouter")
+                self.assertFalse(reset["fallback"])
+
+                # A fresh live reading on the next UTC day also returns to free.
+                live_next_day = model_router.select_model(
+                    "0804",
+                    state_dir=state_dir,
+                    account="acct-test",
+                    api_key="test-key",
+                    models_url=models_url,
+                    key_url=key_url,
+                    utc_date="2026-12-12",
+                )
+                self.assertEqual(live_next_day["provider"], "openrouter")
+                self.assertFalse(live_next_day["fallback"])
+            finally:
+                server.shutdown()
+                server.server_close()
+
+    def test_failed_key_call_uses_cached_reading_not_paid(self):
+        mode = {"fail": False}
+
+        def key_handler():
+            if mode["fail"]:
+                return 503, {"error": "temporarily unavailable"}
+            return 200, {
+                "free_model_daily_requests": {
+                    "used": 60,
+                    "limit": 1000,
+                    "remaining": 940,
+                },
+                "effective_budget": {
+                    "limit_usd": 10,
+                    "spend_usd": 0.1211,
+                    "remaining_usd": 9.8789,
+                },
+            }
+
+        server, models_url, key_url = start_mock_api(self.SAMPLE_PAYLOAD, key_handler)
+        with tempfile.TemporaryDirectory() as tmp:
+            state_dir = Path(tmp) / "state"
+            try:
+                model_router.refresh_roster(
+                    state_dir=state_dir,
+                    models_url=models_url,
+                    api_key="test-key",
+                )
+                first = model_router.select_model(
+                    "0901",
+                    state_dir=state_dir,
+                    account="acct-test",
+                    api_key="test-key",
+                    models_url=models_url,
+                    key_url=key_url,
+                    utc_date="2026-12-11",
+                )
+                self.assertEqual(first["provider"], "openrouter")
+                self.assertFalse(first["fallback"])
+
+                mode["fail"] = True
+                cached = model_router.select_model(
+                    "0902",
+                    state_dir=state_dir,
+                    account="acct-test",
+                    api_key="test-key",
+                    models_url=models_url,
+                    key_url=key_url,
+                    utc_date="2026-12-11",
+                )
+                self.assertEqual(cached["provider"], "openrouter")
+                self.assertFalse(cached["fallback"])
+                self.assertIn("request", cached)
+
+                persisted = model_router.show_state(state_dir)
+                cached_entry = persisted["key_status"]["acct-test:2026-12-11"]
+                self.assertEqual(cached_entry["remaining"], 940)
+            finally:
+                server.shutdown()
+                server.server_close()
+
+    def test_paid_model_payload_rejected_before_send(self):
+        paid_pricing = {
+            "openai/paid-model": {"prompt": "0.000001", "completion": "0.000002"},
+        }
+        with self.assertRaises(model_router.PaidModelError):
+            model_router.build_request_payload(
+                ["openai/paid-model"],
+                pricing_by_model=paid_pricing,
+            )
+        with self.assertRaises(model_router.PaidModelError):
+            model_router.build_request_payload(
+                ["a/model:free", "openai/paid-model"],
+                pricing_by_model=paid_pricing,
+            )
+        # A ':free' id with non-zero pricing is also rejected.
+        with self.assertRaises(model_router.PaidModelError):
+            model_router.build_request_payload(
+                ["weird/model:free"],
+                pricing_by_model={
+                    "weird/model:free": {"prompt": "0.01", "completion": "0"},
+                },
+            )
+        with self.assertRaises(model_router.PaidModelError):
+            model_router.assert_payload_free(
+                {"models": ["openai/gpt-5"]},
+                {"openai/gpt-5": {"prompt": "0.000001"}},
+            )
+
+        allowed = model_router.build_request_payload(
+            ["free/model:free"],
+            pricing_by_model={
+                "free/model:free": {
+                    "prompt": "0",
+                    "completion": "0",
+                    "request": "0",
+                }
+            },
+        )
+        self.assertEqual(allowed["models"], ["free/model:free"])
 
     def test_empty_completion_retries_different_model_and_counts_both_attempts(self):
         reasoning_payload = {

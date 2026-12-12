@@ -13,7 +13,20 @@ This package splits the `cronrunner` mailbox worker into two parallel jobs so lo
   - Runs on the same 15-minute weekday schedule family (`*/15 * * * 1-5`), sharing `mailbox-changed.sh` (`PROTOCOL:` + `PEAK:` + `$0` wake gate) so cost guard and idle-tick behavior are identical.
   - Configured with `provider: "openrouter"` and `model: "openrouter/free"` (zero-cost dynamic bootstrap; never pins a single `:free` model as the only option).
   - Uses `claim_task.sh` for race-safe `mailbox/inbox/` -> `mailbox/active/` claiming with `index.lock` retries/backoff and automatic re-listing if another worker takes the task first.
-  - Uses `model_router.py` to fetch the live OpenRouter `:free` tool-capable roster at worker start, rotate deterministically per task ID across the roster, track the per-account UTC daily request ledger (1000/day ceiling), and fall back to `deepseek` / `deepseek-flash` when the ceiling is reached (resetting at the next UTC day).
+  - Uses `model_router.py --workload worker-b` to fetch the live OpenRouter `:free` tool-capable roster at worker start, rotate deterministically per task ID across the roster, and emit a ready-to-send payload with an ordered `models` fallback array plus `provider: {require_parameters: true, data_collection: deny}`.
+  - Reads the live `GET /api/v1/key` free counter (`free_model_daily_requests.remaining`) as the authority. When it reaches 0 (or the per-account UTC ledger ceiling is reached), routes to `deepseek` / `deepseek-flash` for the remainder of that UTC day and resets at the next UTC day. A failed key call keeps the last cached reading, and no path routes toward a paid model.
+
+## OpenRouter Controls (Stephen, Dec 11 14:43 MST)
+
+Hard rule: the **$10 account credit is never spent**. It only unlocks the 1000-request/day free tier.
+
+- **Per-workload keys**: see the table below. Keys are never printed, logged, or persisted; if no key resolves, the CLI fails closed. The dedicated variables do not exist yet, so today every workload uses the shared `OPENROUTER_API_KEY` fallback.
+- **Request shape**: `model_router.py` now returns a `request` object built by `build_request_payload()`:
+  - an ordered `models` array (chosen model first, then the rest of the live `:free` roster) instead of a single `model`
+  - `provider: {"require_parameters": true, "data_collection": "deny"}`
+  - Pass this object straight through to the worker's OpenRouter call.
+- **Live daily counter**: `GET https://openrouter.ai/api/v1/key` supplies `free_model_daily_requests.{used,limit,remaining}` and `effective_budget`. `remaining` is the authority; a 0 value routes the rest of that UTC day to `deepseek` / `deepseek-flash`. The last good reading is cached in router state, and a failed call keeps the cached state rather than moving to a paid model.
+- **Never paid**: `build_request_payload()` / `assert_payload_free()` reject any model whose id is not `:free` or whose known pricing is non-zero before a payload can be sent. There is no top-up code path.
 
 ## Empty-Completion Guard (Addendum: Reasoning Models)
 
@@ -30,7 +43,7 @@ Live verification showed that reasoning-capable `:free` models can share identic
 
 ## Files
 
-- `tools/cronrunner/model_router.py` — live OpenRouter `:free` + `tools` roster fetcher, deterministic per-task rotation with persisted cursor/counts, per-account UTC 1000/day ceiling ledger with `deepseek` / `deepseek-flash` fallback.
+- `tools/cronrunner/model_router.py` — per-workload API-key resolution, live OpenRouter `:free` + `tools` roster fetcher, paid-model guard, `models`-array request builder, deterministic per-task rotation with persisted cursor/counts, live `/api/v1/key` free-counter authority plus per-account UTC ledger, with `deepseek` / `deepseek-flash` fallback.
 - `tools/cronrunner/claim_task.sh` — race-safe `git mv` + pathspec `git commit` claimer with `index.lock` retry/backoff and candidate re-listing.
 - `tools/cronrunner/jobs-worker-b.json` — `cronrunner` job definition for `worker-B`.
 - `tools/cronrunner/test_cronrunner.py` — standalone `python3` test suite (stdlib only, no pip installs).
@@ -61,7 +74,7 @@ Prerequisites:
 1. Verify `tools/cronrunner/` is on `main` (or copy from the accepted `hermes/0412-worker-split` branch) and smoke-test the router against the live OpenRouter roster:
    ```bash
    cd /home/astroboy/nordtronics
-   python3 tools/cronrunner/model_router.py --refresh-only
+   python3 tools/cronrunner/model_router.py --refresh-only --workload worker-b
    ```
    Confirm exit 0 and a non-empty list of `:free` models supporting `tools`.
 
