@@ -914,4 +914,28 @@ VPS-hosted bridge (acceptance 1: hosting + nginx + repoint), the 7/7 security ch
 locked-lane SHIP (acceptance 3), the served-preview `ts.net` grep (acceptance 4 rest), and Stephen's
 Bethany phone test (acceptance 5). Progress 13's acceptance-6 (no wire-format change) still stands.
 
-**Not staged.**
+## Progress 16 (2026-12-11 16:30 MST — state recorded; review gate is environment-blocked; NOT staged)
+
+**Branch `hermes/0392-pc02-shared-rng` @ `73b8db4`** (read back with
+`git ls-remote --heads origin hermes/0392-pc02-shared-rng`; draft **PR #11**
+`headRefOid` == `73b8db4`, `mergeable: MERGEABLE`). Progress 15 recorded `085b732`; the branch
+has since gained one commit, **`73b8db4` "re-baseline the Economist guard 55.0% -> 53.3%"**
+(Stephen decision 2026-12-11 14:19 MST, committed 14:23), which closes the last item Progress 15
+left as "not edited here". It records the post-server-END measurement (economist 53.3 /
+explorer 76.7 / conqueror 71.7 / balanced 85 over 200 paired layouts) so the guard tracks the
+new rule instead of the old 0331 baseline. No code change beyond `proof_0332.py` (+5/-2).
+
+**Review gate — re-probed this tick, still an environment blocker, both lanes.**
+- Copilot (Nova): monthly quota exhausted, resets 2027-01-02 (recorded in 0394's iteration-3 note).
+- Newton (the standing substitution, Stephen Dec 11 09:34): `agy -p "/usage"` reports the Gemini
+  pool at **0%** with `2026-12-14T19:18:42Z` as the reset, and `agy models` lists Gemini models
+  only — so the substitute reviewer is out too, for ~3 days.
+
+This is blocked on capacity, not on a decision, so it stays `in_progress` in `active/` with no
+`proof:` block until a reviewer can produce a verdict on PR #11 (PC-02's browser acceptance is
+green — harness 5/5 at `085b732` — and the Economist re-baseline is Stephen's call, now applied).
+Remaining after that: the locked-lane verdict, the four items Progress 15 lists (public join
+proof against the VPS build, 7/7 checklist with the reviewer's SHIP, served-preview `ts.net`
+grep, Bethany's phone), and Stephen's merge call. No deploy from this branch; nothing in the tree
+changed this tick.
+
