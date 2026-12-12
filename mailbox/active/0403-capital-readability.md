@@ -43,3 +43,57 @@ Branch + tip SHA, preview md5/size, crowded-capital screenshots (3 zooms × 3 vi
 
 ## Reply format
 Staged reply with front matter (status: staged, iteration, proof pointers, notes). State final art dimensions/bytes in the build and the marker layering approach.
+
+## Progress 1 (2026-12-11 16:30-18:20 MST, iteration 2 — first worker pass; NOT staged)
+
+**Branch `hermes/0403-capital-readability` @ `9660892`** — read back with
+`git ls-remote --heads origin hermes/0403-capital-readability` (966089290ff8...) and
+`gh pr view 14 -R pagosacabin/cabin-play --json headRefOid,baseRefName` -> **draft PR #14**
+(base `hermes/0394-runtime-split`, the lineage the preview serves; retargets to main when
+0394 merges). https://github.com/pagosacabin/cabin-play/pull/14
+
+**What landed — the two layers the task asked for.**
+
+1. *Grander capital art.* `art/capital-emberhold.f876e8e28e.webp` and
+   `capital-frosthold.1ec5640e06.webp`: the Stephen-approved 1920x1280 miniatures, cropped
+   to the structure (outer 10% vignette band dropped, square centre) and re-encoded to
+   640x640 webp — **60,976 B / 59,386 B**, against 384/368 kB of source. They render as
+   `.cap-face`, terrain dressing at `z-index: 0`, so knights stand in front of the keep
+   and **0374 Part C's "one piece per stack" stays exactly true** (the first shape of this
+   change used `.unit-piece cap-piece` and `proof_0374_pieces` C1 caught it: 9 tiles with
+   a piece instead of 8; 93 PASS after the rename).
+2. *Identity marker above stacks.* `.cap-mark` = a crown in the court's colour
+   (frost `#d8e9ff`, ember `#ffd0a0`), dark stroke inside the path so it holds its edge on
+   both paintings, at **z-index 5** against the stack piece (1) and the chips (3). On the
+   diamond it wears the same billboard transform the chips use. The court sigil is kept;
+   the crown is the mark that must survive a pile-up.
+
+**Placement was measured, not eyeballed.** Both presentations were swept with a Playwright
+probe over candidate positions and sizes and scored by chip intersection: diamond
+`left 50% / top 10%`, flat `left 2px / top 56%`, 15px flat and 12px diamond (8px and 14px
+variants clashed at 360px). The winning pair has **zero** chip intersections at
+360/390/1280 and at 1x/1.6x/2.5x.
+
+**Verification this tick.** `tests/proof_0403_capital.py` (new, committed): **30 checks,
+ALL PASS** — art decodes 640x640 and renders 1.35-1.38x the tile height; marker z-index
+beats piece and chip; marker draws inside the tile; no chip sits on the marker in either
+presentation at any viewport/zoom; a town carries neither layer; fog unchanged (both
+capitals face-up by design, 47 unrevealed tiles draw nothing); frame time 0.50-0.70 ms vs
+0.30-0.50 ms without the art. Screenshots: **9 PNGs, 3 viewports x 3 zooms**
+(`mailbox/files/0403/shots/`). Regressions: `proof_0374_pieces` **93 PASS**,
+`proof_0393_drama` **20 PASS**. Builds: standalone 4,727,088 B (+165,010 B for both keeps,
+26 embedded images, each referenced once); `build_runtime` 36 files, shell 391,655 B.
+
+**Why it is not staged (three gates, none of them this run's to close).**
+1. **Review gate — blocked, environment.** Copilot (Nova) has exhausted its monthly quota
+   (resets 2027-01-02) and `agy -p "/usage"` reports the Gemini pool at **0%** until
+   **2026-12-14T19:18Z**, so neither the Copilot lane nor the standing Newton substitution
+   (Stephen, Dec 11 09:34) could review this tick. PR #14 is queued for the Newton pass.
+2. **Stephen's phone check** (criterion 4) — his.
+3. **No deploy:** nothing written to `/var/www`; the preview still serves the 0394 split
+   build, so criterion 3's "Juno verifies preview md5" cannot apply yet.
+
+**Declared, not silent.** The art is a painted scene with its ground, not a hand-cut
+silhouette (same call as 0393) — the aesthetic judgement is Stephen's, from the shots. The
+branch is stacked on the 0394 split because that is what the preview serves; if 0394 moves,
+this rebases onto its tip.

@@ -1,0 +1,45 @@
+      phone-360 seeded capital=C7 town=F7 neighbours=['B7', 'C6', 'D7']
+PASS  phone-360 1a the capital is drawn with the keep art  [natural=640x640]
+PASS  phone-360 1b the keep is a full-tile piece, not a 24 px glyph  [rendered height 1.35x the tile]
+PASS  phone-360 2a the marker is the crown svg  [mark=True]
+PASS  phone-360 2b the marker paints above the stack, its chip and the barb chip  [mark z=5 piece z=0 chip z=3]
+PASS  phone-360 2c the marker draws inside the capital tile  [mark={'x': 251.19232177734375, 'y': 277.4034729003906, 'w': 8.871063232421875, 'h': 8.077178955078125} tile={'x': 226.91917419433594, 'y': 274.3385314941406, 'w': 41.84696960449219, 'h': 23.38623046875}]
+      shot phone-360-1x.png
+      shot phone-360-1p6x.png
+      shot phone-360-2p5x.png
+PASS  phone-360 3  the marker never sits under an army/barbarian chip (diamond)  [clashes=[]]
+PASS  phone-360 3b the marker never sits under an army/barbarian chip (flat board)  [clashes=[]]
+PASS  phone-360 4  a town carries neither the keep nor the crown  [town pieces=0 marks=0]
+PASS  phone-360 5  fog unchanged: capitals stay face-up by design, unrevealed ground draws nothing  [{'capitalsDrawn': 2, 'capPiece': [1, 1], 'capMark': [1, 1], 'hiddenTiles': 47, 'hiddenContents': 0}]
+PASS  phone-360 6  frame time within noise of a board without the art  [with 0.55 ms / without 0.40 ms]
+      phone-390 seeded capital=A6 town=A3 neighbours=['A5', 'A7', 'B6']
+PASS  phone-390 1a the capital is drawn with the keep art  [natural=640x640]
+PASS  phone-390 1b the keep is a full-tile piece, not a 24 px glyph  [rendered height 1.35x the tile]
+PASS  phone-390 2a the marker is the crown svg  [mark=True]
+PASS  phone-390 2b the marker paints above the stack, its chip and the barb chip  [mark z=5 piece z=0 chip z=3]
+PASS  phone-390 2c the marker draws inside the capital tile  [mark={'x': 300.5205993652344, 'y': 416.9475402832031, 'w': 9.41143798828125, 'h': 8.623626708984375} tile={'x': 272.651123046875, 'y': 412.933349609375, 'w': 47.645965576171875, 'h': 27.54779052734375}]
+      shot phone-390-1x.png
+      shot phone-390-1p6x.png
+      shot phone-390-2p5x.png
+PASS  phone-390 3  the marker never sits under an army/barbarian chip (diamond)  [clashes=[]]
+PASS  phone-390 3b the marker never sits under an army/barbarian chip (flat board)  [clashes=[]]
+PASS  phone-390 4  a town carries neither the keep nor the crown  [town pieces=0 marks=0]
+PASS  phone-390 5  fog unchanged: capitals stay face-up by design, unrevealed ground draws nothing  [{'capitalsDrawn': 2, 'capPiece': [1, 1], 'capMark': [1, 1], 'hiddenTiles': 47, 'hiddenContents': 0}]
+PASS  phone-390 6  frame time within noise of a board without the art  [with 0.55 ms / without 0.40 ms]
+      desktop-1280 seeded capital=B2 town=D7 neighbours=['A2', 'B1', 'B3', 'C2']
+PASS  desktop-1280 1a the capital is drawn with the keep art  [natural=640x640]
+PASS  desktop-1280 1b the keep is a full-tile piece, not a 24 px glyph  [rendered height 1.38x the tile]
+PASS  desktop-1280 2a the marker is the crown svg  [mark=True]
+PASS  desktop-1280 2b the marker paints above the stack, its chip and the barb chip  [mark z=5 piece z=0 chip z=3]
+PASS  desktop-1280 2c the marker draws inside the capital tile  [mark={'x': 652.7156982421875, 'y': 287.42364501953125, 'w': 8.0386962890625, 'h': 7.36328125} tile={'x': 602.6854248046875, 'y': 278.767822265625, 'w': 77.673583984375, 'h': 41.78375244140625}]
+      shot desktop-1280-1x.png
+      shot desktop-1280-1p6x.png
+      shot desktop-1280-2p5x.png
+PASS  desktop-1280 3  the marker never sits under an army/barbarian chip (diamond)  [clashes=[]]
+PASS  desktop-1280 3b the marker never sits under an army/barbarian chip (flat board)  [clashes=[]]
+PASS  desktop-1280 4  a town carries neither the keep nor the crown  [town pieces=0 marks=0]
+PASS  desktop-1280 5  fog unchanged: capitals stay face-up by design, unrevealed ground draws nothing  [{'capitalsDrawn': 2, 'capPiece': [1, 1], 'capMark': [1, 1], 'hiddenTiles': 47, 'hiddenContents': 0}]
+PASS  desktop-1280 6  frame time within noise of a board without the art  [with 0.80 ms / without 0.50 ms]
+
+ALL PASS
+
