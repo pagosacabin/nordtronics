@@ -38,6 +38,42 @@ notes: |
   No `Verdict: SHIP` was produced, so there is NO proof block and the task stays in
   `active/` at iteration 2 (no re-pickup). Next tick: re-probe the pane with a one-word
   prompt; if quota is back, ask for the final pass at d7608ba and stage on SHIP.
+
+  ITERATION 3 (2026-12-11 22:45 MST) — Newton lane attempted per Stephen's Dec 11 direction;
+  Newton is ALSO quota-blocked, so the review gate is still unattainable. Both lanes re-probed fresh:
+   - Copilot/Nova (pane t49 copilot-main, one-word prompt):
+     `✗ You have exceeded your monthly quota (Request ID: 953c7cf3-7b31-4ee2-be02-7d3b9b9e0f5a)`;
+     resets Jan 2, 2027 per the dashboard reading in the Iteration-3 task note.
+     (Pane t42 was already `status: error` on the same message.)
+   - Newton/Antigravity (`agy -p '/usage'`, plus a live probe
+     `agy --model=gemini-4-hydrogen-low -p='Reply with exactly one word: ok'`):
+     `Gemini Models  Weekly Limit Remaining  0%  2026-12-14T19:18:42Z` and
+     `error: Individual quota reached … RESOURCE_EXHAUSTED (code 429) … Resets in 61h32m`.
+     `agy models` lists ONLY the four gemini-4-hydrogen tiers on this account (Antigravity
+     Starter), so the Claude/GPT second pool does not exist here to fall through to.
+  Deliverable re-verified read-only at the same branch tip d7608ba (no code change this run):
+   - origin head `hermes/0394-runtime-split` = d7608bade953… (gh api git/ref) == PR #12
+     headRefOid; PR state OPEN, mergeStateStatus CLEAN.
+   - standalone check: `python3 tools/build_standalone.py --out /tmp/pc-standalone-reverify.html
+     --check /tmp/pc-pre-split.html` → reference b424a44f… DIFFERS;
+     `EQUAL MODULO 8 script seams + 10 use-strict directives: a5a66e94…f6857b9`; rc=0.
+   - `tests/proof_0379_icons.py` (served from dist/runtime on 127.0.0.1:8999) → `26 checks, 0 FAIL`;
+     `tests/proof_0351_engine.py` → `RESULT: ALL PASS`.
+  LIVE PREVIEW CHANGED HANDS — the preview now serves 0403's build, not d7608ba:
+  manifest built_at 2026-12-12T04:31:35Z, served index.html sha256 4e27b159… ==
+  /home/astroboy/wt/0403/pocket-conquest-page/dist/runtime/index.html, and that manifest carries
+  `source_sha: ""` (0403's deploy path does not stamp it). `git merge-base --is-ancestor d7608ba
+  hermes/0403-capital-readability` → true, and the served page still carries the split
+  (`js/10-wireup.c07f3bb6df.js`, the d7608ba hash), so the split is live under 0403's work.
+  No redeploy was done: 0403 is another active task mid-playtest and overwriting its preview
+  would clobber it.
+  Cache policy re-measured from outside on the live preview: js/10-wireup.c07f3bb6df.js,
+  css/app.49c0564328.css and art/board-backdrop.3b9f30b331.webp all
+  `cache-control: public, max-age=31536000, immutable`; index.html and manifest.json `no-cache`.
+  PARKED again on the same environment blocker (no reviewer lane), not staged: `status:
+  in_progress`, no proof block, iteration stays 3, no `.resume-needed`. Re-probeable every tick:
+  one `agy usage` read (resets 2026-12-14T19:18Z = Mon 12:18 MST) plus one one-word Copilot prompt.
+  Decision owed only if sooner is wanted: name another reviewer lane, or wait for Newton's Monday reset.
 expect-reply-within: 6h
 ---
 
