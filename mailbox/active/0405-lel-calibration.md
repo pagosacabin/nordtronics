@@ -92,3 +92,18 @@ Gates that remain:
 - Certified-mix source: present options with prices; Stephen approves before any purchase. Nothing bought yet.
 - Final threshold arming waits on the 0377 baseline decision; 0.55 trip stays armed (errs early).
 - Firmware two-stage thresholds + HA %LEL entity: implement with defaults at current behavior once S_air is measured; Stephen makes the final call.
+
+ worker-B tick 2026-12-11 20:15 MST | provider=openrouter (harness; model_router --refresh errored: no OPENROUTER_API_KEY for worker-b in this env, so no new roster selection/ledger entry this tick) | outcome: DECISION OWED — certified-mix purchase not approved yet, nothing bought, no gas run, S_air still unmeasured. Options priced below; 0.55 trip remains armed. Parked in active/, no proof for beat 2.
+
+## Beat 2 — DECISION OWED: certified-mix purchase (Stephen)
+
+Beat-1 mapping stands on hermes/0405-lel-calibration @ 50e316d (docs/propane/). Beat 2 cannot measure S_air without a certified source. Options found 2026-12-11 (list prices, before hazmat/shipping/regulator):
+
+1. McNeill International propane calibration gas, balance air, custom concentration — from $55.00, ships 1–3 weeks direct. Cheapest path to an exact 1,000 ppm (or 2,100 ppm) mix on demand.
+2. Bacharach 0023-4009 propane 50% LEL cylinder — $86.58 sale (list $96.20) + $120 hazmat/handling fee at Global Test Supply, 2–3 weeks. (Higher concentration than needed; dilution math in protocol still applies.)
+3. Bacharach 0051-4028 propane 25% LEL (5,250 ppm), 8.98 gal — $168.30–$175.03 + $120 hazmat, 2–3 weeks.
+4. Airgas 1% propane in air, 227 L disposable, CGA 165, Certified Reference Material — $425.00/cylinder (login price), no hazmat fee quoted.
+
+Also needed regardless of choice: compatible regulator + gas-tight syringe (not priced here — confirm with vendor/Stephen's existing kit). Recommendation: option 1 or 2; option 4 is 5–8x the cost for volume this one-shot protocol (≤5.4 L of mix total, §5 steps) does not need.
+
+DECISION OWED: which option (if any) Stephen approves buying, and separately the 0377 baseline decision before thresholds move. Until then: NO purchase, NO gas run, 0.55 trip stays armed, task stays parked here.
