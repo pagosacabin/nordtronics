@@ -1,0 +1,57 @@
+0411 — JuiceSSH key installed on both HA SSH doors
+Captured 2026-12-11 17:47-17:50 MST (2026-12-12 00:47-00:50 UTC) from the worker host.
+
+SOURCE (VPS, deploy@89.117.21.105 ~/.ssh/authorized_keys, line comment "JuiceSSH")
+  fingerprint: 256 SHA256:F0ZjTKN1j5/ZMnvElsHjmXZtyAwE+uT7mEOEh/ABiVE JuiceSSH (ED25519)
+  expected per task: SHA256:F0ZjTKN1j5/ZMnvElsHjmXZtyAwE+uT7mEOEh/ABiVE  -> MATCH
+
+DOOR 1 — HAOS host, port 22222 (root@192.168.1.132), /root/.ssh/authorized_keys
+  previously 196 B, now 286 B (+90 B = the one appended line)
+  backup: /root/.ssh/authorized_keys.bak-0411 (196 B, mtime Dec 11 10:52)
+  fingerprints of the file after the change (ssh-keygen -lf on a fetched copy):
+    256 SHA256:6EtXtLADDPItdy6eLCVzxoIfOd6fzO7ef/g8lT2csBI nordlus@gmail.com (ED25519)
+    256 SHA256:l85pobWcdEI9GFUNerCyGBYN2xiolO45LtYVOVDV0Vo juno@muse-vm-ha (ED25519)
+    256 SHA256:F0ZjTKN1j5/ZMnvElsHjmXZtyAwE+uT7mEOEh/ABiVE JuiceSSH (ED25519)
+  (the host's minimal shell has no diff/ssh-keygen; both checks were run on the
+   fetched copy on the worker host, and the two pre-existing lines are byte-identical)
+
+DOOR 2 — SSH add-on a0d7b954_ssh 24.2.1 on HAOS, door ha@192.168.1.132:22
+  a) supervisor options (durable source of truth), written via POST
+     http://supervisor/addons/a0d7b954_ssh/options {"options": {...}}:
+       pre keys: 2   post keys: 3
+       post comments: ['nordlus@gmail.com', 'juno@muse-vm-ha', 'JuiceSSH']
+       other-option diffs (every other option key compared against the pre-image): []
+       POST result: {"result": "ok", "data": {}}
+     (a first attempt posting the bare options object was rejected 400 "extra keys
+      not allowed @ data['init_commands']..." — the endpoint requires the {"options": …}
+      wrapper; the guarded script re-read the pre-image before every attempt, so the
+      rejected call wrote nothing)
+  b) live file /etc/ssh/authorized_keys: backup .bak-0411 (196 B), now 286 B
+       options == live file: True (counts 3 / 3)  -> an add-on restart regenerates the
+       same file from the options; no restart was run, so open sessions were not dropped
+  c) fingerprints of the live file (ssh-keygen -lf inside the add-on):
+       256 SHA256:6EtXtLADDPItdy6eLCVzxoIfOd6fzO7ef/g8lT2csBI nordlus@gmail.com (ED25519)
+       256 SHA256:l85pobWcdEI9GFUNerCyGBYN2xiolO45LtYVOVDV0Vo juno@muse-vm-ha (ED25519)
+       256 SHA256:F0ZjTKN1j5/ZMnvElsHjmXZtyAwE+uT7mEOEh/ABiVE JuiceSSH (ED25519)
+  d) diff of live file against its backup: exactly one added line (2a3), no removals
+
+DOORS STILL WORK AFTER THE CHANGE (fresh connections, key auth)
+  22222: login-22222-ok
+  22:    login-22-ok, whoami=ha
+
+CONSTRAINTS
+  add-on protected: false (unchanged; no protection mode was enabled)
+  add-on state: started, auto_update: false, boot: auto (unchanged)
+  existing keys untouched: both prior fingerprints present and identical on both doors
+  private key never left Stephen's phone; only the public line was fetched and appended
+
+NOT PROVEN HERE (Stephen's close gate)
+  A real JuiceSSH login from his phone: ha@192.168.1.132 (port 22) and
+  root@192.168.1.132 port 22222 with his JuiceSSH identity.
+
+NOTE ON THE PATH
+  The task text says the 22222 door's keys live on "persistent /mnt/data". They do not:
+  /root/.ssh is a bind mount of /mnt/overlay/root/.ssh (ext4, mmcblk0p7, rw). It is
+  persistent — the overlay partition is on the SD/eMMC data device and the host has been
+  up 3 days across today's morning install — but the exact path named in the task is
+  wrong. Nothing was moved; the key was appended where the door actually reads it.

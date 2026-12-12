@@ -42,3 +42,47 @@ Stephen SSHes to the VPS from JuiceSSH on his phone; that identity's public key 
 
 ## Reply format
 Standard staged reply: task number, what changed, proof pointers, notes.
+
+## Result (2026-12-11 17:50 MST, iteration 2) — installed on both doors; **no `proof:` block, not staged**
+
+The key is in place on both HA SSH doors and every check this tick can run is green.
+The task is **not staged** because success criterion 3 — *Stephen's JuiceSSH login proven by
+him* — is the close gate and has not happened yet.
+
+**What changed (host-only; no branch, no CI).**
+1. Fetched the `JuiceSSH` line from `deploy@89.117.21.105:~/.ssh/authorized_keys` and verified
+   its fingerprint **before** installing: `SHA256:F0ZjTKN1j5/ZMnvElsHjmXZtyAwE+uT7mEOEh/ABiVE`
+   (ED25519) — identical to the value the task states.
+2. **Door 22222** (`root@192.168.1.132`): appended that one line to
+   `/root/.ssh/authorized_keys`; 196 B → 286 B; backup `authorized_keys.bak-0411`.
+3. **Door 22** (`ha@192.168.1.132`, SSH add-on `a0d7b954_ssh` 24.2.1):
+   - supervisor options written through a guarded script that re-reads the pre-image and then
+     diffs every other option key: `POST result: {"result":"ok"}`, 2 → 3 keys, comments
+     `['nordlus@gmail.com','juno@muse-vm-ha','JuiceSSH']`, **other-option diffs: []**.
+     (The first attempt POSTed the bare options object and was rejected `400 extra keys not
+     allowed …`; the endpoint wants the `{"options": …}` wrapper. The script re-reads before
+     each attempt, so the rejected call wrote nothing.)
+   - live `/etc/ssh/authorized_keys` appended to match; backup `.bak-0411`; the file differs
+     from its backup by exactly one added line (`2a3`), no removals. `options == live: True`
+     (3/3), so an add-on restart regenerates the same file — no restart was run, so no open
+     session was dropped.
+4. **Verified**: `ssh-keygen -lf` lists all three fingerprints on both doors
+   (`6EtXtLADDPItdy6eLCVzxoIfOd6fzO7ef/g8lT2csBI` nordlus, `l85pobWcdEI9GFUNerCyGBYN2xiolO45LtYVOVDV0Vo`
+   juno, `F0ZjTKN1j5/ZMnvElsHjmXZtyAwE+uT7mEOEh/ABiVE` JuiceSSH); fresh key-auth logins on
+   both doors still succeed after the change (`login-22222-ok`, `login-22-ok` as `ha`).
+   Add-on `protected: false`, `state: started` — protection mode untouched. Only the public
+   line was ever handled; the private half never left Stephen's phone.
+
+Evidence file: `mailbox/files/0411/key-install-2026-12-12.txt` (fingerprints, sizes, backups,
+the options diff, the login checks).
+
+**Correction to the task text (declared, nothing moved).** It says the 22222 door's keys live
+on "persistent `/mnt/data`". They do not: `/root/.ssh` is a bind mount of
+`/mnt/overlay/root/.ssh` (ext4, `mmcblk0p7`, rw) — persistent, and unchanged across the 3-day
+uptime that spans this morning's install, but not the path named. The key was appended where
+the door actually reads it.
+
+**The one open item — Stephen.** JuiceSSH from the phone, both doors:
+`ha@192.168.1.132` (port 22) and `root@192.168.1.132` port 22222, with his JuiceSSH identity.
+His successful login closes the task; then this file stages with that confirmation added to
+the evidence above.
