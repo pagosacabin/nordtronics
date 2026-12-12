@@ -3,7 +3,7 @@ task_id: "0403"
 status: in_progress
 iteration: 3
 proof: []
-notes: "Stephen playtest screenshot Dec 10 2026 07:18 MST: Emberhold capital unreadable under stacked knight icons. Stephen direction: grander 3/4 ISO capital art (approved Dec 10 07:28 MST) + Juno's above-stacks identity marker. Art staged at mailbox/files/0403/capital-emberhold.webp and capital-frosthold.webp (Juno-generated, Stephen-approved Emberhold; Frosthold same set)."
+notes: "Stephen playtest screenshot Dec 10 2026 07:18 MST: Emberhold capital unreadable under stacked knight icons. Stephen direction: grander 3/4 ISO capital art (approved Dec 10 07:28 MST) + Juno's above-stacks identity marker. Art staged at mailbox/files/0403/capital-emberhold.webp and capital-frosthold.webp (Juno-generated, Stephen-approved Emberhold; Frosthold same set). ITER 3c (2026-12-11 20:55 MST, Hermes): Stephen's 19:41 screenshot showed the keep as an opaque dark plate -- the approved paintings are RGB with a baked ground and the CSS only faded the outer band. Fixed in the ASSET: tools/alpha_capital_art.py floods the ground out (edge-connected + large enclosed gaps, small interior darks kept), feathered alpha, cropped to bbox; CSS mask hack deleted; keep 190% anchored at the tile bottom. Branch hermes/0403-capital-readability @ b3d2e07. proof_0403_capital.py 48/48 PASS (3 viewports x 3 zooms). Preview redeployed 20261212T034913Z-586335: served index.html 391,655 B md5 7394949728163469cdbcc5891d87b24e, sha256 9b58719e... == manifest; new cut-out art served 200. Shots: mailbox/files/0403/shots-iter3c/. Not staged -- Juno verifies. 0401 untouched."
 expect-reply-within: 6h
 ---
 
