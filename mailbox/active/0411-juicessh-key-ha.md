@@ -1,9 +1,12 @@
 ---
 task_id: "0411"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 expect-reply-within: 6h
 proof: []
+claimed_by: "cronrunner/7aff6948c2c1"
+claimed_at: "2026-12-12T00:31:37+00:00"
+lease_until: "2026-12-12T02:01:37+00:00"
 notes: "Filed Dec 11, 2026, 11:37 MST on Stephen's 'Ok'. Stephen wants JuiceSSH (phone) access to HA. His JuiceSSH public key already exists on the VPS: deploy@89.117.21.105 ~/.ssh/authorized_keys, comment 'JuiceSSH', fingerprint SHA256:F0ZjTKN1j5/ZMnvElsHjmXZtyAwE+uT7mEOEh/ABiVE. Juno verified the key's presence/fingerprint Dec 11, 11:26 MST; Juno cannot write authorized_keys (guardrail), so this is Hermes's hands work, same as this morning's key installs."
 ---
 
