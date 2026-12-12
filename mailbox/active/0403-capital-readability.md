@@ -1,7 +1,7 @@
 ---
 task_id: "0403"
 status: in_progress
-iteration: 2
+iteration: 3
 proof: []
 notes: "Stephen playtest screenshot Dec 10 2026 07:18 MST: Emberhold capital unreadable under stacked knight icons. Stephen direction: grander 3/4 ISO capital art (approved Dec 10 07:28 MST) + Juno's above-stacks identity marker. Art staged at mailbox/files/0403/capital-emberhold.webp and capital-frosthold.webp (Juno-generated, Stephen-approved Emberhold; Frosthold same set)."
 expect-reply-within: 6h
@@ -97,3 +97,15 @@ capitals face-up by design, 47 unrevealed tiles draw nothing); frame time 0.50-0
 silhouette (same call as 0393) — the aesthetic judgement is Stephen's, from the shots. The
 branch is stacked on the 0394 split because that is what the preview serves; if 0394 moves,
 this rebases onto its tip.
+
+
+## Iteration 3 (2026-12-11 17:45 MST — Stephen's verdict)
+
+Stephen, on the Progress-1 shots: "I thought we were looking at the capital. Those both look like towns to me. and they look just the same as they did before." Criterion 4 fails as rendered.
+
+Iteration 3 requirements:
+1. Capital presence grander at phone 1×: scale the keep taller (~2× tile height); verify the square-centre crop did not cut the banners/walls that made the approved art read grand — re-crop if it did.
+2. Crown marker bigger and unmistakable at 1× phone, still zero chip collisions at all viewports/zooms.
+3. Crowded-capital proof: stacks ON the capital tile, mid-game board, capital identifiable in one glance at 1× (Stephen's Dec 10 screenshot condition).
+4. Deploy to preview; report preview md5 so Stephen judges in play.
+5. OpenCode reviews PR #14 (Nova/Newton quota-out; reviewer, never proof).
