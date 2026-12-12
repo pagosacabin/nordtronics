@@ -1,10 +1,11 @@
 ---
 task_id: "0404"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 notes: "Stephen direction Dec 10 2026 07:30 MST: terrain set has hills and mountains, add forests. Forest tile art Juno-generated, Stephen-approved 07:32 MST, staged at mailbox/files/0404/forest-tile.webp. Design frame (Juno, Stephen to confirm numbers at playtest): forest = cover terrain — defender combat bonus, movement cost to enter; distinct from hills (elevation). Ranged-cover interaction lands when catapults arrive (big-board round); this task implements forest for the current game."
 expect-reply-within: 6h
+claimed_by: "worker-B"
 ---
 
 # 0404 — Forest terrain: cover + movement cost
