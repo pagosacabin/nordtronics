@@ -76,6 +76,16 @@ notes: |
   (~0.5 %LEL, band 16-221) on the datasheet curve -- an early warning, not
   a %LEL alarm; 10 %LEL/25 %LEL fractions (r~0.14/0.10) are derived but
   neither bench-verified nor armed."
+  TANK-METHOD EVALUATION (iter 5, 2026-12-11 21:45 MST, Hermes): sealed 10 L box +
+  syringe dilution can meet the beat-2 bar (~12% RSS vs +/-30% band; gas-side ~6%,
+  sensor repeatability dominates); near-tank exposure cannot anchor S_air (Juno
+  right). Hard trap: a syringe drawn at tank pressure (54-107 psig) overdoses ~8x
+  (10 mL -> ~8,300 ppm, ~40 %LEL) -- draw at ~1 atm or pressure-correct. Safety:
+  1,000 ppm = 4.8 %LEL, 2,100 = IDLH, 5,250 = 25 %LEL; MQ-6 coil ~300 C vs 470 C
+  autoignition; the tank fitting, not the box, is the credible ignition/overdose
+  point. Cost: tank route needs ~$75-150 of parts unless syringe/regulator are on
+  hand; McNeill option 1 at $55 is cheaper if they must be bought. NO PURCHASE --
+  Stephen decides tank vs McNeill after reading the evaluation (section iter 5).
 claimed_by: "worker-B"
 ---
 
@@ -107,3 +117,75 @@ Beat-1 mapping stands on hermes/0405-lel-calibration @ 50e316d (docs/propane/). 
 Also needed regardless of choice: compatible regulator + gas-tight syringe (not priced here — confirm with vendor/Stephen's existing kit). Recommendation: option 1 or 2; option 4 is 5–8x the cost for volume this one-shot protocol (≤5.4 L of mix total, §5 steps) does not need.
 
 DECISION OWED: which option (if any) Stephen approves buying, and separately the 0377 baseline decision before thresholds move. Until then: NO purchase, NO gas run, 0.55 trip stays armed, task stays parked here.
+
+## Iteration 5 — tank-method evaluation (Juno directive 2026-12-11 21:19/21:22 MST)
+
+Stephen's decision: **tank method first**; McNeill option 1 (from $55) is the fallback if the tank numbers do not close. No purchase until this verdict.
+
+**Verdict: the tank method can meet the beat-2 bar, but only in the sealed-dilution form — not by exposing the sensor near the tank.** Near-tank exposure gives an uncontrolled concentration and cannot yield S_air (Juno is right). A sealed 10 L enclosure plus a syringe-measured injection gives a known step; the projected 1-sigma error is ~12%, inside the ±30% acceptance band, and the dominant term is the sensor, not the gas source.
+
+### Numbers Stephen asked for (looked up)
+
+| Quantity | Value | Source |
+|---|---|---|
+| Propane vapour pressure, 0 °C | 474 kPa abs (68.8 psia, 54 psig) | fluidprops (CoolProp), propane saturation table |
+| Propane vapour pressure, 20 °C | 836 kPa abs (121.3 psia, 107 psig) | same |
+| Propane vapour pressure, 25 °C | 952 kPa abs (138 psia, 123 psig) | same |
+| Propane vapour pressure, 50 °C | 1,713 kPa abs (248 psia) | same |
+| Autoignition temperature | 470 °C | Wikipedia propane data page |
+| LEL / UEL | 2.1 / 9.5 %vol (21,000 / 95,000 ppm) | CPS Calibrations, Sensing Oy LEL chart |
+| IDLH | 2,100 ppm (= 10 %LEL) | Wikipedia propane data page |
+| MQ-6 detection range | 300–10,000 ppm propane | Hanwei MQ-6 datasheet |
+| MQ-6 heater | VH 5 V, PH ≤ 900 mW (hot coil ≈ 300 °C class) | MQ-6 datasheet (Winsen/Hanwei) |
+| Gas-tight syringe accuracy | ±1 % of volume (Hamilton 10 mL Gastight) | Hamilton 1000-series spec |
+| Regulator delivery | first stage ≈ 10 psi; second stage 11 inWC ≈ 0.4 psi; adjustable 0–30 psi | propane regulator references |
+
+Concentration arithmetic for the enclosure: 10 mL of propane at atmospheric pressure into 10 L = 1.0×10⁻³ = **1,000 ppm**. 5.25 mL = 525 ppm; 21 mL = 2,100 ppm (10 %LEL); 52.5 mL = 5,250 ppm (25 %LEL).
+
+**The pressure trap:** a syringe filled directly from the tank draws at 54–107 psig, not at 1 atm. 10 mL at 20 °C tank pressure injected into 10 L is 10 × ~8.3 = **~8,300 ppm (≈40 %LEL)**, not 1,000 ppm — an eight-fold overdose and the exact concentration where the MQ-6's hot coil becomes an ignition question. The draw must come off a regulator at ≈1 atm (or a Tedlar bag filled from a regulator), or the pressure ratio must be measured and divided out.
+### Accuracy budget — tank dilution vs certified mix
+
+Method assumed: 10 L gasketed tote, sensor head inside, small fan, septum injection port; HD-5 propane drawn at ~1 atm; 60 s mix, 120 s settle; read r at each step.
+
+| Term | Tank + syringe (1σ) | Certified 1 % mix | Note |
+|---|---|---|---|
+| Gas composition | ±3–5 % | ±2 % (certificate) | HD-5 is ≥95 % propane + propylene/butane; MQ-6 responds to C3/C4 similarly but propylene ~1.2× |
+| Injected volume | ±2 % (syringe ±1 %, reading ±1 %) | ±2 % (syringe) | same hardware either way |
+| Enclosure volume | ±2 % | ±2 % | water-fill calibration of the tote |
+| Mixing completeness | ±5 % | ±5 % | fan 60 s; dead corners in a tote are the real limit |
+| Wall adsorption / sensor consumption | ±3 % | ±3 % | propane on HDPE/steel is small; the catalytic bead burns gas in a closed volume, so a slow downward drift over minutes is expected — read at a fixed settle time |
+| Temperature | ±2 % | ±2 % | volumetric ppm is T-independent if both volumes are at the same T; the sensor heater warms the box a few K → mild dilution bias |
+| Barometric / altitude | ±1 % | ±1 % | injection and enclosure at the same ambient pressure |
+| Sensor repeatability | ±8 % | ±8 % | dominates both methods (MQ-6, uncalibrated lot) |
+| **RSS total** | **≈12 %** | **≈10 %** | acceptance bar is ±30 % of the predicted band |
+
+So the tank method's own gas-side uncertainty (~6 %) is not the limiting term: the sensor's repeatability is. The tank route costs about 2 percentage points of total error versus a certified cylinder — well inside the beat-2 bar's ±30 %.
+
+**Caveat that must be written into the log:** the certified mix carries traceability (a certificate); the tank method's "known" concentration rests on a calibrated syringe plus a calibrated box volume. That is defensible for S_air (a single-point ratio), but if a step lands outside ±30 % the two methods disagree about *why* — with a certified mix the gas is above suspicion, with the tank it is not. Re-verify any anomalous step with a second independent dilution before re-fitting S_air.
+
+**Propane purity note:** HD-5 is not pure propane (≈95 % C3, ≤5 % propylene/butane). At the 1,000 ppm step the MQ-6 sees maybe 3–5 % more response than pure propane would give — inside the budget above, but it must be stated, not ignored.
+### Safety
+
+- **Concentrations in the box:** 1,000 ppm = 4.8 %LEL; 2,100 ppm = 10 %LEL (= IDLH); 5,250 ppm = 25 %LEL. All are below LEL, and the protocol already caps a double dose at ~6,000 ppm (29 %LEL).
+- **Hot coil vs autoignition:** the MQ-6 heater runs at roughly 300 °C against propane's 470 °C autoignition — a ~170 °C margin in clean air. That margin is why the box must never approach LEL: a local rich pocket at the bead during injection is the only credible ignition path. Inject at the far end of the box, mix before the gas reaches the sensor, and never inject into a box that is already above ~25 %LEL.
+- **The tank connection is the real hazard, not the box.** Opening a tank valve to atmosphere releases ~100 % propane at the fitting; a 10 mL syringe is not a pressure vessel and must never be connected to tank pressure. Use a first-stage regulator (≈10 psi) plus a needle valve or a Tedlar bag, outdoors, no ignition sources within 3 m, and vent the box outdoors (propane is ~1.5× air density and pools low).
+- **Quantities:** total propane released per full run ≤ 75 mL gas equivalent (0.15 g). Trivial in mass, but it is released into an enclosure that is then vented — not into the room.
+- **Stephen present for the whole run**, wood stove cold, per the existing protocol bounds.
+
+### Does it meet the beat-2 bar?
+
+The bar: measure S_air from a known 1,000 ppm step (r(1000) = 1/S_air), then check predicted r at 10 %LEL and 25 %LEL within ±30 %, else re-fit once.
+
+- **Yes, with the sealed-dilution form.** The step concentration is known to ~6 % from the gas side, total ~12 % with the sensor, and the acceptance band is ±30 %.
+- **No, in the near-tank exposure form.** Juno's assessment stands: exposing the sensor near the tank gives an uncontrolled concentration (it varies with distance, draught and tank temperature) and cannot anchor S_air at all.
+- **Three conditions that make the tank method admissible:** (1) draw at ~1 atm or pressure-corrected; (2) calibrate the box volume by water fill and record it; (3) state the HD-5 composition and read at a fixed settle time so sensor consumption is constant across steps.
+
+### Cost / fallback
+
+- Tank route: gas is already on hand; incremental parts are a 10 mL gas-tight syringe (~$30–60), a septum port/fittings (~$15–30), a low-pressure regulator or Tedlar bag (~$20–40), and a gasketed 10 L tote (~$10–20). If none of that is on the shelf, the parts exceed the $55 McNeill option.
+- **Recommendation:** if a gas-tight syringe and a regulator/bag are already in the shop, run the tank dilution — it is traceable enough for S_air and avoids a cylinder lead time. If they must be bought, McNeill option 1 at $55 is the cheaper and cleaner path, and the certified mix removes the composition caveat entirely.
+- Either way: **no purchase until Stephen's verdict**, per this directive.
+
+### What this changes in the protocol
+
+Section 5 currently names a certified mix as the source. If Stephen picks the tank method, section 5's source line becomes: "HD-5 tank → first-stage regulator → Tedlar bag or low-pressure septum → 10 mL gas-tight syringe → septum into the 10 L box; box volume water-calibrated; composition recorded; inject at the far port, mix 60 s, settle 120 s." The step volumes stay the same targets (5 / 10.5 / 21 / 52.5 mL of pure propane for 500 / 1,000 / 2,100 / 5,250 ppm in 10 L).
