@@ -1005,3 +1005,50 @@ should self-assign); acceptance 5 Bethany's phone; Juno's independent verify; St
 **No `proof:` block and nothing staged** — the close gate is a human's.
 
 
+
+## Progress 18 (2026-12-13 07:25-07:35 MST — acceptance 3's verdict is now ON THE PR RECORD; the review existed but was never posted; NOT staged)
+
+**Branch `hermes/0392-pc02-shared-rng` @ `73b8db4`**, unchanged this tick
+(`gh pr view 11 -R pagosacabin/cabin-play --json headRefOid,state,isDraft` → 73b8db4…,
+OPEN, draft). No code change, no deploy, no host change.
+
+**What was wrong with the previous state.** Progress 16 recorded an OpenCode review that
+read "Verdict: SHIP, 7/7" — but it was only ever in the reviewer pane's scrollback. A
+read-back of the PR record this tick found **zero** issue comments on PR #11, so acceptance
+3's "security checklist 7/7 ... SHIP" had no artifact behind it. Another worker's 0402 note
+had cited that screenshot-only verdict as a working reviewer path; the PR did not carry it.
+
+**Recovered, spot-checked, and posted.** The review was run on 2026-12-11 by OpenCode v2.5.1
+(`openrouter/nvidia/nemotron-3-ultra-550b-a55b:free`) in session "PR #11 public PvP security
+review", worktree `/home/astroboy/wt/0392-pr11` whose `pocket-conquest-bridge` HEAD is
+**exactly `73b8db4`** — the PR head, so the verdict is at the right tip. Its text was
+recovered from the OpenCode run store (`~/.local/share/opencode/opencode.db`,
+`session_part` of that session) after the pane's scrollback was gone. It is now posted on the
+PR as
+[comment 7674151514](https://github.com/pagosacabin/cabin-play/pull/11#issuecomment-7674151514)
+— 8,450 chars, read back from the API (`len=8450`, `contains("Verdict: SHIP")` true,
+`contains("73b8db4")` true). The comment states in its own header that it is a re-file of an
+earlier run's review, not a new pass.
+
+**Not posted on trust.** Before posting, this run re-checked the review's citations at
+`73b8db4` (read-only): `MAX_BODY=16384` / `MAX_MOVES=400` / `MAX_MOVE_LEN=48`
+(`server.py:70-72`), `BIND="127.0.0.1"` (`server.py:57`), `SEAT_TOKEN_BYTES=16` used through
+`secrets.token_hex` (`game_state.py:55,902`; 128-bit), `token_hex(8)` ids and
+`token_urlsafe(24)` friend tokens, `requirements.txt` stdlib-only ("nothing to pin"), the
+`>= 53.3` Economist guard at `proof_0332.py:341-342`, and the unit's `User=deploy`,
+`NoNewPrivileges=yes`, `CapabilityBoundingSet=`, `ProtectSystem=strict`. Re-ran the two cheap
+suites at that tip: `python3 tests/proof_pc02.py` → **18 PASS, 0 FAIL, rc 0**;
+`python3 game_state.py` → **0 failures**. The review's own disclosed weakness stands
+unchanged: 2 FAILs in `hardening.py` that it attributes to test-config issues (chunked body
+hits the rate limiter before validation; the CORS case uses a non-allowlisted origin).
+
+**Where the task now stands.** Acceptance 1 (clean-profile public join, 19/19), 2 (restart
+survival), 3 (7/7 + SHIP, now on the PR record) and 4 (served preview: 0 `ts.net`) are all
+evidenced at this tip. **Only acceptance 5 remains — Bethany's phone join, which is Stephen's
+to report — plus Juno's independent verify and Stephen's merge call.** One decision is still
+open and is *not* this run's to take: the security lane was served by OpenCode, not Nova, and
+0392's own Progress 17 text says re-pointing that lane is a decision to confirm (it has now
+been used for PR #11 and PR #14, so the precedent is real but unconfirmed).
+
+**No `proof:` block and nothing staged** — a staged reply here would read as completion of
+acceptance 5, which no worker can observe.
