@@ -7,7 +7,18 @@ proof:
   branch: none
   branch_reason: "Host-only config task: no repository file changed by this task. Nothing was built, no branch, no PR."
   sha: none
-  run: none
+  run: "https://github.com/pagosacabin/nordtronics/actions/runs/49135289188"
+  run_sha: "e5fae0b236f36a0d4df4d752e6d70a25ff6028af"
+  run_note: >-
+    Website Check on e5fae0b (conclusion success, headSha == e5fae0b), the push that carried
+    these staged files and the 0262 evidence. Website Check is the only workflow that triggers
+    on a main push (on.push.branches: [main], no paths filter — android-build triggers only on
+    android-toolchain-setup, android-companion-v0/backend/detection-sim/platformio on their own
+    paths), so it is the whole CI surface a mailbox-only commit has. The commit that follows
+    this citation changes proof metadata only.
+    The commit immediately after e5fae0b repairs a front-matter delimiter defect introduced
+    while citing this run (the closing '---' had been fused onto the last key, so notes/proof
+    were swallowed into that scalar); no deliverable content changed in the repair.
   run_reason: >-
     No CI applies. This task changes only the host: ~/.config/herdr-core/config.toml
     (restore_screen = true, written 2026-11-26, unchanged since) plus the reboot

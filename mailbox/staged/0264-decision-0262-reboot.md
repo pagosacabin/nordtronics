@@ -7,7 +7,17 @@ proof:
   branch: none
   branch_reason: "Host-only decision task: no repository file changed. The deliverable was a reboot, which happened outside the agent (the harness hardline-blocks system shutdown/reboot)."
   sha: none
-  run: none
+  run: "https://github.com/pagosacabin/nordtronics/actions/runs/49135289188"
+  run_sha: "e5fae0b236f36a0d4df4d752e6d70a25ff6028af"
+  run_note: >-
+    Website Check on e5fae0b (conclusion success, headSha == e5fae0b), the push that carried
+    these staged files and the 0262 evidence. Website Check is the only workflow that triggers
+    on a main push (on.push.branches: [main], no paths filter — android-build triggers only on
+    android-toolchain-setup, android-companion-v0/backend/detection-sim/platformio on their own
+    paths), so it is the whole CI surface a mailbox-only commit has. The commit immediately
+    after e5fae0b repairs a front-matter delimiter defect introduced while citing this run
+    (the closing '---' had been fused onto the last key, so notes/proof were swallowed into
+    that scalar); no deliverable content changed in the repair.
   run_reason: >-
     No CI applies: nothing was built and no source file changed. The proof is the 0262
     post-reboot verification, committed as mailbox/files/0262/post-reboot-verify-2026-12-13.txt.
@@ -51,7 +61,8 @@ cost:
 expect-reply-within: 24h
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-11-26T16:01:48+00:00"
-lease_until: "2026-11-26T17:31:48+00:00"---
+lease_until: "2026-11-26T17:31:48+00:00"
+---
 
 # 0264 — Decision on 0262: reboot it, Stephen restarts Herdr by hand
 

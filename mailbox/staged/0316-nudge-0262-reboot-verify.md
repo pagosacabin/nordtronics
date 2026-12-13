@@ -8,7 +8,17 @@ proof:
   branch: none
   branch_reason: "Read-only verification nudge: no repository file changed apart from this reply and the committed evidence."
   sha: none
-  run: none
+  run: "https://github.com/pagosacabin/nordtronics/actions/runs/49135289188"
+  run_sha: "e5fae0b236f36a0d4df4d752e6d70a25ff6028af"
+  run_note: >-
+    Website Check on e5fae0b (conclusion success, headSha == e5fae0b), the push that carried
+    these staged files and the 0262 evidence. Website Check is the only workflow that triggers
+    on a main push (on.push.branches: [main], no paths filter — android-build triggers only on
+    android-toolchain-setup, android-companion-v0/backend/detection-sim/platformio on their own
+    paths), so it is the whole CI surface a mailbox-only commit has. The commit immediately
+    after e5fae0b repairs a front-matter delimiter defect introduced while citing this run
+    (the closing '---' had been fused onto the last key, so notes/proof were swallowed into
+    that scalar); no deliverable content changed in the repair.
   run_reason: >-
     No CI applies: the task is an observation of the host (herdr state after a reboot) and a
     staging action. Evidence is committed under mailbox/files/0262/.
@@ -47,7 +57,8 @@ cost:
 expect-reply-within: 6h
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-12-02T05:47:45+00:00"
-lease_until: "2026-12-02T07:17:45+00:00"---
+lease_until: "2026-12-02T07:17:45+00:00"
+---
 
 # 0316 — Nudge: verify restore_screen kept the pane across the reboot, stage 0262
 
