@@ -46,6 +46,16 @@ cost:
   rates_used: "not applicable -- per-call usage is not exposed to this harness"
   cost_usd: unknown
 notes: |
+  ITERATION 10 WORKED 2026-12-13 (branch hermes/0377-propane-alarm-logic @ 63c1bcf) -- see
+  "## Iteration 10 run report" at the end of this file. Headline: the Dec 11 07:22 "nuisance
+  trip" was the rig's own Bench Inject A0 (0.90 V from 07:22:06.78 to 07:24:11.71); the raw
+  ADS A0 never moved (0.3142-0.3264 V) and the parked channels stayed flat, so it was neither
+  gas nor a glitch, and the shipped hysteresis (trip 0.55 / reset 0.75 + 20 s mean +
+  latch-until-ack) did exactly what it is specified to do. No firmware change, no flash, no
+  threshold or state change; the rig is still disarmed (since Dec 11 21:51Z). Still no proof
+  block and nothing staged: what remains is Stephen's call on compensation vs a fixed R0, the
+  R0-display fix riding the next firmware edit, and re-arming.
+
   DECISION OWED — parked for a decision; NO proof block, nothing staged. Iteration 5 asked for the
   close ("all six criteria met"), and the physical parking half is now genuinely closed — but the
   rig's own 11 h record contradicts the premise behind criterion 1: the clean-air baseline is NOT
@@ -308,3 +318,79 @@ Do this, in order:
 5. R0 verdict from iteration 9 is still owed — deliver it with this iteration or state why it waits.
 
 Constraints: no threshold changes that weaken the LEL intent without stating the ppm consequence (coordinate numbers with 0405). Firmware change goes through the normal build/flash path; report the new version string.
+
+
+## Iteration 10 run report — 2026-12-13 13:20-14:15 MST: NOT STAGED, no proof block
+
+**Branch `hermes/0377-propane-alarm-logic` @ `63c1bcf`** (pushed, `git ls-remote`
+confirms the tip). Docs/analysis only: `propane-shootout/README-0377.md`,
+`logs-0377/04-event-2026-12-11-analysis.txt`, `logs-0377/05-event-2026-12-11-entities.txt`,
+`logs-0377/replay_0377_event.py`. **No firmware change, no flash, no threshold change, no
+arm/disarm** — the rig was found disarmed and left disarmed. cabin-play has no `.github/`,
+so there is no CI run to cite (`ls .github/workflows` -> no such directory).
+
+**Why this tick resumed a parked file.** Iteration 10 (Stephen, Dec 11 09:21 MST) was filed
+*after* the DECISION OWED and had never been run: no run report existed after it, and its
+instructions ("find the event, classify it, then harden if needed, deliver the R0 verdict")
+are the decision that was owed. That is the rule-6/rule-34 exception in practice — the
+decision arrived, so the work is the work.
+
+**Item 1 — the event, from HA recorder history (local MST):**
+07:22:06.78 `number...bench_inject_a0` -1.0 -> **0.9**; 07:22:10.05 `alarm_enabled` off -> on;
+07:22:13 trip "ratio 0.54 <= 0.55"; 07:22:41 ACK -> "quiet 60 s" at ratio 0.27;
+07:23:41 "quiet ended, gas still present: RE-SOUND ratio 0.27"; 07:23:47 disarm;
+07:24:11.71 inject back to -1.0. Rs 63.6 -> 32.96 -> 18.27 -> **16.46** kOhm and back to 63.4.
+Duration below the trip line ~2 min (07:22:13-07:24:11), shape = step, not a spike.
+
+**Item 2 — classification: BENCH INJECTION. Not atmosphere, not an electrical transient.**
+- Raw `ADS A0` never moved: 0.3142-0.3264 V across 07:19-07:25 (0.3217 at 07:22:12,
+  0.3150 at 07:22:32, 0.3227 at 07:22:42), while `A0 Averaged` went 0.3235 -> 0.5542 ->
+  0.8424 -> 0.9000 -> 0.3243. The override branch replaces the sample *before* the averaging
+  buffer, so this is the override and only the override.
+- Parked channels A1/A2/A3 stayed flat at 0.034-0.038 V through the event -> no supply or
+  common-mode disturbance (which is what a transient would have produced).
+- Recovery was a STEP back to the pre-event level (63.4 kOhm, identical to 07:22:05) one
+  window after the inject was cleared; a gas cloud clears by dilution, not by an instant step.
+- The 20 s window computes an **arithmetic mean** (`sum/n` over `a0_buf`), not a median.
+
+**Item 3 — hysteresis: already present, no change made (and none warranted for this event).**
+Trip 0.55 / reset 0.75 (a 20-point band), tunable 20 s averaging, latch-until-ack with a
+60 s quiet window. The recorded trip -> ACK -> quiet -> RE-SOUND -> disarm is that policy
+working exactly as specified. Both branches of the iteration-10 instruction ("if transient",
+"if real atmosphere") have no subject here. **Disclosed weakness for a decision, not fixed:**
+the mean lets a single deep outlier pull the average across the line; recommend a selectable
+mean/median mode with the next firmware edit (any edit must be flashed and re-proven on the
+rig, which is why it is not hand-edited in tonight).
+
+**Item 4 — replay of the recorded shape through the shipped logic** (`replay_0377_event.py`):
+trip 07:22:14 (rig 07:22:13), ACK 07:22:41 (07:22:41), RE-SOUND 07:23:41 (07:23:41),
+disarm 07:23:48 (07:23:47) — every transition within 1 s. The device's behaviour is fully
+explained by the committed logic; nothing anomalous happened.
+
+**Item 5 — R0 verdict (iteration 9), delivered.** Hourly clean-air medians, night windows
+00:00-07:00 MST: **Dec 10 69.4 / Dec 11 62.9 / Dec 12 66.4 / Dec 13 70.2 kOhm** — non-monotone,
+oscillating within ~±6 % of ~67 kOhm, so **burn-in maturity is CLOSED (case a)**. But the
+task's `<5 % drift over 4 h` gate is still met by no window: one night window spans
+60.1-81.0 kOhm (35 %), and daily ranges reach 36.5-76.6 (Dec 10). That is **case (c):
+temperature/environment-dominated**. A fixed R0 cannot be honest until temperature/humidity is
+compensated — BME280 on the existing I2C bus plus a rolling baseline, i.e. 0405's compensation
+question. More burn-in will not fix it.
+Arithmetic consequence today: internal R0 61.0679, clean-air Rs ~70.3 (ratio 1.15) -> the trip
+line (Rs <= 33.59) sits at **48 % of today's clean air**, i.e. more sensitive than the 55 %
+spec, not less. A cold morning that puts clean air near 40 kOhm would put the trip line inside
+normal drift — that is the false-trip risk, and the argument for compensation.
+
+**Declared defect, not fixed: `R0 Baseline` reads 0.0 after every reboot** (14:04:37Z and
+2026-12-13T02:15:54Z) while the alarm keeps using the restored 61.0679 — proven by the ratio
+(Rs 64.09 / 61.0679 = 1.05 at 07:20), not by the number entity. An operator who trusts that
+0.0 and presses "Capture Baseline" would re-baseline onto the current Rs. Three-line fix
+(on_boot publish of `r0_number` from the restored global), queued with the next firmware change
+so it is flashed and proven rather than asserted.
+
+**Decision owed (Stephen / Juno):**
+1. Compensation vs fixed R0 — approve the BME280 + rolling-baseline route (0405 coordinates the
+   numbers), or accept a fixed R0 in writing with the 48 %-of-clean-air consequence stated.
+2. Whether the R0-Baseline display fix ships with the next firmware edit (it should).
+3. Re-arm: the rig is disarmed since Dec 11 21:51Z and nothing in this run re-armed it.
+Nothing is staged: criteria that need a flash (any new logic) or Stephen's call (compensation,
+re-arm) are not this tick's to declare.
