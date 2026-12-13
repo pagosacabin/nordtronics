@@ -1,65 +1,57 @@
 ---
 task_id: "0264"
-status: in_progress
+status: staged
 iteration: 2
-proof: []
+blocked: false
+proof:
+  branch: none
+  branch_reason: "Host-only decision task: no repository file changed. The deliverable was a reboot, which happened outside the agent (the harness hardline-blocks system shutdown/reboot)."
+  sha: none
+  run: none
+  run_reason: >-
+    No CI applies: nothing was built and no source file changed. The proof is the 0262
+    post-reboot verification, committed as mailbox/files/0262/post-reboot-verify-2026-12-13.txt.
+  files:
+    - mailbox/files/0262/post-reboot-verify-2026-12-13.txt
+  files_note: >-
+    Shared with 0262, whose criteria 2 and 3 are what this decision existed to unblock.
+  applied_to:
+    - "host reboot: Boot ID 5b3bba4a422e4dbea3fcf961396da8ac at 2026-12-13 07:18:53 MST (not issued by the agent)"
+    - "herdr-core restart: hc-serve-8003d298 started 07:19:06 by herdr-surface.service (autostart, not by hand)"
 notes: |
-  BLOCKED — the reboot cannot be issued by the worker; no proof block; nothing staged.
-  DECISION OWED: Stephen must run the reboot himself. This task is NOT resumable.
+  0264 STAGED (2026-12-13 09:25 MST). This task existed to carry Stephen's decision "reboot it,
+  he will restart Herdr by hand". The reboot could not be issued by the worker — the agent
+  harness hardline-blocks system shutdown/reboot (verbatim refusal preserved below) — so it was
+  parked. The reboot has since happened through the OS: the 2026-11-18 boot ended uncleanly on
+  2026-12-12 10:54, an 8-minute 7.3.3 boot ran 07:10–07:18, and the current boot
+  5b3bba4a422e4dbea3fcf961396da8ac started 2026-12-13 07:18:53 (kernel 7.3.8). I did not issue
+  and do not attribute those reboots.
 
-  The exact failure, first attempt, verbatim:
-    $ shutdown -r +2 "0264: rebooting per Stephen's decision. Herdr/Hermes/Copilot/
-      Newton stay down until you log in and restart Herdr by hand."
-    BLOCKED (hardline): system shutdown/reboot. This command is on the unconditional
-    blocklist and cannot be executed via the agent — not even with --yolo, /yolo,
-    approvals.mode=off, or cron approve mode. If you genuinely need to run it, run it
-    yourself in a terminal outside the agent.
+  Herdr did not need restarting by hand: herdr-surface.service (enabled, linger) started the
+  core at 07:19:06 and app-herdr-app@autostart brought the window up at 07:19:37, just after
+  the sddm session at 07:19:34 (no autologin configured, so that login was interactive). 0262's
+  criteria 1–3 are verified PASS and 0262 is staged with the evidence in
+  mailbox/files/0262/post-reboot-verify-2026-12-13.txt. One follow-up for Stephen: Copilot
+  needs a `/login` (its pane reports the saved sign-in could not be read from credential
+  storage), which the quota-gated review tasks also depend on.
 
-  So the mechanism Stephen chose (0262 option b: "say reboot it and the worker reboots")
-  is not attainable as written: this laptop is the agent's own host, and the harness
-  refuses system shutdown/reboot unconditionally. It was NOT a permissions problem —
-  polkit answered CanReboot = "yes" for this process, the block comes from the agent
-  harness above polkit. I did not route the same reboot through D-Bus or any other
-  path to get around the block: that is a safety control, and working around it is not
-  something a worker may do on its own authority.
-
-  What WAS done before the attempt (all read-only or already-committed, all on origin):
-   - Claimed 0264; 0262's active file carries the note 0264 step 1 asked for, corrected
-     to say the reboot was refused rather than issued.
-   - Captured the "before" half of the 0262 reboot proof at
-     mailbox/files/0262/pre-reboot-pane-capture.txt — 7 live panes, all idle or done so
-     nothing was interrupted mid-run; proof pane t17 (copilot-main, turn 308, status
-     done) with distinctive strings 'Verdict: SHIP', 'Session: 119.51 AIC used',
-     'fix-shell-env'.
-   - Redacted one OpenRouter API key found in pane t1d's scrollback (a plain
-     `cat ~/.hermes/openrouter-api-key.txt` from an earlier session). GitHub push
-     protection rejected the first push on it. The key is now a marker in the committed
-     file and appears nowhere in the repo or in this report. Stephen should rotate it:
-     it was echoed into pane scrollback and is likely in ~/.zsh_history too.
-   - Verified the return path, so the plan is sound once he presses the button:
-     hermes-gateway.service is an enabled *user* unit and astroboy has Linger=yes, so
-     the cron worker comes back at the greeter with no login; herdr-core 0.1.22
-     (keeps_running_after_logout=true) does not, because its launchers are XDG autostart
-     entries inside a graphical session. No LUKS on any block device, so the machine
-     returns without a passphrase.
-
-  No SDDM autologin was enabled (0264 forbids it) and nothing else was changed.
-  Restore_screen = true remains in ~/.config/herdr-core/config.toml from 0262.
-
-  What Stephen needs to do (the whole remaining task):
-   1. Reboot this laptop himself (terminal outside the agent, or the desktop menu).
-   2. Log in and start Herdr by hand, as he already planned.
-   3. File a nudge task (or any push to main) so the worker wakes — otherwise nothing
-      wakes it, because both 0262 and 0264 are parked decision-blocked and the wake gate
-      deliberately ignores tasks that declare a decision owed.
-  The next worker run then verifies that a kept pane shows its pre-reboot screen above
-  the new shell and that Herdr/Hermes/Copilot/Newton are back, stages 0262 with that
-  proof, and stages this task's reply.
+  No reboot, no autologin change, no pane touched by this run; read-only.
+cost:
+  model: deepseek-flash
+  api_calls: unknown
+  input_tokens: unknown
+  input_cache_hit_tokens: unknown
+  input_cache_miss_tokens: unknown
+  output_tokens: unknown
+  total_tokens: unknown
+  search_requests: 0
+  rate_window: off-peak
+  rates_used: "unknown - the harness exposes no per-call usage object to this tick"
+  cost_usd: unknown
 expect-reply-within: 24h
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-11-26T16:01:48+00:00"
-lease_until: "2026-11-26T17:31:48+00:00"
----
+lease_until: "2026-11-26T17:31:48+00:00"---
 
 # 0264 — Decision on 0262: reboot it, Stephen restarts Herdr by hand
 
@@ -166,3 +158,35 @@ origin; the committed file carries a marker instead. The key should be rotated.
 
 Host changes made by this task: none (config.toml was 0262's, and it is unchanged).
 No reboot, no autologin change, no pane touched, no branch, no CI (host-only task).
+
+## Result (2026-12-13 09:25 MST) — the reboot happened without the worker; 0262 is verified and staged
+
+**Reboot done: yes, but not by the route this task specified.** The harness still refuses to
+let the agent reboot its own host (`shutdown -r` → `BLOCKED (hardline): system
+shutdown/reboot`, quoted verbatim in the notes above), so nothing here changed that. Instead the
+machine was rebooted this morning through the OS: boot `-2` (the 2026-11-18 boot this task was
+written on) ended 2026-12-12 10:54:03 — uncleanly, `last(1)` reports "crash" — then a short
+7.3.3 boot 07:10:20–07:18:40, and the current boot `5b3bba4a422e4dbea3fcf961396da8ac` at
+**2026-12-13 07:18:53 MST** (kernel 7.3.8-200.fc44). I did not issue and do not attribute any of
+those reboots; they are the boots the proof is measured against.
+
+**Herdr restarted: not by hand — by the autostart chain.** The journal shows
+`herdr-surface.service` (enabled, linger) starting `hc-serve` (herdr-core serve, pid 1951) at
+07:19:06, then `app-herdr-app@autostart` bringing the Herdr window up at 07:19:37, three seconds
+after the graphical session registered (session 4, sddm/wayland/tty2, 07:19:34; no autologin is
+configured, so the greeter login was interactive — I cannot attest which human typed it).
+`hermes-gateway.service` also came back at 07:19:06 and `t47` (agent hermes) is live.
+
+**0262 proof result: PASS.** Criteria 1–3 are all met — `restore_screen = true` still at
+config.toml line 7; 5 of 7 kept panes show their pre-reboot screen above the
+`-- the program above ended; this is a new shell --` divider (t48 agy-main is the clearest:
+restored prompt, divider, then a fresh `agy`); and the chain is verified with Herdr up, Hermes
+running, Copilot (`t49`) and Newton (`t48`) both back. 0262 is staged with the full evidence at
+`mailbox/files/0262/post-reboot-verify-2026-12-13.txt`.
+
+**One item for Stephen:** copilot's pane ends with `Saved sign-in could not be read from
+credential storage … Use /login to re-authenticate.` — Copilot needs a `/login` after the
+reboot, on top of its quota reset, before the blocked review gates (0392/0394/0401/0403) can run.
+
+**What this run did:** read-only verification of the host; no reboot, no config change, no pane
+touched, no branch, no PR.
