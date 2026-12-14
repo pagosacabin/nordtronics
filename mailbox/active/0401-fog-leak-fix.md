@@ -11,7 +11,8 @@ notes: |
       PROGRESS 2 (2026-12-14 11:30 MST, iteration 2): war-log leak FIXED per the 2026-12-14 decision, in the same PR #13 -- branch hermes/0401-fog-leak-selection @ c07564b (origin verified; PR #13 headRefOid = c07564b, base hermes/0394-runtime-split, OPEN draft). Rule chosen and stated: renderLog() in js/03-view.js drops any engine log line whose text names a tile the human side has not revealed -- no placeholder, no count, no id. It reads the engine's own text at paint time, so js/02-engine.js is untouched (0364 engine-identity check clean). proof_0401_fog_select.py: g1 flipped from the OPEN DEFECT to pass; g2 = the gate is per tile (a move names both ends, revealing only the source keeps the line hidden); g3/g4 controls (every named tile revealed with fog on / fog off -> the same line renders). Fixed page 19 checks 0 failures; base 9d17916 fails g1 and g2 (names:true, 14 lines vs 3), so the case discriminates. Regressions: proof_0354_undo ALL PASS, proof_0351_engine ALL PASS (one random-dice t7 failure on the first run, 3/3 pass on repeat, engine untouched), proof_0364_code_validation ALL PASS, proof_0369_board 50/0, proof_0374_pieces 93/0, proof_0367_drama ALL CHECKS PASS, proof_0378_merge 52/0; node --check clean. Evidence comment posted on PR #13: https://github.com/pagosacabin/cabin-play/pull/13#issuecomment-7710314669. NOT staged, no proof block: the remaining blockers are unchanged -- Nova review gate (SHIP required by criterion 3) and Stephen's phone check (criterion 4).
       PROGRESS 3 (2026-12-14 14:00-15:00 MST, iteration 2): peer review done by OpenCode covering the Nova seat (Nova/Copilot pane logged out + monthly quota to 2027-01-02 per 0416; OpenCode named as the reviewer seat in 0420/0421 filed Dec 14). Verdict FIX at c07564b (comment 7714262619, 2 MAJOR + 14 MINOR + 3 NIT). Both MAJORs fixed at 4cc98ff: town-growth war-log line now carries its tile id on its own line per town; reach highlight + tap gate use moveDestinationsView (as-seen reach). proof_0401_fog_select.py 23 checks 0 failures; pre-fix build fails h1/h2/i2. Response comment 7714498036. NOT staged: criterion 4 (Stephen's phone check) remains.
   PROGRESS 4 (2026-12-14 15:00 MST, iteration 2): round-2 OpenCode review of 4cc98ff posted (PR #13 comment 7715528129, session ses_d898a5362ffeu1SwLZVIA38OpA resumed after the 14:00 tick ended mid-review) -> Verdict: FIX. Both round-1 MAJORs confirmed resolved; one NEW MAJOR: with Logistics, a hidden defender on the intermediate tile leaves a revealed 2-tile destination highlighted (view reach) whose tap doMove refuses (true reach), so the tap is a silent no-op and itself an oracle for the hidden defender. Reproduced by probe (mailbox/files/0401/probe-0401-tap-oracle.{py,log}). DECISION OWED: the coherent fix (fall through to the first step of the ordered path, as the AI's 0371 fallback does) is a human interaction/rules change, outside this task's 'render/inspector gating only, no balance changes' constraint. NOT staged, no proof block; blocked: true.
-blocked: true
+      DECISION 2026-12-14 15:44 MST (Juno relaying Stephen) -- RESOLVED: NO fall-through fix. Stephen's rule: you move only as far as you can see, even with Logistics. Fix is render-gating inside the original constraint: do not highlight a 2-tile destination when any tile on its path is fogged, even if the destination is revealed by another unit/town; highlight only when every path tile is revealed. Criterion 4 (Stephen's phone check) still owed after. See the Decision section at the end of this file.
+blocked: false
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-12-11T21:47:36+00:00"
 expect-reply-within: 6h
@@ -264,3 +265,21 @@ verdict after the MAJOR is settled.
 
 **Evidence committed:** `mailbox/files/0401/review-opencode-4cc98ff-round2.md`,
 `probe-0401-tap-oracle.py`, `probe-0401-tap-oracle.log`. PR #13 comment: 7715528129.
+
+## Decision — 2026-12-14 15:44 MST (Juno relaying Stephen)
+
+**NO fall-through fix. Option (a) above is rejected.**
+
+Stephen's rule: *you move only as far as you can see, even with Logistics.* The fix is
+render-gating, inside this task's original constraint (preview only, no engine/bridge/balance
+changes):
+
+- Do **not** highlight a 2-tile destination when **any tile on its path is fogged** for the
+  human side — even if the destination itself is revealed by another unit or a town.
+- Highlight the destination **only when every tile on the path is revealed**.
+
+No tap fall-through to the first step of the ordered path, and no change to what a tap does;
+the phantom highlight is removed at the render gate instead. This resolves the DECISION OWED
+in Progress 4: the task is unblocked (`blocked: false`) for implementation; a round-3 review
+verdict is still needed under criterion 3, and **criterion 4 (Stephen's phone check) is still
+owed after the fix**.
