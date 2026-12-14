@@ -1,10 +1,11 @@
 ---
 task_id: "0419"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 expect-reply-within: 6h
 notes: ""
+claimed_by: "worker-B"
 ---
 
 # 0419 — Roll Desktop Inbox delivery to remaining cron jobs
