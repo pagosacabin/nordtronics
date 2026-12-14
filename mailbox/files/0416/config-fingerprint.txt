@@ -1,0 +1,27 @@
+# Config model/fallback sections (no secrets) extracted at 2026-12-14T16:56:56.236670+00:00
+
+## /home/astroboy/.hermes/config.yaml  mtime=2026-12-11T21:16:40.048025+00:00
+model: {"default": "openrouter/free", "provider": "openrouter"}
+fallback_providers: [{"provider": "deepseek", "model": "deepseek-flash"}]
+moa.presets: ["deepseek-review", "default"]
+delegation: {"worktree_isolation": true, "auto_resume": true, "backends": {"model_map": {"options": [{"name": "fast", "description": "routine work: file ops, sweeps, formatting, simple edits", "provider": "deepseek", "model": "deepseek-flash"}, {"name": "deep", "description": "hard reasoning: debugging, design trade-offs, code review", "provider": "deepseek", "model": "deepseek-v4-pro"}], "default": "fast"}},
+
+## /home/astroboy/.hermes/profiles/cronrunner/config.yaml  mtime=2026-12-12T00:18:47.698177+00:00
+model: {"default": "openrouter/free", "provider": "nvidia", "base_url": "https://integrate.api.nvidia.com/v1"}
+fallback_providers: [{"provider": "openrouter", "model": "deepseek/deepseek-v4.1-flash"}, {"provider": "nous", "model": "deepseek/deepseek-v4.1-flash"}, {"provider": "openrouter", "model": "nvidia/nemotron-3-ultra-550b-a55b:free"}]
+cron: {"model": "deepseek-flash"}
+delegation: {"auto_resume": true}
+
+## /home/astroboy/.hermes/profiles/tim/config.yaml  mtime=2026-12-11T16:00:11.210120+00:00
+model: {"default": "nvidia/nemotron-3.5-lightning-30b-a3b", "provider": "nvidia", "base_url": "https://integrate.api.nvidia.com/v1"}
+fallback_providers: null
+
+## cronrunner jobs (id | name | model | provider | enabled)
+c0be50a686c6 | Mailbox worker (DeepSeek) Mon-Thu | deepseek-flash | deepseek | enabled=True | last_status=ok | schedule=*/15 * * * 1-4
+0b32bc199a4e | Mailbox poll (Nvidia) | nvidia/nemotron-3.5-lightning-30b-a3b | nvidia | enabled=False | last_status=ok | schedule=*/15 * * * *
+5c1532977f15 | Mailbox worker (DeepSeek) Sun | deepseek-flash | deepseek | enabled=True | last_status=ok | schedule=*/15 * * * 0
+7aff6948c2c1 | Mailbox worker (DeepSeek) Fri | deepseek-flash | deepseek | enabled=True | last_status=ok | schedule=*/15 * * * 5
+8b1c9e1323c5 | Mailbox worker (DeepSeek) Sat | deepseek-flash | deepseek | enabled=True | last_status=error | schedule=*/15 * * * 6
+892982733bba | Upwork lead sweep (read-only) 5AM MDT | deepseek-flash | deepseek | enabled=True | last_status=ok | schedule=0 5 * * *
+fd5302421a30 | crew-vault-librarian | None | None | enabled=True | last_status=ok | schedule=0 17 * * 0
+b2e4c8a19d0b | Mailbox worker-B (OpenRouter free rotation) Mon-Fri | openrouter/free | openrouter | enabled=True | last_status=ok | schedule=*/15 * * * 1-5

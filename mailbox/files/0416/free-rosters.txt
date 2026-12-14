@@ -1,0 +1,82 @@
+# OpenRouter :free models at 2026-12-14T16:56:55.849948+00:00
+# 13 free models
+google/gemma-4-26b-a4b-it:free | ctx 262144 | tools=yes
+google/gemma-4-31b-it:free | ctx 262144 | tools=yes
+liquid/lfm-3-1.7b:free | ctx 262144 | tools=yes
+meta/muse-ember-1.1:free | ctx 1048576 | tools=yes
+nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free | ctx 256000 | tools=yes
+nvidia/nemotron-3-ultra-550b-a55b:free | ctx 1000000 | tools=yes
+nvidia/nemotron-3.5-lightning:free | ctx 1000000 | tools=yes
+nvidia/nemotron-3.5-super-vl:free | ctx 1000000 | tools=yes
+recursive/flint-v1.1:free | ctx 262144 | tools=yes
+scaledown/toolcall:free | ctx 1000000 | tools=yes
+z-ai/glm-5.3:free | ctx 1048576 | tools=yes
+~recursive/flint-latest:free | ctx 262144 | tools=yes
+~z-ai/glm-latest:free | ctx 1048576 | tools=yes
+
+# NVIDIA integrate.api.nvidia.com/v1/models (Bearer key from env), 33 models, 0 Qwen ids
+nv: bigcode/starcoder2-15b
+nv: fastino/gliner2-pii
+nv: google/gemma-3-12b-it
+nv: google/gemma-3-4b-it
+nv: minimaxai/minimax-m3.1-flash
+nv: mistralai/mistral-large-4-1t-a52b
+nv: moonshotai/kimi-k3.1-pro
+nv: nvidia/ai-synthetic-video-detector
+nv: nvidia/cosmos-reason2-8b
+nv: nvidia/embed-qa-4
+nv: nvidia/ising-calibration-1.5-31b
+nv: nvidia/llama-3.1-nemoguard-8b-topic-control
+nv: nvidia/llama-3.1-nemotron-safety-guard-8b-v3
+nv: nvidia/llama-3.2-nemoretriever-1b-vlm-embed-v1
+nv: nvidia/llama-3.2-nv-embedqa-1b-v1
+nv: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
+nv: nvidia/nemotron-3-ultra-550b-a55b
+nv: nvidia/nemotron-3.5-bolt-e4b
+nv: nvidia/nemotron-3.5-content-safety
+nv: nvidia/nemotron-3.5-embed-1b
+nv: nvidia/nemotron-3.5-embed-8b
+nv: nvidia/nemotron-3.5-lightning-30b-a3b
+nv: nvidia/nemotron-3.5-super-vl-120b-a12b
+nv: nvidia/nv-embedqa-mistral-7b-v2
+nv: nvidia/nvclip
+nv: nvidia/riva-translate-4b-instruct-v2
+nv: perplexity-ai/pplx-decider-v1.3
+nv: poolside/laguna-xs-2.1
+nv: snowflake/arctic-embed-l
+nv: stepfun-ai/step-5-preview
+nv: thinkingmachines/inkling-2-mini
+nv: thinkingmachines/inkling-2-small
+nv: z-ai/glm-5.3-flash
+
+# OpenCode (Zen provider + google) `opencode models` at 2026-12-14T16:56:56.236365+00:00
+# 29 ids, 0 Qwen ids
+oc: google/deep-research-max-preview-04-2026
+oc: google/deep-research-preview-04-2026
+oc: google/gemini-2.5-flash-lite
+oc: google/gemini-3-flash-preview
+oc: google/gemini-3.1-pro-preview
+oc: google/gemini-3.1-pro-preview-customtools
+oc: google/gemini-3.5-flash-lite
+oc: google/gemini-3.6-flash
+oc: google/gemini-3.8-flash
+oc: google/gemini-4-carbon
+oc: google/gemini-4-hydrogen
+oc: google/gemini-4-neon
+oc: google/gemini-flash-latest
+oc: google/gemini-flash-lite-latest
+oc: google/gemini-pro-latest
+oc: google/gemini-robotics-er-2-preview
+oc: google/gemma-4-26b-a4b-it
+oc: google/gemma-4-31b-it
+oc: opencode/big-pickle
+oc: opencode/deepseek-v4.1-flash-free
+oc: opencode/flint-v1.1-free
+oc: opencode/hy4-flash-free
+oc: opencode/iceman-free
+oc: opencode/mimo-v2.6-flash-free
+oc: opencode/muse-ember-1.1-free
+oc: opencode/nemotron-3.5-lightning-free
+oc: opencode/nemotron-3.5-super-vl-free
+oc: opencode/subq-savant-1.4-free
+oc: opencode/tidepool-alpha-free

@@ -1,0 +1,33 @@
+# OpenRouter generations audited via GET /api/v1/generation?id=<id>
+# ids harvested from 'API call #' log lines with provider=openrouter in
+# ~/.hermes/logs/agent.log{,.1} and ~/.hermes/profiles/cronrunner/logs/agent.log{,.1},
+# 2026-12-11 .. 2026-12-14 (log-local date). 378 unique generation ids, 0 lookup errors.
+# seat  log-date  model  calls  total_cost_usd
+cronrunner 2026-12-11 liquid/lfm-3-1.7b-20261106:free                               8 0.000000
+cronrunner 2026-12-11 meta/muse-ember-1.1-20261208:free                           165 0.000000
+cronrunner 2026-12-11 nvidia/nemotron-3-nano-omni-30b-a3b-reasoning-20260428:free    7 0.000000
+cronrunner 2026-12-11 nvidia/nemotron-3-ultra-550b-a55b-20260604:free              13 0.000000
+cronrunner 2026-12-11 nvidia/nemotron-3.5-lightning-20260807:free                  13 0.000000
+cronrunner 2026-12-11 nvidia/nemotron-3.5-super-vl-20261015:free                    6 0.000000
+cronrunner 2026-12-11 recursive/flint-v1.1-20261202:free                            8 0.000000
+cronrunner 2026-12-13 deepseek/deepseek-v4.1-flash-20260910                        18 0.025551
+cronrunner 2026-12-14 liquid/lfm-3-1.7b-20261106:free                               2 0.000000
+cronrunner 2026-12-14 meta/muse-ember-1.1-20261208:free                            15 0.000000
+cronrunner 2026-12-14 nvidia/nemotron-3-nano-omni-30b-a3b-reasoning-20260428:free    1 0.000000
+cronrunner 2026-12-14 nvidia/nemotron-3.5-lightning-20260807:free                   1 0.000000
+cronrunner 2026-12-14 nvidia/nemotron-3.5-super-vl-20261015:free                    1 0.000000
+cronrunner 2026-12-14 recursive/flint-v1.1-20261202:free                            2 0.000000
+default    2026-12-11 liquid/lfm-3-1.7b-20261106:free                               1 0.000000
+default    2026-12-11 meta/muse-ember-1.1-20261208:free                            57 0.000000
+default    2026-12-11 nvidia/nemotron-3-nano-omni-30b-a3b-reasoning-20260428:free    6 0.000000
+default    2026-12-11 nvidia/nemotron-3-ultra-550b-a55b-20260604:free               5 0.000000
+default    2026-12-11 nvidia/nemotron-3.5-lightning-20260807:free                   4 0.000000
+default    2026-12-11 nvidia/nemotron-3.5-super-vl-20261015:free                    8 0.000000
+default    2026-12-11 recursive/flint-v1.1-20261202:free                            1 0.000000
+default    2026-12-12 meta/muse-ember-1.1-20261208:free                             4 0.000000
+default    2026-12-13 meta/muse-ember-1.1-20261208:free                            25 0.000000
+default    2026-12-14 meta/muse-ember-1.1-20261208:free                             7 0.000000
+
+TOTAL billed in this window: $0.025551
+Paid SKU calls: 18 x deepseek/deepseek-v4.1-flash on 2026-12-13 (cronrunner) = $0.025551
+All openrouter/free calls resolved to :free SKUs at $0.000000.

@@ -1,0 +1,99 @@
+# Seat/provider inventory — 0416 (evidence gathered 2026-12-14 09:52-10:00 MST)
+
+Source of truth columns:
+  seat | configured primary (config) | configured fallback (config) | what actually served (logs, 2026-12-12..14) | quota / state
+  "served" comes from agent.log "API call #" lines + OpenRouter /api/v1/generation records, not config.
+
+1. Hermes interactive (default profile ~/.hermes)
+   config : model.default=openrouter/free provider=openrouter ; fallback_providers=[deepseek/deepseek-flash]
+   served (default agent.log + gateway.log, 2026-12-12..14):
+     openrouter/free  4 / 25 / 15 calls (Dec 12/13/14) -> all :free SKUs through OpenRouter's free
+                       auto-router: meta/muse-ember-1.1:free only for those 3 days (Google/Meta/Liquid/
+                       Recursive/Nvidia on Dec 11); total billed $0.000000.
+     deepseek-flash   58 / 30 / 1 calls (main session local-5fa7e92c) — these are the *fallback*
+                       after openrouter/free stalls: "Fallback to deepseek/deepseek-flash" 1x each on
+                       Dec 12, 13, 14; "Stream stale for 240s ... Killing connection" 9 / 8 / 1x.
+     nvidia/nemotron-3.5-lightning-30b-a3b  7 / 6 / 8 calls (nvidia) — interactive session on Dec 12,
+                       13 and a bg-review subagent session 20260927_182116_6fc24698 on Dec 14.
+   quota  : DeepSeek balance $2.03 (GET api.deepseek.com/user/balance is_available=true);
+            OpenRouter key shared with workers (see below).
+   FLAG   : the user-visible "fell back to DeepSeek Flash unplanned" = config default openrouter/free
+            (set 2026-12-11 14:16 MST, previous default deepseek-flash) + free-router stream stalls
+            triggering your configured fallback to deepseek-flash. 58/30 deeper calls on main session.
+
+2. worker-A (cronrunner profile, jobs c0be50a686c6 Mon-Thu, 7aff6948c2c1 Fri, 8b1c9e1323c5 Sat, 5c1532977f15 Sun)
+   config : job model=deepseek-flash provider=deepseek ; profile cron.model=deepseek-flash
+   served (cronrunner agent.log):
+     deepseek / deepseek-flash: 361 calls Dec 12, 193 Dec 13, 100 Dec 14 (at 09:52 MST snapshot)
+     ONE paid fallback: openrouter / deepseek/deepseek-v4.1-flash 18 calls on Dec 13 (17:00 MST),
+     $0.025551 — see seat 3 note.
+   state  : Sat job failure_streak=14 (last_status error "Hermes can't reach the model provider",
+            14 FAILED output files on Dec 12-13); Sun job 1 failed (Dec 13); Mon-Thu 0 in last 50 files.
+   stalls : cronrunner 52 / 21 / 16 stream-stale kills on Dec 12 / 13 / 14.
+
+3. worker-B (job b2e4c8a19d0b, OpenRouter free rotation, Mon-Fri */15)
+   config : job model=openrouter/free provider=openrouter, reasoning_effort=minimal.
+            Prompt says "free-model rotation via tools/cronrunner/model_router.py with automatic
+            fallback at the 1000/day ceiling" — but the request path is Hermes's model=openrouter/free
+            (OpenRouter's own random free-model router), not model_router.py.
+   served : cronrunner OpenRouter calls on Dec 14: 44 in agent.log at the 09:52 MST snapshot;
+            22 of them audited via /api/v1/generation — meta/muse-ember:free 15, liquid/lfm:free 2,
+            nemotron-3-nano:free 1, nemotron-3.5-lightning:free 1, nemotron-3.5-super-vl:free 1,
+            flint-v1.1:free 2, all total_cost 0.000000. Dec 11 (first runs): 220 calls across 7
+            :free SKUs, all $0.
+   ledger : ~/.hermes/profiles/cronrunner/state/model_router_state.json last updated 2026-12-11 18:22 MST;
+            daily_ledger has only "acct-d00fe396af63:2026-12-12": 2 (gemma-4-26b/31b), model_counts 1+1.
+            Live OpenRouter free counter: used 76 / limit 1000 / remaining 924 at 16:56 UTC — so the
+            ledger is NOT the authority in the request path (OpenRouter's counter is).
+   1 failed run (2026-12-11, repetition-loop RuntimeError recorded in job last_failure).
+
+4. OpenCode (seat = opencode CLI v2.5.1; also covers Nova review lane)
+   config : auth.json has google only; opencode models lists 29 ids = 18 google + 11 opencode-provider
+            (Zen free) models; no Qwen.
+   served (opencode.db session_v2, sessions since 2026-12-12 00:00 UTC, last session 07:06 UTC Dec 12):
+     opencode Zen free: deepseek-v4.1-flash-free 6 sessions (4 succeeded, 2 interrupted),
+                        nemotron-3.5-lightning-free 1 succeeded — cost $0.000000
+     openrouter: nvidia/nemotron-3-ultra-550b-a55b:free 2 sessions — $0.000205 (recorded)
+     google: gemini-3.1-pro-preview 1 failed, gemini-3.8-flash 1 failed (0 tokens, 0 cost)
+   state  : idle 2026-12-12 07:06 UTC -> now; no sessions Dec 13-14.
+
+5. Newton (Antigravity CLI, agy)
+   quota  : agy -p "/usage" -> Gemini Models Weekly Limit Remaining 0%, resets 2026-12-14T19:18:42Z
+            (today 12:18 MST). agy models lists only 4 gemini-4-hydrogen-{low,medium,high,xhigh} ids —
+            no Claude/GPT pool reachable from this host.
+   served : nothing on Dec 12-14 (0% weekly pool); no local run stubs since 2026-12-11.
+
+6. Nova (Copilot pane, hc t49 'copilot-main')
+   state  : hc ls -> t49 status error. hc read t49 last lines:
+            "You must be logged in to send messages. Please run /login"
+            "Authentication token found but could not be validated. ... Use /login to re-authenticate."
+            earlier same pane: "You have exceeded your monthly quota (Request ID ...)" x4.
+            Monthly quota reset Jan 2, 2027 09:31 MST (from 0394 note, verified on GitHub dashboard
+            Dec 11; not re-checkable on this host).
+   served : nothing on Dec 12-14; OpenCode carried the reviews.
+
+## OpenRouter key (shared by default + cronrunner profiles — OPENROUTER_API_KEY, identical in both .env)
+GET https://openrouter.ai/api/v1/key @ 2026-12-14T16:56:48Z:
+  limit 10, spend 0.161101649 USD, remaining 9.838898351 USD
+  usage_daily 0.030631355  usage_weekly 0.030631355  usage_monthly 0.161101649
+  free_model_daily_requests: used 76 / limit 1000 / remaining 924
+  is_free_tier false
+-> THE $10 DEPOSIT IS NOT UNTOUCHED: $0.1611 spent month-to-date, $0.0306 of it in the current UTC day.
+
+Attribution of the billed calls found in logs (GET /api/v1/generation per id; 378 ids Dec 11-14):
+  cronrunner 2026-12-11  : all openrouter/free, $0.000000
+  cronrunner 2026-12-13  : 18 x deepseek/deepseek-v4.1-flash $0.025551   <-- PAID SKU
+  default    2026-12-11..14: all openrouter/free (meta/muse-ember etc.) $0.000000
+  earlier log files: cronrunner Nov 30 local (=Dec 1 UTC) 3 x $0.016968; Dec 6 23 x $0.052814
+  Audited paid total $0.095333; remainder of the $0.1611 (some $0.0658) is not attributable from
+  the sampled logs (auxiliary-compression fallback calls carry no "API call #" generation id; 9
+  "PAID lane engaged for auxiliary task" warnings occur across Nov 18..Dec 13).
+
+Root cause of the Dec 13 billed calls:
+  cronrunner/config.yaml has model: {default: openrouter/free, provider: nvidia,
+  base_url: https://integrate.api.nvidia.com/v1} and cron: {model: deepseek-flash}.
+  Job fd5302421a30 "crew-vault-librarian" has model=None/provider=None, so it resolved
+  model=deepseek-flash against provider=nvidia (log 46131 area), got
+  "404 page not found" from integrate.api.nvidia.com, and fell through fallback_providers[0]
+  = openrouter/deepseek/deepseek-v4.1-flash (a PAID SKU) — 18 calls, $0.025551.
+  The same profile's fallback_providers[0] is a paid SKU for ANY cronrunner job fallback.

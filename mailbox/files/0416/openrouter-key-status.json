@@ -1,0 +1,31 @@
+// GET https://openrouter.ai/api/v1/key  at 2026-12-14T16:56:48.768735+00:00
+{
+ "limit": 10,
+ "limit_remaining": 9.838898351,
+ "usage": 0.161101649,
+ "usage_daily": 0.030631355,
+ "usage_weekly": 0.030631355,
+ "usage_monthly": 0.161101649,
+ "effective_budget": {
+  "scope": "key_limit",
+  "guardrail_id": null,
+  "budget_id": null,
+  "limit_usd": 10,
+  "spend_usd": 0.161101649,
+  "remaining_usd": 9.838898351,
+  "reset_interval": null,
+  "resets_at": null,
+  "include_byok": false
+ },
+ "free_model_daily_requests": {
+  "used": 76,
+  "limit": 1000,
+  "remaining": 924
+ },
+ "rate_limit": {
+  "requests": -1,
+  "interval": "10s",
+  "note": "This field is deprecated and safe to ignore."
+ },
+ "is_free_tier": false
+}

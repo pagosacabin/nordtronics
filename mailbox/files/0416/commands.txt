@@ -1,0 +1,28 @@
+# Commands/harvest used for 0416 (all read-only; no config changed)
+
+# config (redacted model sections only; see config-fingerprint.txt)
+python3 -c 'import yaml,json; [print(p, json.dumps(yaml.safe_load(open(p)).get("model")), json.dumps(yaml.safe_load(open(p)).get("fallback_providers"))) for p in ["/home/astroboy/.hermes/config.yaml","/home/astroboy/.hermes/profiles/cronrunner/config.yaml","/home/astroboy/.hermes/profiles/tim/config.yaml"]]'
+hermes -p cronrunner cron list            # job ids/model/provider (jobs.json also parsed direct)
+
+# served-model evidence: 'API call #' lines in agent.log + OpenRouter generation lookup
+grep 'API call #' ~/.hermes/logs/agent.log{,.1} | grep provider=
+grep 'API call #' ~/.hermes/profiles/cronrunner/logs/agent.log{,.1} | grep provider=
+curl -s -H "Authorization: Bearer $OPENROUTER_API_KEY" 'https://openrouter.ai/api/v1/generation?id=<gen-id>'
+# (378 unique ids gathered from the API-call lines; results summarised in generation-audit.txt)
+
+# live quota/state reads
+curl -s -H "Authorization: Bearer $OPENROUTER_API_KEY" https://openrouter.ai/api/v1/key
+curl -s -H "Authorization: Bearer $OPENROUTER_API_KEY" https://openrouter.ai/api/v1/models
+curl -s -H "Authorization: Bearer $NVIDIA_API_KEY" https://integrate.api.nvidia.com/v1/models
+curl -s -H "Authorization: Bearer $DEEPSEEK_API_KEY" https://api.deepseek.com/user/balance
+agy -p '/usage' ; agy models
+hc ls ; hc read t49
+opencode models
+sqlite3 ~/.local/share/opencode/opencode.db "select title, model, cost, time_created from session_v2 order by time_created desc limit 11"
+
+# stall / fallback counters
+grep -h 'Stream stale for'  ~/.hermes/logs/agent.log{,.1} | cut -c1-10 | sort | uniq -c
+grep -h 'Stream stale for'  ~/.hermes/profiles/cronrunner/logs/agent.log{,.1} | cut -c1-10 | sort | uniq -c
+grep -h 'Fallback to '      ~/.hermes/profiles/cronrunner/logs/agent.log{,.1} | cut -c1-260 | head
+grep -h 'PAID lane engaged' ~/.hermes/profiles/cronrunner/logs/agent.log{,.1} ~/.hermes/logs/agent.log{,.1} | cut -c1-19 | sort | uniq -c
+grep -l '(FAILED)' ~/.hermes/profiles/cronrunner/cron/output/8b1c9e1323c5/*.md | wc -l
