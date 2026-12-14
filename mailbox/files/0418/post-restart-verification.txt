@@ -1,0 +1,99 @@
+0418 — Post-restart verification of the v1.0.4 update (2026-12-14)
+======================================================================
+
+Run context: cron tick c0be50a686c6 started 2026-12-14 13:45:03 MST
+(the tick after the gateway restarted on v1.0.4 at 12:23:52 MST).
+
+A. VERSION / CHECKOUT / GATEWAY
+----------------------------------------
+$ hermes --version
+Hermes Agent v1.0.4 (2026.9.24) · stable · local 3158e0779add
+Install directory: /home/astroboy/.hermes/hermes-agent
+Install method: git
+Python: 3.14.9
+OpenAI SDK: 2.54.0
+Up to date
+
+$ hermes update --check
+→ Update channel: stable
+✓ Up to date with the latest release (stable v1.0.4 (3158e0779add)).
+
+$ hermes update --plan
+Update plan:
+  Install: git (v1.0.4 @ 3158e077)
+  Profiles: default, cronrunner, jobsearch, tim
+  Running services to restart (1):
+    • gateway [default] pid 191365 — systemd @ 3158e077
+      restart: systemctl restart (drain-first SIGUSR1 when supported)
+
+$ git -C /home/astroboy/.hermes/hermes-agent rev-parse HEAD
+3158e0779add50282a6fa69e16e4eb2a26a9a623
+
+$ git -C /home/astroboy/.hermes/hermes-agent reflog --date=iso -2
+3158e0779ad HEAD@{2026-12-14 12:05:43 -0700}: checkout: moving from 750c82d8c6ea29fe0d431cd71d4baef86692eb64 to 3158e0779add50282a6fa69e16e4eb2a26a9a623
+750c82d8c6e HEAD@{2026-12-11 08:46:53 -0700}: checkout: moving from a6d60eda2aa6d0bf59189a79647ca8e35600a141 to 750c82d8c6ea29fe0d431cd71d4baef86692eb64
+
+$ systemctl --user is-active hermes-gateway
+active
+
+$ systemctl --user show hermes-gateway -p MainPID -p ActiveEnterTimestamp --value
+Mon 2026-12-14 12:23:52 MST
+191365
+
+journal excerpt (restart):
+(note: the 'previous hermes update pulled new code' line is the boot-time marker warning; the
+fleet check in `hermes update --plan` above reports gateway pid 191365 systemd @ 3158e077 —
+i.e. it is running the v1.0.4 checkout that landed at 12:05:43, restarted 12:23:52.)
+Dec 14 12:23:52 home systemd[1714]: hermes-gateway.service: Scheduled restart job, restart counter is at 1.
+Dec 14 12:23:52 home systemd[1714]: Started hermes-gateway.service - Hermes Agent Gateway - Messaging Platform Integration.
+⚠ A previous `hermes update` pulled new code but did not restart running gateways.
+  Gateways may still be serving pre-update modules (mixed sys.modules).
+  Run `hermes update` or `hermes gateway restart`.
+┌─────────────────────────────────────────────────────────┐
+│           ☤ Hermes Gateway Starting...                 │
+├─────────────────────────────────────────────────────────┤
+│  Messaging platforms + cron scheduler                    │
+│  Press Ctrl+C to stop                                   │
+└─────────────────────────────────────────────────────────┘
+
+B. CRON TICKS ON THE RESTARTED GATEWAY (cronrunner executions.db)
+----------------------------------------
+  b2e4c8a19d0b | 191987 | failed | 2026-12-14T12:24:18.383723-07:00 | 2026-12-14T12:32:26.107766-07:00 | suppressed | RuntimeError: HTTP 429: Provider returned error
+  c0be50a686c6 | 193082 | completed | 2026-12-14T12:30:05.203637-07:00 | 2026-12-14T13:40:40.179243-07:00 | delivered | None
+  b2e4c8a19d0b | 206327 | running | 2026-12-14T13:41:18.447818-07:00 | None | None | None
+  c0be50a686c6 | 207366 | running | 2026-12-14T13:45:03.359380-07:00 | None | None | None
+
+C. MAILBOX PICKUP CLAIMS AFTER THE RESTART (git log)
+----------------------------------------
+63dab22 2026-12-14 13:42:13 -0700 Claim 0420-0404-forest-finish-kaggle-audit -> mailbox/active/ (worker-B)
+81f2749 2026-12-14 13:35:20 -0700 Stage 0394: runtime file split — Newton round-3 review SHIP at 3a2b041 (splash art no longer inline; shell 391 KB -> 54 KB)
+c185072 2026-12-14 12:27:50 -0700 Claim 0421-openrouter-deposit-hard-block -> mailbox/active/ (worker-B)
+44516df 2026-12-14 12:23:23 -0700 0418 Progress 2 correction: restart handed to detached unit hermes-update-finish-0418 (guard blocks restart+signal inside gateway)
+
+D. TWO-WIDE WORKER JOBS (cronrunner jobs.json, post-update)
+----------------------------------------
+  c0be50a686c6  Mailbox worker (DeepSeek) Mon-Thu  enabled=True deliver=inbox schedule=*/15 * * * 1-4
+  b2e4c8a19d0b  Mailbox worker-B (OpenRouter free rotation) Mon-Fri  enabled=True deliver=inbox schedule=*/15 * * * 1-5
+
+E. INTERACTIVE SESSION START (pty probe; see interactive-session-pty.log)
+----------------------------------------
+  probe: pty.fork -> exec `hermes chat`, TERM=xterm-256color, read for 25s, then /exit + SIGTERM
+  banner: Hermes Agent v1.0.4 (2026.9.24) · stable · local 3158e0779add
+  STARTED: True
+  exit: WAIT STATUS 15 (SIGTERM sent by the probe after the prompt appeared)
+
+F. DESKTOP INBOX DELIVERY (0355 mechanism) — throwaway job in DEFAULT profile
+----------------------------------------
+  $ HERMES_HOME=/home/astroboy/.hermes hermes cron create '0 0 1 1 *' 'Reply with exactly this single line and nothing else: 0418 inbox test' --name '0418 inbox test (throwaway)' --deliver inbox --repeat 1
+  -> Created job: d182109e609b
+  $ HERMES_HOME=/home/astroboy/.hermes hermes cron run d182109e609b
+  -> Triggered job: 0418 inbox test (throwaway) (d182109e609b) / Ran now: succeeded.
+  session: local-68ab9e269fa06f604f328821613ebd9a9fe0572d32db55849ce8dcdbefc03128
+    source=cron model=openrouter/free message_count=2 title=0418 inbox test (throwaway) · Dec 14 13:47
+    cron_inbox: {"job_id": "d182109e609b", "job_name": "0418 inbox test (throwaway)", "delivered_at": 1797281224.3399298, "preview": "0418 inbox test"}
+    msg user: '[IMPORTANT: You are running as a scheduled cron job. DELIVERY: Your final response will be automatically delivered to th'
+    msg assistant: '0418 inbox test'
+  $ HERMES_HOME=/home/astroboy/.hermes hermes cron remove d182109e609b
+  -> Removed job: 0418 inbox test (throwaway) (d182109e609b)
+  -> hermes cron list | grep -c '0418 inbox test' = 0
+
