@@ -1,10 +1,11 @@
 ---
 task_id: "0415"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 expect-reply-within: 6h
 proof: []
 notes: "Stephen staged a Kaggle API token at /home/astroboy/.hermes/kaggle-token.txt on Dec 14, 2026. Read it from there; never copy it into any repo file, task file, or staged reply."
+claimed_by: "worker-B"
 ---
 
 # 0415 — Kaggle free-compute spike: CLI, quota check, first sim job
