@@ -38,3 +38,4 @@ Staged reply: job table before/after, verification per job, exceptions with reas
 
 ## Amendment (Stephen, Dec 14, 2026)
 Alert path required: Stephen must learn a question is waiting without watching the Desktop. 0355 delivery alone does not alert Juno or Stephen's phone. Add: when a cron run surfaces a question/blocker in its Inbox thread, also fire an ntfy ping (existing task topic via VPS script) naming the job and thread, so Stephen knows to go answer it. Verify with one test question end to end: thread appears, phone pings, reply continues session.
+Either alert path satisfies Stephen (Dec 14): ntfy phone ping, or a mailbox marker Juno's 30-min watch picks up and relays. Prefer whichever Hermes can prove end to end; both is fine.
