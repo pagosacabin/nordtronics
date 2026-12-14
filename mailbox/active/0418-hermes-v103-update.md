@@ -4,7 +4,7 @@ status: in_progress
 iteration: 2
 proof: []
 expect-reply-within: 6h
-notes: ""
+notes: "DECISION OWED (2026-12-14 11:15 MST, cronrunner/c0be50a686c6, iteration 2): the task's target release is stale. `hermes update --check` on this host (v1.0.2 @ 750c82d8, channel stable) selects **stable v1.0.4 (3158e0779add)**, not v1.0.3: v1.0.4 was published 2026-12-14T15:00:28Z (08:00 MST), ~2 h BEFORE this task was filed (10:05 MST), and `hermes release` shows v1.0.3 published 2026-12-12T20:35:40Z. The documented path (`hermes update`) therefore installs 1.0.4, which would fail criterion 1 as written (\"Version 1.0.3 live\"). Pinning v1.0.3 would need the non-standard `--branch v1.0.3` (a tag -> detached HEAD, which the updater itself warns about and which would stop future updates following main). No update was run and nothing was changed: park pending Stephen's choice of 1.0.3-pinned vs current-stable 1.0.4. Also note the update plan lists one running service to restart: gateway [default] pid 1836 (systemd) — a restart of the shared gateway while other workers are mid-run."
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-12-14T18:15:34+00:00"
 lease_until: "2026-12-14T19:45:34+00:00"
@@ -38,3 +38,47 @@ Stephen approved Dec 14, 2026: update crew from v1.0.2 stable to v1.0.3 (shipped
 
 ## Reply format
 Staged reply: before/after, verification results, any declared corrections.
+
+
+## Progress 1 (2026-12-14 11:10-11:20 MST, iteration 2 — BLOCKED on a version decision; NOT staged, no update run)
+
+**Finding — the target release moved between approval and pickup.**
+
+```
+$ hermes --version
+Hermes Agent v1.0.2 (2026.9.24) · stable · local 750c82d8c6ea
+$ hermes update --check
+→ Update channel: stable
+→ Selected release available: stable v1.0.4 (3158e0779add)
+$ hermes update --plan
+Install: git (v1.0.2 @ 750c82d8)
+Profiles: default, cronrunner, jobsearch, tim
+Running services to restart (1):
+  • gateway [default] pid 1836 — systemd @ 750c82d8
+    restart: systemctl restart (drain-first SIGUSR1 when supported)
+```
+
+GitHub releases API (`NousResearch/hermes-agent`): `v1.0.3` published **2026-12-12T20:35:40Z**;
+`v1.0.4` published **2026-12-14T15:00:28Z** (08:00 MST) — about two hours *before* this task was
+filed (10:05 MST), so the stable channel already pointed at 1.0.4 when the task landed.
+
+**Why this blocks staging rather than being a worker choice.** The task says: update to v1.0.3
+"by the documented path" and criterion 1 is "Version 1.0.3 live". The documented path
+(`hermes update`) now installs 1.0.4. The only way to land 1.0.3 specifically is
+`hermes update --branch v1.0.3` — documented as a *branch* flag, but v1.0.3 is a tag
+(`0d1146454c1f…`), so it would put `/home/astroboy/.hermes/hermes-agent` on a detached HEAD
+and the updater's own git plumbing carries detached-head warnings for that state; future
+updates would no longer follow main. Choosing which release the crew runs is Stephen's call,
+not a worker's.
+
+**What was verified read-only (no change made):** current version v1.0.2 @ 750c82d8; 4 profiles
+(default, cronrunner, jobsearch, tim); the update plan is clean apart from the gateway restart
+noted above; `hermes update --check`/`--plan` were the only Hermes commands run (both read-only
+by their own `--help`: "--plan … Read-only; safe on a live fleet").
+
+**No `proof:` block, no update run, task left in `active/` with `status: in_progress`
+(`iteration: 2`). DECISION OWED:** (a) install current stable **v1.0.4** (accept criterion 1
+reading "latest stable" rather than the literal 1.0.3), or (b) pin **v1.0.3** deliberately via
+`--branch v1.0.3` knowing future updates will need a re-attach to main. On a decision, the
+update is one command plus the task's own verification list (cronrunner tick, pickup claim,
+interactive session, Desktop Inbox).
