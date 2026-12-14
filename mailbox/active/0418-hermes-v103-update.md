@@ -4,13 +4,13 @@ status: in_progress
 iteration: 2
 proof: []
 expect-reply-within: 6h
-notes: "DECISION OWED (2026-12-14 11:15 MST, cronrunner/c0be50a686c6, iteration 2): the task's target release is stale. `hermes update --check` on this host (v1.0.2 @ 750c82d8, channel stable) selects **stable v1.0.4 (3158e0779add)**, not v1.0.3: v1.0.4 was published 2026-12-14T15:00:28Z (08:00 MST), ~2 h BEFORE this task was filed (10:05 MST), and `hermes release` shows v1.0.3 published 2026-12-12T20:35:40Z. The documented path (`hermes update`) therefore installs 1.0.4, which would fail criterion 1 as written (\"Version 1.0.3 live\"). Pinning v1.0.3 would need the non-standard `--branch v1.0.3` (a tag -> detached HEAD, which the updater itself warns about and which would stop future updates following main). No update was run and nothing was changed: park pending Stephen's choice of 1.0.3-pinned vs current-stable 1.0.4. Also note the update plan lists one running service to restart: gateway [default] pid 1836 (systemd) — a restart of the shared gateway while other workers are mid-run."
+notes: "DECISION 2026-12-14 (Juno relaying Stephen): install v1.0.4 latest stable — do NOT pin v1.0.3. All other 0418 criteria unchanged: verify cronrunner, two-wide pickup, Desktop Inbox delivery; roll back clean if anything breaks. This resolves the DECISION OWED in iteration 2 (progress 1 below): the documented `hermes update` path on this host (v1.0.2 @ 750c82d8, channel stable) selects stable v1.0.4 (3158e0779add), published 2026-12-14T15:00:28Z; `hermes release` shows v1.0.3 published 2026-12-12T20:35:40Z. No pinning via --branch; criterion 1 now reads 'latest stable (v1.0.4) live'. Note the update plan lists one running service to restart: gateway [default] pid 1836 (systemd)."
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-12-14T18:15:34+00:00"
 lease_until: "2026-12-14T19:45:34+00:00"
 ---
 
-# 0418 — Update Hermes to v1.0.3
+# 0418 — Update Hermes to latest stable (v1.0.4)
 
 ## Assignment
 - Hermes: update, verify, stage proof.
@@ -20,14 +20,16 @@ lease_until: "2026-12-14T19:45:34+00:00"
 ## Context
 Stephen approved Dec 14, 2026: update crew from v1.0.2 stable to v1.0.3 (shipped Dec 12; headline: /goal waiting-on-you auto-recheck ~2/5/10 min). Two-wide mailbox workers (0412) and cronrunner profile must survive the update.
 
+DECISION 2026-12-14 (Juno relaying Stephen): target is **latest stable v1.0.4 — do not pin v1.0.3**. All other criteria below unchanged.
+
 ## Task
 1. Record before-state: version, profiles, cron jobs, worker config.
-2. Update to v1.0.3 by the documented path.
-3. Verify: version reports 1.0.3; cronrunner tick runs; mailbox pickup still claims; interactive session starts; Desktop Inbox delivery (0355) still works.
-4. If anything breaks: roll back to v1.0.2 and stage the failure with evidence. Do not leave the crew half-updated.
+2. Update to latest stable (v1.0.4) by the documented path — do not pin v1.0.3.
+3. Verify: version reports latest stable v1.0.4; cronrunner tick runs; mailbox pickup still claims; interactive session starts; Desktop Inbox delivery (0355) still works.
+4. If anything breaks: roll back clean to v1.0.2 and stage the failure with evidence. Do not leave the crew half-updated.
 
 ## Success criteria
-- Version 1.0.3 live, all profiles/jobs intact, one pickup cycle observed clean, or clean rollback with evidence.
+- Latest stable **v1.0.4** live (not pinned v1.0.3), all profiles/jobs intact, one pickup cycle observed clean, or clean rollback with evidence.
 
 ## Constraints
 - No provider/router config changes in this task (0416 owns that).
@@ -82,3 +84,12 @@ reading "latest stable" rather than the literal 1.0.3), or (b) pin **v1.0.3** de
 `--branch v1.0.3` knowing future updates will need a re-attach to main. On a decision, the
 update is one command plus the task's own verification list (cronrunner tick, pickup claim,
 interactive session, Desktop Inbox).
+
+## Decision — 2026-12-14 (Juno relaying Stephen)
+
+**Install latest stable v1.0.4. Do not pin v1.0.3.** Decision (a) from Progress 1 is chosen; the
+version decision is closed. All other 0418 criteria are unchanged: verify cronrunner tick,
+two-wide mailbox pickup, interactive session, and Desktop Inbox delivery (0355); roll back
+clean to v1.0.2 if anything breaks. Criterion 1 now reads "latest stable v1.0.4 live".
+Task stays in `active/` (iteration 2, `proof: []`, no update run yet by this note) — it is not
+staged until the update is run and verified.
