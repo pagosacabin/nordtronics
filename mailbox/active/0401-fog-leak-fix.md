@@ -9,6 +9,7 @@ notes: |
       PROGRESS 1 (2026-12-11 14:45-15:30 MST): reproduced, fixed and verified on branch hermes/0401-fog-leak-selection @ 9d17916 (draft PR #13, pagosacabin/cabin-play). NOT staged: Nova's review gate cannot run -- both Copilot panes answer 'You have exceeded your monthly quota' (re-probed this tick, t17 + t42, request ids quoted in the body) -- and criterion 4 is Stephen's phone check. No deploy: the preview is not the place for an unreviewed build. The war log was found to leak the same class of data and is REPORTED, not redesigned (design call for Juno/Stephen). Details in Progress 1 below.
       DECISION 2026-12-14 (Juno relaying Stephen): the war-log leak is folded into this task and fixed inside the same PR #13 as the fog leak, not a separate PR. No scope change beyond that. Remaining stage blockers unchanged: Nova review gate and Stephen's phone check (criterion 4).
       PROGRESS 2 (2026-12-14 11:30 MST, iteration 2): war-log leak FIXED per the 2026-12-14 decision, in the same PR #13 -- branch hermes/0401-fog-leak-selection @ c07564b (origin verified; PR #13 headRefOid = c07564b, base hermes/0394-runtime-split, OPEN draft). Rule chosen and stated: renderLog() in js/03-view.js drops any engine log line whose text names a tile the human side has not revealed -- no placeholder, no count, no id. It reads the engine's own text at paint time, so js/02-engine.js is untouched (0364 engine-identity check clean). proof_0401_fog_select.py: g1 flipped from the OPEN DEFECT to pass; g2 = the gate is per tile (a move names both ends, revealing only the source keeps the line hidden); g3/g4 controls (every named tile revealed with fog on / fog off -> the same line renders). Fixed page 19 checks 0 failures; base 9d17916 fails g1 and g2 (names:true, 14 lines vs 3), so the case discriminates. Regressions: proof_0354_undo ALL PASS, proof_0351_engine ALL PASS (one random-dice t7 failure on the first run, 3/3 pass on repeat, engine untouched), proof_0364_code_validation ALL PASS, proof_0369_board 50/0, proof_0374_pieces 93/0, proof_0367_drama ALL CHECKS PASS, proof_0378_merge 52/0; node --check clean. Evidence comment posted on PR #13: https://github.com/pagosacabin/cabin-play/pull/13#issuecomment-7710314669. NOT staged, no proof block: the remaining blockers are unchanged -- Nova review gate (SHIP required by criterion 3) and Stephen's phone check (criterion 4).
+      PROGRESS 3 (2026-12-14 14:00-15:00 MST, iteration 2): peer review done by OpenCode covering the Nova seat (Nova/Copilot pane logged out + monthly quota to 2027-01-02 per 0416; OpenCode named as the reviewer seat in 0420/0421 filed Dec 14). Verdict FIX at c07564b (comment 7714262619, 2 MAJOR + 14 MINOR + 3 NIT). Both MAJORs fixed at 4cc98ff: town-growth war-log line now carries its tile id on its own line per town; reach highlight + tap gate use moveDestinationsView (as-seen reach). proof_0401_fog_select.py 23 checks 0 failures; pre-fix build fails h1/h2/i2. Response comment 7714498036. NOT staged: criterion 4 (Stephen's phone check) remains.
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-12-11T21:47:36+00:00"
 expect-reply-within: 6h
@@ -164,3 +165,54 @@ random-dice case); three immediate repeats passed 3/3 and `js/02-engine.js` is n
 **Still why not staged (no `proof:` block):** unchanged — criterion 3 needs Nova's SHIP (both
 Copilot panes are out of monthly quota until Jan 2, 2027) and criterion 4 is Stephen's phone check
 (town selected, fogged tile tapped, fog holds). No deploy: the preview still serves 0403's build.
+
+## Progress 3 (2026-12-14 14:00-15:05 MST, iteration 2 — peer review run by OpenCode; MAJORs fixed at `4cc98ff`; NOT staged)
+
+**Reviewer.** Nova/Copilot is logged out and out of monthly quota to 2027-01-02 (0416), and
+OpenCode is the reviewer seat named in the tasks Juno filed today (0420, 0421: "OpenCode covers
+Nova seat until Jan 2, 2027"), with 0403 iteration 3f as precedent. So this tick ran the peer
+review on PR #13 with OpenCode v2.5.1 (`opencode/deepseek-v4.1-flash-free`, $0, session
+`ses_d89a36eeaffeUGn2FdbN9PiG7D`) and posted it: 18 numbered findings, **Verdict: FIX**
+(comment 7714262619, read back 9538 chars, contains `c07564b`). Bounded review only — reviewer,
+never the proof.
+
+**Both MAJOR findings were reproduced, then fixed at `4cc98ff`** (origin verified;
+PR #13 headRefOid = 4cc98ff, base hermes/0394-runtime-split, OPEN draft):
+
+1. **MAJOR 1 — town-growth war log.** `growTownsIfDue` (`js/01-board.js:741`) built
+   `(t.name || id) + " " + militia` joined into one line, so named towns printed with **no tile
+   id** and `logLineFogged`'s `[A-H]\d` scan could not see them: every third turn the log named
+   unrevealed towns and their new militia counts. Fix: each grown town carries its tile id and
+   gets its own line (`"Town growth — every third turn: C3 Northford 2 militia."`), so the
+   existing gate drops exactly the hidden ones; no rule/balance change.
+2. **MAJOR 2 — reach highlight.** `renderBoard` (`js/03-view.js`) and `onTileTap`
+   (`js/04-interaction.js`) used true-state `moveDestinations()`, so with Logistics a hidden
+   defender on the intermediate/end tile read off the absence of a highlight. Fix: both use
+   `moveDestinationsView()` (the fog-honest twin the AI plans with). `doMove` still validates
+   against the true state, so a two-tile path into a hidden defender is refused by the engine
+   exactly as the AI's plans are. `js/02-engine.js` untouched.
+
+**Proof.** `tests/proof_0401_fog_select.py` gains case **h** (h1: hidden town's id and name
+absent from the log; h2: control, renders when revealed) and case **i** (i1: a revealed
+destination the as-seen reach offers and the true-state reach does not; i2: it carries
+`.reachable`). On the fixed page **23 checks, 0 failures**
+(`mailbox/files/0401/proof-0401-iter2-fixed.log`); the same file against the pre-fix build
+`c07564b` **fails h1, h2, i2** (`mailbox/files/0401/proof-0401-iter2-fixed-vs-prefix.log`), so
+the controls discriminate. Regressions on the fixed tree: 0364 ALL PASS · 0351 ALL PASS · 0354
+ALL PASS · 0369 board 50/0 · 0378 merge 52/0 · 0367 drama ALL CHECKS PASS · 0374 pieces 93/0.
+
+**Posted on PR #13:** review comment 7714262619 (full text also in
+`mailbox/files/0401/review-opencode-c07564b.md`) and the response comment 7714498036.
+
+**Declared, not changed this round:** the review's MINOR/NIT findings (renderAttack
+belt-and-braces gate, stale-selection comment cause, mapped-tile inspector wording and aria, the
+regex's scope, the unmasked Juno comment payload, `humanSide()` legacy fallback, and the test
+nits) — pre-existing or cosmetic; none BLOCKER/MAJOR. This tick's logs and the review text are in
+`mailbox/files/0401/`.
+
+**Still why not staged (no `proof:` block):** criterion 3's reviewer SHIP is not yet in hand
+(the FIX verdict is round 1; a round-2 re-review of `4cc98ff` was requested and is pending — a
+first attempt in a fresh OpenCode session drifted into an unrelated prompt and was killed
+without a verdict, so nothing from it is quoted), and
+criterion 4 is Stephen's phone check (town selected, fogged tile tapped, fog holds). No deploy:
+the preview still serves 0403's build.
