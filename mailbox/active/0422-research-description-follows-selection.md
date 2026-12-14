@@ -1,10 +1,11 @@
 ---
 task_id: "0422"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 expect-reply-within: 24h
 notes: ""
+claimed_by: "worker-B"
 ---
 
 # 0422 — Research panel: description line must follow the selected tech
