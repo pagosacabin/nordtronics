@@ -1,10 +1,13 @@
 ---
 task_id: "0417"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 expect-reply-within: 6h
 proof: []
 notes: "Stephen Dec 14, 2026: spin up specialist Hermes agents (profiles) pointed at chosen models, each loaded with the skill set its archetype requires. Design/inventory task first; build one seat at a time after Stephen picks."
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-14T17:20:50+00:00"
+lease_until: "2026-12-14T18:50:50+00:00"
 ---
 
 # 0417 — Specialist roster design: map Hermes skills to archetypes
