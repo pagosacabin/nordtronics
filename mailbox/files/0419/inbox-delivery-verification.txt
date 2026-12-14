@@ -1,0 +1,47 @@
+0419 — Inbox Delivery Verification
+====================================
+
+Test Method:
+------------
+Created throwaway job 9987196c828e "0419 inbox test (throwaway)" in DEFAULT profile
+(same method as task 0355, which proved the mechanism on v0.23.6).
+Prompt: "Reply with exactly this single line and nothing else: 0419 inbox test"
+Delivery: inbox, Repeat: 1
+
+Execution:
+----------
+$ HERMES_HOME=/home/astroboy/.hermes hermes cron run 9987196c828e
+Triggered job: 0419 inbox test (throwaway) (9987196c828e)
+  Ran now: succeeded.
+
+Verification (DEFAULT profile state.db):
+-----------------------------------------
+Session ID: local-c3e49763f37cfb4647402c59e16e000f7e218951e179961c727338d961b455bd
+
+cron_inbox marker:
+  {
+    "job_id": "9987196c828e",
+    "job_name": "0419 inbox test (throwaway)",
+    "delivered_at": 1797273048.6035023,
+    "preview": "0419 inbox test"
+  }
+
+Messages (2):
+  user: [IMPORTANT: You are running as a scheduled cron job...]
+  assistant: 0419 inbox test
+
+Result: PASS
+- Inbox thread created with correct job_id and preview
+- Transcript contains run prompt and correct reply
+- Thread is continuable (0355 proved Desktop reply continues session with context)
+
+Cleanup:
+--------
+Throwaway job 9987196c828e removed after verification.
+
+Notes:
+------
+- Test run in DEFAULT profile because cronrunner scheduler is single-flight
+  (this worker tick holds it). Task 0355 used same approach.
+- All switched jobs are agent-based (no_agent=False), so inbox delivery is
+  permitted per cron/inbox.py:37 (refuses only no_agent script-only jobs).

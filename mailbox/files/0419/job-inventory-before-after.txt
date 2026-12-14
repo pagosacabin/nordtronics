@@ -1,0 +1,31 @@
+0419 — Cron Job Inventory: Before/After Delivery Config
+==========================================================
+
+Profile: cronrunner (~/.hermes/profiles/cronrunner/cron/jobs.json)
+-----------------------------------------------------------------
+ID            Name                                      Before    After     Enabled
+c0be50a686c6  Mailbox worker (DeepSeek) Mon-Thu       local     inbox     True
+0b32bc199a4e  Mailbox poll (Nvidia)                   local     inbox     False
+5c1532977f15  Mailbox worker (DeepSeek) Sun           local     inbox     True
+7aff6948c2c1  Mailbox worker (DeepSeek) Fri           local     inbox     True
+8b1c9e1323c5  Mailbox worker (DeepSeek) Sat           local     inbox     True
+892982733bba  Upwork lead sweep (read-only) 5AM MDT   inbox     inbox     True  (already switched by 0355)
+fd5302421a30  crew-vault-librarian                    local     inbox     True
+b2e4c8a19d0b  Mailbox worker-B (OpenRouter free)      local     inbox     True
+
+Profile: default (~/.hermes/cron/jobs.json)
+-------------------------------------------
+ID            Name                                      Before    After     Enabled
+2148c3e14463  Process Juno handoff inbox              local     inbox     False
+a6c49a025f6f  Weekly review                           bot-chat  inbox     False
+
+Summary:
+- Total jobs inventoried: 10 (8 cronrunner + 2 default)
+- Jobs switched this task: 9 (7 cronrunner + 2 default)
+- Jobs already inbox: 1 (Upwork sweep, switched by task 0355)
+- Jobs excluded: 0 (all jobs can take inbox delivery; paused jobs switched and remain paused)
+- Schedules/prompts unchanged: YES (only deliver field modified)
+
+Backups:
+- ~/.hermes/profiles/cronrunner/cron/jobs.json.bak-0419
+- ~/.hermes/cron/jobs.json.bak-0419
