@@ -1,0 +1,20 @@
+[{"stream_name":"stdout","time":115.730068204,"data":"... 50/300 games, elapsed 115s\n"}
+,{"stream_name":"stdout","time":243.18066279,"data":"... 100/300 games, elapsed 242s\n"}
+,{"stream_name":"stdout","time":351.455397291,"data":"... 150/300 games, elapsed 350s\n"}
+,{"stream_name":"stdout","time":479.913885189,"data":"... 200/300 games, elapsed 479s\n"}
+,{"stream_name":"stdout","time":595.807917849,"data":"... 250/300 games, elapsed 595s\n"}
+,{"stream_name":"stdout","time":714.088331669,"data":"... 300/300 games, elapsed 713s\n"}
+,{"stream_name":"stdout","time":714.088387684,"data":"games=300 seeds=1000..1299 max_plies=3000\n"}
+,{"stream_name":"stdout","time":714.08839461,"data":"S_wins=171 R_wins=103 unfinished=26\n"}
+,{"stream_name":"stdout","time":714.088398332,"data":"S_win_rate_decided=0.624 (171/274)\n"}
+,{"stream_name":"stdout","time":714.088401948,"data":"first_player_edge_pp=+24.8\n"}
+,{"stream_name":"stdout","time":714.088406162,"data":"avg_plies=1653.2 max_plies_seen=3000\n"}
+,{"stream_name":"stdout","time":714.08840967,"data":"wall_seconds=713.13 games_per_sec=0.4\n"}
+,{"stream_name":"stdout","time":714.08847368,"data":"\n"}
+,{"stream_name":"stderr","time":717.10239896,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":717.102439328,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":717.496007449,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":717.496044546,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":718.708228541,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":720.519843248,"data":"[NbConvertApp] Writing 730868 bytes to __results__.html\n"}
+]

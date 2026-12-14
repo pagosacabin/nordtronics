@@ -1,0 +1,18 @@
+kaggle quota — before the CPU kernel run (2026-12-14 08:58 MST, token via KAGGLE_API_TOKEN env var)
+
+resource  used   remaining  total   refreshAt
+--------  -----  ---------  ------  -------------------------
+GPU       0.00h  30.00h     30.00h  2026-12-19T00:00:00+00:00
+TPU       0.00h  20.00h     20.00h  2026-12-19T00:00:00+00:00
+
+kaggle quota — after the CPU kernel run completed (2026-12-14 ~09:57 MST)
+
+resource  used   remaining  total   refreshAt
+--------  -----  ---------  ------  -------------------------
+GPU       0.00h  30.00h     30.00h  2026-12-19T00:00:00+00:00
+TPU       0.00h  20.00h     20.00h  2026-12-19T00:00:00+00:00
+
+Kaggle CLI 2.2.5 (kagglesdk 0.1.39), username stephennordlund, auth_method ACCESS_TOKEN.
+The kernel was CPU-only (enable_gpu: false, enable_tpu: false, internet disabled,
+private), so zero accelerator quota was burned — confirmed by the identical
+read-backs. The token itself appears in no committed file.

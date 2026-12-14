@@ -1,0 +1,6 @@
+games=300 seeds=1000..1299 max_plies=3000
+S_wins=171 R_wins=103 unfinished=26
+S_win_rate_decided=0.624 (171/274)
+first_player_edge_pp=+24.8
+avg_plies=1653.2 max_plies_seen=3000
+wall_seconds=713.13 games_per_sec=0.4
