@@ -5,6 +5,11 @@ iteration: 3
 proof:
   branch: hermes/0394-runtime-split
   sha: 3a2b0417fae512ad2a8b37fc8fa9dc1f578c2d8b
+  pr: 12
+  merge_commit: f98b6817151ae394ab1bee81aa24f62df31c19a0
+  merged_at: "2026-12-14T20:57:23Z"
+  merged_into: hermes/0393-barbarian-capture-drama
+  main_after: "a7bc271198cae3b9ea4688fed65d127104d33bad — unchanged, clean"
   run: none
   run_reason: >-
     pagosacabin/cabin-play has no GitHub Actions workflows at all — `ls .github/workflows`
@@ -223,3 +228,27 @@ task mid-playtest) — deploying this branch would clobber it; the earlier measu
 build measurement, not a live transfer measurement. Stephen's phone playtest (criterion 4) and Juno's
 independent verification and Stephen's merge call remain human gates. `run: none` is earned by the repo
 having no `.github/workflows` at all.
+
+## Merge confirmation — 2026-12-14 (Juno relaying Stephen)
+
+Stephen's decision (Juno relay, 2026-12-14): merge PR #12 (0394 runtime file split, head `3a2b041`,
+Newton SHIP) in `cabin-play` now. Hermes executed; PR #11 and PR #14 were not merged.
+
+- **PR #12:** merged via GitHub `PUT repos/pagosacabin/cabin-play/pulls/12/merge` (`merge` method,
+  merge commit). Read-back after merge: `state: closed`, `merged: true`,
+  `merged_at: 2026-12-14T20:57:23Z`, `merge_commit_sha: f98b6817151ae394ab1bee81aa24f62df31c19a0`.
+- **Merge commit:** `f98b6817151ae394ab1bee81aa24f62df31c19a0` — parents `44d8ca5b49` (base tip)
+  and `3a2b0417fa` (PR #12 head), title "Merge pull request #12: 0394 runtime file split",
+  44 files changed.
+- **Base is not main.** PR #12's base was `hermes/0393-barbarian-capture-drama` (PR #10), so the
+  merge landed on that branch: `hermes/0393-barbarian-capture-drama` = `f98b6817151a`.
+  PR #10 (0393 → `main`) is still **OPEN** and was not merged; it is the vehicle that carries the
+  split to main.
+- **main after:** `a7bc271198cae3b9ea4688fed65d127104d33bad` — unchanged and clean; nothing from this
+  merge landed on main. `origin/main` is a strict ancestor of `hermes/0393-barbarian-capture-drama`
+  (GitHub compare: `ahead_by 10, behind_by 0`), so main fast-forwards when PR #10 merges.
+- **Not merged, as instructed:** PR #11 (draft, 0392 PC-02) and PR #14 (draft, 0403, base
+  `hermes/0394-runtime-split`) remain open. PR #13 (draft, 0401) also untouched.
+- PR head branch `hermes/0394-runtime-split` still points at `3a2b0417fae5…d8b` (the SHIP sha).
+
+Independent-verification, phone-playtest and any follow-up merge of PR #10 remain human gates.
