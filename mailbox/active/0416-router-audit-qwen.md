@@ -1,10 +1,13 @@
 ---
 task_id: "0416"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 expect-reply-within: 6h
 proof: []
 notes: "Stephen Dec 14, 2026: keep DeepSeek, verify all other seats are actually working after a wonky weekend, route work to free lanes (incl. Kaggle batch compute from 0415), and check whether a Qwen model can be pulled in affordably. ML/YOLO parked."
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-14T16:09:12+00:00"
+lease_until: "2026-12-14T17:39:12+00:00"
 ---
 
 # 0416 — Router audit: every seat/provider verified, Kaggle lane, Qwen options
