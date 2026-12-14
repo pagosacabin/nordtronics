@@ -1,0 +1,466 @@
+{
+ "7x7|normal|nofog|forest-on": {
+  "nord": 185,
+  "ember": 212,
+  "none": 3,
+  "plies": null,
+  "byArch": {
+   "economist": {
+    "nord": 45,
+    "ember": 55,
+    "none": 0
+   },
+   "explorer": {
+    "nord": 49,
+    "ember": 50,
+    "none": 1
+   },
+   "conqueror": {
+    "nord": 47,
+    "ember": 53,
+    "none": 0
+   },
+   "balanced": {
+    "nord": 44,
+    "ember": 54,
+    "none": 2
+   }
+  },
+  "meanPlies": 23.9
+ },
+ "7x7|normal|nofog|forest-off": {
+  "nord": 181,
+  "ember": 216,
+  "none": 3,
+  "plies": null,
+  "byArch": {
+   "economist": {
+    "nord": 43,
+    "ember": 57,
+    "none": 0
+   },
+   "explorer": {
+    "nord": 50,
+    "ember": 49,
+    "none": 1
+   },
+   "conqueror": {
+    "nord": 44,
+    "ember": 56,
+    "none": 0
+   },
+   "balanced": {
+    "nord": 44,
+    "ember": 54,
+    "none": 2
+   }
+  },
+  "meanPlies": 23.7
+ },
+ "7x7|normal|fog|forest-on": {
+  "nord": 200,
+  "ember": 200,
+  "none": 0,
+  "plies": null,
+  "byArch": {
+   "economist": {
+    "nord": 49,
+    "ember": 51,
+    "none": 0
+   },
+   "explorer": {
+    "nord": 50,
+    "ember": 50,
+    "none": 0
+   },
+   "conqueror": {
+    "nord": 51,
+    "ember": 49,
+    "none": 0
+   },
+   "balanced": {
+    "nord": 50,
+    "ember": 50,
+    "none": 0
+   }
+  },
+  "meanPlies": 24.7
+ },
+ "7x7|normal|fog|forest-off": {
+  "nord": 196,
+  "ember": 204,
+  "none": 0,
+  "plies": null,
+  "byArch": {
+   "economist": {
+    "nord": 48,
+    "ember": 52,
+    "none": 0
+   },
+   "explorer": {
+    "nord": 48,
+    "ember": 52,
+    "none": 0
+   },
+   "conqueror": {
+    "nord": 51,
+    "ember": 49,
+    "none": 0
+   },
+   "balanced": {
+    "nord": 49,
+    "ember": 51,
+    "none": 0
+   }
+  },
+  "meanPlies": 24.7
+ },
+ "7x7|advanced|nofog|forest-on": {
+  "nord": 158,
+  "ember": 241,
+  "none": 1,
+  "plies": null,
+  "byArch": {
+   "economist": {
+    "nord": 31,
+    "ember": 68,
+    "none": 1
+   },
+   "explorer": {
+    "nord": 48,
+    "ember": 52,
+    "none": 0
+   },
+   "conqueror": {
+    "nord": 39,
+    "ember": 61,
+    "none": 0
+   },
+   "balanced": {
+    "nord": 40,
+    "ember": 60,
+    "none": 0
+   }
+  },
+  "meanPlies": 17.7
+ },
+ "7x7|advanced|nofog|forest-off": {
+  "nord": 159,
+  "ember": 241,
+  "none": 0,
+  "plies": null,
+  "byArch": {
+   "economist": {
+    "nord": 42,
+    "ember": 58,
+    "none": 0
+   },
+   "explorer": {
+    "nord": 45,
+    "ember": 55,
+    "none": 0
+   },
+   "conqueror": {
+    "nord": 36,
+    "ember": 64,
+    "none": 0
+   },
+   "balanced": {
+    "nord": 36,
+    "ember": 64,
+    "none": 0
+   }
+  },
+  "meanPlies": 17.0
+ },
+ "7x7|advanced|fog|forest-on": {
+  "nord": 181,
+  "ember": 219,
+  "none": 0,
+  "plies": null,
+  "byArch": {
+   "economist": {
+    "nord": 42,
+    "ember": 58,
+    "none": 0
+   },
+   "explorer": {
+    "nord": 48,
+    "ember": 52,
+    "none": 0
+   },
+   "conqueror": {
+    "nord": 45,
+    "ember": 55,
+    "none": 0
+   },
+   "balanced": {
+    "nord": 46,
+    "ember": 54,
+    "none": 0
+   }
+  },
+  "meanPlies": 21.2
+ },
+ "7x7|advanced|fog|forest-off": {
+  "nord": 182,
+  "ember": 218,
+  "none": 0,
+  "plies": null,
+  "byArch": {
+   "economist": {
+    "nord": 48,
+    "ember": 52,
+    "none": 0
+   },
+   "explorer": {
+    "nord": 45,
+    "ember": 55,
+    "none": 0
+   },
+   "conqueror": {
+    "nord": 42,
+    "ember": 58,
+    "none": 0
+   },
+   "balanced": {
+    "nord": 47,
+    "ember": 53,
+    "none": 0
+   }
+  },
+  "meanPlies": 20.7
+ },
+ "8x8|normal|nofog|forest-on": {
+  "nord": 183,
+  "ember": 216,
+  "none": 1,
+  "plies": null,
+  "byArch": {
+   "economist": {
+    "nord": 44,
+    "ember": 56,
+    "none": 0
+   },
+   "explorer": {
+    "nord": 47,
+    "ember": 53,
+    "none": 0
+   },
+   "conqueror": {
+    "nord": 41,
+    "ember": 59,
+    "none": 0
+   },
+   "balanced": {
+    "nord": 51,
+    "ember": 48,
+    "none": 1
+   }
+  },
+  "meanPlies": 27.2
+ },
+ "8x8|normal|nofog|forest-off": {
+  "nord": 191,
+  "ember": 208,
+  "none": 1,
+  "plies": null,
+  "byArch": {
+   "economist": {
+    "nord": 45,
+    "ember": 55,
+    "none": 0
+   },
+   "explorer": {
+    "nord": 51,
+    "ember": 49,
+    "none": 0
+   },
+   "conqueror": {
+    "nord": 44,
+    "ember": 56,
+    "none": 0
+   },
+   "balanced": {
+    "nord": 51,
+    "ember": 48,
+    "none": 1
+   }
+  },
+  "meanPlies": 27.0
+ },
+ "8x8|normal|fog|forest-on": {
+  "nord": 210,
+  "ember": 190,
+  "none": 0,
+  "plies": null,
+  "byArch": {
+   "economist": {
+    "nord": 64,
+    "ember": 36,
+    "none": 0
+   },
+   "explorer": {
+    "nord": 51,
+    "ember": 49,
+    "none": 0
+   },
+   "conqueror": {
+    "nord": 49,
+    "ember": 51,
+    "none": 0
+   },
+   "balanced": {
+    "nord": 46,
+    "ember": 54,
+    "none": 0
+   }
+  },
+  "meanPlies": 30.0
+ },
+ "8x8|normal|fog|forest-off": {
+  "nord": 212,
+  "ember": 188,
+  "none": 0,
+  "plies": null,
+  "byArch": {
+   "economist": {
+    "nord": 66,
+    "ember": 34,
+    "none": 0
+   },
+   "explorer": {
+    "nord": 52,
+    "ember": 48,
+    "none": 0
+   },
+   "conqueror": {
+    "nord": 46,
+    "ember": 54,
+    "none": 0
+   },
+   "balanced": {
+    "nord": 48,
+    "ember": 52,
+    "none": 0
+   }
+  },
+  "meanPlies": 30.0
+ },
+ "8x8|advanced|nofog|forest-on": {
+  "nord": 196,
+  "ember": 202,
+  "none": 2,
+  "plies": null,
+  "byArch": {
+   "economist": {
+    "nord": 46,
+    "ember": 54,
+    "none": 0
+   },
+   "explorer": {
+    "nord": 53,
+    "ember": 46,
+    "none": 1
+   },
+   "conqueror": {
+    "nord": 51,
+    "ember": 49,
+    "none": 0
+   },
+   "balanced": {
+    "nord": 46,
+    "ember": 53,
+    "none": 1
+   }
+  },
+  "meanPlies": 19.8
+ },
+ "8x8|advanced|nofog|forest-off": {
+  "nord": 190,
+  "ember": 208,
+  "none": 2,
+  "plies": null,
+  "byArch": {
+   "economist": {
+    "nord": 43,
+    "ember": 57,
+    "none": 0
+   },
+   "explorer": {
+    "nord": 58,
+    "ember": 42,
+    "none": 0
+   },
+   "conqueror": {
+    "nord": 46,
+    "ember": 53,
+    "none": 1
+   },
+   "balanced": {
+    "nord": 43,
+    "ember": 56,
+    "none": 1
+   }
+  },
+  "meanPlies": 19.1
+ },
+ "8x8|advanced|fog|forest-on": {
+  "nord": 194,
+  "ember": 206,
+  "none": 0,
+  "plies": null,
+  "byArch": {
+   "economist": {
+    "nord": 46,
+    "ember": 54,
+    "none": 0
+   },
+   "explorer": {
+    "nord": 44,
+    "ember": 56,
+    "none": 0
+   },
+   "conqueror": {
+    "nord": 51,
+    "ember": 49,
+    "none": 0
+   },
+   "balanced": {
+    "nord": 53,
+    "ember": 47,
+    "none": 0
+   }
+  },
+  "meanPlies": 23.6
+ },
+ "8x8|advanced|fog|forest-off": {
+  "nord": 209,
+  "ember": 191,
+  "none": 0,
+  "plies": null,
+  "byArch": {
+   "economist": {
+    "nord": 54,
+    "ember": 46,
+    "none": 0
+   },
+   "explorer": {
+    "nord": 47,
+    "ember": 53,
+    "none": 0
+   },
+   "conqueror": {
+    "nord": 56,
+    "ember": 44,
+    "none": 0
+   },
+   "balanced": {
+    "nord": 52,
+    "ember": 48,
+    "none": 0
+   }
+  },
+  "meanPlies": 22.9
+ }
+}

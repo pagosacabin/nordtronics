@@ -1,0 +1,21 @@
+0420 — forest mirror-seat sims (400 games per cell), branch hermes/0404-forest-terrain @ 8623363
+Harness: mailbox/files/0420/sim_forest_mirror.py (Playwright, /usr/bin/python3, page = branch pocket-conquest-page/index.html copied to scratch)
+Method: bot-vs-bot, fog on/off, both difficulty levels, forests ON (as generated) vs OFF (every forest tile turned to plains after generation).
+Deterministic seeds 7000+g*97; archetype cycled ARCH_ORDER[g % len]; 120-ply cap; no draws observed except 'none' counted below.
+
+size level    fog    forest-ON  nord/ember/none    forest-OFF nord/ember/none   z(forest)  z(seat, on)  z(seat, off)  meanPlies on/off
+7x7  normal   nofog  185/212/3                    181/216/3                    +0.28      -2.70        -3.50         23.9 / 23.7
+7x7  normal   fog    200/200/0                    196/204/0                    +0.28      +0.00        -0.80         24.7 / 24.7
+7x7  advanced nofog  158/241/1                    159/241/0                    -0.07      -8.30        -8.20         17.7 / 17.0
+7x7  advanced fog    181/219/0                    182/218/0                    -0.07      -3.80        -3.60         21.2 / 20.7
+8x8  normal   nofog  183/216/1                    191/208/1                    -0.57      -3.30        -1.70         27.2 / 27.0
+8x8  normal   fog    210/190/0                    212/188/0                    -0.14      +2.00        +2.40         30.0 / 30.0
+8x8  advanced nofog  196/202/2                    190/208/2                    +0.42      -0.60        -1.80         19.8 / 19.1
+8x8  advanced fog    194/206/0                    209/191/0                    -1.06      -1.20        +1.80         23.6 / 22.9
+
+READING
+- Forest effect: max |z(forest)| = 1.06 across all eight cells (|z|<1.96 = not distinguishable from noise). Turn-on costs no
+  measurable win-rate change and no measurable game length change (mean plies within 0.9 ply in every cell).
+- Seat effect: an ember/seat skew exists in the base game (largest 7x7 advanced nofog, z=-8.30) and is the SAME with forests off
+  (z=-8.20), so it is pre-existing and not introduced by forest. 8x8 normal fog, the one cell with a positive seat z (+2.00 on),
+  is +2.40 with forests off — same direction, same size.
