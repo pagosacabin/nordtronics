@@ -1,0 +1,11 @@
+state {'gold': 10, 'fog': True, 'capsFog': True, 'turn': 'nord', 'ply': 1, 'offered': ['smithing', 'fortification', 'logistics', 'banking', 'siege', 'cartography']}
+PASS A precondition: capital fog in play (Cartography offered)
+PASS A precondition: cartography button offered
+PASS A precondition: fresh-game gold is 10 (got 10)
+whys@open ['Cartography — reveal the foe capital and all fixed terrain.', 'any time in your turn']
+PASS A: pre-tap static Cartography line present (0335)
+shot /home/astroboy/nordtronics/mailbox/files/0422/base/01-sheet-open.png
+whys@smithing ['Cartography — reveal the foe capital and all fixed terrain.', 'Research Smithing for 10 gold? Research can’t be undone.', 'any time in your turn'] | confirm: Research Smithing for 10 gold? Research can’t be undone.
+shot /home/astroboy/nordtronics/mailbox/files/0422/base/02-smithing-selected.png
+DEFECT PRESENT on base
+PASS B(base): confirm box already read Smithing correctly
