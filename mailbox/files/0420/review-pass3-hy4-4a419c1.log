@@ -1,0 +1,6 @@
+[0m
+> build · hy4-flash-free
+- Prior 1: ADDRESSED — the check now iterates the exclusion set (`for (var ex in excl) if (st.tiles[ex] && st.tiles[ex].terrain === 'forest') per.badTerrain++`) instead of terrain-derived forest ids, so a hill/town/capital with forest terrain can actually trip `badTerrain`; the fixed-layout block likewise iterates `fexcl` and also checks the authored `fst.layout.forests` map, and the comment now matches the code.
+- Prior 2: ADDRESSED — the diff deletes the orphaned `// a winnable town/capital outranks a weaker plain` line from the lever declarations.
+- New findings: none
+Verdict: SHIP

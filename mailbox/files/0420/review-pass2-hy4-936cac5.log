@@ -1,0 +1,13 @@
+[0m
+> build · hy4-flash-free
+- Prior 1: ADDRESSED — the invalid `forest: '<svg…>',` line is deleted from the `:root` block, so `--tile-town` is parsed normally again.
+- Prior 2: ADDRESSED — `defTotal` is now `def + dRoll + hill + forest + defBonus + defTech`, giving the intended +1 forest cover.
+- Prior 3: ADDRESSED — 7x7 drops D4 (the HILLS tile) and 8x8 drops C4 and D4 (HILLS_8), substituting F5 and F6/G6 respectively.
+- Prior 4: ADDRESSED — new clusters are {C3,D3,C4}=3 and {E4,F4,F5}=3 for 7x7, and {C3,D3,E3}=3, {F6,G6}=2, {B7,C7,D7}=3 for 8x8; all within 2–5 with no singleton (using the audit's orthogonal `nb`).
+- Prior 5: ADDRESSED — the never-read `var ADV_FOREST_DEFENSE_BONUS = 1.5;` declaration is removed.
+- Prior 6: NOT ADDRESSED — fixed layouts are now audited, but `badTerrain` still iterates `forest` ids collected from `terrain === 'forest'`; since hills/towns/capitals override forest terrain, the new `else if (hillsH[f] || townsMap[f] || capIds.indexOf(f) >= 0)` can never fire, so the check remains tautological.
+- New findings:
+  1. MINOR — The new audit comment claims the original check "could never fail" and that checking "the real exclusion set" fixes it, but the replacement still reads the same terrain-derived `forest` ids, leaving the exclusion branch unreachable and giving false confidence that misplaced forest-map entries are detected.
+  2. MINOR — After deleting `ADV_FOREST_DEFENSE_BONUS`, the fragment `// a winnable town/capital outranks a weaker plain` is left as a standalone comment among the lever declarations with no code it actually documents.
+
+Verdict: FIX

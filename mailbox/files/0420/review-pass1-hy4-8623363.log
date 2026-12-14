@@ -1,0 +1,10 @@
+[0m
+> build · hy4-flash-free
+1. `MAJOR` — The forest glyph (JS object syntax `forest: '<svg…>',`) was pasted into the CSS `:root` block with a trailing comma and **no semicolon**, so the CSS parser absorbs the following `--tile-town: #e9ca8e;` into the invalid `forest` declaration. Result: `--tile-town` is dropped in the light theme (town tiles lose their background color) and the glyph is never registered in any JS icon map — `index.html:36-38`.
+2. `MAJOR` — `barbarianAssault()` computes `var forest = to.terrain === "forest" ? 1 : 0;` but never adds it to the defender total in the assault loop. Defenders get +1 cover vs. player assaults (`assaultRound`) but **not** vs. barbarian assaults — `barbarianAssault`, ~line 4195.
+3. `MAJOR` — Fixed 7x7 layout lists `D4` as forest, but the legend defines D4 as a hill, and `forestsFor()`'s centre is also D4 (`tileId(floor(cols/2), floor(rows/2)+1)`). `newState()` applies hills before forests, so D4 becomes forest: a forest-on-hill (spec: never on hills) and no forest-free capital→centre path on the fixed board — `fixedLayout()` forests `{C3,D3,C4,D4,…}`; `newState()` terrain order; `forestsFor()`.
+4. `MINOR` — Fixed layouts violate the 2–5 tile cluster spec: 7x7 has one 6-tile component `{C3,D3,C4,D4,E4,F4}` plus singleton `B6`; 8x8 has a 6-tile component `{C3,D3,E3,C4,D4,F3}` — `fixedLayout()`.
+5. `MINOR` — `ADV_FOREST_DEFENSE_BONUS = 1.5` is defined but never read; bot forest handling uses a hardcoded `-1` in `targetScore()`, so the stated "Advanced values forest cover when holding" behavior is not implemented — ~lines 6707 and 7080.
+6. `MINOR` — The audit's `badTerrain` check is tautological: it iterates tiles already collected as forest and re-checks they are forest, so it can never detect forest on hills/capitals/towns; the harness also only calls `randomLayout()`, never `fixedLayout()`, making the "0 badTerrain" claim vacuous — `tests/audit_0404_generation.py`, `for (var f in forest) …`.
+
+Verdict: FIX
