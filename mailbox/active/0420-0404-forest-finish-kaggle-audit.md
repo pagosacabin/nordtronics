@@ -1,10 +1,11 @@
 ---
 task_id: "0420"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 expect-reply-within: 6h
 notes: ""
+claimed_by: "worker-B"
 ---
 
 # 0420 — 0404 forest finish: audit on Kaggle batch, sims, image compression
