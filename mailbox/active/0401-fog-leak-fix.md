@@ -8,6 +8,7 @@ notes: |
   
       PROGRESS 1 (2026-12-11 14:45-15:30 MST): reproduced, fixed and verified on branch hermes/0401-fog-leak-selection @ 9d17916 (draft PR #13, pagosacabin/cabin-play). NOT staged: Nova's review gate cannot run -- both Copilot panes answer 'You have exceeded your monthly quota' (re-probed this tick, t17 + t42, request ids quoted in the body) -- and criterion 4 is Stephen's phone check. No deploy: the preview is not the place for an unreviewed build. The war log was found to leak the same class of data and is REPORTED, not redesigned (design call for Juno/Stephen). Details in Progress 1 below.
       DECISION 2026-12-14 (Juno relaying Stephen): the war-log leak is folded into this task and fixed inside the same PR #13 as the fog leak, not a separate PR. No scope change beyond that. Remaining stage blockers unchanged: Nova review gate and Stephen's phone check (criterion 4).
+      PROGRESS 2 (2026-12-14 11:30 MST, iteration 2): war-log leak FIXED per the 2026-12-14 decision, in the same PR #13 -- branch hermes/0401-fog-leak-selection @ c07564b (origin verified; PR #13 headRefOid = c07564b, base hermes/0394-runtime-split, OPEN draft). Rule chosen and stated: renderLog() in js/03-view.js drops any engine log line whose text names a tile the human side has not revealed -- no placeholder, no count, no id. It reads the engine's own text at paint time, so js/02-engine.js is untouched (0364 engine-identity check clean). proof_0401_fog_select.py: g1 flipped from the OPEN DEFECT to pass; g2 = the gate is per tile (a move names both ends, revealing only the source keeps the line hidden); g3/g4 controls (every named tile revealed with fog on / fog off -> the same line renders). Fixed page 19 checks 0 failures; base 9d17916 fails g1 and g2 (names:true, 14 lines vs 3), so the case discriminates. Regressions: proof_0354_undo ALL PASS, proof_0351_engine ALL PASS (one random-dice t7 failure on the first run, 3/3 pass on repeat, engine untouched), proof_0364_code_validation ALL PASS, proof_0369_board 50/0, proof_0374_pieces 93/0, proof_0367_drama ALL CHECKS PASS, proof_0378_merge 52/0; node --check clean. Evidence comment posted on PR #13: https://github.com/pagosacabin/cabin-play/pull/13#issuecomment-7710314669. NOT staged, no proof block: the remaining blockers are unchanged -- Nova review gate (SHIP required by criterion 3) and Stephen's phone check (criterion 4).
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-12-11T21:47:36+00:00"
 expect-reply-within: 6h
@@ -132,3 +133,34 @@ Remaining stage blockers are unchanged: Nova's review gate (SH​IP required by 
 Stephen's phone check (criterion 4). Decision (b) — rebase timing vs 0394 — is still open.
 0401 stays in `active/` (`status: in_progress`, iteration 2, no `proof:` block) until those clear;
 it is not staged by this note.
+
+
+## Progress 2 (2026-12-14 11:30 MST) — war-log leak fixed, still parked on the review gate + phone check
+
+Branch `hermes/0401-fog-leak-selection` @ `c07564b` (pushed; `git ls-remote` and PR #13
+`headRefOid` both read back `c07564bf79098e572e00295b55d3468c57a0f6a2`). Two files: `js/03-view.js`
+(+22) and `tests/proof_0401_fog_select.py`.
+
+**The rule chosen.** A war-log line whose text names a tile the viewing side has not revealed is
+not rendered at all — no placeholder, no count, no id. `logLineFogged(text)` scans the engine text
+for tile ids (`[A-H]\d{1,2}`) and drops the entry when any named tile is unrevealed via the same
+`isRevealed(humanSide(), id)` the board uses. It runs at paint time in `renderLog()`, so
+`js/02-engine.js` is unchanged (the 0364 engine-identity check stays clean). Lines that name no
+tile (income, tech, notes, comments) and lines on revealed tiles render exactly as before; with
+fog off `isRevealed` is true for every tile, so everything renders.
+
+**Evidence.** `tests/proof_0401_fog_select.py` — 19 checks, 0 failures on the fixed page:
+`g1` flipped from the recorded OPEN DEFECT to a passing no-leak check; `g2` proves the gate is per
+tile (a move names both ends, so revealing only the source keeps the line hidden); `g3` (all named
+tiles revealed, fog still on) and `g4` (fog off) are the controls that show the same engine line
+renders — so `g1` cannot pass by a blank log. Negative control: the same file against base
+`9d17916` (fog-selection fix, no log gate) FAILS `g1` and `g2` (`names: true`, 14 lines vs 3).
+Regressions on the fixed tree: proof_0354_undo ALL PASS · proof_0351_engine ALL PASS (see note) · proof_0364_code_validation ALL PASS · proof_0369_board 50/0 · proof_0374_pieces 93/0 · proof_0367_drama ALL CHECKS PASS · proof_0378_merge 52/0. `node --check` clean.
+Note on proof_0351_engine: the first run failed `t7 the stack landed with 2 armies on B4` (a
+random-dice case); three immediate repeats passed 3/3 and `js/02-engine.js` is not in the diff.
+
+**Posted on PR #13:** comment 7710314669 (read back len 1496, contains `c07564b`).
+
+**Still why not staged (no `proof:` block):** unchanged — criterion 3 needs Nova's SHIP (both
+Copilot panes are out of monthly quota until Jan 2, 2027) and criterion 4 is Stephen's phone check
+(town selected, fogged tile tapped, fog holds). No deploy: the preview still serves 0403's build.
