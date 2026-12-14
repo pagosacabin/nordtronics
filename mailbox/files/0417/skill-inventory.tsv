@@ -1,0 +1,123 @@
+category	name	version	used_views	lines	description
+(top)	bk7231n-flashing	0.1.0	1	71	BK7231N flash and dump
+(top)	bom		1	378	BOM (Bill of Materials) management for electronics projects — the workflow skill that coordinates DigiKey, Mouser, LCSC, element14, JLCPCB, PCBWay, and KiCad skills around a unified BOM lifecycle. Create, update, and maintain BOMs with part numbers, costs, quantities stored as KiCad symbol properties. ALWAYS trigger this skill for any task involving component sourcing, pricing, ordering, distributor searches, BOM export, or fabrication preparation — even if the user names a specific distributor or fab house (e.g. "search DigiKey for...", "generate JLCPCB BOM", "order from Mouser"). This skill analyzes the schematic for sourcing gaps, recommends which distributor/fab skills to call for each gap, and writes results back as symbol properties — the agent (or user) performs the actual searches via the called skills. Also trigger on phrases like "what parts do I need", "order components", "how much will this cost", "export for JLCPCB", "find parts for this board", "compare pricing", or "check stock".
+(top)	cli-anything-freecad		0	324	Complete CLI harness for FreeCAD parametric 3D CAD modeler (258 commands). Covers ALL workbenches: Part (29 primitives + boolean + mirror + loft + sweep), Sketcher (26 cmds: geometry + constraints + editing), PartDesign (38 cmds: pad/pocket/groove/fillet/chamfer/patterns/hole/datum), Assembly (11 cmds), Mesh (16 cmds), TechDraw (15 cmds: views + dimensions + PDF/SVG), Draft (33 cmds: 2D shapes + arrays + transforms), FEM (12 cmds), CAM/CNC (10 cmds), Surface (6 cmds), Spreadsheet (7 cmds), Import (13 formats), Export (17 formats), Measure (12 cmds), Materials (21 presets). Headless FreeCAD export to STEP/IGES/STL/OBJ/DXF/PDF/glTF/3MF.
+(top)	cua-driver	0.28.0 # x-release-please-version	2	1123	Drive a native GUI app (macOS, Windows, Linux) via the cua-driver CLI (default) or MCP server; snapshot its accessibility tree, act through snapshot-bound element tokens, native menu paths, exact window geometry, or pixel coordinates, and verify from fresh state. Use when the user asks you to operate, drive, automate, or perform a GUI task in a real application on the host, or to continue, resume, or recall recent Cua activity.
+(top)	esp32-cam-espnow	1.0.0	2	50	ESP32-CAM video over ESP-NOW to n16r8 panel.
+(top)	esp32-cam-espnow-panel		0	7	ESP32-CAM to n16r8 64-colour panel via ESP-NOW.
+(top)	esp32-starlink-wifi-setup		5	78	ESP32 Starlink WPA2/WPA3 transition WiFi fix.
+(top)	freecad-scripts		0	689	Expert skill for writing FreeCAD Python scripts, macros, and automation. Use when asked to create FreeCAD models, parametric objects, Part/Mesh/Sketcher scripts, workbench tools, GUI dialogs with PySide, Coin3D scenegraph manipulation, or any FreeCAD Python API task. Covers FreeCAD scripting basics, geometry creation, FeaturePython objects, interface tools, and macro development.
+(top)	herdr		12	577	Control Herdr panes, agents and workspaces.
+(top)	hermes-cron-management	1.1.0	8	329	Schedule Hermes internal cronjobs via desktop app or tool.
+(top)	home-assistant-c4002-presence	1.1.0	1	136	Use when monitoring C4002 mmWave presence sensor
+(top)	mqtt-gas-sensor	1.0.0	2	79	mqtt.
+(top)	n8n-ai-model-integration		2	79	
+(top)	photo-display		2	81	Convert & deploy photos for n16r8 64-colour VGA frame.
+(top)	stremio-lan-access		0	38	
+(top)	test-skill		0	6	A test skill
+(top)	usb-native-board-flashing	1.0.0	3	182	Use when a USB-native dev board won't flash or enumerate.
+apple	apple-notes	1.0.1	0	94	Manage Apple Notes via memo CLI: create, search, edit.
+apple	apple-reminders	1.0.0	0	130	Apple Reminders via remindctl: add, list, complete.
+apple	findmy	1.0.0	0	131	Track Apple devices/AirTags via FindMy.app on macOS.
+apple	imessage	1.0.0	0	102	Send and receive iMessages/SMS via the imsg CLI on macOS.
+autonomous-ai-agents	claude-code	2.2.1	0	754	Delegate coding to Claude Code CLI (features, PRs).
+autonomous-ai-agents	codex	1.0.1	0	151	Delegate coding to OpenAI Codex CLI (features, PRs).
+autonomous-ai-agents	computer-use	2.1.0	2	355	Drive the desktop background-first; escalate on signal.
+autonomous-ai-agents	hermes-agent	3.2.0	10	276	Use, configure, theme, extend, and orchestrate Hermes Agent.
+autonomous-ai-agents	hermes-display-diagnosis	1.1.0	1	101	Use when the Hermes desktop UI looks wrong, muted or frozen.
+autonomous-ai-agents	hermes-whatsapp-qr-pairing	1.0.0	0	100	Use when pairing the WhatsApp bridge from chat.
+autonomous-ai-agents	opencode	1.2.0	2	219	Delegate coding to OpenCode CLI (features, PR review).
+creative	architecture-diagram	1.0.0	0	148	Dark-themed SVG architecture/cloud/infra diagrams as HTML.
+creative	ascii-video	1.0.0	0	248	ASCII video: convert video/audio to colored ASCII MP4/GIF.
+creative	baoyu-infographic	1.56.1	0	237	Infographics: 21 layouts x 21 styles (信息图, 可视化).
+creative	claude-design	1.1.0	0	650	Design one-off HTML artifacts (landing, deck, prototype).
+creative	design-md	1.1.0	0	220	Author/validate/export Google's DESIGN.md token spec files.
+creative	humanizer	2.5.1	0	647	Humanize text: strip AI-isms and add real voice.
+creative	manim-video	1.0.0	0	278	Manim CE animations: 3Blue1Brown math/algo videos.
+creative	p5js	1.0.0	0	558	p5.js sketches: gen art, shaders, interactive, 3D.
+creative	popular-web-designs	1.0.0	0	213	54 real design systems (Stripe, Linear, Vercel) as HTML/CSS.
+creative	songwriting-and-ai-music	1.0.0	0	308	Songwriting craft and Suno AI music prompts.
+desktop	herdr-desktop-setup		2	93	Herdr desktop Linux + Android SSH setup.
+desktop	see-user-screen-kde-wayland	1.0.0	6	82	Use when you must see the user's screen on Wayland/KDE.
+devops	home-assistant-config-flow	1.0.0	0	77	Use when adopting a device in HA via config-flow.
+devops	living-frame-portrait		1	100	
+devops	sdlc-review	1.1.0	0	181	Review Kanban handoffs and route verified outcomes.
+devops	ssh-termux-key-management		2	49	SSH key generation and management for Termux phones.
+email	email-inbox-triage	0.2.0	0	97	Triage an inbox: prioritize threads, draft replies safely.
+email	himalaya	1.1.0	0	304	Himalaya CLI: IMAP/SMTP email from terminal.
+embedded	bk7231n-programming	1.0.0	2	228	BK7231N serial bringup & flash dump via ltchiptool.
+embedded	embedded-sensor-debug	0.1.0	0	88	Embedded sensor firmware debugging
+embedded	embedded-sensor-power-debug		1	55	ESP32 sensor power debugging.
+embedded	sd-card-diagnostics	1.0.0	2	81	SD card diagnostics for living frame.
+firmware	living-frame-discard-flow		2	125	
+home-automation	home-assistant-device-control	1.0.0	0	219	Use when a device or MCU must control Home Assistant.
+home-automation	home-assistant-event-triage	1.0.0	0	249	Use when Home Assistant state-change events arrive.
+home-automation	homeassistant-event-channel	1.0.0	0	322	Use when Home Assistant events arrive in chat.
+homeassistant	ha-event-triage		0	1088	Use when Home Assistant event notifications arrive.
+media	gif-search	1.1.0	0	91	Search/download GIFs from Tenor via curl + jq.
+media	songsee	1.0.0	0	83	Audio spectrograms/features (mel, chroma, MFCC) via CLI.
+media	youtube-content	1.0.0	0	96	YouTube transcripts to summaries, threads, blogs.
+monitoring	home-assistant-jk-bms-monitoring	2.0.0	4	333	Use when JK-BMS HA entities vanish (404) or read unavailable.
+monitoring	test-skill	1.0.0	0	7	A test skill
+note-taking	obsidian	1.0.0	1	68	Read, search, create, and edit notes in the Obsidian vault.
+productivity	airtable	1.1.0	0	229	Airtable REST API via curl. Records CRUD, filters, upserts.
+productivity	box	1.0.0	0	117	Box manages cloud files, sharing, search, and metadata.
+productivity	collective-wisdom-install	0.2.0	2	124	Browse, install, or share team skills with consent.
+productivity	document-to-action-items	0.1.0	0	81	Extract cited obligations, deadlines, tasks from documents.
+productivity	docx	1.1.0	0	196	Create, read, edit, template, and review Word .docx files.
+productivity	google-workspace	1.2.0	1	343	Gmail, Calendar, Drive, Docs, Sheets via gws CLI or Python.
+productivity	grill-me		0	23	Use when the user asks to be grilled. Alias for grilling.
+productivity	grilling		1	46	Use when a plan needs grilling. Relentless interview.
+productivity	hermes-homeassistant-integration	1.0.0	4	215	Wire Hermes to Home Assistant; audit a live HA install.
+productivity	home-assistant-state-diagnostics	1.0.0	7	134	Use when Home Assistant events or entity states look wrong.
+productivity	maps	1.2.0	0	195	Geocode, POIs, routes, timezones via OpenStreetMap/OSRM.
+productivity	meeting-action-items	0.1.0	0	87	Turn meeting notes into cited decisions, owners, tickets.
+productivity	microsoft-office	2.0.0	0	162	Create, read, and edit Word, PowerPoint, and Excel files.
+productivity	notion	2.0.0	0	449	Notion API + ntn CLI: pages, databases, markdown, Workers.
+productivity	pdf	1.1.0	0	164	PDF files: create, read, merge, fill, OCR, edit text.
+productivity	powerpoint	1.1.0	0	220	Create, read, edit .pptx decks with python-pptx.
+productivity	product-price-monitor	0.1.0	0	79	Watch product, flight, or listing prices; alert on target.
+productivity	teams-meeting-pipeline	1.1.0	0	128	Teams meeting summaries, job replay, Graph subscriptions.
+productivity	weekly-review-planning	0.1.0	0	81	Weekly reset: commitments, stalled work, next-week plan.
+productivity	xlsx	1.1.0	0	196	Create, read, edit Excel .xlsx workbooks and CSVs.
+research	arxiv	1.0.0	0	282	Search arXiv papers by keyword, author, category, or ID.
+research	competitor-news-monitor	0.1.0	0	88	Watch named companies for material news; cited digests.
+research	grounded-citations	1.2.0	0	257	Ground answers and documents in cited, verifiable sources.
+research	llm-wiki	2.1.0	0	507	Karpathy's LLM Wiki: build/query interlinked markdown KB.
+skills	addyosmani-agent-skills		0	78	Adam Osmianski's agent skills collection — UI engineering, accessibility, testing, and frontend quality tools
+skills	caveman		0	28	Caveman skill from juliusbrussee/caveman repository
+skills	code-review		0	60	Automated code review using AI-assisted analysis
+skills	defuddle		0	55	Extract clean markdown content from web pages using Defuddle CLI, removing clutter and navigation to save tokens. Use instead of WebFetch when the user wants to extract article content.
+skills	docker-management		0	61	Manage Docker containers, images, volumes, and Compose files
+skills	handoff-mailbox	2.4.0	47	453	Use when processing the Juno ⇄ Hermes async mailbox in the nordtronics repo. Covers the mailbox/ state machine (inbox → active → staged) plus the legacy handoff/ inbox-outbox flow.
+skills	humanizer		0	57	Humanize text: strip AI-isms and add real voice
+skills	research		12	91	Literature and knowledge research skill
+skills	setup-matt-pocock-skills		1	44	Setup and configuration skills for mattpocock's skill collection
+skills	tdd		0	70	Test-driven development workflow skill
+social-media	xurl	1.1.3	0	436	X/Twitter via xurl CLI: raw post search, posting, DM, media.
+software-development	codebase-inspection	1.0.0	0	116	Inspect codebases w/ pygount: LOC, languages, ratios.
+software-development	dogfood	1.0.0	0	171	Exploratory QA of web apps: find bugs, evidence, reports.
+software-development	esp32-app-bringup	1.0.0	1	223	Use when an ESP32 build hangs or services are unreachable.
+software-development	esp32-battery-sense	1.0.0	1	272	Use when an ESP32 board has a battery voltage divider on a GPIO ADC pin and you need to configure ESPHome (or Arduino) to read battery voltage and percentage, with display integration.
+software-development	esp32-display-bringup	1.0.0	5	618	Use when bringing up an ESP32 LCD, TFT or touch panel.
+software-development	esp32-network-and-config-portal	1.0.0	0	262	Use when ESP32 WiFi, MQTT or a config portal misbehaves.
+software-development	freecad-mcp-headless	1.0.0	1	300	Drive FreeCAD headless via MCP: parametric parts, STEP/STL.
+software-development	github	2.0.0	8	56	GitHub via gh CLI: PRs, issues, reviews, repos, auth.
+software-development	heltec-lora-board-bringup	1.0.0	4	639	Use when bringing up a Heltec LoRa board (ESP32-S3).
+software-development	hermes-agent-skill-authoring	2.0.0	0	214	Author in-repo SKILL.md files: frontmatter and structure.
+software-development	hermes-desktop-stalled-turn	1.0.0	4	163	Use when a desktop turn stalls, repeats, or no-ops.
+software-development	hermes-install-maintenance	1.0.0	1	160	Use when a hermes update stalls or a fix goes upstream.
+software-development	hermes-message-delivery-diagnosis	1.0.0	0	88	Use when a chat message never arrived or got no reply.
+software-development	inspecting-hermes-desktop-dom	1.0.0	3	159	Read the live Hermes desktop DOM/CSS over CDP.
+software-development	kicad-mcp-server	1.0.0	4	219	Use when wiring the KiCad MCP server into Hermes.
+software-development	model-verification	0.1.0	1	71	Verify model names against live /v1/models.
+software-development	node-inspect-debugger	1.0.0	0	319	Debug Node.js via --inspect + Chrome DevTools Protocol CLI.
+software-development	python-debugpy	1.0.0	0	390	Debug Python: pdb REPL + debugpy remote (DAP).
+software-development	requesting-code-review	2.1.0	0	285	Pre-commit review: security scan, quality gates, auto-fix.
+software-development	secret-handoff	1.0.0	6	182	Use when a task needs a secret the user holds.
+software-development	simplify-code	1.1.0	0	270	Parallel 4-agent cleanup of recent code changes.
+software-development	spike	1.0.0	0	197	Throwaway experiments to validate an idea before build.
+software-development	systematic-debugging	1.1.0	0	424	4-phase root cause debugging: understand bugs before fixing.
+software-development	test-driven-development	1.1.0	0	362	TDD: enforce RED-GREEN-REFACTOR, tests before code.
+systems	fedora-system-maintenance	1.0.0	1	86	Fedora system maintenance via dnf/dnf5
+web	blocked-page-recovery	1.0.0	0	137	Use when a fetch fails: 403/429, paywall, WAF, bot wall.

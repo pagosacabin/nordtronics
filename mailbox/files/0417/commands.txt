@@ -1,0 +1,14 @@
+# 0417 commands (all read-only)
+ls -R ~/.hermes/skills; find ~/.hermes/skills -name SKILL.md   # 122 skills
+python3 -c 'parse front-matter + sqlite3 ~/.hermes/state.db tool_calls -> skill_view names'
+hermes profile list; hermes profile show cronrunner; hermes profile create --help
+hermes kanban --help; ls -l ~/.hermes/kanban.db
+hermes skills --help; hermes skills search '<query>' --limit 25 --json
+hermes skills search '<query>' --source official --limit 15 --json
+hermes skills inspect openai/skills/skills/.curated/security-best-practices
+hermes skills inspect skills-sh/getsentry/skills/security-review
+hermes skills inspect skills-sh/github/awesome-copilot/security-review
+curl -s https://api.github.com/repos/<owner>/<repo>          # stars/forks/license/pushed_at
+curl -s https://api.github.com/repos/<owner>/<repo>/git/trees/HEAD?recursive=1  # file/script counts
+python3: fetch raw SKILL.md from raw.githubusercontent.com and regex-scan for
+  curl|sh, rm -rf, .ssh/, id_rsa, base64 -d, eval(, chmod +x, /etc/passwd, *_API_KEY, token=

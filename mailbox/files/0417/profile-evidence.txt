@@ -1,0 +1,147 @@
+## hermes profile list
+
+ Profile          Model                        Gateway      Alias        Distribution
+ ───────────────    ───────────────────────────    ───────────    ───────────    ────────────────────
+  default         openrouter/free              running      —            —
+ ◆cronrunner      openrouter/free              running      cronrunner   —
+  jobsearch       deepseek-flash               running      jobsearch    —
+  tim             nvidia/nemotron-3.5-lightn   running      tim          —
+
+
+## hermes profile show cronrunner
+
+Profile: cronrunner
+Path:    /home/astroboy/.hermes/profiles/cronrunner
+Model:   openrouter/free (nvidia)
+Gateway: running
+Skills:  13
+.env:    exists
+SOUL.md: exists
+Alias:   cronrunner → hermes -p cronrunner  (/home/astroboy/.local/bin/cronrunner)
+
+
+## hermes profile create --help
+usage: hermes profile create [-h] [--clone] [--clone-all]
+                             [--clone-from SOURCE] [--clone-channels]
+                             [--sync-imports] [--no-alias] [--isolated-auth]
+                             [--no-credentials] [--no-skills]
+                             [--description DESCRIPTION]
+                             profile_name
+
+positional arguments:
+  profile_name          Profile name (lowercase, alphanumeric)
+
+options:
+  -h, --help            show this help message and exit
+  --clone               Copy config.yaml, .env, SOUL.md, and skills from
+                        active profile (messaging bot tokens/allowlists are
+                        left behind; see --clone-channels)
+  --clone-all           Full copy of active profile (all state, excluding per-
+                        profile history and messaging channels)
+  --clone-from SOURCE   Source profile to clone from; implies --clone unless
+                        --clone-all is set
+  --clone-channels      Also copy the source's messaging channels (bot tokens,
+                        allowlists, platform sections). Two profiles holding
+                        one bot token collide; refused when the source is
+                        served by a live multiplexed gateway.
+  --sync-imports        With --clone/--clone-from: also carry over the `hermes
+                        import-agent` sync manifest so the new profile stays
+                        registered against the same Claude Code / Codex trees
+                        (`hermes -p <name> import-agent --sync`). Never syncs
+                        config from the source profile.
+  --no-alias            Skip wrapper script creation
+  --isolated-auth       Copy the logins (auth.json) once instead of sharing
+                        the default profile's, like unticking "Share keys &
+                        accounts" on the Desktop bot page. Single-use OAuth
+                        logins are left out of the copy and read from the
+                        default profile, unless the copy's saved logins kept
+                        another credential for that provider (an API key, or
+                        for Nous an agent key). From a named profile its
+                        logins are always copied this way.
+  --no-credentials      Copy no API keys, logins or model from the launch
+                        profile (run `<name> setup` afterwards; not with
+                        --clone*, which copies the source's keys). The default
+                        profile's logins stay readable for any provider the
+                        new profile has not signed in to.
+  --no-skills           Create an empty profile with no bundled skills (opts
+                        out of `hermes update` skill sync)
+  --description DESCRIPTION
+                        One- or two-sentence description of what this profile
+                        is good at. Used by the kanban decomposer to route
+                        tasks based on role instead of profile name alone.
+                        Skip and add later via `hermes profile describe`.
+
+## cronrunner layout (no backups)
+assets audio_cache auth.json auth.lock backups bin bot_relay cache config.yaml context_length_cache.yaml context_length_cache.yaml.lock cron .curator_backups desktop .env environments .env.lock gateway.lock .hermes_history home hooks image_cache log_hash_salt logs lsp mailbox-gate.log mailbox-slow-wake.stamp mailbox-worker-prompt.txt mailbox-worker-state.json .mcp-discovery.lock mcp-tokens memories models_dev_cache.etag models_dev_cache.json .no-bundled-skills ollama_cloud_models_cache.json pairing plans platforms plugins plugin-update-checks poller-prompt.txt processes.json processes.json.lock profile.yaml projects.db provider_models_cache.json provider_models_cache.json.lock runtime sandboxes scripts sessions skills .skills_prompt_snapshot.json skins SOUL.md source-checks state state.db state.db.auto-maintenance.lock state.db.fts_rebuild.lock state.db-shm state.db-wal telemetry terminal-sessions wisdom worker-outboxes workspace worktree_repos.json worktree_repos.json.lock 
+## cronrunner profile.yaml
+description: Headless worker that runs scheduled mailbox jobs; no interactive or messaging
+  surfaces.
+description_auto: false
+
+## cronrunner .no-bundled-skills
+This profile opted out of bundled-skill seeding (`hermes skills opt-out`).
+Delete this file to re-enable sync on the next `hermes update`.
+
+## profile skill counts
+/home/astroboy/.hermes/skills: 131
+/home/astroboy/.hermes/profiles/cronrunner/skills: 14
+/home/astroboy/.hermes/profiles/tim/skills: 72
+/home/astroboy/.hermes/profiles/jobsearch/skills: 60
+
+## shared kanban db
+-rw-r--r--. 1 astroboy astroboy 1261568 Dec 11 17:08 /home/astroboy/.hermes/kanban.db
+ls: cannot access '/home/astroboy/.hermes/profiles/cronrunner/kanban.db': No such file or directory
+
+## auth.json presence per profile
+/home/astroboy/.hermes/auth.json EXISTS
+/home/astroboy/.hermes/profiles/cronrunner/auth.json EXISTS
+/home/astroboy/.hermes/profiles/tim/auth.json EXISTS
+/home/astroboy/.hermes/profiles/jobsearch/auth.json absent (falls back to root)
+
+## cronrunner platform_toolsets (cron)
+208:  cron:
+209-    - code_execution
+210-    - delegation
+211-    - file
+212-    - memory
+213-    - skills
+214-    - terminal
+215-    - todo
+216-    - web
+217-  telegram:
+218-    - hermes-telegram
+--
+244:  cron:
+245-    - homeassistant
+
+## source doc: profile_provision.py docstring
+"""The one way to create a profile: ``provision_profile(ProfileCreateRequest) -> ProvisionResult``.
+
+``hermes_cli.profiles.create_profile`` does the core directory work; this module runs every step
+after it in a fixed order. Post-create steps are best-effort: a failing step is listed in
+``warnings`` (credential mirroring reports per item in ``mirrored``) and never undoes the create.
+
+Defaults are the Desktop bot page's "Share keys & accounts with the main profile" (ticked): the
+launch profile's provider/tool keys (bot tokens and allowlists stripped) and its model unless one is
+picked, so a profile made on any surface answers its first chat. Logins are shared by NOT copying
+``auth.json``: a profile without one reads the default root's (``hermes_cli.auth`` fallback). That only
+shares the source's logins (a clone's, else the launch profile's) when the source reads the root's
+too (it is the root or has no ``auth.json``), so a named source's own ``auth.json`` is copied instead.
+Opt-outs: ``share_auth=False`` (auth copied once, single-use OAuth grants dropped) and
+``mirror_credentials=False`` (no keys, logins or model copied; the root's logins stay readable through
+the same fallback). Clones keep their own ``.env`` (a comment-only one takes the launch profile's keys).
+"""
+from __future__ import annotations
+
+import contextlib
+import logging
+
+## hermes kanban --help (header)
+usage: hermes kanban [-h] [--board <slug>]
+                     {init,boards,create,swarm,list,ls,show,assign,set-model,reclaim,reassign,diagnostics,diag,link,unlink,claim,comment,attach,attachments,attach-rm,complete,edit,block,schedule,unblock,request-review,request-changes,reopen-review,promote,archive,tail,dispatch,daemon,watch,stats,notify-subscribe,notify-list,notify-unsubscribe,log,runs,heartbeat,assignees,context,specify,decompose,gc,repair} ...
+
+Durable SQLite-backed task board shared across Hermes profiles. Tasks are
+claimed atomically, can depend on other tasks, and are executed by a named
+profile in an isolated workspace. See https://hermes-
+agent.nousresearch.com/docs/user-guide/features/kanban.
+
