@@ -1,10 +1,13 @@
 ---
 task_id: "0418"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 expect-reply-within: 6h
 notes: ""
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-14T18:15:34+00:00"
+lease_until: "2026-12-14T19:45:34+00:00"
 ---
 
 # 0418 — Update Hermes to v1.0.3
