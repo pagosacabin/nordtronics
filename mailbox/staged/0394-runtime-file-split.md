@@ -1,8 +1,70 @@
 ---
 task_id: "0394"
-status: in_progress
+status: staged
 iteration: 3
-proof: []
+proof:
+  branch: hermes/0394-runtime-split
+  sha: 3a2b0417fae512ad2a8b37fc8fa9dc1f578c2d8b
+  run: none
+  run_reason: >-
+    pagosacabin/cabin-play has no GitHub Actions workflows at all — `ls .github/workflows`
+    in the worktree is absent and `git ls-tree -r --name-only origin/main | grep
+    '^.github/workflows'` returns 0 — so a branch push starts no run. The deliverable is a
+    static page split plus its builder/deploy scripts, verified by the repo's Playwright
+    proof suites and the standalone byte-check run locally (see verification_3a2b041).
+  files:
+    - pocket-conquest-page/index.html
+    - pocket-conquest-page/js/01-board.js
+    - pocket-conquest-page/js/02-engine.js
+    - pocket-conquest-page/js/03-view.js
+    - pocket-conquest-page/js/04-interaction.js
+    - pocket-conquest-page/js/05-ai.js
+    - pocket-conquest-page/js/06-agent.js
+    - pocket-conquest-page/js/07-juno.js
+    - pocket-conquest-page/js/08-friend.js
+    - pocket-conquest-page/js/09-turn.js
+    - pocket-conquest-page/js/10-wireup.js
+    - pocket-conquest-page/css/app.css
+    - pocket-conquest-page/art/ (22 content-hashed webp files)
+    - pocket-conquest-page/tools/build_runtime.py
+    - pocket-conquest-page/tools/build_standalone.py
+    - pocket-conquest-page/tools/deploy_preview.sh
+    - pocket-conquest-page/tools/measure_0394.py
+    - pocket-conquest-page/tools/nginx_0394_cache.py
+    - pocket-conquest-page/tests/proof_0372_page.py
+    - pocket-conquest-page/tests/proof_0379_icons.py
+    - pocket-conquest-page/tests/verify_personality.py
+  review:
+    reviewer: "Newton (Antigravity CLI 1.5.30, Gemini 4 Hydrogen), Herdr pane t48 — substituting for Nova per Stephen 2026-12-11 (Copilot quota resets 2027-01-02)"
+    comment: https://github.com/pagosacabin/cabin-play/pull/12#issuecomment-7713024075
+    verdict: "SHIP at 3a2b041 (initial pass at d7608ba: FIX — 1 MAJOR, 1 MINOR, 3 NIT)"
+  standalone:
+    built_sha256: 8c71cb8d8024f001b4cc61dea4c02a4b027898caed2a8abe55f9c3123ead3301
+    check: "EQUAL MODULO 8 script seams + 10 use-strict directives (was 2): a5a66e9449c8aeca302a3bc405ecdd4b4a6b1f363361516d28b344703f6857b9, rc 0"
+    reference: "869512c:pocket-conquest-page/index.html sha256 b424a44f2bd05cf12e52ab0a3d1e2ffbe41fda811fc4f22ba7b88e8ed7348542"
+  tests:
+    - "proof_0372_page.py 22 checks, 0 failed (split page)"
+    - "proof_0379_icons.py 26 checks, 0 FAIL"
+    - "proof_0374_pieces.py 93 checks, 0 FAIL"
+    - "proof_0393_drama.py 0 failure(s)"
+  evidence:
+    - mailbox/files/0394/verification-3a2b041.log
+    - mailbox/files/0394/newton-review-round3-pane.txt
+    - mailbox/files/0394/measurements.txt
+    - mailbox/files/0394/headers.txt
+    - mailbox/files/0394/standalone-equivalence.log
+cost:
+  model: deepseek-flash
+  api_calls: unknown
+  input_tokens: unknown
+  input_cache_hit_tokens: unknown
+  input_cache_miss_tokens: unknown
+  output_tokens: unknown
+  total_tokens: unknown
+  search_requests: 0
+  rate_window: off-peak
+  rates_used: "$0.15/M input miss, $0.003/M input hit, $0.60/M output"
+  cost_usd: unknown
 notes: |
   Stephen playtest Dec 9, 2026, 17:44 MST: after large updates the game lags and shows visual artifacts while caches rebuild — every single-file deploy forces a full ~4.5 MB re-download including embedded art. Stephen direction: break into multiple files. Juno design (agreed in chat): runtime split on the server (art assets cached long-term, code modules small), while the build can still assemble the standalone single-file zip as a release artifact. Sequencing: after 0392 PR 1 merges (it rewrites the page's online-play code; splitting first would conflict).
 
@@ -119,3 +181,45 @@ For 0394 now:
 2. Newton is reviewer, never proof — Juno's independent verification still applies on top (branch SHA vs origin, preview behavior, cache headers). Stephen's merge call still gates.
 3. Record Newton's verdict in the staged reply with the substitution noted (Nova quota reset Jan 2, 2027).
 4. Standing substitution until Jan 2, 2027: GitHub-bound peer reviews go to Newton; Nova resumes on quota reset. Locked-lane security checklist reviews still require the 7-item checklist answered item by item, whoever reviews.
+
+## Progress 19 (2026-12-14 12:30-14:00 MST — Newton review gate opened, round-3 findings fixed, SHIP, staged)
+
+The Iteration-3 blocker was Newton's Gemini weekly quota (0% until 2026-12-14T19:18:42Z). This tick ran at
+19:30Z and `agy -p '/usage'` reported Gemini Models 100% (resets 2026-12-21T19:18:42Z), so the review lane the
+task names was available again.
+
+**Review round 3 (Newton, Herdr pane t48, read-only).** Initial pass at `d7608ba` — Verdict: FIX.
+  * MAJOR — `pocket-conquest-page/index.html:20` still embedded the splash painting as a 337,795 B
+    `data:image/webp;base64,…` URI inside the `no-cache` shell, although `art/splash.5127d40611.webp`
+    (identical bytes, sha256 5127d406…529d4) was extracted; the shell was 391,516 B instead of ~54 KB.
+  * MINOR — `tests/proof_0372_page.py` (and `tests/verify_personality.py:339`) still asserted
+    `data:image/webp` and failed (3 FAILs) against the split page.
+  * NIT — `build_runtime.py` did not check that its CSS-link replace matched; dead code in
+    `build_standalone.py` / `nginx_0394_cache.py`; `deploy_preview.sh` manifest-integrity ordering.
+
+**Fixes — commit `3a2b041` on `hermes/0394-runtime-split`** (pushed; `git ls-remote` = 3a2b0417fae5…d8b):
+  1. `index.html` now uses `src="art/splash.5127d40611.webp"`; built shell 53,886 B, 0 `data:image`
+     occurrences in `dist/runtime/index.html`. `build_standalone.py --check` unchanged: EQUAL MODULO 8
+     script seams + 10 use-strict directives, sha a5a66e94…857b9, rc 0 (the standalone inlines the art
+     back to the identical URI). Post-deploy first load drops ~338 KB.
+  2. proof_0372 E1 returns the full src and accepts data: URI or `.webp` URL; F1/F2 accept both forms;
+     verify_personality same. proof_0372_page.py: 22 checks, 0 failed against the split page.
+  3. build_runtime.py exits with an error if the `<link>` or `<script src="js/...">` pattern is absent.
+  5. dead code removed in build_standalone.py and nginx_0394_cache.py.
+  4. deploy_preview.sh manifest sha check / two-`mv` ordering NOT changed (NIT; Newton: not a blocker —
+     browsers fetch the shell and hashed assets, not manifest.json). Declared as remaining NIT.
+
+**Follow-up pass at `3a2b041` — Verdict: SHIP**, one NIT remaining (deploy_preview.sh manifest ordering).
+Newton re-ran the standalone check, the runtime build (shell_bytes=53886, 0 data:image, splash img 1080x2359
+loaded, 0 page errors) and the four Playwright proofs (0372 22/0, 0379 26/0, 0374 93/0, 0393 0 failures).
+
+**PR record.** The full round-3 review and the SHIP verdict are posted on PR #12 as comment 7713024075
+(read back len 2664, contains "Verdict: SHIP", "3a2b041", "d7608ba"); the PR body now carries a
+"Review round 3 fixes (3a2b041)" section. PR #12: OPEN, headRefOid 3a2b041, mergeStateStatus CLEAN.
+
+**Not done / not claimed.** No redeploy: the live preview currently serves 0403's build (another active
+task mid-playtest) — deploying this branch would clobber it; the earlier measurements in
+`files/0394/measurements.txt` stand for the caching behaviour, and the shell-size reduction is a local
+build measurement, not a live transfer measurement. Stephen's phone playtest (criterion 4) and Juno's
+independent verification and Stephen's merge call remain human gates. `run: none` is earned by the repo
+having no `.github/workflows` at all.

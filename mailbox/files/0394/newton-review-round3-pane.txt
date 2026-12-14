@@ -1,0 +1,50 @@
+────────────────────────────────────────────────────────────
+> FOLLOW-UP REVIEW (read-only: do NOT edit any file, do NOT run any deploy). Same PR #12, branch hermes/0394-runtime-split now at 3a2b041 in worktree /home/astroboy/wt/0394-review (already checked out). The fix commit
+  is d7608ba..3a2b041. Changes made to address your round-3 findings:
+
+  1. MAJOR (splash inline base64): pocket-conquest-page/index.html:20 now reads src="art/splash.5127d40611.webp" instead of the 337,795-byte data URI; that file is byte-identical to what the data URI encoded (sha256
+  5127d406114f826c3609b1380a1c02f97194ccfcc2a5394454e7fde39d2529d4). Runtime shell bytes went 391,516 -> 53,747 in source (53,886 built) and dist/runtime/index.html contains 0 data:image occurrences.
+  build_standalone.py inlines it back to the identical data URI so --check is unchanged (EQUAL MODULO 8 script seams + 10 use-strict directives, sha a5a66e9449c8aeca302a3bc405ecdd4b4a6b1f363361516d28b344703f6857b9,
+  rc=0).
+  2. MINOR (stale assertions): tests/proof_0372_page.py E1 now returns the full src and accepts data:image/webp or a .webp URL; F1/F2 accept .webp url(...) as well as data: URIs; tests/verify_personality.py:339 same.
+  proof_0372_page.py against the split page now reports 22 checks, 0 failed.
+  3. NIT build_runtime.py: refuses (sys.exit) when the <link> or any <script src="js/..."> tag does not match, instead of silently emitting an unhashed URL.
+  5. NIT dead code: removed the no-op loop in build_standalone.py and the dead j = ... line in nginx_0394_cache.py.
+  4. NIT deploy_preview.sh manifest integrity / two-mv ordering: NOT changed (low impact, the shell is the entry point and manifest is not fetched to play); if you consider it a blocker say so explicitly.
+
+  Verified after the change: builds run clean; proof_0372_page.py 22/0, proof_0379_icons 26/0, proof_0374_pieces 93/0, proof_0393_drama 0 failures against the split page.
+
+  Re-review the fix commit and give the final answer: numbered findings (severity + file:line) if any remain, then a final standalone line exactly either "Verdict: SHIP" or "Verdict: FIX".
+
+○ Thought for 4.7s (HTML diffs and JavaScript regular expressions across multiple validation scripts require immediate verification. Closer inspection of the script diffs reveals an overlooked discrepancy in patter...)
+● Ran 6 commands (git -C ×2 · cd /home/astroboy/wt... ×4)
+● Explored 1 file (index.html)
+● Checked 1 task (task-106) (ctrl+o to expand)
+
+  Waiting for the remaining Playwright proof runs on commit 3a2b041 to finish before delivering the final review.
+
+▸ Thought for 7s, 555 tokens
+
+  Follow-up verification on 3a2b041
+
+  • Standalone --check: python3 tools/build_standalone.py --out /tmp/n-standalone-2.html --check .../pre-split.html exited 0 (EQUAL MODULO 8 script seams + 10 use-strict directives (was 2):
+  a5a66e9449c8aeca302a3bc405ecdd4b4a6b1f363361516d28b344703f6857b9).
+  • Runtime build & splash check: python3 tools/build_runtime.py --out /tmp/pc-0394-runtime-test2 built 34 files (shell_bytes=53886, 0 data:image occurrences in index.html). In headless Chromium against the built
+  runtime tree, .splash-art-img loaded art/splash.5127d40611.webp (1080x2359, complete=True) with 0 page errors and 0 HTTP >=400 responses.
+  • Playwright proofs on split index.html: proof_0372_page.py (22 checks, 0 failed), proof_0379_icons.py (26 checks, 0 FAIL), proof_0374_pieces.py (93 checks, 0 FAIL), and proof_0393_drama.py (0 failure(s)) all
+  passed.
+  • Round-3 findings 1 (MAJOR), 2 (MINOR), 3 (NIT), and 5 (NIT): Confirmed resolved in d7608ba..3a2b041 (wt/0394-review/pocket-conquest-page/index.html:20,
+  wt/0394-review/pocket-conquest-page/tests/proof_0372_page.py:398-486, wt/0394-review/pocket-conquest-page/tests/verify_personality.py:339, wt/0394-review/pocket-conquest-page/tools/build_runtime.py:86-89,
+  wt/0394-review/pocket-conquest-page/tools/build_standalone.py:58-63, wt/0394-review/pocket-conquest-page/tools/nginx_0394_cache.py:53-56).
+
+  Remaining findings
+
+  1. NIT — wt/0394-review/pocket-conquest-page/tools/deploy_preview.sh:72-79: manifest.json.tmp.$STAMP is not sha256-verified before promotion, and index.html and manifest.json are promoted via two sequential mv -f
+  commands rather than after checking manifest.json too. Not a blocker (browsers fetch index.html and hashed assets, not manifest.json).
+
+  Verdict: SHIP
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+>
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+? for shortcuts                                                                                                                                                                             auto · Gemini 4 Hydrogen · high
