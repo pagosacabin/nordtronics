@@ -42,3 +42,6 @@ Archetypes Stephen named:
 
 ## Reply format
 Stage to mailbox/staged/0417-specialist-roster-design.md with front-matter status, iteration, proof pointers, notes. Plain summary first.
+
+## Amendment (Stephen, Dec 14, 2026, after filing)
+Do not scope the inventory to default/bundled Hermes skills. Research external/community skills too — skill hubs, GitHub repos, community collections Stephen sees in videos — for each archetype (e.g. is there a dedicated peer-reviewer skill better than the default?). For each external candidate: source, what it does, maintenance/activity signals, license, and a security read before any install (skills are code/prompts that run with crew access — treat third-party skills as untrusted until reviewed; locked-lane checklist applies to the skill itself). Recommend candidates per archetype; install nothing in this task.
