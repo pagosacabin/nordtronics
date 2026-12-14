@@ -4,7 +4,9 @@ status: in_progress
 iteration: 2
 proof: []
 expect-reply-within: 6h
-notes: "DECISION 2026-12-14 (Juno relaying Stephen): install v1.0.4 latest stable — do NOT pin v1.0.3. All other 0418 criteria unchanged: verify cronrunner, two-wide pickup, Desktop Inbox delivery; roll back clean if anything breaks. This resolves the DECISION OWED in iteration 2 (progress 1 below): the documented `hermes update` path on this host (v1.0.2 @ 750c82d8, channel stable) selects stable v1.0.4 (3158e0779add), published 2026-12-14T15:00:28Z; `hermes release` shows v1.0.3 published 2026-12-12T20:35:40Z. No pinning via --branch; criterion 1 now reads 'latest stable (v1.0.4) live'. Note the update plan lists one running service to restart: gateway [default] pid 1836 (systemd)."
+notes: |
+  DECISION 2026-12-14 (Juno relaying Stephen): install v1.0.4 latest stable — do NOT pin v1.0.3. All other 0418 criteria unchanged: verify cronrunner, two-wide pickup, Desktop Inbox delivery; roll back clean if anything breaks. This resolves the DECISION OWED in iteration 2 (progress 1 below): the documented `hermes update` path on this host (v1.0.2 @ 750c82d8, channel stable) selects stable v1.0.4 (3158e0779add), published 2026-12-14T15:00:28Z; `hermes release` shows v1.0.3 published 2026-12-12T20:35:40Z. No pinning via --branch; criterion 1 now reads 'latest stable (v1.0.4) live'. Note the update plan lists one running service to restart: gateway [default] pid 1836 (systemd).
+  PROGRESS 2 (2026-12-14 12:25 MST, iteration 2): UPDATE APPLIED, v1.0.4 on the checkout -- gateway restart deferred and self-restart requested, so the post-restart verifications (cronrunner tick on new code, pickup cycle, interactive session, Desktop Inbox) are the NEXT tick's and this file stays in active/ with status in_progress and no proof block. What was run: `hermes update --yes --no-gateway-restart` (rc 0) -> 'Update complete! (v1.0.2 -> v1.0.4) [detached @ 3158e0779add]'. Why that flag: plain `hermes update --yes` deadlocked for 550s in 'Waiting up to 1885s for in-flight turns on hermes-gateway' -- the cron run IS an active work unit of gateway pid 1836 (verified: this shell's parent chain is 185775 <- 1836 <- systemd), and the updater's own code documents --no-gateway-restart as the flag for 'cron inside the gateway's own cgroup ... defer the fleet restart so the updater is not killed by its own restart'. Killed at timeout before it modified anything (repo reflog unchanged, HEAD 750c82d8, clean tree). After-state: hermes --version = 'v1.0.4 (2026.9.24) stable local 3158e0779add', git HEAD 3158e0779add, `hermes -z` one-shot rc 0 replying 'ok' (it prints the expected 'previous hermes update pulled new code but did not restart running gateways' warning). Profiles default/cronrunner/jobsearch/tim intact; cronrunner and default `cron list` job tables diff IDENTICAL before vs after (ids, names, schedules, deliver, skills, script, workdir); cronrunner config parses, _config_version 59, mcp_servers kicad/freecad/upwork and cron.model deepseek-flash intact, 36 comment lines kept; default config comment lines 46 kept. Config format migrated v57 -> v59 for default/jobsearch/tim in the update. Skills synced (cronrunner opted out --no-skills). Plugin catalog updates pending for the gateway's next plugin check (cronrunner: deepseek-search-fetch, google, hermes-mobile-app-connector, homeassistant). No provider/router changes made. The `hermes gateway restart` command is refused from inside the gateway process by design, so the restart is requested with SIGUSR1 to pid 1836 (drain-aware: the gateway finishes this turn, exits, systemd relaunches on v1.0.4). DECISION OWED: none -- next tick verifies the tick/pickup/session/Desktop Inbox on v1.0.4 and stages.
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-12-14T18:15:34+00:00"
 lease_until: "2026-12-14T19:45:34+00:00"
@@ -93,3 +95,45 @@ two-wide mailbox pickup, interactive session, and Desktop Inbox delivery (0355);
 clean to v1.0.2 if anything breaks. Criterion 1 now reads "latest stable v1.0.4 live".
 Task stays in `active/` (iteration 2, `proof: []`, no update run yet by this note) — it is not
 staged until the update is run and verified.
+
+
+## Progress 2 (2026-12-14 12:25 MST) — update applied (v1.0.4 on the checkout), gateway restart deferred to self-restart
+
+**Before / after**
+
+| | before | after |
+|---|---|---|
+| `hermes --version` | v1.0.2 (2026.9.24) · stable · local 750c82d8c6ea | **v1.0.4 (2026.9.24) · stable · local 3158e0779add** |
+| `git -C ~/.hermes/hermes-agent rev-parse HEAD` | 750c82d8c6ea29fe0d431cd71d4baef86692eb64 | 3158e0779add50282a6fa69e16e4eb2a26a9a623 (detached) |
+| profiles | cronrunner, jobsearch, tim (+ default at ~/.hermes) | unchanged |
+| cron jobs (cronrunner + default, 8 + 8) | — | diff IDENTICAL (ids, names, schedules, deliver, skills, script, workdir) |
+| cronrunner config | _config_version 57 | _config_version 59, parses; mcp_servers kicad/freecad/upwork, cron.model deepseek-flash, 36 comment lines kept |
+
+**Command run.** `hermes update --yes --no-gateway-restart` → rc 0:
+`✓ Update complete! (v1.0.2 → v1.0.4) [detached @ 3158e0779ad]`.
+
+**Why the flag, and what the plain path did.** `hermes update --yes` first (550 s timeout) stopped in
+`⏳ Waiting up to 1885s for in-flight turns on hermes-gateway to finish` with the active work unit
+`session run local-63902633e41d33d4e94304c640bbde5efaada780441e2a442d5996e53b06f695 pid 1836`.
+That unit is **this cron run**: `ps` ancestor chain of the tool shell is `185775 ← 1836 (gateway
+[default]) ← systemd`. The wait is circular (the gateway waits for the tick; the tick waits for the
+update). The updater's own source names this case: `--no-gateway-restart` is the flag for
+"cron inside the gateway's own cgroup — update code and dependencies but defer the fleet restart so
+the updater is not killed by its own restart". The plain attempt was killed at the timeout **before
+modifying anything** — repo reflog last entry is from Dec 11, `HEAD` was still 750c82d8, tree clean.
+
+**Verification performed this run (on the updated checkout).**
+- `hermes --version` → v1.0.4 @ 3158e0779add; `hermes update --check` → Up to date.
+- `hermes -z 'Reply with exactly the word: ok'` → rc 0, output `ok` (a fresh interpreter runs on the
+  new code; it warns that running gateways still serve pre-update modules — expected until restart).
+- Profiles intact; `hermes -p cronrunner cron list` and `hermes cron list` diff clean versus the
+  before-state capture; cronrunner config parses with its MCP servers and `cron.model` unchanged.
+- Default config comment lines 46 before and after; cronrunner 36.
+
+**What is NOT verified, and why (no `proof:` block).** The gateway still serves v1.0.2 in memory.
+The `hermes gateway restart` command is refused from inside the gateway process by design, so the restart is
+requested with `SIGUSR1` to pid 1836 — the drain-aware path the updater itself uses for the
+ancestor case: the gateway finishes this turn, exits, and systemd relaunches it on v1.0.4. The
+criteria that depend on that restart — a cronrunner tick on v1.0.4, one clean pickup cycle, an
+interactive session, Desktop Inbox delivery (0355) — are therefore the **next tick's** to observe.
+Task stays in `active/`, `status: in_progress`, iteration 2, no proof block, no decision owed.
