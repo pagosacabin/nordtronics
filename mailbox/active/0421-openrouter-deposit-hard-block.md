@@ -1,10 +1,11 @@
 ---
 task_id: "0421"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 expect-reply-within: 6h
 notes: ""
+claimed_by: "worker-B"
 ---
 
 # 0421 — Hard-block paid OpenRouter fallback; protect the $10 deposit
