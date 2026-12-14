@@ -46,6 +46,12 @@ cost:
   rates_used: "not applicable -- per-call usage is not exposed to this harness"
   cost_usd: unknown
 notes: |
+  HOLD 2026-12-14 (Juno relaying Stephen): propane baseline work on 0377 and 0405 is ON HOLD
+  until the crew and router are solidified. Do not push calibration steps until Stephen lifts
+  the hold. The rig was powered off last night (Dec 13-14) for cold and power reserve.
+  Next propane step when resumed: move the breadboard rig to a protoboard once the circuit
+  is stable. See "## Hold — 2026-12-14" at the end of this file.
+
   ITERATION 10 WORKED 2026-12-13 (branch hermes/0377-propane-alarm-logic @ 63c1bcf) -- see
   "## Iteration 10 run report" at the end of this file. Headline: the Dec 11 07:22 "nuisance
   trip" was the rig's own Bench Inject A0 (0.90 V from 07:22:06.78 to 07:24:11.71); the raw
@@ -394,3 +400,12 @@ so it is flashed and proven rather than asserted.
 3. Re-arm: the rig is disarmed since Dec 11 21:51Z and nothing in this run re-armed it.
 Nothing is staged: criteria that need a flash (any new logic) or Stephen's call (compensation,
 re-arm) are not this tick's to declare.
+
+## Hold — 2026-12-14 (Juno relaying Stephen)
+
+Propane baseline work on 0377 and 0405 is **ON HOLD** until the crew and router are solidified.
+Do not push calibration steps until Stephen lifts the hold. The rig was powered off last night
+(Dec 13-14) for cold and power reserve, so no live reads are expected. When work resumes, the
+next propane step is moving the breadboard rig to a protoboard once the circuit is stable —
+before any further baseline/calibration work. Decisions above (compensation vs fixed R0,
+R0-display fix, re-arm) remain open and are not to be actioned under the hold.

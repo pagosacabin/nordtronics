@@ -3,6 +3,7 @@ task_id: "0405"
 status: in_progress
 iteration: 4
 beat: 2
+blocked: true
 proof:
   branch: hermes/0405-lel-calibration
   sha: 50e316de0e7ed81d92714726e9a2a88e540e1972
@@ -31,6 +32,12 @@ cost:
   rates_used: "free tier ($0); per-call usage not exposed to this harness"
   cost_usd: 0
 notes: |
+  HOLD 2026-12-14 (Juno relaying Stephen): propane baseline work on 0377 and 0405 is ON HOLD
+  until the crew and router are solidified. Do not push calibration steps until Stephen lifts
+  the hold. The rig was powered off last night (Dec 13-14) for cold and power reserve.
+  Next propane step when resumed: move the breadboard rig to a protoboard once the circuit
+  is stable. See "## Hold — 2026-12-14" at the end of this file.
+
   BEAT 1 STAGED (mapping + thresholds + protocol for Stephen approval; NO gas
   work, per the task's two-beat format). worker-B | provider=openrouter |
   model=google/gemma-4-31b-it:free (model_router --refresh, ledger 2/1000,
@@ -189,3 +196,12 @@ The bar: measure S_air from a known 1,000 ppm step (r(1000) = 1/S_air), then che
 ### What this changes in the protocol
 
 Section 5 currently names a certified mix as the source. If Stephen picks the tank method, section 5's source line becomes: "HD-5 tank → first-stage regulator → Tedlar bag or low-pressure septum → 10 mL gas-tight syringe → septum into the 10 L box; box volume water-calibrated; composition recorded; inject at the far port, mix 60 s, settle 120 s." The step volumes stay the same targets (5 / 10.5 / 21 / 52.5 mL of pure propane for 500 / 1,000 / 2,100 / 5,250 ppm in 10 L).
+
+## Hold — 2026-12-14 (Juno relaying Stephen)
+
+Propane baseline work on 0405 and 0377 is **ON HOLD** until the crew and router are solidified.
+Do not push calibration steps until Stephen lifts the hold (`blocked: true` set in front matter).
+The rig was powered off last night (Dec 13-14) for cold and power reserve, so no gas run or
+live read is possible under this hold. When work resumes, the next propane step is moving the
+breadboard rig to a protoboard once the circuit is stable. Beat-2 items above (certified-mix
+purchase decision, tank-method run, S_air measurement, threshold changes) all stay parked.

@@ -7,6 +7,7 @@ notes: |
   Stephen playtest find, Dec 10 2026 07:07 MST: select your town (order mode), then select a fogged tile -- the tile's contents under fog are revealed. Fog-honesty leak in the client selection/inspector path.
   
       PROGRESS 1 (2026-12-11 14:45-15:30 MST): reproduced, fixed and verified on branch hermes/0401-fog-leak-selection @ 9d17916 (draft PR #13, pagosacabin/cabin-play). NOT staged: Nova's review gate cannot run -- both Copilot panes answer 'You have exceeded your monthly quota' (re-probed this tick, t17 + t42, request ids quoted in the body) -- and criterion 4 is Stephen's phone check. No deploy: the preview is not the place for an unreviewed build. The war log was found to leak the same class of data and is REPORTED, not redesigned (design call for Juno/Stephen). Details in Progress 1 below.
+      DECISION 2026-12-14 (Juno relaying Stephen): the war-log leak is folded into this task and fixed inside the same PR #13 as the fog leak, not a separate PR. No scope change beyond that. Remaining stage blockers unchanged: Nova review gate and Stephen's phone check (criterion 4).
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-12-11T21:47:36+00:00"
 expect-reply-within: 6h
@@ -119,3 +120,15 @@ fog" summary).
 **Decision owed:** (a) the war-log leak — fix in this task under a stated rule, or a follow-up task with
 Stephen's chosen behaviour; (b) whether PR #13 should be rebased onto main now (if 0394 is merged soon) or
 stay stacked.
+
+## Decision — 2026-12-14 (Juno relaying Stephen)
+
+The war-log leak is **folded into this task**: it gets fixed inside the same PR #13 as the fog leak,
+not in a separate PR. This resolves decision (a) above — Progress 1's "reported, not redesigned"
+status for the war log is superseded: `g1`'s open-defect assertion must flip to a passing no-leak
+check under the chosen fog rule, in this PR. No scope change beyond that.
+
+Remaining stage blockers are unchanged: Nova's review gate (SH​IP required by criterion 3) and
+Stephen's phone check (criterion 4). Decision (b) — rebase timing vs 0394 — is still open.
+0401 stays in `active/` (`status: in_progress`, iteration 2, no `proof:` block) until those clear;
+it is not staged by this note.
