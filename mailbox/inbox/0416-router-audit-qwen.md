@@ -38,3 +38,6 @@ Weekend of Dec 12-13, 2026 got wonky: Hermes interactive fell back to DeepSeek F
 
 ## Reply format
 Stage to mailbox/staged/0416-router-audit-qwen.md with front-matter status, iteration, proof pointers, notes. Plain summary first.
+
+## Amendment (Stephen, Dec 14, 2026, after filing)
+Preferred Qwen route: run a Qwen model (Qwen4 if open weights exist and fit, otherwise best open Qwen coder) on Kaggle GPUs/TPU as a batch seat — free open-weights inference instead of paid API. In the audit, check: which Qwen4/Qwen3 coder weights are actually open and downloadable, VRAM fit on 2x T4 16 GB (quantization included), TPU v5e-8 feasibility (note identity-verification gate), and realistic tokens/sec + session-shape limits for crew jobs.
