@@ -1,0 +1,16 @@
+OK  /home/astroboy/.hermes/profiles/cronrunner/config.yaml.fallback_providers[2] -> openrouter/nvidia/nemotron-3-ultra-550b-a55b:free
+PAID_OPENROUTER_PATHS: 0
+ROUTER_GUARD: paid model rejected -> PaidModelError refusing non-free model in request payload: 'deepseek/deepseek-v4.1-flash'
+ROUTER_GUARD: free payload built OK -> ['meta/muse-ember-1.1:free']
+BALANCE total_credits=10 total_usage=0.192152827
+--- NEGATIVE CONTROL on pre-fix backups ---
+/home/astroboy/.hermes/backups/0421/config-default.yaml PAID paths pre-fix: 2
+  PRE-FIX PAID /home/astroboy/.hermes/backups/0421/config-default.yaml.moa.presets.default.reference_models[1] -> openrouter/deepseek/deepseek-v4-pro
+  PRE-FIX PAID /home/astroboy/.hermes/backups/0421/config-default.yaml.moa.presets.default.aggregator -> openrouter/anthropic/claude-opus-4.8
+/home/astroboy/.hermes/backups/0421/config-cronrunner.yaml PAID paths pre-fix: 1
+  PRE-FIX PAID /home/astroboy/.hermes/backups/0421/config-cronrunner.yaml.fallback_providers[0] -> openrouter/deepseek/deepseek-v4.1-flash
+--- model.default sweep (post-fix) ---
+/home/astroboy/.hermes/config.yaml -> openrouter / openrouter/free
+cronrunner/config.yaml -> openrouter / openrouter/free
+tim/config.yaml -> nvidia / nvidia/nemotron-3.5-lightning-30b-a3b
+jobsearch/config.yaml -> deepseek / deepseek-flash
