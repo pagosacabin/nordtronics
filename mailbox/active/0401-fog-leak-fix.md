@@ -10,6 +10,8 @@ notes: |
       DECISION 2026-12-14 (Juno relaying Stephen): the war-log leak is folded into this task and fixed inside the same PR #13 as the fog leak, not a separate PR. No scope change beyond that. Remaining stage blockers unchanged: Nova review gate and Stephen's phone check (criterion 4).
       PROGRESS 2 (2026-12-14 11:30 MST, iteration 2): war-log leak FIXED per the 2026-12-14 decision, in the same PR #13 -- branch hermes/0401-fog-leak-selection @ c07564b (origin verified; PR #13 headRefOid = c07564b, base hermes/0394-runtime-split, OPEN draft). Rule chosen and stated: renderLog() in js/03-view.js drops any engine log line whose text names a tile the human side has not revealed -- no placeholder, no count, no id. It reads the engine's own text at paint time, so js/02-engine.js is untouched (0364 engine-identity check clean). proof_0401_fog_select.py: g1 flipped from the OPEN DEFECT to pass; g2 = the gate is per tile (a move names both ends, revealing only the source keeps the line hidden); g3/g4 controls (every named tile revealed with fog on / fog off -> the same line renders). Fixed page 19 checks 0 failures; base 9d17916 fails g1 and g2 (names:true, 14 lines vs 3), so the case discriminates. Regressions: proof_0354_undo ALL PASS, proof_0351_engine ALL PASS (one random-dice t7 failure on the first run, 3/3 pass on repeat, engine untouched), proof_0364_code_validation ALL PASS, proof_0369_board 50/0, proof_0374_pieces 93/0, proof_0367_drama ALL CHECKS PASS, proof_0378_merge 52/0; node --check clean. Evidence comment posted on PR #13: https://github.com/pagosacabin/cabin-play/pull/13#issuecomment-7710314669. NOT staged, no proof block: the remaining blockers are unchanged -- Nova review gate (SHIP required by criterion 3) and Stephen's phone check (criterion 4).
       PROGRESS 3 (2026-12-14 14:00-15:00 MST, iteration 2): peer review done by OpenCode covering the Nova seat (Nova/Copilot pane logged out + monthly quota to 2027-01-02 per 0416; OpenCode named as the reviewer seat in 0420/0421 filed Dec 14). Verdict FIX at c07564b (comment 7714262619, 2 MAJOR + 14 MINOR + 3 NIT). Both MAJORs fixed at 4cc98ff: town-growth war-log line now carries its tile id on its own line per town; reach highlight + tap gate use moveDestinationsView (as-seen reach). proof_0401_fog_select.py 23 checks 0 failures; pre-fix build fails h1/h2/i2. Response comment 7714498036. NOT staged: criterion 4 (Stephen's phone check) remains.
+  PROGRESS 4 (2026-12-14 15:00 MST, iteration 2): round-2 OpenCode review of 4cc98ff posted (PR #13 comment 7715528129, session ses_d898a5362ffeu1SwLZVIA38OpA resumed after the 14:00 tick ended mid-review) -> Verdict: FIX. Both round-1 MAJORs confirmed resolved; one NEW MAJOR: with Logistics, a hidden defender on the intermediate tile leaves a revealed 2-tile destination highlighted (view reach) whose tap doMove refuses (true reach), so the tap is a silent no-op and itself an oracle for the hidden defender. Reproduced by probe (mailbox/files/0401/probe-0401-tap-oracle.{py,log}). DECISION OWED: the coherent fix (fall through to the first step of the ordered path, as the AI's 0371 fallback does) is a human interaction/rules change, outside this task's 'render/inspector gating only, no balance changes' constraint. NOT staged, no proof block; blocked: true.
+blocked: true
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-12-11T21:47:36+00:00"
 expect-reply-within: 6h
@@ -216,3 +218,49 @@ first attempt in a fresh OpenCode session drifted into an unrelated prompt and w
 without a verdict, so nothing from it is quoted), and
 criterion 4 is Stephen's phone check (town selected, fogged tile tapped, fog holds). No deploy:
 the preview still serves 0403's build.
+
+
+## Progress 4 (2026-12-14 15:00-15:20 MST, iteration 2 — round-2 peer review posted; one new MAJOR verified, needs a decision; NOT staged)
+
+**Round-2 review (OpenCode v2.5.1, `opencode/deepseek-v4.1-flash-free`, $0, session
+`ses_d898a5362ffeu1SwLZVIA38OpA`).** The previous tick's round-2 session was interrupted at
+14:50:47 when its run ended (open-code store: `idle_outcome: interrupted`, no final text). This
+tick resumed that same session with "continue and give the final answer" and it returned the
+verdict in ~90 s. Scope: `git diff c07564b..4cc98ff` only (the round-1 fix commit).
+
+- **Verdict: FIX** — and round-1 MAJOR 1 (town-growth war-log line now carries its id, one line
+  per town, gate drops hidden ones) and MAJOR 2 (highlight + tap gate use
+  `moveDestinationsView`) are both confirmed **resolved**; all earlier MINORs stay MINOR.
+- **One NEW MAJOR** (04-interaction.js:62-63 with 02-engine.js:249-250): with Logistics, a hidden
+  defender on the intermediate tile leaves a *revealed* 2-tile destination **highlighted** (as-seen
+  reach) while `doMove` refuses it (true reach). The tap falls into the `!moved` branch: no move,
+  no message, selection unchanged, highlight still painted — a glowing destination that does
+  nothing, and the refusal itself is an oracle for the hidden defender. The code comment claiming
+  the engine "refuses it exactly as it is for the AI" is factually wrong: the AI (0371,
+  05-ai.js:1577-1591) **falls through** to a legal one-tile step; the human tap is a dead end.
+- **The rest of the findings**: MINOR — no tap-gate regression test (case i has no tap, so the
+  MAJOR passes the suite); case i picks a random-board destination and can spuriously fail; a
+  refused tap pops `ui.undoStack` unconditionally. NIT — unused locals in case i; `id name`
+  duplicates `label()` and repeats the growth prefix per town.
+
+**Independently reproduced (mailbox/files/0401/probe-0401-tap-oracle.py + .log).** Deterministic
+setup — Logistics for nord, hidden ember stack at `mid`, a revealed 2-tile destination reachable
+*only* through `mid`: `viewHasDst=true, trueHasDst=false`; the tap leaves armies/owner/ply
+unchanged, the log unchanged (no message), no pendingAttack, `ui.sel` still on the source, the
+`.reachable` class still on the tile, no JS error. 6/6 checks pass.
+
+**DECISION OWED (this is why the task stays parked, `blocked: true`, no `proof:` block):**
+the coherent fix is the one the reviewer names — on a refused view-legal two-tile tap, fall
+through to the first step of the ordered path (toward the destination), mirroring the AI's 0371
+fallback — but that changes what a human tap *does* (it would move or assault into the
+intermediate tile), and this task's constraint is "Preview only. No engine, bridge, or balance
+changes — render/inspector gating only". Options, with this run's read:
+(a) fall through to the first step of the ordered path — coherent, but a rules/interaction change
+and ambiguous when two intermediates are possible; (b) acknowledge the refused order with a
+neutral message ("the path is contested") — honest, still an oracle; (c) leave the phantom
+highlight and record the rule as intended behaviour. This run did not apply any of them.
+Still open and unchanged: criterion 4 is Stephen's phone check; criterion 3 needs a round-3
+verdict after the MAJOR is settled.
+
+**Evidence committed:** `mailbox/files/0401/review-opencode-4cc98ff-round2.md`,
+`probe-0401-tap-oracle.py`, `probe-0401-tap-oracle.log`. PR #13 comment: 7715528129.

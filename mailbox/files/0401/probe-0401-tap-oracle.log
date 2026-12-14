@@ -1,0 +1,11 @@
+setup: {'cap': 'C1', 'mid': 'D1', 'dst': 'E1', 'midHidden': True, 'dstRevealed': True}
+PASS  s0 setup: mid hidden, dst revealed  [{'cap': 'C1', 'mid': 'D1', 'dst': 'E1', 'midHidden': True, 'dstRevealed': True}]
+probe: {'trueHasDst': False, 'viewHasDst': True, 'before': {'armiesCap': 30, 'ownerDst': None, 'ply': 4, 'sel': 'C1', 'logLen': 1, 'logText': 'No moves yet.', 'dstClass': 'tile plains reachable'}, 'after': {'armiesCap': 30, 'ownerDst': None, 'ply': 4, 'sel': 'C1', 'pendingAttack': None, 'logLen': 1, 'logText': 'No moves yet.', 'dstClass': 'tile plains reachable', 'selText': 'C1 Frosthold·Capital·Nordhold·30 ready·40 gold−5+Build 1 · 5gBuild max (8)Built armies can’t move until next turn.'}, 'threw': None}
+PASS  p1 view reach offers dst, true reach does not  [(True, False)]
+PASS  p2 dst is drawn as reachable before the tap  [tile plains reachable]
+PASS  p3 tapping dst moves nothing and changes no state  [(30, 30, 4, 4)]
+PASS  p4 no message is shown and no assault prompt opens  [(1, 1, None)]
+PASS  p5 selection stays on the source and the highlight is still painted  [('C1', 'tile plains reachable')]
+PASS  p6 the tap raised no JS error  [(None, [])]
+
+FAILURES: []
