@@ -1,0 +1,14 @@
+PASS  phone-390 nord 1 the keep renders and stands taller than its tile  [naturalW=369]
+PASS  phone-390 nord 1b the keep is a landmark (1.5..3.6x the tile)  [2.78x]
+PASS  phone-390 nord 2 the keep is upright (lean <= 2.5 deg)  [lean -0.80 deg]
+PASS  phone-390 nord 3 the lean does not depend on the board perspective  [on -0.80 off -0.47]
+PASS  phone-390 nord 4 the keep is grounded on the tile's bottom vertex  [bottom gap 7.4 px]
+PASS  phone-390 ember 1 the keep renders and stands taller than its tile  [naturalW=383]
+PASS  phone-390 ember 1b the keep is a landmark (1.5..3.6x the tile)  [2.67x]
+PASS  phone-390 ember 2 the keep is upright (lean <= 2.5 deg)  [lean 1.62 deg]
+PASS  phone-390 ember 3 the lean does not depend on the board perspective  [on 1.62 off 1.98]
+PASS  phone-390 ember 4 the keep is grounded on the tile's bottom vertex  [bottom gap 8.0 px]
+PASS  phone-390 5 NEGATIVE CONTROL: the old 2D billboard leans > 3 deg on this layout  [worst lean 5.82 deg]
+MEASURE {"nord": {"on": {"w": 111, "h": 232, "lean_px": -2.76, "lean_deg": -0.8, "bottom_px": 265, "sprite_bottom_css": 448.1116943359375, "tile_bottom_css": 455.52496337890625, "tile_h_css": 28.22735595703125, "box_h_css": 78.38763427734375}, "off": {"w": 109, "h": 227, "lean_px": -1.55, "lean_deg": -0.47, "bottom_px": 260, "sprite_bottom_css": 447.5285949707031, "tile_bottom_css": 454.5758056640625, "tile_h_css": 27.299072265625, "box_h_css": 76.88272094726562}, "cap": "G2", "old": {"w": 104, "h": 221, "lean_px": -19.06, "lean_deg": -5.82, "bottom_px": 255, "sprite_bottom_css": 446.93682861328125, "tile_bottom_css": 455.52496337890625, "tile_h_css": 28.22735595703125, "box_h_css": 75.140625}}, "ember": {"on": {"w": 116, "h": 240, "lean_px": 5.76, "lean_deg": 1.62, "bottom_px": 273, "sprite_bottom_css": 496.22210693359375, "tile_bottom_css": 504.23309326171875, "tile_h_css": 30.482940673828125, "box_h_css": 81.47698974609375}, "off": {"w": 108, "h": 226, "lean_px": 6.61, "lean_deg": 1.98, "bottom_px": 258, "sprite_bottom_css": 491.796630859375, "tile_bottom_css": 498.84381103515625, "tile_h_css": 27.299072265625, "box_h_css": 76.88272094726562}, "cap": "F6", "old": {"w": 98, "h": 236, "lean_px": 7.48, "lean_deg": 2.15, "bottom_px": 271, "sprite_bottom_css": 494.952880859375, "tile_bottom_css": 504.23309326171875, "tile_h_css": 30.482940673828125, "box_h_css": 80.9775390625}}}
+
+0 FAIL

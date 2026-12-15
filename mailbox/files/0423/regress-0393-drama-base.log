@@ -1,0 +1,26 @@
+      seeded town A3 owner=nord militia=1 -> after: owner=None barbarians=12
+PASS  1a the takeover actually happened (owner -> null, barbarians present)  [owner=None barbs=12]
+PASS  1b exactly one barbTake event fired  [counts={'barbTake': 1}]
+PASS  1c no side-vs-side capture was invented for it  [counts={'barbTake': 1}]
+PASS  1d wash + clash ring + banner drawn on the tile  [wash=1 ring=1 banner=1]
+PASS  1e the banner names the tile  [BARBARIANS TAKE A7 Millbrook]
+PASS  1f still on screen at 300 ms  [nodes=3]
+PASS  1g cleared by 800 ms  [nodes=0]
+PASS  2a the takeover wash/banner/ring all finish inside 600 ms  [durations={'wash': 0.45, 'banner': 0.6, 'ring': 0.55}]
+PASS  2b a player capture draws the same beat with the same cap  [durations={'wash': 0.45, 'banner': 0.6} counts={'encounter': 1, 'dice': 1, 'damage': 1, 'capture': 1, 'fog': 1}]
+PASS  3a a player capture still raises `capture`  [counts={'encounter': 1, 'dice': 1, 'damage': 1, 'capture': 1, 'fog': 1}]
+PASS  4a the takeover resolved on an unrevealed tile  [owner=None barbs=12]
+PASS  4b nothing was drawn there and the gate counted it as fogged  [nodes=0 fogged=1 counts={}]
+PASS  5a drama off: no node, no barbTake, counted as suppressed  [nodes=0 counts={} suppressed=1 moved=1]
+PASS  5b drama off: the state still changed (the rules never depend on the show)  [moved=1 owner=None seed={'camp': 'A6', 'town': 'A7', 'cap': 'C7', 'owner': 'nord', 'militia': 1}]
+PASS  6a the barbarian takeover line carries the barbarian-capture mark  [[{'kind': 'barbarians', 'cls': 'barbcap', 'mark': True, 'text': 'Nordhold · turn 3⚔Barbarians take B4 Northford with 12 armies — the town pays no income until it is retaken.'}]]
+FAIL  6b a barbarian march line is NOT marked as a capture  [[]]
+PASS  6c a player capture line is marked as a capture  [[{'kind': 'battle', 'cls': 'capture', 'mark': False, 'text': 'Nordhold · turn 3Nordhold takes B4 with 4 armies!'}]]
+PASS  6d an Ember Court capture line is marked as a capture  [{'cls': 'capture', 'text': 'Ember Court · turn 3Ember Court takes B4 with 4 armies!', 'nordCls': 'capture'}]
+PASS  7a after the beat the tile still names its holder and its garrison in the DOM  [{'ownerClass': 'tile town', 'badgeText': 'b12', 'aria': 'C3 Crossroads — 12 barbarians'}]
+PASS  8a a takeover render is within noise of a plain render (< 8 ms median delta)  [plain median=0.60 ms, takeover median=0.30 ms]
+      frame time: plain [0.9000000059604645, 0.5, 0.5999999940395355, 0.5, 0.5999999940395355, 0.5999999940395355, 0.6000000238418579, 0.5999999940395355, 0.699999988079071, 0.4000000059604645, 0.30000001192092896, 0.29999998211860657, 0.800000011920929, 0.29999998211860657, 0.30000001192092896]
+      frame time: takeover [0.30000001192092896, 0.3999999761581421, 0.30000001192092896, 0.30000001192092896, 0.29999998211860657, 0.4000000059604645, 0.30000001192092896, 0.4000000059604645, 0.699999988079071, 0.30000001192092896]
+
+1 failure(s)
+  FAILED: 6b a barbarian march line is NOT marked as a capture
