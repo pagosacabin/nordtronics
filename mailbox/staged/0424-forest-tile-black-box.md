@@ -239,3 +239,6 @@ the same seed renders **0 changed pixels** vs the local build
 
 No `DECISION OWED` remains — the Dec 15 09:53 commission and the 14:51 resume
 directive are discharged by this branch and preview deploy.
+
+## Playtest verdict Dec 15, 2026 16:18 MST (Stephen) — NOT YET
+Painted tile is flat painting on a tile (tile-on-tile), no three-quarter view/depth. Mountains read as tile + 3D mountain rising from it. Forest needs same relief treatment: tree canopy mass rising off the diamond, matching mountain perspective/depth, cohesive with neighbours. Iterate; Stephen playtest gates close.
