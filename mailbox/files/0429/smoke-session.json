@@ -1,0 +1,22 @@
+{
+  "session_id": "local-52c793834e47e35f2a4ce1ecb67a13fd6b6c9ca1913fcd648625feb748aad2c4",
+  "model": "deepseek-flash",
+  "provider": "deepseek",
+  "api_call_count": 8,
+  "input_tokens": 40397,
+  "output_tokens": 8371,
+  "cache_read_tokens": 221568,
+  "reasoning_tokens": 5418,
+  "estimated_cost_usd": 0.011746854,
+  "tool_calls": [
+    "skill_view(security-officer-checklist)",
+    "terminal(git show 9dfc091)",
+    "read_file(app.py)",
+    "read_file(config.py)",
+    "read_file(store.py)",
+    "read_file(requirements.txt)",
+    "write probe in own cache/scratch",
+    "terminal(probe)"
+  ],
+  "source": "~/.hermes/profiles/security-officer/state.db session_model_usage + messages"
+}

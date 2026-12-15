@@ -1,0 +1,33 @@
+0429 — commands (cronrunner/c0be50a686c6, 2026-12-15 12:36-12:55 MST)
+
+1. Fetch + verify the vetted source
+   git clone https://github.com/mbot11/hermes-agent-security-skills.git <scratch>/mbot11
+   git -C <scratch>/mbot11 rev-parse HEAD   -> d1953b14fb808d4400414a3cbe941f0c7bda82dd (== 0427 clone-heads.tsv)
+   python3 validate_skills.py               -> PASS: validated 12 Hermes-native skills (rc 0)
+
+2. Create the Security officer seat (profile only; default profile untouched)
+   hermes profile create security-officer --description 'Locked-lane security reviewer (7-item checklist); no mailbox; verdict-only output' --no-skills
+   hermes -p security-officer config set model.default deepseek-flash
+   hermes -p security-officer config set model.provider deepseek
+   hermes -p security-officer config set approvals.mode smart
+
+3. Install the narrow skill set into that profile only
+   cp -r <scratch>/mbot11/skills/red-teaming/security-*-review  ~/.hermes/profiles/security-officer/skills/security/
+   cp -r ~/.hermes/hermes-agent/optional-skills/security/oss-forensics ~/.hermes/profiles/security-officer/skills/security/
+   cp -r ~/.hermes/skills/software-development/github            ~/.hermes/profiles/security-officer/skills/software-development/
+   cp -r ~/.hermes/skills/skills/code-review                     ~/.hermes/profiles/security-officer/skills/software-development/
+   write ~/.hermes/profiles/security-officer/skills/security/security-officer-checklist/SKILL.md  (copy in skills/)
+   write ~/.hermes/profiles/security-officer/SOUL.md                                               (copy in skills/)
+   hermes -p security-officer skills list   -> 17 enabled: 1 builtin (hermes-agent) + 16 local
+
+4. Smoke test on a real locked-lane target (backend API, commit 9dfc091)
+   hermes -p security-officer chat --query-file <smoke-brief.md> -Q --max-turns 40 --run-budget 300 --accept-hooks
+   -> verdict in smoke-verdict-output.txt (7 rows, 5 findings, Verdict: FIX)
+   session meta read from ~/.hermes/profiles/security-officer/state.db (session_model_usage):
+   model deepseek-flash / provider deepseek, 8 API calls, 40,397 in / 8,371 out, 221,568 cache read,
+   estimated_cost_usd 0.011746854
+
+5. Integrity checks
+   install-manifest.tsv: 12 mbot11 skills byte-identical to the vetted clone (sha256 per file)
+   git status in ~/nordtronics: no tracked file modified by the smoke test
+   ~/.hermes/skills (default profile): no mbot11 / checklist directories (ls -> unchanged)

@@ -1,0 +1,29 @@
+│ profiles/security-officer/cache/scratch/probe_digest.py
+│ @@ -0,0 +1,6 @@
+│ +import secrets
+│ +for a, b in [("é", "abc"), ("abc", "é")]:
+│ +    try:
+│ +        print(repr(a), repr(b), secrets.compare_digest(a, b))
+│ +    except Exception as e:
+│ +        print(repr(a), repr(b), type(e).__name__, e)
+Reviewed: commit 9dfc091 (HEAD d63acdd; `git diff --stat 9dfc091 HEAD -- backend/api/api backend/api/requirements.txt` is empty, so reviewed files match the commit)
+Coverage: read backend/api/api/app.py (202 lines), config.py (66), store.py (209), requirements.txt (2), the full 9dfc091 diff including tests (app.py +28, config.py +3, test_api.py +47/-2, test_alerts_api.py +5/-2), plus repo context backend/api/wildfire-api.service, backend/README.md:98-116, backend/DEPLOY.md:279-305, 540-548. Did not inspect the live VPS/nginx/deployment; did not run the pytest suite (read-only).
+
+| # | Checklist item | Result | Evidence |
+|---|---|---|---|
+| 1 | No hardcoded secrets | pass | api_key defaults to empty string at config.py:35 and comes only from env WILDFIRE_API_KEY at config.py:65; no literal key in the 9dfc091 production diff; "test-key" appears only in test fixtures (tests/test_api.py:52, test_alerts_api.py:66). |
+| 2 | Inputs validated + bounds-checked | pass | node_id constrained by NODE_ID_PATTERN on query/path (app.py:124, 140, 166; pattern app.py:28); limit capped ge=1/le=MAX (app.py:123, 141, 167; limits config.py:14-19); since parsed with datetime.fromisoformat and bad input returns 400 (app.py:47-61, 171); all SQL uses bound parameters (store.py:140-143, 183, 194-204). API-key header is the only other input; see finding 1. |
+| 3 | Auth on every endpoint; keys revocable | fail | All four /v1 routes carry Depends(require_api_key) (app.py:109, 121, 138, 164); /healthz (app.py:92-107) is unauthenticated and reads meta schema_version from the DB (store.py:207-209), so it reads state without a key. Key is a single shared env value (config.py:35, 65) revocable only by editing env + restarting; no per-client keys/scopes (README.md:112-116 acknowledges). |
+| 4 | TLS off-box; no plaintext credentials | unverifiable | Code binds loopback by default (config.py:61, app.py:196-197 comment) and DEPLOY.md:279-301 documents an nginx 443 TLS vhost proxying http://127.0.0.1:8000, but the live nginx config, cert, and whether port 80 also proxies the API are not in the handoff. Would need /etc/nginx/sites-available/nordtronics.io on the VPS and a live check. |
+| 5 | Least privilege | pass | SQLite opened read_only=True (app.py:78; store.py:3-4); service runs as dedicated wildfire-api user with only supplementary group wildfire-data, empty CapabilityBoundingSet, ProtectSystem=strict (wildfire-api.service:12-14, 32-47). Shared key grants only read access to the four read-only endpoints. |
+| 6 | Fail closed; no internal leaks | pass | Empty configured key or missing/wrong key → 401 (app.py:41-44); test proves fail-closed with unset key (test_api.py:250-254); unhandled errors return generic {"detail": "internal error"} (app.py:87-90); 503/404 bodies generic (app.py:81, 155, 174). One robustness defect: see finding 1. |
+| 7 | Dependencies pinned / named | fail | requirements.txt:1-2 pins only ranges (`fastapi>=0.110,<1.0`, `uvicorn>=0.29,<1.0`), no exact versions or hashes/lockfile. No new package was added by 9dfc091 (fastapi.security ships with fastapi). |
+
+Findings:
+1. [MINOR] backend/api/api/app.py:42 — secrets.compare_digest(key, expected) raises TypeError for non-ASCII str input (verified with a local probe: "comparing strings with non-ASCII characters is not supported"). A client sending a non-ASCII X-API-Key (ASGI headers are latin-1 decoded) gets a 500 via the catch-all handler instead of 401; it still fails closed and leaks nothing, but is inconsistent and log-spam-able. Fix: compare bytes, e.g. `hmac.compare_digest(key.encode("utf-8"), expected.encode("utf-8"))`.
+2. [MINOR] backend/api/api/app.py:92-107 — /healthz requires no key yet reads meta.schema_version from the DB, failing the literal "nothing that reads state without a key" rule and disclosing the internal schema version. Fix: either gate /healthz or return only process-level liveness (drop schema_version / DB query from the unauthenticated body).
+3. [MINOR] backend/api/wildfire-api.service:18 and backend/DEPLOY.md:539-548 — unit comment still says "no secrets are required for the API; the file only tunes paths/ports", and DEPLOY.md never creates /etc/nordtronics/api.env or sets WILDFIRE_API_KEY. Following the runbook yields empty api_key, so every /v1 request 401s (fails closed but breaks the service and misleads operators about the secret). Fix: document generating WILDFIRE_API_KEY into a root-owned 0600 api.env in DEPLOY.md and update the unit comment.
+4. [MINOR] backend/api/requirements.txt:1-2 — dependencies are bounded ranges, not pinned versions/hashes, so a fresh `pip install -r` can pull different code. Fix: exact-pin versions (e.g. fastapi==x.y.z, uvicorn==x.y.z) with hashes or a constraints/lock file.
+5. [NIT] backend/api/api/app.py:35-44 — single shared key read once from env at startup; rotating it requires a restart and revokes all clients simultaneously, with no per-client attribution (README.md:114-116 notes per-install keys are planned). Fix: support multiple named keys (hashed) for rotation when per-client auth lands.
+
+Verdict: FIX

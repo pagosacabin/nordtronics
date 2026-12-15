@@ -1,0 +1,17 @@
+skill	source	source_sha	files	bytes	file_sha256_16_joined	identical_to_source
+security/security-active-directory-review	mbot11/hermes-agent-security-skills@d1953b14	d1953b14fb808d4400414a3cbe941f0c7bda82dd	1	3749	85f4371016d52078	True
+security/security-ai-agent-review	mbot11/hermes-agent-security-skills@d1953b14	d1953b14fb808d4400414a3cbe941f0c7bda82dd	1	3765	1812977050389020	True
+security/security-assessment-reporting	mbot11/hermes-agent-security-skills@d1953b14	d1953b14fb808d4400414a3cbe941f0c7bda82dd	1	3755	8c8ce1899d3d2fc3	True
+security/security-auth-token-review	mbot11/hermes-agent-security-skills@d1953b14	d1953b14fb808d4400414a3cbe941f0c7bda82dd	1	3695	f4a8d043ac91070a	True
+security/security-cloud-configuration-review	mbot11/hermes-agent-security-skills@d1953b14	d1953b14fb808d4400414a3cbe941f0c7bda82dd	1	3705	f78a6610e623cb7b	True
+security/security-fuzzing-review	mbot11/hermes-agent-security-skills@d1953b14	d1953b14fb808d4400414a3cbe941f0c7bda82dd	1	3673	d0885943fb3c54ff	True
+security/security-iot-embedded-review	mbot11/hermes-agent-security-skills@d1953b14	d1953b14fb808d4400414a3cbe941f0c7bda82dd	1	3706	6319e0091c7215d6	True
+security/security-mobile-app-review	mbot11/hermes-agent-security-skills@d1953b14	d1953b14fb808d4400414a3cbe941f0c7bda82dd	1	3707	e542c5a62eea2989	True
+security/security-osint-review	mbot11/hermes-agent-security-skills@d1953b14	d1953b14fb808d4400414a3cbe941f0c7bda82dd	1	3709	ca2621df9dca1042	True
+security/security-source-code-review	mbot11/hermes-agent-security-skills@d1953b14	d1953b14fb808d4400414a3cbe941f0c7bda82dd	1	3736	ea0a064d4e6ba557	True
+security/security-web-api-review	mbot11/hermes-agent-security-skills@d1953b14	d1953b14fb808d4400414a3cbe941f0c7bda82dd	1	3744	115be9d896859716	True
+security/security-wireless-review	mbot11/hermes-agent-security-skills@d1953b14	d1953b14fb808d4400414a3cbe941f0c7bda82dd	1	3739	38b13508716f019e	True
+security/security-officer-checklist	self-written (this task)	n/a	1	3706	9f03bda464e96f0b	-
+security/oss-forensics	NousResearch/hermes-agent optional-skills/security/oss-forensics	local hermes-agent checkout	8	61271	31fb63369010bd15|4a0add8fa614f565|c1ec63a5d740002c|16a5e2a149bc60e0|51646115493951b8|c232eaa69769d1e8|657b027da901e807|c6f34c660bc4df26	-
+software-development/github	default-profile software-development/github (v2.0.0)	local copy	17	87437	9d70e7c842fe7db7|eba9d0edf8960367|c72b2301e9b85c54|11ad06e6d49bcfc3|2d71a3b701b08c2e|a9081d4a108b67b4|9fc6de82f9b8e65a|86cf4a98232ee636|0be42677bf500fe2|c74500946263f6bd|4560662913e8f89d|52a6201572d63079|4c0f3dfdc75df904|4b3144ccf47a85dc|43962f5a398b4bad|e8c31915b87dba04|875e815da6e0e3df	-
+software-development/code-review	default-profile skills/code-review	local copy	1	2095	215a6da38b8260e1	-

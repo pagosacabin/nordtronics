@@ -1,0 +1,24 @@
+                                Installed Skills                                
+┏━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━┓
+┃ Name                  ┃ Category             ┃ Source   ┃ Trust    ┃ Status  ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━┩
+│ hermes-agent          │ autonomous-ai-agents │ builtin  │ builtin  │ enabled │
+│ oss-forensics         │ security             │ official │ official │ enabled │
+│ security-active-dire… │ security             │ local    │ local    │ enabled │
+│ security-ai-agent-re… │ security             │ local    │ local    │ enabled │
+│ security-assessment-… │ security             │ local    │ local    │ enabled │
+│ security-auth-token-… │ security             │ local    │ local    │ enabled │
+│ security-cloud-confi… │ security             │ local    │ local    │ enabled │
+│ security-fuzzing-rev… │ security             │ local    │ local    │ enabled │
+│ security-iot-embedde… │ security             │ local    │ local    │ enabled │
+│ security-mobile-app-… │ security             │ local    │ local    │ enabled │
+│ security-officer-che… │ security             │ local    │ local    │ enabled │
+│ security-osint-review │ security             │ local    │ local    │ enabled │
+│ security-source-code… │ security             │ local    │ local    │ enabled │
+│ security-web-api-rev… │ security             │ local    │ local    │ enabled │
+│ security-wireless-re… │ security             │ local    │ local    │ enabled │
+│ code-review           │ software-development │ local    │ local    │ enabled │
+│ github                │ software-development │ local    │ local    │ enabled │
+└───────────────────────┴──────────────────────┴──────────┴──────────┴─────────┘
+1 hub-installed, 1 builtin, 15 local — 17 enabled, 0 disabled
+
