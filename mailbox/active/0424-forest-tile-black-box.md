@@ -36,3 +36,6 @@ Stephen playtesting Pocket Conquest preview Dec 14, 2026 evening after release-e
 
 ## Reply format
 Staged reply: root cause, fix, proof pointers.
+
+## Update Dec 15, 2026 08:55 MST (Stephen, fresh playtest)
+Still an issue on preview this morning: 8x8 vs Computer Advanced, turn 10, forest tile top-center — forest diamond sits inside its tile with hard edges against neighboring tiles instead of blending into the board. Screenshot in Stephen's hands / main chat Dec 15 08:55 MST. Not fixed yet.
