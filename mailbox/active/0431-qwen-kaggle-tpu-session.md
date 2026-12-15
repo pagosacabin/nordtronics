@@ -4,7 +4,7 @@ status: in_progress
 iteration: 2
 proof: []
 expect-reply-within: 24h
-notes: ""
+notes: "Parked pending Kaggle queue (worker-B resume 2026-12-15 14:15 MST): kernel stephennordlund/qwen-tpu-0431 (Qwen2.5-32B-Instruct bf16, TPU v5e-8, private) pushed by prior tick, lastRunTime 2026-12-15 21:01 UTC; status still KernelWorkerStatus.QUEUED after checks 21:23-21:27 UTC (12 polls, 20s apart) - no output/log yet, so no tok/s or quality verdict can be claimed. provider=openrouter model=recursive/flint-v1.1:free via model_router --refresh (fallback=false, ledger acct-d00fe396af63:2026-12-15 5/1000, budget_guard reasoning_active=true min_max_tokens=1024). Script+metadata committed under mailbox/files/0431/; prior tick left them untracked. Next tick: poll kernels status, download output log, then stage only with measured numbers. External queue only."
 claimed_by: "worker-B"
 ---
 
