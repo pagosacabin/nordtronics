@@ -36,16 +36,16 @@ proof:
 cost:
   model: deepseek-flash
   provider: deepseek
-  api_calls: 57
-  input_tokens: 87080
-  input_cache_hit_tokens: 6743936
-  input_cache_miss_tokens: 87080
-  output_tokens: 31822
-  total_tokens: 6862838
+  api_calls: 64
+  input_tokens: 90242
+  input_cache_hit_tokens: 7964928
+  input_cache_miss_tokens: 90242
+  output_tokens: 39572
+  total_tokens: 8094742
   search_requests: 0
   rate_window: off-peak
-  rates_used: "$0.15/M input miss, $0.003/M input hit, $0.60/M output — DeepSeek off-peak (19:3x UTC); usage snapshot 2026-12-15T19:55Z from ~/.hermes/profiles/cronrunner/state.db session_model_usage"
-  cost_usd: 0.0524
+  rates_used: "$0.15/M input miss, $0.003/M input hit, $0.60/M output — DeepSeek off-peak (19:3x UTC); usage snapshot 2026-12-15T20:05Z (final) from ~/.hermes/profiles/cronrunner/state.db session_model_usage"
+  cost_usd: 0.06117
   seat_smoke_test_cost_usd: 0.0117
 expect-reply-within: 24h
 notes: |-
