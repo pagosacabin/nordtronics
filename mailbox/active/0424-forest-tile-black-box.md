@@ -4,9 +4,9 @@ status: in_progress
 iteration: 2
 proof: []
 expect-reply-within: 24h
-notes: 'Parked Dec 15 (worker-B): Dec-14 black rectangle fixed and deployed (cabin-play hermes/0424-forest-tile @ d75ddc0; live preview verified serving the fixed icon; deterministic proof in mailbox/files/0424/). Residual per Stephen Dec 15: forest TILE ground is flat CSS color (no --art-tile_forest painting like town/treasure/camp) so the diamond reads hard against neighbours. DECISION OWED: commission painted forest tile art (Newton seat per assignment) or accept current state. Not staged: Juno Dec-15 note says not fixed yet; Stephen playtest gates close.'
+notes: 'RESUMED Dec 15: Stephen commissioned painted full-diamond forest tile art Dec 15 09:53 MST matching mountains/hills; flat CSS ground rejected. Black rectangle fixed d75ddc0. Success = painted tile cohesive with neighbours, cohesion checked in proof screenshots (Stephen rule Dec 15). Stephen playtest gates close.'
 claimed_by: worker-B
-blocked: true
+blocked: false
 ---
 
 # 0424 — Forest tile renders inside a black rectangle over neighboring tiles
@@ -110,3 +110,7 @@ ledger 1/1000) / stalls 0 / outcome: parked in active. Cost: free tier $0.00
 
 ## Decision Dec 15, 2026 09:53 MST (Stephen)
 Commission painted forest tile art (`--art-tile_forest`, Newton/OpenCode seat): full-diamond painted tile in the same style as mountains/hills, replacing the alpha-cutout icon on flat CSS ground. Stephen: "Why can't we set them like the other tiles and make them look like the mountains and the hills." Black-rectangle fix (d75ddc0) acknowledged; flat ground NOT accepted. Playtest gates close.
+
+
+## Resume directive Dec 15, 2026 14:51 MST (Juno, Stephen's commission)
+Blocked flag cleared — decision was made Dec 15 09:53 MST, file hygiene lagged. Build the painted `--art-tile_forest` full-diamond tile in mountains/hills style. Proof screenshots must show forest among revealed neighbours at phone width with cohesion check. Stephen playtest gates close; preview only.
