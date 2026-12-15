@@ -132,3 +132,6 @@ Staged reply: root cause, fix, proof pointers.
 **Non-vacuity.** The identical harness against base `8623363` reports DEFECT PRESENT: Smithing tapped, Cartography line still displayed (`../files/0422/base/harness-base.log`, `../files/0422/base/02-smithing-selected.png`). Evidence: `../files/0422/harness_0422.py`, `../files/0422/diff-final.patch`.
 
 **Reviewer step.** DECLARED, not performed as a pane review: a bounded diff-only substitute returned no verdict, so no SHIP is claimed; self-review only. Juno verification + Stephen playtest gate the merge, per the task.
+
+## Playtest verdict Dec 15, 2026 15:51 MST (Stephen)
+Looks fine. Playtest PASS.
