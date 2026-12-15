@@ -39,16 +39,16 @@ proof:
 cost:
   model: deepseek-flash
   provider: deepseek
-  api_calls: 77
-  input_tokens: 137964
-  input_cache_hit_tokens: 9159680
-  input_cache_miss_tokens: 137964
-  output_tokens: 40307
-  total_tokens: 9337951
+  api_calls: 87
+  input_tokens: 143115
+  input_cache_hit_tokens: 11035136
+  input_cache_miss_tokens: 143115
+  output_tokens: 46954
+  total_tokens: 11225205
   search_requests: 0
   rate_window: off-peak
-  rates_used: "$0.15/M input miss, $0.003/M input hit, $0.60/M output (DeepSeek off-peak; harness estimated_cost_usd 0.07236 matches the same arithmetic)"
-  cost_usd: 0.0724
+  rates_used: "$0.15/M input miss, $0.003/M input hit, $0.60/M output — DeepSeek off-peak; usage snapshot 2026-12-15T19:19Z (harness estimated_cost_usd 0.08275, same arithmetic)"
+  cost_usd: 0.0827
 notes: |-
   0427 SECURITY-SKILLS VETTING (2026-12-15 11:30-12:15 MST, cronrunner/c0be50a686c6, iteration 2).
 
