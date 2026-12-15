@@ -1,0 +1,54 @@
+PASS  1a default (no stored preference) reports the toggle Off
+PASS  1b merge moved all four armies onto E4  [D4=0 E4=6]
+PASS  2a toggle off: selection cleared after a merge  [sel=None]
+PASS  2b toggle off: no selected tile painted  [n=0]
+PASS  2c toggle off: no destination highlights painted  [n=0]
+PASS  2d toggle off: selection sheet closed
+PASS  2d2 toggle off: the dock is back to its idle header  [Field orders — tap a stack]
+PASS  2e toggle off: no attack staged by a merge
+PASS  2f explicit Off behaves as the default: selection cleared
+PASS  2g toggle on: selection follows to the merged stack  [sel='E4']
+PASS  2h toggle on: the merged tile is the painted selection
+PASS  2i toggle on: the dock reports the merged stack  [E4]
+PASS  3a plain move (off): selection follows to the destination  [sel='C4']
+PASS  3b plain move (off): destination holds the stack
+PASS  3a plain move (on): selection follows to the destination  [sel='C4']
+PASS  3b plain move (on): destination holds the stack
+PASS  4a town with militia only (off) is a plain move: selection kept  [sel='E4']
+PASS  4b town keeps its militia; the stack joined it (off)
+PASS  4a town with militia only (on) is a plain move: selection kept  [sel='E4']
+PASS  4b town keeps its militia; the stack joined it (on)
+PASS  5a split merge (off): deselected, origin remainder not auto-selected  [sel=None]
+PASS  5b split merge (off): two stayed behind, two merged  [D4=2 E4=4]
+PASS  5c split merge (on): selection follows to the merged stack  [sel='E4']
+PASS  6a refused move (off): selection stays on the source  [sel='D4']
+PASS  6b refused move (off): the board is unchanged  [D4=4 E4=2]
+PASS  6c refused move (off): its snapshot was discarded  [stack=0]
+PASS  6d refused move (off): the source stays painted as selected  [n=1]
+PASS  6a refused move (on): selection stays on the source  [sel='D4']
+PASS  6b refused move (on): the board is unchanged  [D4=4 E4=2]
+PASS  6c refused move (on): its snapshot was discarded  [stack=0]
+PASS  6d refused move (on): the source stays painted as selected  [n=1]
+PASS  7a undo after a merge (off) succeeds
+PASS  7b undo after a merge (off): selection restored to the source stack  [sel='D4']
+PASS  7c undo after a merge (off): the stack is back on the source  [D4=4 E4=2]
+PASS  7d undo after a merge (off): the source is painted selected  [n=1]
+PASS  7a undo after a merge (on) succeeds
+PASS  7b undo after a merge (on): selection restored to the source stack  [sel='D4']
+PASS  7c undo after a merge (on): the stack is back on the source  [D4=4 E4=2]
+PASS  7d undo after a merge (on): the source is painted selected  [n=1]
+PASS  7e undo of a plain move leaves nothing selected (pre-0378 behaviour)  [{'sel': None, 'd4': 4, 'c4': 0}]
+PASS  8a the toggle is present with both states  [2]
+PASS  8b default Off: the Off button is highlighted on first load  [{'on': 'false', 'off': 'true'}]
+PASS  8c the highlighted button carries the shared Settings ring  [solid 2px]
+PASS  8d the panel is labelled 'Keep stack selected after merge'  [['Juno game API', 'Custom agent', 'Difficulty — vs Computer', 'Fog of war', 'Board drama', 'Sound', 'Keep stack selected after merge']]
+PASS  8e the blurb states the default  [A merge clears the selection; the next stack is one tap away.]
+PASS  8f clicking On persists the setting  [{'stored': 'on', 'on': 'true', 'off': 'false', 'pref': True}]
+PASS  8g clicking On moves the highlight
+PASS  8h the clicked setting governs the very next merge (no reload)  [{'sel': 'E4', 'pref': True}]
+PASS  8i the setting persists across a page reload  [{'stored': 'on', 'pref': True, 'on': 'true', 'off': 'false'}]
+PASS  8j the reloaded page highlights the stored setting  [{'stored': 'on', 'pref': True, 'on': 'true', 'off': 'false'}]
+PASS  8k switching back to Off after a reload persists and highlights  [{'stored': 'off', 'on': 'false', 'off': 'true'}]
+PASS  9a an enemy-held destination still stages an attack (never a merge)  [{'pending': 'E4', 'sel': 'D4'}]
+
+52 checks, 0 FAIL

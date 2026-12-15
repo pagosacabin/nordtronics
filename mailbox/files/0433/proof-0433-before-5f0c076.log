@@ -1,0 +1,8 @@
+FAIL  1 split-attack 6 of 20 captures with 6 and leaves the 14 movable  [{'ok': True, 'owner': 'nord', 'tArmies': 6, 'tSpent': 6, 'armies': 14, 'spent': 14, 'immobile': 0, 'movable': 0}]
+FAIL  2 the remainder can split-move 4 in the same turn (chained split)  [{'before': 0, 'moved': False, 'oArmies': 14, 'oSpent': 14, 'oMovable': 0, 'dArmies': 0, 'dSpent': 0, 'dMovable': 0}]
+FAIL  3 held assault losing 1: only the 5 surviving attackers are spent, 14 stay fresh  [{'ok': True, 'owner': 'ember', 'tArmies': 10, 'armies': 19, 'spent': 19, 'immobile': 0, 'movable': 0}]
+FAIL  4 held assault where all 6 die: the untouched 14 remain movable  [{'ok': True, 'owner': 'ember', 'armies': 14, 'spent': 14, 'immobile': 0, 'movable': 0}]
+PASS  5 control: split-move 6 of 20 already spends only the movers  [{'moved': True, 'oArmies': 14, 'oSpent': 0, 'oMovable': 14, 'dArmies': 6, 'dSpent': 6, 'dMovable': 0}]
+FAIL  6 support stack fully spent, main remainder fresh (capture)  [{'ok': True, 'owner': 'nord', 'tArmies': 6, 'oArmies': 14, 'oMovable': 0, 'sArmies': 8, 'sSpent': 8, 'sMovable': 0}]
+FAIL  7 ember (bot side) gets the identical rule through the same engine  [{'ok': True, 'owner': 'ember', 'armies': 14, 'spent': 14, 'movable': 0}]
+FAILURES: ['1 split-attack 6 of 20 captures with 6 and leaves the 14 movable', '2 the remainder can split-move 4 in the same turn (chained split)', '3 held assault losing 1: only the 5 surviving attackers are spent, 14 stay fresh', '4 held assault where all 6 die: the untouched 14 remain movable', '6 support stack fully spent, main remainder fresh (capture)', '7 ember (bot side) gets the identical rule through the same engine']
