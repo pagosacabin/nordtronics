@@ -1,0 +1,44 @@
+{
+ "Strategic-Automation__violin": {
+  "skills": 8,
+  "bad_frontmatter": 0,
+  "desc_gt_60": 2,
+  "dup_names": 0
+ },
+ "azizaeffendi__hermes-security-skills": {
+  "skills": 1,
+  "bad_frontmatter": 0,
+  "desc_gt_60": 1,
+  "dup_names": 0
+ },
+ "brunofbloq__embedded-agent-skills": {
+  "skills": 3,
+  "bad_frontmatter": 0,
+  "desc_gt_60": 3,
+  "dup_names": 0
+ },
+ "handnewb__hermes-cybersec-lab": {
+  "skills": 1,
+  "bad_frontmatter": 0,
+  "desc_gt_60": 1,
+  "dup_names": 0
+ },
+ "mbot11__hermes-agent-security-skills": {
+  "skills": 12,
+  "bad_frontmatter": 0,
+  "desc_gt_60": 0,
+  "dup_names": 0
+ },
+ "okyssta__skills": {
+  "skills": 886,
+  "bad_frontmatter": 0,
+  "desc_gt_60": 878,
+  "dup_names": 0
+ },
+ "zhaoxuya520__reverse-skill": {
+  "skills": 89,
+  "bad_frontmatter": 0,
+  "desc_gt_60": 79,
+  "dup_names": 0
+ }
+}

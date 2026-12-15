@@ -1,0 +1,51 @@
+# 0427 — commands run (read-only vetting; nothing installed, no host changed)
+# 2026-12-15 11:30-12:00 MST, cronrunner/c0be50a686c6, off-peak
+
+# 0. auth used only to read public GitHub metadata
+source ~/.hermes/profiles/cronrunner/skills/software-development/github/scripts/gh-env.sh
+export GH_TOKEN="$GITHUB_TOKEN"
+
+# 1. repo metadata (stars/license/pushed/archived)
+for r in azizaeffendi/hermes-security-skills mbot11/hermes-agent-security-skills \
+         Strategic-Automation/violin handnewb/hermes-cybersec-lab okyssta/skills \
+         zhaoxuya520/reverse-skill brunofbloq/embedded-agent-skills; do
+  gh api repos/$r
+done
+# -> repo-metadata.tsv
+
+# 2. full trees + shallow clones into scratch (never installed into any profile)
+gh api "repos/<r>/git/trees/<branch>?recursive=1" --paginate
+git clone --depth 1 https://github.com/<r>.git <scratch>/0427/repos/<org>__<name>
+# clone HEADs -> clone-heads.tsv
+
+# 3. per-repo content reads / scans (all inside the scratch clones)
+grep -rnE 'curl[^|]*\|\s*(bash|sh)|wget[^|]*\|\s*(bash|sh)' .
+grep -rnE 'rm\s+-rf' .
+grep -rlE 'requests\.|urllib|httpx|socket\.connect|aiohttp' --include=*.py --include=*.sh .
+grep -rnE '(api[_-]?key|secret|password|passwd|token)\s*[:=]\s*["'"'"'][A-Za-z0-9_-]{12,}["'"'"']' .
+grep -rhoE 'https?://[a-zA-Z0-9.-]+\.[a-z]{2,}' --include=*.py --include=*.sh . | sort | uniq -c | sort -rn
+find . -iname 'LICENSE*' | wc -l
+find . -name SKILL.md | wc -l
+find . \( -name '*.sh' -o -name '*.py' -o -name '*.ps1' \) | wc -l
+
+# 4. validators shipped by the repos
+cd <clone>/mbot11__hermes-agent-security-skills && python3 validate_skills.py   # PASS: validated 12 Hermes-native skills (rc 0)
+cd <clone>/brunofbloq__embedded-agent-skills    && python3 scripts/validate_skills.py  # PASS: 3 skills and 16 upstream monitors (rc 0)
+
+# 5. independent frontmatter scan across every repo's SKILL.md (scratch/0427/validate_all.py)
+#    counts: skills, missing/broken frontmatter, description > 60 chars (Hermes cap), duplicate names
+python3 scratch/0427/validate_all.py   # -> frontmatter-scan.json
+
+# 6. reference-integrity check for azizaeffendi
+for f in secrets-and-env database-security authentication rate-limiting payments mobile \
+         ai-integration deployment data-access api-security cicd-security; do
+  test -f hermes-security/references/$f.md && echo "OK $f" || echo "MISSING $f"
+done
+# -> 9 MISSING, 2 OK
+
+# 7. local optional skill (NousResearch/hermes-agent checkout)
+ls ~/.hermes/hermes-agent/optional-skills/security/
+python3 ~/.hermes/hermes-agent/optional-skills/security/oss-forensics/scripts/evidence-store.py --help
+
+# No install: `hermes skills install`, `hermes profile install`, `pip install`, `apt-get` were NOT run.
+# Only outbound traffic: api.github.com metadata reads + github.com git clones of the 7 public repos.
