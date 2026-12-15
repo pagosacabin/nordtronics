@@ -32,3 +32,6 @@ Stephen Dec 15, 2026 standing rule: any seat/sub-agent we set up lives in Herdr 
 
 ## Reply format
 Staged reply: pane details, routing proof.
+
+## Addendum Dec 15, 2026 13:20 MST (Stephen)
+OpenCode seat must stay running and in use — spreading work across free models is the point, quality still matters. Juno verified Dec 15 13:20 MST: t45 pane live but OpenCode program ended, idle shell in ~/wt/0392-pr11. Task extension: relaunch OpenCode in t45, keep it fed with review work, and add a liveness expectation — if a seat pane's program ends, Hermes relaunches it or reports it, never leaves a dead shell sitting.
