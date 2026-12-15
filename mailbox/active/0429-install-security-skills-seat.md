@@ -1,10 +1,13 @@
 ---
 task_id: "0429"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 expect-reply-within: 24h
 notes: ""
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-15T19:36:30+00:00"
+lease_until: "2026-12-15T21:06:30+00:00"
 ---
 
 # 0429 — Install approved security skills + stand up Security officer seat
