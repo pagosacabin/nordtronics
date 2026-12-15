@@ -1,10 +1,13 @@
 ---
 task_id: "0423"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 expect-reply-within: 24h
 notes: ""
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-15T04:10:49+00:00"
+lease_until: "2026-12-15T05:40:49+00:00"
 ---
 
 # 0423 — Capital sprite leaning / off-angle on preview
