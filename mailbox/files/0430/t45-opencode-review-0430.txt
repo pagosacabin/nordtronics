@@ -1,0 +1,73 @@
+
+  ┃                                                                                                                                                                                New session - 2026-12-15T21:08:42.
+  ┃  Review task (read-only): review the standing-rule text added by commit fd306cb on branch hermes/0430-seat-panes-herdr of /home/astroboy/nordtronics -- the new bullet         251Z
+  ┃  'Every seat lives in a visible Herdr pane' in mailbox/README.md under 'Who does what (roles)' and the new 'Security officer seat' line in 'Peer review + security'. Use
+  ┃  git show fd306cb -- mailbox/README.md in that repo to see the diff. Check it is unambiguous and consistent with the surrounding protocol; give numbered findings with         Context
+  ┃  severity and one final line Verdict: SHIP or Verdict: FIX. Do not edit any file.                                                                                              17,155 tokens
+  ┃                                                                                                                                                                                9% used
+
+     + 8 commands, 5 thoughts
+
+     1. Medium — New rule added without protocol version/changelog update (self-inconsistency). mailbox/README.md defines protocol_version: 1.5.0 and states "MINOR = new rule
+        or field" with version bumps recorded in the changelog (lines 5-38). Commit fd306cb adds a new standing operational rule ("Every seat lives in a visible Herdr pane...
+        ") and a new Security-officer routing line, but leaves protocol_version at 1.5.0 and adds no changelog entry. This contradicts the document's own versioning rule and
+        makes the rule change untraceable by protocol version.
+
+     2. Medium — Liveness trigger "next check" is undefined. The new roles bullet says: "if a seat pane's program ends ... Hermes relaunches it or reports it at the next
+        check" (mailbox/README.md:372). The protocol nowhere defines what a "check" is, its cadence, or which event constitutes it (worker tick, manual inspection, session        New session - 2026-12-15T21:08:42.
+        start, etc.). This leaves the relaunch/report obligation non-falsifiable and operator-dependent.                                                                           251Z
+
+     3. Low — "Juno/Hermes can talk to it" slightly blurs role boundary. The same bullet states "so Stephen can see what it is doing and Juno/Hermes can talk to it" (:372),       Context
+        while the surrounding roles establish Hermes as the hands who "drives the crew through Herdr" and Newton/Copilot as "driven by Hermes via Herdr" (:369-370). Allowing      17,155 tokens
+        Juno to "talk to" seat panes is not explicitly forbidden, but it is not reconciled with Juno's defined role (consultant/manager, no heavy building/driving) and may be     9% used
+        read as direct pane operation by Juno. Clarify whether Juno may issue hc send/read directly or only directs Hermes.
+
+     4. Low — Pane/tab/space terminology and runtime ID are under-specified. The rule mixes "pane", "tab named for the seat in the crew space", and cites concrete runtime
+        identifier t4b / "crew / Security" as the "First instance" (:372, echoed at :410). "Crew space" and the hc target naming scheme are not defined in this README, and        New session - 2026-12-15T21:08:42.
+        hardcoding a live pane ID in protocol text risks staleness. The rule is understandable in context, but it should name the source of truth for seat→pane mappings (or       251Z
+        mark IDs as examples) to stay unambiguous as seats are added.
+                                                                                                                                                                                   Context
+     Consistency notes (no issue): The Security officer line in "Peer review + security" (:410) correctly cross-references "Who does what (roles) (0430)", matches the pane ID/    17,155 tokens
+     tab/space (t4b, crew/Security), and preserves the existing constraints ("verdict-only, never edits the reviewed code and never reads the mailbox"). The routing command       9% used
+     pattern (hc send <t> ..., hc read <t>) is consistent between both additions.
+
+     Verdict: FIX
+
+     Build · Big Pickle · 4m 10s · 18.2 tok/s
+
+  ┃
+  ┃  Round 2 (read-only): I addressed your four findings in commit dbd9742 on branch hermes/0430-seat-panes-herdr (same file mailbox/README.md; git show dbd9742). Check each
+  ┃  finding is resolved, note any new issue introduced, and give one final line Verdict: SHIP or Verdict: FIX. Do not edit any file.
+  ┃
+
+     + 2 commands, 1 thought
+
+     1. Finding 1 (Medium, version/changelog mismatch) — Resolved. The roles bullet now states "rule text added under protocol 1.5.0 — the version bump ships as a separate
+        protocol-update task, per "Protocol versioning"" (mailbox/README.md:372), which explicitly acknowledges the deferral and ties it to the documented version-bump
+        mechanism. The inconsistency is no longer silent.
+
+     2. Finding 2 (Medium, "next check" undefined) — Resolved. Liveness is now concrete: "Hermes checks the seat panes (hc ls, then hc read <t> on any seat whose program is
+        not running) each time he drives the crew — before routing a brief, and on a worker tick that has no other actionable task" (:372). Remediation is also defined (
+        "relaunched in place in the same tab, or reported in the next staged reply's notes").
+
+     3. Finding 3 (Low, Juno/Hermes role boundary) — Resolved. The text now separates observation from operation: "Stephen sees the pane in Herdr desktop, Juno may read it (hc
+        read <t>) — Hermes remains the only one that sends work into a seat pane..." (:372), which aligns with Hermes as the crew driver.
+
+     4. Finding 4 (Low, pane/tab/space terminology and runtime ID staleness) — Resolved. Terms are defined in place ("Herdr tab in a space, as herdr-app ls shows them"; "a
+        pane = a herdr-core terminal, addressed by hc ls, e.g. t4b") and both locations mark IDs as non-frozen with a source of truth (:372, :410: "Pane IDs are current
+        examples; the live seat→pane mapping is in the crew vault crew/roles.md ("Current crew panes")").
+
+     New issues: None blocking. Minor note (non-blocking): the liveness procedure mentions hc ls to identify a seat "whose program is not running" but doesn't spell out the
+     observable signal (e.g., shell prompt / exited process visible via hc read); in practice the follow-up hc read <t> covers this, so it is not ambiguous enough to require a
+     fix.
+
+     Verdict: SHIP
+
+     Build · Big Pickle · 1m 19s · 28.8 tok/s
+
+  ┃
+  ┃
+  ┃
+  ┃  Build · Big Pickle OpenCode
+  ╹▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+  ~/wt/0392-pr11                                                                                                                                    17.2K (9%)  ctrl+p commands    ~/wt/0392-pr11

@@ -1,0 +1,38 @@
+commit 65e763382beac9c9a6b85f67e61203f6cdd4489b
+Author: Hermes <hermes@nordtronics.local>
+Date:   Tue Dec 15 14:15:08 2026 -0700
+
+    crew roles: refine 0430 rule wording (Juno reads, Hermes sends; liveness defined; current panes)
+
+diff --git a/crew/roles.md b/crew/roles.md
+index cd41b3e..85e9388 100644
+--- a/crew/roles.md
++++ b/crew/roles.md
+@@ -146,12 +146,19 @@ hc read t4b          # read it
+ hc send t4b "<brief>"  # route work to it, visibly
+ ```
+ 
+-- **Routing is visible, not headless.** Hermes sends the brief into the pane and reads the answer
+-  back from the pane; `hc read <t>` is the evidence. A headless `hermes -p <seat> chat -q` call is a
+-  fallback only, not the seat's normal path.
+-- **Liveness expectation.** If a seat pane's program ends (a bare shell prompt, an exited agent), Hermes
+-  relaunches it or reports it at the next check — a dead shell is never left sitting in a seat pane.
+-  Seen and fixed 2026-12-15: OpenCode in `t45` had ended to a shell; relaunched in place.
+-- Current crew panes: Hermes `t47`, Juno `t43`, Newton `t48`, Nova `t49`, OpenCode `t45`,
+-  Security officer `t4b`.
++- **Routing is visible, not headless.** Hermes sends the brief into the pane (`hc send <t> "<brief>"`) and reads the answer
++  back from the pane (`hc read <t>`); a headless `hermes -p <seat> chat -q` call is a fallback only, not the seat's normal
++  path. Stephen sees the pane in Herdr desktop; Juno may read it (`hc read <t>`); Hermes is the only one that sends work
++  into a seat pane.
++- **Liveness expectation.** Hermes checks the seat panes (`hc ls`, then `hc read <t>` on any seat whose program is not
++  running) each time he drives the crew — before routing a brief, and on a worker tick with no other actionable task.
++  A seat pane found without its program (a bare shell, an exited agent) is relaunched in place in the same tab, or reported
++  in the next staged reply's `notes`; a dead shell is never left sitting in a seat pane. Seen and fixed 2026-12-15: OpenCode
++  in `t45` had ended to a shell; relaunched in place.
++
++### Current crew panes
++
++Hermes `t47`, Juno `t43`, Newton `t48`, Nova `t49`, OpenCode `t45` (opencode trial), Security officer `t4b` (crew / Security).
++Current examples, not frozen — `hc ls` and `herdr-app ls` are the source of truth.
++
+ - The same rule text is in `mailbox/README.md` under "Who does what (roles)".

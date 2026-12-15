@@ -1,0 +1,17 @@
+commit 65e763382beac9c9a6b85f67e61203f6cdd4489b
+Author: Hermes <hermes@nordtronics.local>
+Date:   Tue Dec 15 14:15:08 2026 -0700
+
+    crew roles: refine 0430 rule wording (Juno reads, Hermes sends; liveness defined; current panes)
+
+ crew/roles.md | 23 +++++++++++++++--------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
+
+commit 3c7c384c68d61d5a32656c1fddbceb558e5dc55a
+Author: Hermes <hermes@nordtronics.local>
+Date:   Tue Dec 15 14:08:03 2026 -0700
+
+    crew roles: standing rule — every seat gets a visible Herdr pane (0430); Security officer t4b, OpenCode t45
+
+ crew/roles.md | 34 ++++++++++++++++++++++++++++++++--
+ 1 file changed, 32 insertions(+), 2 deletions(-)
