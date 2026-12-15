@@ -1,0 +1,60 @@
+
+=== fixed page ===
+PASS  setup: far tile is fogged for nord  [C1]
+PASS  setup: far town is fogged for nord  [D1]
+PASS  setup: adjacent ember tile is fogged  [B1]
+PASS  setup: empty neighbour is fogged  [A2]
+PASS  a1 Stephen's repro: a fogged tile is not selected in order mode  [sel=A7 far=A1]
+PASS  a2 the inspector renders no hidden contents  [A7 Frosthold·Capital·Nordhold·30 ready·40 gold−30+Build 1 · 5gBuild max (8)Built armies ca]
+PASS  b1 army selected: fogged town not selected  [sel=B7]
+PASS  b2 inspector shows no town/militia/treasure  [B7 Frosthold·Capital·Nordhold·30 ready·40 gold−30+Build 1 · 5gBuild max (8)Built armies ca]
+PASS  c1 no assault prompt for a fogged neighbour  [pending=False]
+PASS  c2 the defender's true count is never rendered
+PASS  e1 a stack can still move onto a fogged tile  [{'owner': 'nord', 'revealed': True}]
+PASS  d1 fog off: the tile IS selected (gate is a fog gate)  [sel=B1]
+PASS  d2 fog off: contents render normally  [B1·TownTreasure — defense relic (+2). Unclaimed. Defenders of this tile get +2 on their ro]
+PASS  g1 a hidden tile's fight is NOT named in the war log (folded leak fixed)  [{'hidden': True, 'names': False, 'lines': 3, 'namesAfterSourceReveal': False, 'namesAllRevealed': True, 'namesFogOff': True}]
+PASS  g2 the gate is per tile: revealing only the source keeps the line hidden  [{'hidden': True, 'names': False, 'lines': 3, 'namesAfterSourceReveal': False, 'namesAllRevealed': True, 'namesFogOff': True}]
+PASS  g3 control: the same line renders once every tile it names is revealed  [{'hidden': True, 'names': False, 'lines': 3, 'namesAfterSourceReveal': False, 'namesAllRevealed': True, 'namesFogOff': True}]
+PASS  g4 control: with fog off the war log names the tile as before  [{'hidden': True, 'names': False, 'lines': 3, 'namesAfterSourceReveal': False, 'namesAllRevealed': True, 'namesFogOff': True}]
+PASS  h1 the town-growth note names no unrevealed town (id or name)  [{'hidden': True, 'name': 'Testford', 'leaksId': False, 'leaksName': False, 'lines': 1, 'rendersWhenRevealed': True}]
+PASS  h2 control: the growth note renders once the town is revealed  [{'hidden': True, 'name': 'Testford', 'leaksId': False, 'leaksName': False, 'lines': 1, 'rendersWhenRevealed': True}]
+PASS  i1 setup: a revealed Logistics destination sits beyond a fogged intermediate  [{'mid': 'C2', 'dst': 'B2', 'midHidden': True, 'dstRevealed': True, 'viewHasDst': True, 'humanHasDst': False, 'dstClass': 'tile plains', 'midHighlighted': False, 'movedOnTap': False, 'highlightedWhenPathRevealed': True, 'humanHasDstWhenRevealed': True}]
+PASS  i2 the highlight withholds a two-tile destination behind fog (Stephen's rule)  [{'mid': 'C2', 'dst': 'B2', 'midHidden': True, 'dstRevealed': True, 'viewHasDst': True, 'humanHasDst': False, 'dstClass': 'tile plains', 'midHighlighted': False, 'movedOnTap': False, 'highlightedWhenPathRevealed': True, 'humanHasDstWhenRevealed': True}]
+PASS  i3 a tap on the withheld destination moves nothing (no phantom order)  [{'mid': 'C2', 'dst': 'B2', 'midHidden': True, 'dstRevealed': True, 'viewHasDst': True, 'humanHasDst': False, 'dstClass': 'tile plains', 'midHighlighted': False, 'movedOnTap': False, 'highlightedWhenPathRevealed': True, 'humanHasDstWhenRevealed': True}]
+PASS  i4 control: once the whole path is revealed the destination IS highlighted  [{'mid': 'C2', 'dst': 'B2', 'midHidden': True, 'dstRevealed': True, 'viewHasDst': True, 'humanHasDst': False, 'dstClass': 'tile plains', 'midHighlighted': False, 'movedOnTap': False, 'highlightedWhenPathRevealed': True, 'humanHasDstWhenRevealed': True}]
+PASS  f1 a stale selection on a fogged tile prints no contents  [Field ordersC1 is under fog — move a stack onto it to reveal what is there.]
+PASS  no page errors
+
+=== pre-fix page ===
+PASS  setup: far tile is fogged for nord  [A1]
+PASS  setup: far town is fogged for nord  [B1]
+PASS  setup: adjacent ember tile is fogged  [F1]
+PASS  setup: empty neighbour is fogged  [D1]
+PASS  a1 Stephen's repro: a fogged tile is not selected in order mode  [sel=A2 far=B1]
+PASS  a2 the inspector renders no hidden contents  [A2 Frosthold·Capital·Nordhold·30 ready·40 gold−30+Build 1 · 5gBuild max (8)Built armies ca]
+PASS  b1 army selected: fogged town not selected  [sel=D7]
+PASS  b2 inspector shows no town/militia/treasure  [D7 Frosthold·Capital·Nordhold·30 ready·40 gold−30+Build 1 · 5gBuild max (8)Built armies ca]
+PASS  c1 no assault prompt for a fogged neighbour  [pending=False]
+PASS  c2 the defender's true count is never rendered
+PASS  e1 a stack can still move onto a fogged tile  [{'owner': 'nord', 'revealed': True}]
+PASS  d1 fog off: the tile IS selected (gate is a fog gate)  [sel=D1]
+PASS  d2 fog off: contents render normally  [D1·TownTreasure — defense relic (+2). Unclaimed. Defenders of this tile get +2 on their ro]
+PASS  g1 a hidden tile's fight is NOT named in the war log (folded leak fixed)  [{'hidden': True, 'names': False, 'lines': 2, 'namesAfterSourceReveal': False, 'namesAllRevealed': True, 'namesFogOff': True}]
+PASS  g2 the gate is per tile: revealing only the source keeps the line hidden  [{'hidden': True, 'names': False, 'lines': 2, 'namesAfterSourceReveal': False, 'namesAllRevealed': True, 'namesFogOff': True}]
+PASS  g3 control: the same line renders once every tile it names is revealed  [{'hidden': True, 'names': False, 'lines': 2, 'namesAfterSourceReveal': False, 'namesAllRevealed': True, 'namesFogOff': True}]
+PASS  g4 control: with fog off the war log names the tile as before  [{'hidden': True, 'names': False, 'lines': 2, 'namesAfterSourceReveal': False, 'namesAllRevealed': True, 'namesFogOff': True}]
+FAIL  h1 the town-growth note names no unrevealed town (id or name)  [{'hidden': True, 'name': 'Testford', 'leaksId': False, 'leaksName': True, 'lines': 1, 'rendersWhenRevealed': False}]
+FAIL  h2 control: the growth note renders once the town is revealed  [{'hidden': True, 'name': 'Testford', 'leaksId': False, 'leaksName': True, 'lines': 1, 'rendersWhenRevealed': False}]
+PASS  i1 setup: a revealed Logistics destination sits beyond a fogged intermediate  [{'mid': 'A6', 'dst': 'A7', 'midHidden': True, 'dstRevealed': True, 'viewHasDst': True, 'humanHasDst': True, 'dstClass': 'tile plains reachable', 'midHighlighted': False, 'movedOnTap': True, 'highlightedWhenPathRevealed': True, 'humanHasDstWhenRevealed': True}]
+FAIL  i2 the highlight withholds a two-tile destination behind fog (Stephen's rule)  [{'mid': 'A6', 'dst': 'A7', 'midHidden': True, 'dstRevealed': True, 'viewHasDst': True, 'humanHasDst': True, 'dstClass': 'tile plains reachable', 'midHighlighted': False, 'movedOnTap': True, 'highlightedWhenPathRevealed': True, 'humanHasDstWhenRevealed': True}]
+FAIL  i3 a tap on the withheld destination moves nothing (no phantom order)  [{'mid': 'A6', 'dst': 'A7', 'midHidden': True, 'dstRevealed': True, 'viewHasDst': True, 'humanHasDst': True, 'dstClass': 'tile plains reachable', 'midHighlighted': False, 'movedOnTap': True, 'highlightedWhenPathRevealed': True, 'humanHasDstWhenRevealed': True}]
+PASS  i4 control: once the whole path is revealed the destination IS highlighted  [{'mid': 'A6', 'dst': 'A7', 'midHidden': True, 'dstRevealed': True, 'viewHasDst': True, 'humanHasDst': True, 'dstClass': 'tile plains reachable', 'midHighlighted': False, 'movedOnTap': True, 'highlightedWhenPathRevealed': True, 'humanHasDstWhenRevealed': True}]
+PASS  f1 a stale selection on a fogged tile prints no contents  [Field ordersD1 is under fog — move a stack onto it to reveal what is there.]
+
+--- tally ---
+49 checks, 4 failures
+FAIL h1 the town-growth note names no unrevealed town (id or name)
+FAIL h2 control: the growth note renders once the town is revealed
+FAIL i2 the highlight withholds a two-tile destination behind fog (Stephen's rule)
+FAIL i3 a tap on the withheld destination moves nothing (no phantom order)

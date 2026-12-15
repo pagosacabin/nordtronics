@@ -12,6 +12,7 @@ notes: |
       PROGRESS 3 (2026-12-14 14:00-15:00 MST, iteration 2): peer review done by OpenCode covering the Nova seat (Nova/Copilot pane logged out + monthly quota to 2027-01-02 per 0416; OpenCode named as the reviewer seat in 0420/0421 filed Dec 14). Verdict FIX at c07564b (comment 7714262619, 2 MAJOR + 14 MINOR + 3 NIT). Both MAJORs fixed at 4cc98ff: town-growth war-log line now carries its tile id on its own line per town; reach highlight + tap gate use moveDestinationsView (as-seen reach). proof_0401_fog_select.py 23 checks 0 failures; pre-fix build fails h1/h2/i2. Response comment 7714498036. NOT staged: criterion 4 (Stephen's phone check) remains.
   PROGRESS 4 (2026-12-14 15:00 MST, iteration 2): round-2 OpenCode review of 4cc98ff posted (PR #13 comment 7715528129, session ses_d898a5362ffeu1SwLZVIA38OpA resumed after the 14:00 tick ended mid-review) -> Verdict: FIX. Both round-1 MAJORs confirmed resolved; one NEW MAJOR: with Logistics, a hidden defender on the intermediate tile leaves a revealed 2-tile destination highlighted (view reach) whose tap doMove refuses (true reach), so the tap is a silent no-op and itself an oracle for the hidden defender. Reproduced by probe (mailbox/files/0401/probe-0401-tap-oracle.{py,log}). DECISION OWED: the coherent fix (fall through to the first step of the ordered path, as the AI's 0371 fallback does) is a human interaction/rules change, outside this task's 'render/inspector gating only, no balance changes' constraint. NOT staged, no proof block; blocked: true.
       DECISION 2026-12-14 15:44 MST (Juno relaying Stephen) -- RESOLVED: NO fall-through fix. Stephen's rule: you move only as far as you can see, even with Logistics. Fix is render-gating inside the original constraint: do not highlight a 2-tile destination when any tile on its path is fogged, even if the destination is revealed by another unit/town; highlight only when every path tile is revealed. Criterion 4 (Stephen's phone check) still owed after. See the Decision section at the end of this file.
+      PROGRESS 5 (2026-12-14 16:45-17:20 MST, iteration 2): round-2 MAJOR fixed per Stephen's rule in branch hermes/0401-fog-leak-selection @ 9ea204c (test follow-up 087e8f6; origin verified, PR #13 headRefOid = 087e8f6, OPEN draft). Rule implemented: new moveDestinationsHuman() in js/01-board.js -- range 1 unchanged; a 2-tile Logistics destination is offered to the human only when the source, the intermediate and the destination are all revealed for that side (isRevealed) and viewDefense is clear; renderBoard() highlight and onTileTap() gate both use it; moveDestinationsView/05-ai.js/02-engine.js untouched. Tests: proof_0401_fog_select.py case i rewritten (i2/i3 FAIL on 4cc98ff, fixed page 49 checks 0 failures); verify_taps.py case 6 updated at 087e8f6 (it asserted the removed behaviour) -> ALL PASS; regressions 0354/0351/0364/0369 50-0/0374 93-0/0367/0378 52-0 all pass. Round-3 OpenCode review (ses_d898a5362ffeu1SwLZVIA38OpA, opencode/deepseek-v4.1-flash-free, $0) of 4cc98ff..9ea204c: Verdict SHIP, no BLOCKER/MAJOR (5 MINOR + 3 NIT: reach loop is a third copy; verify_taps case 6 [fixed]; rulebook text lacks the fog caveat; human/AI asymmetry is Stephen's decision; random-board fixture). Comments on PR #13: review 7718542761, response 7718546711. Evidence in mailbox/files/0401/ (review-opencode-9ea204c-round3.md, proof-0401-round3.log, verify-taps-round3.log, regressions-round3.log, response-round3.md). NOT staged, no proof block: criterion 4 (Stephen's phone check) is still owed.
 blocked: false
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-12-11T21:47:36+00:00"
@@ -282,4 +283,51 @@ No tap fall-through to the first step of the ordered path, and no change to what
 the phantom highlight is removed at the render gate instead. This resolves the DECISION OWED
 in Progress 4: the task is unblocked (`blocked: false`) for implementation; a round-3 review
 verdict is still needed under criterion 3, and **criterion 4 (Stephen's phone check) is still
-owed after the fix**.
+owed after the fix.
+
+## Progress 5 (2026-12-14 16:45-17:20 MST, iteration 2 — round-2 MAJOR fixed per Stephen's rule; round-3 review SHIP; NOT staged)
+
+**Branch `hermes/0401-fog-leak-selection` @ `087e8f6`** (code commit `9ea204c`, test
+follow-up `087e8f6`; `git ls-remote --heads origin` read back; PR #13 `headRefOid` =
+`087e8f652f05ef812fc0897785838151ca59dfa7`, OPEN, draft).
+
+**What changed (`4cc98ff..9ea204c`).** Stephen's rule (relayed by Juno 15:44 MST) is
+"you move only as far as you can see, even with Logistics", implemented as a render/tap gate
+inside the task's "render/inspector gating only" constraint:
+
+- `js/01-board.js`: new `moveDestinationsHuman(id, side)`. Range 1 is unchanged (moving onto a
+  face-down neighbour still flips it); a two-tile Logistics destination is offered only when the
+  source, the intermediate AND the destination are all revealed for that side (`isRevealed`) and
+  `viewDefense` is clear at both hops. `moveDestinationsView` (the AI planner's range) and
+  `js/02-engine.js` / `js/05-ai.js` are byte-identical to `4cc98ff`.
+- `js/03-view.js` (`renderBoard` reach highlight) and `js/04-interaction.js` (`onTileTap`
+  destination gate) both call `moveDestinationsHuman`, so highlight and tap agree; the phantom
+  highlight whose tap `doMove` refused is gone.
+- `tests/proof_0401_fog_select.py` case i rewritten: i1 fixture (revealed dst beyond a fogged
+  mid, `moveDestinationsView` still offers it), i2 the tile is not highlighted / not offered,
+  i3 a tap on it moves nothing (no phantom order), i4 control — once the whole path is revealed
+  the destination IS highlighted. **Fixed page 49 checks, 0 failures; pre-fix page (4cc98ff)
+  fails i2 and i3** (there it carried `.reachable` and the tap executed a two-tile move), plus
+  h1/h2 from the earlier war-log fix.
+- `tests/verify_taps.py` case 6 updated at `087e8f6` (round-3 review finding 2): it asserted
+  the removed behaviour (a two-tile tap onto a face-down tile executes). Now: the face-down tile
+  is not offered at range 2 and the tap moves nothing, with a revealed-path control. ALL PASS.
+- Regressions (fixed page): proof_0354_undo, proof_0351_engine, proof_0364_code_validation,
+  proof_0369_board 50/0, proof_0374_pieces 93/0, proof_0367_drama, proof_0378_merge 52/0 all
+  pass; `node --check` clean on the three touched files.
+
+**Round-3 review — Verdict: SHIP, no BLOCKER/MAJOR.** OpenCode v2.5.1
+(`opencode/deepseek-v4.1-flash-free`, $0, session `ses_d898a5362ffeu1SwLZVIA38OpA`), scope
+`4cc98ff..9ea204c`. Findings: 5 MINOR (a third hand-maintained reach loop; verify_taps case 6
+[fixed at `087e8f6`]; the rulebook still states an unconditional two-tile move and does not
+state the fog caveat; the human-now-narrower-than-AI offer is Stephen's decision — confirmed in
+the decision above, recorded not fixed; random-board fixture in case i) and 3 NIT (narrative
+wording of case i; a dead `isRevealed(side, id)` guard; i3 could also assert the tap was
+processed). None affects the fix's correctness. PR #13 comments: review 7718542761, response
+7718546711. Evidence: `../files/0401/review-opencode-9ea204c-round3.md`,
+`proof-0401-round3.log`, `verify-taps-round3.log`, `regressions-round3.log`,
+`response-round3.md`.
+
+**Still not staged (no `proof:` block).** Criterion 4 — Stephen's phone check (town selected,
+fogged tile tapped, fog holds; with Logistics a two-tile destination behind fog no longer glows)
+— is Stephen's and still owed; no deploy was made.
