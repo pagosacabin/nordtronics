@@ -1,0 +1,15 @@
+{
+  "id": "stephennordlund/qwen-gpu-0425",
+  "title": "qwen-gpu-0425",
+  "code_file": "qwen_gpu_0425.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "accelerator": "GPU T4 x2",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

@@ -1,0 +1,6 @@
+before/after (after run 2026-12-15)
+resource  used   remaining  total   refreshAt                  
+--------  -----  ---------  ------  -------------------------  
+GPU       0.02h  29.98h     30.00h  2026-12-19T00:00:00+00:00  
+TPU       0.00h  20.00h     20.00h  2026-12-19T00:00:00+00:00  
+stephennordlund/qwen-gpu-0425 has status "KernelWorkerStatus.COMPLETE"
