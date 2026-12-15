@@ -203,3 +203,6 @@ Staged reply: root cause, fix, proof pointers.
 **Proof.** Branch `hermes/0423-capital-sprite-lean` @ `2ac6e1d2f4c0bf040e3ec6026bf6d3145ea12b10` (base d75ddc0, the deployed preview lineage). `tests/proof_0423_capital_upright.py`: 11 checks, 0 FAIL — nord lean −0.80° (was −5.82°), ember 1.62° (was 2.15°), perspective-off deltas 0.33°/0.36°, height 2.78×/2.67× tile, grounded within 7.4/8.0 px; negative control re-injecting the old CSS on the same layout gives 5.82° lean. Screenshots under `mailbox/files/0423/` (fresh 7×7 turn 1 phone 390, both capital close-ups, crowded capital, live preview). Deployed to preview (stamp 20261215T172529Z-480237, css `app.2f44d56ae2.css`, manifest matches local, verified live).
 
 **Deviations.** Built directly by Hermes rather than routed to the Newton/OpenCode seat; capitals skip the opacity breathe + fog fade-in (required for the 3D billboard); flat `max-width` clamp removed. Cost tokens unknown (harness cannot see per-call usage).
+
+## Playtest verdict Dec 15, 2026 15:51 MST (Stephen)
+Looks fine. Playtest PASS.
