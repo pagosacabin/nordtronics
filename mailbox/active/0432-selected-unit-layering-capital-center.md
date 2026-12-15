@@ -1,10 +1,11 @@
 ---
 task_id: "0432"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 expect-reply-within: 24h
 notes: ""
+claimed_by: "worker-B"
 ---
 
 # 0432 — Selected unit renders in front of buildings; capital centered on its tile
