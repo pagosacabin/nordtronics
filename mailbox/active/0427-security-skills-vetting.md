@@ -1,10 +1,13 @@
 ---
 task_id: "0427"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 expect-reply-within: 24h
 notes: ""
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-15T17:51:01+00:00"
+lease_until: "2026-12-15T19:21:01+00:00"
 ---
 
 # 0427 — Vet pertinent security skills for the Security officer seat (defensive + own-perimeter offense)
