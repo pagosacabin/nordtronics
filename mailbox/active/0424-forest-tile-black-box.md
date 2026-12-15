@@ -1,10 +1,11 @@
 ---
 task_id: "0424"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 expect-reply-within: 24h
 notes: ""
+claimed_by: "worker-B"
 ---
 
 # 0424 — Forest tile renders inside a black rectangle over neighboring tiles
