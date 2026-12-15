@@ -1,10 +1,11 @@
 ---
 task_id: "0426"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 expect-reply-within: 24h
 notes: ""
+claimed_by: "worker-B"
 ---
 
 # 0426 — Pin interactive Hermes to the token-slice roster
