@@ -107,3 +107,6 @@ the deterministic proof pair. worker-B / openrouter /
 nvidia/nemotron-3-ultra-550b-a55b:free (model_router selection; fallback=false;
 ledger 1/1000) / stalls 0 / outcome: parked in active. Cost: free tier $0.00
 (token counts not exposed to the worker; not estimated).
+
+## Decision Dec 15, 2026 09:53 MST (Stephen)
+Commission painted forest tile art (`--art-tile_forest`, Newton/OpenCode seat): full-diamond painted tile in the same style as mountains/hills, replacing the alpha-cutout icon on flat CSS ground. Stephen: "Why can't we set them like the other tiles and make them look like the mountains and the hills." Black-rectangle fix (d75ddc0) acknowledged; flat ground NOT accepted. Playtest gates close.
