@@ -294,3 +294,5 @@ Use the full screen. Keep controls light and contextual. Make the board geometri
 - Selected unit: distinct selection color, figure left in place and semi-transparent where it overlaps structures; no layer jump in front of keep. Tile stays in grid.
 - Phase order swap: board geometry/camera (Phase 2) before visual identity (Phase 1); art decisions depend on settled tile geometry.
 - Reference image: Stephen's Dec 16 diorama render (turn 18 state) is the visual target.
+- Three-state fog (Stephen, Dec 16, 2026): currently visible tiles full-color; discovered-but-not-visible tiles desaturated; unexplored tiles under thick fog/cloud banks with no silhouettes showing through. An enemy in fog disappears from player information entirely, not just visually — no counts, highlights, or inspector data leak through the fog.
+- Alpha build label (Stephen, Dec 16, 2026): the overhaul preview carries a visible in-game alpha/version label (e.g. "0.9-alpha"; exact string confirmed at Stephen's first playtest) from the first overhaul phase, so every playtest screenshot identifies which build it shows.
