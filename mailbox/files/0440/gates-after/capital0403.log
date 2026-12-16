@@ -1,0 +1,103 @@
+      phone-320 seeded capital=B7 town=C1 neighbours=['A7', 'B6', 'C7']
+PASS  phone-320 1a the capital is drawn with the keep art  [natural=383x768]
+PASS  phone-320 1b the keep stands taller than the tile, not a 24 px glyph  [rendered height 2.66x the tile]
+PASS  phone-320 1d the keep's width stays inside its tile  [rendered width 0.74x the tile]
+PASS  phone-320 1c the keep actually PAINTS above the tile (not clipped)  [673 differing px above the tile top, inside the piece's x-range]
+PASS  phone-320 2a the marker is the crown svg  [mark=True]
+PASS  phone-320 2b the marker paints above the stack, its chip and the barb chip  [mark z=8 piece z=2 chip z=3]
+PASS  phone-320 2c the marker draws inside the capital tile  [mark={'x': 264.7393798828125, 'y': 295.22235107421875, 'w': 11.1385498046875, 'h': 10.32757568359375} tile={'x': 243.03665161132812, 'y': 289.4330139160156, 'w': 37.716888427734375, 'h': 21.9681396484375}]
+PASS  phone-320 2d the crown is a glance-sized mark (>= 9 px rendered, >= 0.22 of a phone tile)  [crown 11.1 px on screen = 0.30 of the tile width]
+      shot phone-320-1x.png
+      shot phone-320-1p6x.png
+      shot phone-320-2p5x.png
+FAIL  phone-320 3  the crown touches no chip, label or ready dot anywhere on the board (diamond)  [clashes=[('1x', 'chip-ink', 'G2 Emberhold — Ember Court', '4'), ('1x', 'chip-ink', 'B7 Frosthold — Nordhold', '12'), ('1.6x', 'chip-ink', 'G2 Emberhold — Ember Court', '4'), ('1.6x', 'chip-ink', 'B7 Frosthold — Nordhold', '12'), ('2.5x', 'chip-ink', 'G2 Emberhold — Ember Court', '4'), ('2.5x', 'chip-ink', 'B7 Frosthold — Nordhold', '12')]]
+PASS  phone-320 3d the keep never covers the capital's OWN count (diamond)  [own=[]]
+      INFO phone-320 diamond: keep over a NEIGHBOUR chip, worst covered fraction 0.154 [('A7 — 2 barbarians', 'b2', 0.154)]
+      shot phone-320-flat-1x.png
+PASS  phone-320 3b the crown touches no chip, label or ready dot anywhere on the board (flat)  [clashes=[]]
+PASS  phone-320 3e the keep never covers the capital's OWN count (flat)  [own=[]]
+      INFO phone-320 flat: keep over a NEIGHBOUR chip, worst covered fraction 0.000 []
+PASS  phone-320 2e the crown is at least 10 px on screen in the flat presentation too  [crowns=[12, 12, 30, 30]]
+PASS  phone-320 4  a town carries neither the keep nor the crown  [town pieces=0 marks=0]
+PASS  phone-320 5b a mapped, unscouted capital hides the crown exactly as it hides the keep  [{'before': ['block', 'block'], 'after': ['none', 'none'], 'face': ['none', 'none'], 'n': 2}]
+PASS  phone-320 5  fog unchanged: capitals stay face-up by design, unrevealed ground draws nothing  [{'capitalsDrawn': 2, 'fogFace': 'none', 'fogMark': 'none', 'clearFace': 'block', 'clearMark': 'block', 'capPiece': [1, 1], 'capMark': [1, 1], 'hiddenTiles': 47, 'hiddenContents': 0}]
+PASS  phone-320 5c a fogged capital renders neither the keep nor the crown (computed display)  [{'capitalsDrawn': 2, 'fogFace': 'none', 'fogMark': 'none', 'clearFace': 'block', 'clearMark': 'block', 'capPiece': [1, 1], 'capMark': [1, 1], 'hiddenTiles': 47, 'hiddenContents': 0}]
+PASS  phone-320 6  frame time within noise of a board without the art  [with 0.50 ms / without 0.50 ms]
+      phone-360 seeded capital=B2 town=A4 neighbours=['A2', 'B1', 'B3', 'C2']
+PASS  phone-360 1a the capital is drawn with the keep art  [natural=369x768]
+PASS  phone-360 1b the keep stands taller than the tile, not a 24 px glyph  [rendered height 2.67x the tile]
+PASS  phone-360 1d the keep's width stays inside its tile  [rendered width 0.64x the tile]
+PASS  phone-360 1c the keep actually PAINTS above the tile (not clipped)  [747 differing px above the tile top, inside the piece's x-range]
+PASS  phone-360 2a the marker is the crown svg  [mark=True]
+PASS  phone-360 2b the marker paints above the stack, its chip and the barb chip  [mark z=8 piece z=2 chip z=3]
+PASS  phone-360 2c the marker draws inside the capital tile  [mark={'x': 185.2282257080078, 'y': 269.2847595214844, 'w': 9.751052856445312, 'h': 9.301239013671875} tile={'x': 160.09426879882812, 'y': 262.52679443359375, 'w': 41.42506408691406, 'h': 22.902557373046875}]
+PASS  phone-360 2d the crown is a glance-sized mark (>= 9 px rendered, >= 0.22 of a phone tile)  [crown 9.8 px on screen = 0.24 of the tile width]
+      shot phone-360-1x.png
+      shot phone-360-1p6x.png
+      shot phone-360-2p5x.png
+PASS  phone-360 3  the crown touches no chip, label or ready dot anywhere on the board (diamond)  [clashes=[]]
+PASS  phone-360 3d the keep never covers the capital's OWN count (diamond)  [own=[]]
+      INFO phone-360 diamond: keep over a NEIGHBOUR chip, worst covered fraction 0.286 [('A2 — 2 barbarians', 'b2', 0.286), ('A2 — 2 barbarians', 'b2', 0.113), ('A2 — 2 barbarians', 'b2', 0.195)]
+      shot phone-360-flat-1x.png
+PASS  phone-360 3b the crown touches no chip, label or ready dot anywhere on the board (flat)  [clashes=[]]
+PASS  phone-360 3e the keep never covers the capital's OWN count (flat)  [own=[]]
+      INFO phone-360 flat: keep over a NEIGHBOUR chip, worst covered fraction 0.077 [('B1 — Nordhold', '4', 0.077)]
+PASS  phone-360 2e the crown is at least 10 px on screen in the flat presentation too  [crowns=[13.9, 13.9, 34.6, 34.6]]
+PASS  phone-360 4  a town carries neither the keep nor the crown  [town pieces=0 marks=0]
+PASS  phone-360 5b a mapped, unscouted capital hides the crown exactly as it hides the keep  [{'before': ['block', 'block'], 'after': ['none', 'none'], 'face': ['none', 'none'], 'n': 2}]
+PASS  phone-360 5  fog unchanged: capitals stay face-up by design, unrevealed ground draws nothing  [{'capitalsDrawn': 2, 'fogFace': 'none', 'fogMark': 'none', 'clearFace': 'block', 'clearMark': 'block', 'capPiece': [1, 1], 'capMark': [1, 1], 'hiddenTiles': 47, 'hiddenContents': 0}]
+PASS  phone-360 5c a fogged capital renders neither the keep nor the crown (computed display)  [{'capitalsDrawn': 2, 'fogFace': 'none', 'fogMark': 'none', 'clearFace': 'block', 'clearMark': 'block', 'capPiece': [1, 1], 'capMark': [1, 1], 'hiddenTiles': 47, 'hiddenContents': 0}]
+PASS  phone-360 6  frame time within noise of a board without the art  [with 0.60 ms / without 0.50 ms]
+      phone-390 seeded capital=D2 town=A6 neighbours=['C2', 'D1', 'D3', 'E2']
+PASS  phone-390 1a the capital is drawn with the keep art  [natural=369x768]
+PASS  phone-390 1b the keep stands taller than the tile, not a 24 px glyph  [rendered height 2.67x the tile]
+PASS  phone-390 1d the keep's width stays inside its tile  [rendered width 0.67x the tile]
+PASS  phone-390 1c the keep actually PAINTS above the tile (not clipped)  [1031 differing px above the tile top, inside the piece's x-range]
+PASS  phone-390 2a the marker is the crown svg  [mark=True]
+PASS  phone-390 2b the marker paints above the stack, its chip and the barb chip  [mark z=8 piece z=2 chip z=3]
+PASS  phone-390 2c the marker draws inside the capital tile  [mark={'x': 250.31198120117188, 'y': 393.43597412109375, 'w': 10.357513427734375, 'h': 9.67718505859375} tile={'x': 221.723876953125, 'y': 385.2080993652344, 'w': 46.54632568359375, 'h': 26.269073486328125}]
+PASS  phone-390 2d the crown is a glance-sized mark (>= 9 px rendered, >= 0.22 of a phone tile)  [crown 10.4 px on screen = 0.22 of the tile width]
+      shot phone-390-1x.png
+      shot phone-390-1p6x.png
+      shot phone-390-2p5x.png
+PASS  phone-390 3  the crown touches no chip, label or ready dot anywhere on the board (diamond)  [clashes=[]]
+PASS  phone-390 3d the keep never covers the capital's OWN count (diamond)  [own=[]]
+      INFO phone-390 diamond: keep over a NEIGHBOUR chip, worst covered fraction 0.533 [('C2 — 2 barbarians', 'b2', 0.533), ('C2 — 2 barbarians', 'b2', 0.382), ('C2 — 2 barbarians', 'b2', 0.393)]
+      shot phone-390-flat-1x.png
+PASS  phone-390 3b the crown touches no chip, label or ready dot anywhere on the board (flat)  [clashes=[]]
+PASS  phone-390 3e the keep never covers the capital's OWN count (flat)  [own=[]]
+      INFO phone-390 flat: keep over a NEIGHBOUR chip, worst covered fraction 0.082 [('D1 — Nordhold', '4', 0.082)]
+PASS  phone-390 2e the crown is at least 10 px on screen in the flat presentation too  [crowns=[15.4, 15.4, 38.6, 38.6]]
+PASS  phone-390 4  a town carries neither the keep nor the crown  [town pieces=0 marks=0]
+PASS  phone-390 5b a mapped, unscouted capital hides the crown exactly as it hides the keep  [{'before': ['block', 'block'], 'after': ['none', 'none'], 'face': ['none', 'none'], 'n': 2}]
+PASS  phone-390 5  fog unchanged: capitals stay face-up by design, unrevealed ground draws nothing  [{'capitalsDrawn': 2, 'fogFace': 'none', 'fogMark': 'none', 'clearFace': 'block', 'clearMark': 'block', 'capPiece': [1, 1], 'capMark': [1, 1], 'hiddenTiles': 47, 'hiddenContents': 0}]
+PASS  phone-390 5c a fogged capital renders neither the keep nor the crown (computed display)  [{'capitalsDrawn': 2, 'fogFace': 'none', 'fogMark': 'none', 'clearFace': 'block', 'clearMark': 'block', 'capPiece': [1, 1], 'capMark': [1, 1], 'hiddenTiles': 47, 'hiddenContents': 0}]
+PASS  phone-390 6  frame time within noise of a board without the art  [with 0.60 ms / without 0.30 ms]
+      desktop-1280 seeded capital=G2 town=B2 neighbours=['F2', 'G1', 'G3']
+PASS  desktop-1280 1a the capital is drawn with the keep art  [natural=369x768]
+PASS  desktop-1280 1b the keep stands taller than the tile, not a 24 px glyph  [rendered height 2.60x the tile]
+PASS  desktop-1280 1d the keep's width stays inside its tile  [rendered width 0.87x the tile]
+PASS  desktop-1280 1c the keep actually PAINTS above the tile (not clipped)  [3393 differing px above the tile top, inside the piece's x-range]
+PASS  desktop-1280 2a the marker is the crown svg  [mark=True]
+PASS  desktop-1280 2b the marker paints above the stack, its chip and the barb chip  [mark z=8 piece z=2 chip z=3]
+PASS  desktop-1280 2c the marker draws inside the capital tile  [mark={'x': 875.74755859375, 'y': 412.6573486328125, 'w': 12.39886474609375, 'h': 10.67095947265625} tile={'x': 819.2681884765625, 'y': 392.80401611328125, 'w': 85.83648681640625, 'h': 51.1385498046875}]
+PASS  desktop-1280 2d the crown is a glance-sized mark (>= 9 px rendered, >= 0.22 of a phone tile)  [crown 12.4 px on screen = 0.14 of the tile width]
+      shot desktop-1280-1x.png
+      shot desktop-1280-1p6x.png
+      shot desktop-1280-2p5x.png
+PASS  desktop-1280 3  the crown touches no chip, label or ready dot anywhere on the board (diamond)  [clashes=[]]
+PASS  desktop-1280 3d the keep never covers the capital's OWN count (diamond)  [own=[]]
+      INFO desktop-1280 diamond: keep over a NEIGHBOUR chip, worst covered fraction 0.375 [('F2 — 2 barbarians', 'b2', 0.375), ('F2 — 2 barbarians', 'b2', 0.355)]
+      shot desktop-1280-flat-1x.png
+PASS  desktop-1280 3b the crown touches no chip, label or ready dot anywhere on the board (flat)  [clashes=[]]
+PASS  desktop-1280 3e the keep never covers the capital's OWN count (flat)  [own=[]]
+      INFO desktop-1280 flat: keep over a NEIGHBOUR chip, worst covered fraction 0.000 []
+PASS  desktop-1280 2e the crown is at least 10 px on screen in the flat presentation too  [crowns=[20, 20, 50, 50]]
+PASS  desktop-1280 4  a town carries neither the keep nor the crown  [town pieces=0 marks=0]
+PASS  desktop-1280 5b a mapped, unscouted capital hides the crown exactly as it hides the keep  [{'before': ['block', 'block'], 'after': ['none', 'none'], 'face': ['none', 'none'], 'n': 2}]
+PASS  desktop-1280 5  fog unchanged: capitals stay face-up by design, unrevealed ground draws nothing  [{'capitalsDrawn': 2, 'fogFace': 'none', 'fogMark': 'none', 'clearFace': 'block', 'clearMark': 'block', 'capPiece': [1, 1], 'capMark': [1, 1], 'hiddenTiles': 47, 'hiddenContents': 0}]
+PASS  desktop-1280 5c a fogged capital renders neither the keep nor the crown (computed display)  [{'capitalsDrawn': 2, 'fogFace': 'none', 'fogMark': 'none', 'clearFace': 'block', 'clearMark': 'block', 'capPiece': [1, 1], 'capMark': [1, 1], 'hiddenTiles': 47, 'hiddenContents': 0}]
+PASS  desktop-1280 6  frame time within noise of a board without the art  [with 0.60 ms / without 0.50 ms]
+
+1 FAIL
+FAILED: phone-320 3  the crown touches no chip, label or ready dot anywhere on the board (diamond)
