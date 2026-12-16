@@ -1,10 +1,11 @@
 ---
 task_id: "0438"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 expect-reply-within: 24h
 notes: ""
+claimed_by: "worker-B"
 ---
 
 # 0438 — Vet Matt Pocock skills set for architecture seat
