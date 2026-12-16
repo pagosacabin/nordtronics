@@ -5,7 +5,7 @@ iteration: 2
 proof: []
 expect-reply-within: 24h
 notes: ""
-claimed_by: "worker-B"
+notes_2026_12_16: "Status 09:15 MST: worker-B claim stale (worker-B lane failing) - released. Queued behind 0439 and 0438 per Juno priority. ETA: staged by 17:00 MST today."
 ---
 
 # 0436 — JK BMS wired UART/RS485 bridge to Home Assistant (replace Bluetooth)

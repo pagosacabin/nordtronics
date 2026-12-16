@@ -5,7 +5,7 @@ iteration: 2
 proof: []
 expect-reply-within: 24h
 notes: ""
-claimed_by: "worker-B"
+notes_2026_12_16: "Status 09:15 MST: worker-B claim stale (worker-B lane failing, 40 consecutive provider errors) - released. Routed to Newton seat (t48) for the read-only vetting report; Hermes stages the reply. ETA: staged by 14:00 MST today."
 ---
 
 # 0438 — Vet Matt Pocock skills set for architecture seat
