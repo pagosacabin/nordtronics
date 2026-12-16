@@ -1,0 +1,604 @@
+INFO ESPHome 2026.9.1
+INFO Reading configuration jk-bms-bridge.yaml...
+INFO Updating https://github.com/syssi/esphome-jk-bms.git@3.1.0
+substitutions:
+  device_name: jk-bms-bridge
+  friendly_name: JK BMS Bridge
+  board: esp32-s3-devkitc-1
+  uart_tx_pin: GPIO17
+  uart_rx_pin: GPIO18
+  setup_ap_password: \033[8mprovision-me\033[28m
+  skeleton_version: 1.0.0
+  bms_poll_interval: 5s
+esphome:
+  name: jk-bms-bridge
+  friendly_name: JK BMS Bridge
+  comment: JK BMS wired UART bridge (task 0436) — read-only telemetry
+  project:
+    name: nordtronics.jk-bms-bridge
+    version: 1.0.0
+  min_version: 2026.9.1
+  build_path: build/jk-bms-bridge
+  platformio_options: {}
+  build_flags: []
+  environment_variables: {}
+  includes: []
+  includes_c: []
+  libraries: []
+  name_add_mac_suffix: false
+  merge_warnings: true
+  debug_scheduler: false
+  areas: []
+  devices: []
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: esp-idf
+    version: 5.5.5
+    sdkconfig_options: {}
+    log_level: ERROR
+    advanced:
+      compiler_optimization: SIZE
+      enable_idf_experimental_features: false
+      enable_lwip_assert: true
+      ignore_efuse_custom_mac: false
+      ignore_efuse_mac_crc: false
+      sram1_as_iram: false
+      enable_lwip_mdns_queries: true
+      enable_lwip_bridge_interface: false
+      enable_lwip_tcpip_core_locking: true
+      enable_lwip_check_thread_safety: true
+      disable_libc_locks_in_iram: true
+      disable_vfs_support_termios: true
+      disable_vfs_support_select: true
+      disable_vfs_support_dir: true
+      freertos_in_iram: false
+      ringbuf_in_iram: false
+      heap_in_iram: false
+      execute_from_psram: false
+      loop_task_stack_size: 8192
+      enable_ota_rollback: true
+      enable_ota_downgrade_protection: false
+      use_full_certificate_bundle: false
+      include_builtin_idf_components: []
+      enable_full_printf: false
+      disable_debug_stubs: true
+      disable_ocd_aware: true
+      disable_usb_serial_jtag_secondary: true
+      disable_dev_null_vfs: true
+      disable_mbedtls_peer_cert: true
+      disable_mbedtls_pkcs7: true
+      disable_regi2c_in_iram: true
+      adc_oneshot_in_iram: false
+      disable_fatfs: true
+    components: []
+  flash_size: 4MB
+  watchdog_timeout: 5s
+  variant: ESP32S3
+  cpu_frequency: 240MHZ
+external_components:
+  - source:
+      url: https://github.com/syssi/esphome-jk-bms.git
+      ref: 3.1.0
+      type: git
+    components:
+      - jk_bms
+      - jk_modbus
+    refresh: 0s
+wifi:
+  ap:
+    ssid: \033[8mjk-bms-bridge setup\033[28m
+    password: \033[8mprovision-me\033[28m
+    ap_timeout: 90s
+  domain: .local
+  reboot_timeout: 15min
+  power_save_mode: LIGHT
+  fast_connect:
+    enabled: false
+    storage: flash
+  enable_btm: false
+  enable_rrm: false
+  passive_scan: false
+  enable_on_boot: true
+  post_connect_roaming: true
+  min_auth_mode: WPA2
+  use_address: jk-bms-bridge.local
+captive_portal:
+  compression: gzip
+logger:
+  hardware_uart: USB_SERIAL_JTAG
+  level: INFO
+  baud_rate: 115200
+  tx_buffer_size: 512
+  deassert_rts_dtr: false
+  task_log_buffer_size: 768
+  logs: {}
+  runtime_tag_levels: false
+api:
+  encryption:
+    key: !secret 'api_encryption_key'
+  port: 6053
+  reboot_timeout: 15min
+  batch_delay: 100ms
+  custom_services: false
+  homeassistant_services: false
+  homeassistant_states: false
+  listen_backlog: 4
+  max_connections: 5
+  max_send_queue: 8
+ota:
+  - platform: web_server
+  - platform: esphome
+    version: 2
+    port: 3232
+    allow_partition_access: false
+time:
+  - platform: sntp
+    id: sntp_time
+    timezone: MST7MDT,M3.2.0,M11.1.0
+    update_interval: 15min
+    servers:
+      - 0.pool.ntp.org
+      - 1.pool.ntp.org
+      - 2.pool.ntp.org
+button:
+  - platform: restart
+    name: Restart
+    disabled_by_default: false
+    icon: mdi:restart
+    entity_category: config
+    device_class: restart
+uart:
+  - id: uart_0
+    baud_rate: 115200
+    rx_buffer_size: 384
+    tx_pin:
+      number: 17
+      mode:
+        output: true
+        input: false
+        open_drain: false
+        pullup: false
+        pulldown: false
+      inverted: false
+      ignore_pin_validation_error: false
+      ignore_strapping_warning: false
+      drive_strength: 20.0
+    rx_pin:
+      number: 18
+      mode:
+        input: true
+        output: false
+        open_drain: false
+        pullup: false
+        pulldown: false
+      inverted: false
+      ignore_pin_validation_error: false
+      ignore_strapping_warning: false
+      drive_strength: 20.0
+    rx_timeout: 2
+    stop_bits: 1
+    data_bits: 8
+    parity: NONE
+jk_modbus:
+  - id: modbus0
+    uart_id: uart_0
+    rx_timeout: 50ms
+jk_bms:
+  - id: bms0
+    jk_modbus_id: modbus0
+    update_interval: 5s
+    address: 0x4E
+binary_sensor:
+  - platform: jk_bms
+    online_status:
+      name: BMS Online
+      disabled_by_default: false
+      entity_category: diagnostic
+      device_class: connectivity
+    balancing:
+      name: Balancing
+      disabled_by_default: false
+      icon: mdi:battery-heart-variant
+    charging:
+      name: Charging
+      disabled_by_default: false
+      icon: mdi:battery-charging
+    discharging:
+      name: Discharging
+      disabled_by_default: false
+      icon: mdi:power-plug
+sensor:
+  - platform: uptime
+    name: Uptime
+    update_interval: 60s
+    disabled_by_default: false
+    force_update: false
+    unit_of_measurement: s
+    icon: mdi:timer-outline
+    accuracy_decimals: 0
+    device_class: duration
+    state_class: total_increasing
+    entity_category: diagnostic
+    type: seconds
+  - platform: wifi_signal
+    name: WiFi Signal
+    update_interval: 60s
+    disabled_by_default: false
+    force_update: false
+    unit_of_measurement: dBm
+    accuracy_decimals: 0
+    device_class: signal_strength
+    state_class: measurement
+    entity_category: diagnostic
+  - platform: jk_bms
+    total_voltage:
+      name: Pack Voltage
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: V
+      icon: ''
+      accuracy_decimals: 2
+      device_class: voltage
+      state_class: measurement
+    current:
+      name: Pack Current
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: A
+      icon: mdi:current-dc
+      accuracy_decimals: 2
+      device_class: current
+      state_class: measurement
+    power:
+      name: Pack Power
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: W
+      icon: ''
+      accuracy_decimals: 2
+      device_class: power
+      state_class: measurement
+    state_of_charge:
+      name: State of Charge
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: '%'
+      accuracy_decimals: 0
+      device_class: battery
+      state_class: measurement
+    capacity_remaining:
+      name: Capacity Remaining
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: Ah
+      icon: mdi:battery-50
+      accuracy_decimals: 1
+      device_class: ''
+      state_class: measurement
+    full_charge_capacity:
+      name: Full Charge Capacity
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: Ah
+      icon: mdi:battery-sync
+      accuracy_decimals: 0
+      device_class: ''
+      state_class: measurement
+    min_cell_voltage:
+      name: Min Cell Voltage
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: V
+      icon: ''
+      accuracy_decimals: 3
+      device_class: voltage
+      state_class: measurement
+    max_cell_voltage:
+      name: Max Cell Voltage
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: V
+      icon: ''
+      accuracy_decimals: 3
+      device_class: voltage
+      state_class: measurement
+    delta_cell_voltage:
+      name: Cell Voltage Delta
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: V
+      icon: ''
+      accuracy_decimals: 3
+      device_class: voltage
+      state_class: measurement
+    average_cell_voltage:
+      name: Average Cell Voltage
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: V
+      icon: ''
+      accuracy_decimals: 3
+      device_class: voltage
+      state_class: measurement
+    min_voltage_cell:
+      name: Min Voltage Cell
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: ''
+      icon: mdi:battery-minus-outline
+      accuracy_decimals: 0
+      device_class: ''
+      state_class: measurement
+    max_voltage_cell:
+      name: Max Voltage Cell
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: ''
+      icon: mdi:battery-plus-outline
+      accuracy_decimals: 0
+      device_class: ''
+      state_class: measurement
+    cell_count:
+      name: Cell Count
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: ''
+      icon: mdi:car-battery
+      accuracy_decimals: 0
+      device_class: ''
+      state_class: measurement
+    mosfet_temperature:
+      name: MOSFET Temperature
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: °C
+      icon: ''
+      accuracy_decimals: 0
+      device_class: temperature
+      state_class: measurement
+    temperature_sensor_1:
+      name: Temperature Sensor 1
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: °C
+      icon: ''
+      accuracy_decimals: 0
+      device_class: temperature
+      state_class: measurement
+    temperature_sensor_2:
+      name: Temperature Sensor 2
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: °C
+      icon: ''
+      accuracy_decimals: 0
+      device_class: temperature
+      state_class: measurement
+    charging_cycles:
+      name: Charging Cycles
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: ''
+      icon: mdi:battery-sync
+      accuracy_decimals: 0
+      device_class: ''
+      state_class: total_increasing
+    balancing_start_voltage:
+      name: Balancing Start Voltage
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: V
+      icon: ''
+      accuracy_decimals: 3
+      device_class: voltage
+      state_class: measurement
+    balancing_delta_voltage:
+      name: Balancing Delta Voltage
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: V
+      icon: ''
+      accuracy_decimals: 3
+      device_class: voltage
+      state_class: measurement
+    errors_bitmask:
+      name: Errors Bitmask
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: ''
+      icon: mdi:alert-circle-outline
+      accuracy_decimals: 0
+      device_class: ''
+      entity_category: diagnostic
+    total_runtime:
+      name: Total Runtime
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: h
+      icon: mdi:timelapse
+      accuracy_decimals: 0
+      device_class: ''
+      state_class: total_increasing
+    cell_voltage_1:
+      name: Cell Voltage 1
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: V
+      icon: ''
+      accuracy_decimals: 3
+      device_class: voltage
+      state_class: measurement
+    cell_voltage_2:
+      name: Cell Voltage 2
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: V
+      icon: ''
+      accuracy_decimals: 3
+      device_class: voltage
+      state_class: measurement
+    cell_voltage_3:
+      name: Cell Voltage 3
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: V
+      icon: ''
+      accuracy_decimals: 3
+      device_class: voltage
+      state_class: measurement
+    cell_voltage_4:
+      name: Cell Voltage 4
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: V
+      icon: ''
+      accuracy_decimals: 3
+      device_class: voltage
+      state_class: measurement
+    cell_voltage_5:
+      name: Cell Voltage 5
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: V
+      icon: ''
+      accuracy_decimals: 3
+      device_class: voltage
+      state_class: measurement
+    cell_voltage_6:
+      name: Cell Voltage 6
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: V
+      icon: ''
+      accuracy_decimals: 3
+      device_class: voltage
+      state_class: measurement
+    cell_voltage_7:
+      name: Cell Voltage 7
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: V
+      icon: ''
+      accuracy_decimals: 3
+      device_class: voltage
+      state_class: measurement
+    cell_voltage_8:
+      name: Cell Voltage 8
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: V
+      icon: ''
+      accuracy_decimals: 3
+      device_class: voltage
+      state_class: measurement
+    cell_voltage_9:
+      name: Cell Voltage 9
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: V
+      icon: ''
+      accuracy_decimals: 3
+      device_class: voltage
+      state_class: measurement
+    cell_voltage_10:
+      name: Cell Voltage 10
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: V
+      icon: ''
+      accuracy_decimals: 3
+      device_class: voltage
+      state_class: measurement
+    cell_voltage_11:
+      name: Cell Voltage 11
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: V
+      icon: ''
+      accuracy_decimals: 3
+      device_class: voltage
+      state_class: measurement
+    cell_voltage_12:
+      name: Cell Voltage 12
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: V
+      icon: ''
+      accuracy_decimals: 3
+      device_class: voltage
+      state_class: measurement
+    cell_voltage_13:
+      name: Cell Voltage 13
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: V
+      icon: ''
+      accuracy_decimals: 3
+      device_class: voltage
+      state_class: measurement
+    cell_voltage_14:
+      name: Cell Voltage 14
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: V
+      icon: ''
+      accuracy_decimals: 3
+      device_class: voltage
+      state_class: measurement
+    cell_voltage_15:
+      name: Cell Voltage 15
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: V
+      icon: ''
+      accuracy_decimals: 3
+      device_class: voltage
+      state_class: measurement
+    cell_voltage_16:
+      name: Cell Voltage 16
+      disabled_by_default: false
+      force_update: false
+      unit_of_measurement: V
+      icon: ''
+      accuracy_decimals: 3
+      device_class: voltage
+      state_class: measurement
+text_sensor:
+  - platform: wifi_info
+    ip_address:
+      name: IP Address
+      disabled_by_default: false
+      entity_category: diagnostic
+  - platform: jk_bms
+    errors:
+      name: BMS Errors
+      disabled_by_default: false
+      icon: mdi:alert-circle-outline
+      entity_category: diagnostic
+    operation_mode:
+      name: Operation Mode
+      disabled_by_default: false
+      icon: mdi:heart-pulse
+    device_type:
+      name: Device Type
+      disabled_by_default: false
+      icon: ''
+      entity_category: diagnostic
+    software_version:
+      name: Software Version
+      disabled_by_default: false
+      icon: ''
+      entity_category: diagnostic
+    manufacturer:
+      name: Manufacturer
+      disabled_by_default: false
+      icon: ''
+      entity_category: diagnostic
+    total_runtime_formatted:
+      name: Total Runtime (formatted)
+      disabled_by_default: false
+      icon: mdi:timelapse
+switch: []
+
+INFO Configuration is valid!

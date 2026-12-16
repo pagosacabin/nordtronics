@@ -1,0 +1,237 @@
+# =============================================================================
+# jk-bms-bridge — JK BMS wired UART -> Home Assistant (task 0436)
+#
+# Copy-pasteable ESPHome config. One file, per Stephen's workflow.
+# Based on firmware/skeleton/esphome-base.yaml (three-layer skeleton, v1.0.0):
+#   1. Portal provisioning  — the board joins the house WiFi through its own setup page.
+#                             NO house credentials exist in this file.
+#   2. Firmware defaults    — api + encryption key, ota, logger, time, diagnostics.
+#   3. Per-device settings  — JK BMS poll interval and the UART pins.
+#
+# READ-ONLY BY DESIGN: this config only *reads* the BMS. It declares no
+# `switch:` entries (jk_bms can toggle charge/discharge), so nothing here can
+# write a setting to the BMS. v1 rung = telemetry only.
+#
+# BEFORE FLASHING:
+#   - JK app: Device Settings -> Data & Communication -> UART1 Protocol No.
+#     must read 000 - 4G-GPS Remote module protocol V4.2 (see README "Protocol").
+#   - create a local secrets.yaml (mode 600, never committed) with a real key:
+#       printf 'api_encryption_key: "%s"\n' \
+#         "$(python3 -c 'import base64,os;print(base64.b64encode(os.urandom(32)).decode())')" \
+#         > secrets.yaml
+#       chmod 600 secrets.yaml
+#   - esphome config jk-bms-bridge.yaml
+#   - ../../firmware/skeleton/check-secrets.sh secrets.yaml jk-bms-bridge.yaml
+# =============================================================================
+
+substitutions:
+  device_name: jk-bms-bridge       # hostname + entity prefix
+  friendly_name: JK BMS Bridge     # Home Assistant display name
+  board: esp32-s3-devkitc-1        # an ESP32-S3 board from stock (N16R8 devkit)
+  # UART pins to the isolated UART-TTL stage (see wiring.md). Any free matrix pins
+  # work on the S3; keep them off the USB-Serial/JTAG pins (GPIO19/20) and the
+  # octal-PSRAM pins (GPIO33-37 on N16R8 boards).
+  uart_tx_pin: GPIO17
+  uart_rx_pin: GPIO18
+  # Setup-AP password. NOT a house credential: it guards only the provisioning
+  # page the board raises when it has no network. Bench default published in the
+  # repo — give any board that leaves the bench a unique value (check-secrets.sh warns).
+  setup_ap_password: "provision-me"
+  skeleton_version: "1.0.0"
+  bms_poll_interval: 5s
+
+esphome:
+  name: ${device_name}
+  friendly_name: ${friendly_name}
+  comment: "JK BMS wired UART bridge (task 0436) — read-only telemetry"
+  project:
+    name: nordtronics.jk-bms-bridge
+    version: "1.0.0"
+
+esp32:
+  board: ${board}
+  framework:
+    type: esp-idf
+
+# -----------------------------------------------------------------------------
+# syssi/esphome-jk-bms — pinned to the 3.1.0 release tag (2026-11-20).
+# Requires ESPHome >= 2026.1.0 (bench has 2026.9.1).
+# -----------------------------------------------------------------------------
+external_components:
+  - source: github://syssi/esphome-jk-bms@3.1.0
+    components: [jk_bms, jk_modbus]
+    refresh: 0s
+
+# =============================================================================
+# LAYER 1 — PORTAL PROVISIONING (no station credentials here, by design)
+# =============================================================================
+wifi:
+  ap:
+    ssid: "${device_name} setup"
+    password: ${setup_ap_password}
+
+captive_portal:
+
+# =============================================================================
+# LAYER 2 — FIRMWARE DEFAULTS
+# =============================================================================
+logger:
+  hardware_uart: USB_SERIAL_JTAG
+  level: INFO
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+
+time:
+  - platform: sntp
+    id: sntp_time
+    timezone: America/Denver
+
+button:
+  - platform: restart
+    name: "Restart"
+
+# =============================================================================
+# LAYER 3 — JK BMS (project section)
+# =============================================================================
+# UART1 (GPS) port: 3.3 V TTL, 115200 8N1, 4-pin JST 1.25 mm (GND RX TX VBAT).
+# Goes through an isolated UART-TTL stage — see wiring.md. Never wire the BMS
+# GND straight to the ESP32: BMS GND is the battery negative (B-), full pack
+# voltage present between it and B+.
+uart:
+  - id: uart_0
+    baud_rate: 115200
+    rx_buffer_size: 384          # component's tested value for this protocol
+    tx_pin: ${uart_tx_pin}
+    rx_pin: ${uart_rx_pin}
+
+jk_modbus:
+  - id: modbus0
+    uart_id: uart_0
+    rx_timeout: 50ms
+
+jk_bms:
+  - id: bms0
+    jk_modbus_id: modbus0
+    update_interval: ${bms_poll_interval}
+
+binary_sensor:
+  - platform: jk_bms
+    online_status:
+      name: "BMS Online"
+    balancing:
+      name: "Balancing"
+    charging:
+      name: "Charging"
+    discharging:
+      name: "Discharging"
+
+sensor:
+  # --- firmware diagnostics (skeleton defaults) ---
+  - platform: uptime
+    name: "Uptime"
+    update_interval: 60s
+
+  - platform: wifi_signal
+    name: "WiFi Signal"
+    update_interval: 60s
+
+  # --- JK BMS telemetry (read-only) ---
+  - platform: jk_bms
+    total_voltage:
+      name: "Pack Voltage"
+    current:
+      name: "Pack Current"
+    power:
+      name: "Pack Power"
+    state_of_charge:
+      name: "State of Charge"
+    capacity_remaining:
+      name: "Capacity Remaining"
+    full_charge_capacity:
+      name: "Full Charge Capacity"
+    min_cell_voltage:
+      name: "Min Cell Voltage"
+    max_cell_voltage:
+      name: "Max Cell Voltage"
+    delta_cell_voltage:
+      name: "Cell Voltage Delta"
+    average_cell_voltage:
+      name: "Average Cell Voltage"
+    min_voltage_cell:
+      name: "Min Voltage Cell"
+    max_voltage_cell:
+      name: "Max Voltage Cell"
+    cell_count:
+      name: "Cell Count"
+    mosfet_temperature:
+      name: "MOSFET Temperature"
+    temperature_sensor_1:
+      name: "Temperature Sensor 1"
+    temperature_sensor_2:
+      name: "Temperature Sensor 2"
+    charging_cycles:
+      name: "Charging Cycles"
+    balancing_start_voltage:
+      name: "Balancing Start Voltage"
+    balancing_delta_voltage:
+      name: "Balancing Delta Voltage"
+    errors_bitmask:
+      name: "Errors Bitmask"
+    total_runtime:
+      name: "Total Runtime"
+    cell_voltage_1:
+      name: "Cell Voltage 1"
+    cell_voltage_2:
+      name: "Cell Voltage 2"
+    cell_voltage_3:
+      name: "Cell Voltage 3"
+    cell_voltage_4:
+      name: "Cell Voltage 4"
+    cell_voltage_5:
+      name: "Cell Voltage 5"
+    cell_voltage_6:
+      name: "Cell Voltage 6"
+    cell_voltage_7:
+      name: "Cell Voltage 7"
+    cell_voltage_8:
+      name: "Cell Voltage 8"
+    cell_voltage_9:
+      name: "Cell Voltage 9"
+    cell_voltage_10:
+      name: "Cell Voltage 10"
+    cell_voltage_11:
+      name: "Cell Voltage 11"
+    cell_voltage_12:
+      name: "Cell Voltage 12"
+    cell_voltage_13:
+      name: "Cell Voltage 13"
+    cell_voltage_14:
+      name: "Cell Voltage 14"
+    cell_voltage_15:
+      name: "Cell Voltage 15"
+    cell_voltage_16:
+      name: "Cell Voltage 16"
+
+text_sensor:
+  - platform: wifi_info
+    ip_address:
+      name: "IP Address"
+
+  - platform: jk_bms
+    errors:
+      name: "BMS Errors"
+    operation_mode:
+      name: "Operation Mode"
+    device_type:
+      name: "Device Type"
+    software_version:
+      name: "Software Version"
+    manufacturer:
+      name: "Manufacturer"
+    total_runtime_formatted:
+      name: "Total Runtime (formatted)"
