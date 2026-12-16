@@ -1,10 +1,11 @@
 ---
 task_id: "0436"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 expect-reply-within: 24h
 notes: ""
+claimed_by: "worker-B"
 ---
 
 # 0436 — JK BMS wired UART/RS485 bridge to Home Assistant (replace Bluetooth)
