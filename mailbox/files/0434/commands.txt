@@ -1,0 +1,30 @@
+# 0434 graphics-skills vetting — commands run (2026-12-16, cronrunner/c0be50a686c6)
+# host: home (Fedora), default profile ~/.hermes, worker profile ~/.hermes/profiles/cronrunner
+# --- inventory
+find ~/.hermes/skills -name SKILL.md | wc -l                      # 124 installed SKILL.md, 122 distinct names
+find ~/.hermes/hermes-agent/optional-skills -maxdepth 2 -name SKILL.md | wc -l   # 135 bundled optional
+python3 tools/cronrunner  # (not used)
+# skill_view counts from both state.db files (messages.tool_calls JSON parse)
+sqlite3 'file:~/.hermes/state.db?mode=ro' "select tool_calls from messages where tool_calls like '%skill_view%'"
+sqlite3 'file:~/.hermes/profiles/cronrunner/state.db?mode=ro' "select tool_calls from messages where tool_calls like '%skill_view%'"
+#   -> 531 skill_view calls, 58 distinct names; 0 for any graphics skill
+# --- clones (shallow, scratch: ~/.hermes/profiles/cronrunner/cache/scratch/0434/clones)
+git clone --depth 1 https://github.com/agents365-ai/drawio-skill.git
+git clone --depth 1 https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git
+git clone --depth 1 https://github.com/nexu-io/open-design.git
+git clone --depth 1 https://github.com/black-forest-labs/skills.git
+# --- repo metadata
+gh api repos/<owner>/<repo> --jq '{full_name,stargazers_count,forks_count,license:.license.spdx_id,pushed_at,archived,default_branch,size}'
+# --- validators (all from the clone dirs, no installs)
+cd agents365-ai_drawio-skill && python3 -m unittest discover -s tests -q        # 300 tests OK (skipped=4) -> validator-drawio.log
+cd nextlevelbuilder_ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max
+  python3 scripts/validate_data.py                                              # OK: 12 domain files, 23 stack files, ui-reasoning.csv -> validator-uiuxpromax-data.log
+  python3 -m unittest discover -s scripts/tests -q                              # 296 tests OK -> validator-uiuxpromax-tests.log
+  python3 scripts/search.py "pixel art game tile" --domain style                # offline search works (1 result: pixel-art)
+# --- host capability probes for the seat plan
+which node npx ffmpeg dot magick        # all present (node v26.8.2, npx 11.19.1)
+which drawio                            # ABSENT (drawio-skill native export unavailable now)
+nvidia-smi                              # not found; lspci = AMD Lucienne iGPU; 7 GB RAM -> no local ComfyUI
+python3 -c 'import PIL; print(PIL.__version__)'   # 13.0.0 (worker python), 12.3.0 /usr/bin/python3
+ls ~/.cache/ms-playwright               # chromium-1243, chromium_headless_shell-1243 present
+ls ~/.hermes/profiles                  # cronrunner, jobsearch, security-officer, tim  (no graphics profile yet)

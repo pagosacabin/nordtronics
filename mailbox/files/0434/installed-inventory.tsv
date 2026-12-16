@@ -1,0 +1,125 @@
+name	category	description	size_bytes	files	skill_view_calls	path
+addyosmani-agent-skills	skills	Adam Osmianski's agent skills collection — UI engineering, accessibility, testing, and frontend quality tools	4013	1	0	/home/astroboy/.hermes/skills/skills/addyosmani-agent-skills
+airtable	productivity	Airtable REST API via curl. Records CRUD, filters, upserts.	11314	1	0	/home/astroboy/.hermes/skills/productivity/airtable
+apple-notes	apple	Manage Apple Notes via memo CLI: create, search, edit.	2394	1	0	/home/astroboy/.hermes/skills/apple/apple-notes
+apple-reminders	apple	Apple Reminders via remindctl: add, list, complete.	3606	1	0	/home/astroboy/.hermes/skills/apple/apple-reminders
+architecture-diagram	creative	Dark-themed SVG architecture/cloud/infra diagrams as HTML.	18313	2	0	/home/astroboy/.hermes/skills/creative/architecture-diagram
+arxiv	research	Search arXiv papers by keyword, author, category, or ID.	16510	2	0	/home/astroboy/.hermes/skills/research/arxiv
+ascii-video	creative	ASCII video: convert video/audio to colored ASCII MP4/GIF.	322333	10	0	/home/astroboy/.hermes/skills/creative/ascii-video
+baoyu-infographic	creative	Infographics: 21 layouts x 21 styles (信息图, 可视化).	71202	47	0	/home/astroboy/.hermes/skills/creative/baoyu-infographic
+bk7231n-flashing	bk7231n-flashing	BK7231N flash and dump	4936	1	1	/home/astroboy/.hermes/skills/bk7231n-flashing
+bk7231n-programming	embedded	BK7231N serial bringup & flash dump via ltchiptool.	13573	1	2	/home/astroboy/.hermes/skills/embedded/bk7231n-programming
+blocked-page-recovery	web	Use when a fetch fails: 403/429, paywall, WAF, bot wall.	13656	2	0	/home/astroboy/.hermes/skills/web/blocked-page-recovery
+bom	bom	BOM (Bill of Materials) management for electronics projects — the workflow skill that coordinates DigiKey, Mouser, LCSC, element14, JLCPCB, PCBWay, and KiCad skills around a unified BOM lifecycle. Create, update, and maintain BOMs with part numbers, costs, quantities stored as KiCad symbol properties. ALWAYS trigger this skill for any task involving component sourcing, pricing, ordering, distributor searches, BOM export, or fabrication preparation — even if the user names a specific distributor or fab house (e.g. "search DigiKey for...", "generate JLCPCB BOM", "order from Mouser"). This skill analyzes the schematic for sourcing gaps, recommends which distributor/fab skills to call for each gap, and writes results back as symbol properties — the agent (or user) performs the actual searches via the called skills. Also trigger on phrases like "what parts do I need", "order components", "how much will this cost", "export for JLCPCB", "find parts for this board", "compare pricing", or "check stock".	30189	3	1	/home/astroboy/.hermes/skills/bom
+box	productivity	Box manages cloud files, sharing, search, and metadata.	62708	11	0	/home/astroboy/.hermes/skills/productivity/box
+caveman	skills	Caveman skill from juliusbrussee/caveman repository	621	1	0	/home/astroboy/.hermes/skills/skills/caveman
+claude-code	autonomous-ai-agents	Delegate coding to Claude Code CLI (features, PRs).	35959	1	0	/home/astroboy/.hermes/skills/autonomous-ai-agents/claude-code
+claude-design	creative	Design one-off HTML artifacts (landing, deck, prototype).	25204	1	0	/home/astroboy/.hermes/skills/creative/claude-design
+cli-anything-freecad	cli-anything-freecad	Complete CLI harness for FreeCAD parametric 3D CAD modeler (258 commands). Covers ALL workbenches: Part (29 primitives + boolean + mirror + loft + sweep), Sketcher (26 cmds: geometry + constraints + editing), PartDesign (38 cmds: pad/pocket/groove/fillet/chamfer/patterns/hole/datum), Assembly (11 cmds), Mesh (16 cmds), TechDraw (15 cmds: views + dimensions + PDF/SVG), Draft (33 cmds: 2D shapes + arrays + transforms), FEM (12 cmds), CAM/CNC (10 cmds), Surface (6 cmds), Spreadsheet (7 cmds), Import (13 formats), Export (17 formats), Measure (12 cmds), Materials (21 presets). Headless FreeCAD export to STEP/IGES/STL/OBJ/DXF/PDF/glTF/3MF.	14908	1	0	/home/astroboy/.hermes/skills/cli-anything-freecad
+code-review	skills	Automated code review using AI-assisted analysis	2095	1	0	/home/astroboy/.hermes/skills/skills/code-review
+codebase-inspection	software-development	Inspect codebases w/ pygount: LOC, languages, ratios.	3612	1	0	/home/astroboy/.hermes/skills/software-development/codebase-inspection
+codex	autonomous-ai-agents	Delegate coding to OpenAI Codex CLI (features, PRs).	5852	1	0	/home/astroboy/.hermes/skills/autonomous-ai-agents/codex
+collective-wisdom-install	productivity	Browse, install, or share team skills with consent.	7210	1	2	/home/astroboy/.hermes/skills/productivity/collective-wisdom-install
+competitor-news-monitor	research	Watch named companies for material news; cited digests.	4619	1	0	/home/astroboy/.hermes/skills/research/competitor-news-monitor
+computer-use	autonomous-ai-agents	Drive the desktop background-first; escalate on signal.	17989	1	2	/home/astroboy/.hermes/skills/autonomous-ai-agents/computer-use
+cua-driver	cua-driver	Drive a native GUI app (macOS, Windows, Linux) via the cua-driver CLI (default) or MCP server; snapshot its accessibility tree, act through snapshot-bound element tokens, native menu paths, exact window geometry, or pixel coordinates, and verify from fresh state. Use when the user asks you to operate, drive, automate, or perform a GUI task in a real application on the host, or to continue, resume, or recall recent Cua activity.	154797	6	2	/home/astroboy/.hermes/skills/cua-driver
+defuddle	skills	Extract clean markdown content from web pages using Defuddle CLI, removing clutter and navigation to save tokens. Use instead of WebFetch when the user wants to extract article content.	2671	1	0	/home/astroboy/.hermes/skills/skills/defuddle
+design-md	creative	Author/validate/export Google's DESIGN.md token spec files.	11043	2	0	/home/astroboy/.hermes/skills/creative/design-md
+docker-management	skills	Manage Docker containers, images, volumes, and Compose files	1989	1	0	/home/astroboy/.hermes/skills/skills/docker-management
+document-to-action-items	productivity	Extract cited obligations, deadlines, tasks from documents.	3913	1	0	/home/astroboy/.hermes/skills/productivity/document-to-action-items
+docx	productivity	Create, read, edit, template, and review Word .docx files.	84318	12	0	/home/astroboy/.hermes/skills/productivity/docx
+dogfood	software-development	Exploratory QA of web apps: find bugs, evidence, reports.	13862	3	0	/home/astroboy/.hermes/skills/software-development/dogfood
+email-inbox-triage	email	Triage an inbox: prioritize threads, draft replies safely.	5506	1	0	/home/astroboy/.hermes/skills/email/email-inbox-triage
+embedded-sensor-debug	embedded	Embedded sensor firmware debugging	9272	3	0	/home/astroboy/.hermes/skills/embedded/embedded-sensor-debug
+embedded-sensor-power-debug	embedded	ESP32 sensor power debugging.	5007	1	1	/home/astroboy/.hermes/skills/embedded/embedded-sensor-power-debug
+esp32-app-bringup	software-development	Use when an ESP32 build hangs or services are unreachable.	15404	2	1	/home/astroboy/.hermes/skills/software-development/esp32-app-bringup
+esp32-battery-sense	software-development	Use when an ESP32 board has a battery voltage divider on a GPIO ADC pin and you need to configure ESPHome (or Arduino) to read battery voltage and percentage, with display integration.	19002	5	1	/home/astroboy/.hermes/skills/software-development/esp32-battery-sense
+esp32-cam-espnow	esp32-cam-espnow	ESP32-CAM video over ESP-NOW to n16r8 panel.	14166	6	2	/home/astroboy/.hermes/skills/esp32-cam-espnow
+esp32-cam-espnow-panel	esp32-cam-espnow-panel	ESP32-CAM to n16r8 64-colour panel via ESP-NOW.	249	1	0	/home/astroboy/.hermes/skills/esp32-cam-espnow-panel
+esp32-display-bringup	software-development	Use when bringing up an ESP32 LCD, TFT or touch panel.	36729	2	5	/home/astroboy/.hermes/skills/software-development/esp32-display-bringup
+esp32-network-and-config-portal	software-development	Use when ESP32 WiFi, MQTT or a config portal misbehaves.	22391	3	0	/home/astroboy/.hermes/skills/software-development/esp32-network-and-config-portal
+esp32-starlink-wifi-setup	iot-wifi-setup	ESP32 Starlink WPA2/WPA3 transition WiFi fix.	9088	2	5	/home/astroboy/.hermes/skills/iot-wifi-setup
+fedora-system-maintenance	systems	Fedora system maintenance via dnf/dnf5	5933	2	1	/home/astroboy/.hermes/skills/systems/fedora-system-maintenance
+findmy	apple	Track Apple devices/AirTags via FindMy.app on macOS.	3823	1	0	/home/astroboy/.hermes/skills/apple/findmy
+freecad-mcp-headless	software-development	Drive FreeCAD headless via MCP: parametric parts, STEP/STL.	18409	2	3	/home/astroboy/.hermes/skills/software-development/freecad-mcp-headless
+freecad-scripts	freecad-scripts	Expert skill for writing FreeCAD Python scripts, macros, and automation. Use when asked to create FreeCAD models, parametric objects, Part/Mesh/Sketcher scripts, workbench tools, GUI dialogs with PySide, Coin3D scenegraph manipulation, or any FreeCAD Python API task. Covers FreeCAD scripting basics, geometry creation, FeaturePython objects, interface tools, and macro development.	68459	6	0	/home/astroboy/.hermes/skills/freecad-scripts
+gif-search	media	Search/download GIFs from Tenor via curl + jq.	2720	1	0	/home/astroboy/.hermes/skills/media/gif-search
+github	software-development	GitHub via gh CLI: PRs, issues, reviews, repos, auth.	87437	17	14	/home/astroboy/.hermes/skills/software-development/github
+google-workspace	productivity	Gmail, Calendar, Drive, Docs, Sheets via gws CLI or Python.	90964	8	1	/home/astroboy/.hermes/skills/productivity/google-workspace
+grill-me	productivity	Use when the user asks to be grilled. Alias for grilling.	955	1	0	/home/astroboy/.hermes/skills/productivity/grill-me
+grilling	productivity	Use when a plan needs grilling. Relentless interview.	3153	1	1	/home/astroboy/.hermes/skills/productivity/grilling
+grounded-citations	research	Ground answers and documents in cited, verifiable sources.	44814	5	0	/home/astroboy/.hermes/skills/research/grounded-citations
+ha-event-triage	homeassistant	Use when Home Assistant event notifications arrive.	117549	4	0	/home/astroboy/.hermes/skills/homeassistant/ha-event-triage
+handoff-mailbox	skills	Use when processing the Juno ⇄ Hermes async mailbox in the nordtronics repo. Covers the mailbox/ state machine (inbox → active → staged) plus the legacy handoff/ inbox-outbox flow.	61668	6	176	/home/astroboy/.hermes/skills/skills/handoff-mailbox
+heltec-lora-board-bringup	software-development	Use when bringing up a Heltec LoRa board (ESP32-S3).	35241	2	4	/home/astroboy/.hermes/skills/software-development/heltec-lora-board-bringup
+herdr	herdr	Control Herdr panes, agents and workspaces.	39228	1	12	/home/astroboy/.hermes/skills/herdr
+herdr-desktop-setup	desktop	Herdr desktop Linux + Android SSH setup.	9411	3	2	/home/astroboy/.hermes/skills/desktop/herdr-desktop-setup
+hermes-agent	autonomous-ai-agents	Use, configure, theme, extend, and orchestrate Hermes Agent.	138953	23	13	/home/astroboy/.hermes/skills/autonomous-ai-agents/hermes-agent
+hermes-agent-skill-authoring	software-development	Author in-repo SKILL.md files: frontmatter and structure.	14537	1	0	/home/astroboy/.hermes/skills/software-development/hermes-agent-skill-authoring
+hermes-cron-management	hermes-cron-management	Schedule Hermes internal cronjobs via desktop app or tool.	49992	3	11	/home/astroboy/.hermes/skills/hermes-cron-management
+hermes-desktop-stalled-turn	software-development	Use when a desktop turn stalls, repeats, or no-ops.	15160	3	4	/home/astroboy/.hermes/skills/software-development/hermes-desktop-stalled-turn
+hermes-display-diagnosis	autonomous-ai-agents	Use when the Hermes desktop UI looks wrong, muted or frozen.	5735	1	1	/home/astroboy/.hermes/skills/autonomous-ai-agents/hermes-display-diagnosis
+hermes-homeassistant-integration	productivity	Wire Hermes to Home Assistant; audit a live HA install.	13009	1	4	/home/astroboy/.hermes/skills/productivity/hermes-homeassistant-integration
+hermes-install-maintenance	software-development	Use when a hermes update stalls or a fix goes upstream.	9687	1	1	/home/astroboy/.hermes/skills/software-development/hermes-install-maintenance
+hermes-message-delivery-diagnosis	software-development	Use when a chat message never arrived or got no reply.	11913	3	0	/home/astroboy/.hermes/skills/software-development/hermes-message-delivery-diagnosis
+hermes-whatsapp-qr-pairing	autonomous-ai-agents	Use when pairing the WhatsApp bridge from chat.	7573	2	0	/home/astroboy/.hermes/skills/autonomous-ai-agents/hermes-whatsapp-qr-pairing
+himalaya	email	Himalaya CLI: IMAP/SMTP email from terminal.	16977	3	0	/home/astroboy/.hermes/skills/email/himalaya
+home-assistant-c4002-presence	home-assistant-c4002-presence	Use when monitoring C4002 mmWave presence sensor	48154	2	1	/home/astroboy/.hermes/skills/home-assistant-c4002-presence
+home-assistant-config-flow	devops	Use when adopting a device in HA via config-flow.	4054	2	0	/home/astroboy/.hermes/skills/devops/home-assistant-config-flow
+home-assistant-device-control	home-automation	Use when a device or MCU must control Home Assistant.	33228	5	0	/home/astroboy/.hermes/skills/home-automation/home-assistant-device-control
+home-assistant-event-triage	home-automation	Use when Home Assistant state-change events arrive.	20586	2	0	/home/astroboy/.hermes/skills/home-automation/home-assistant-event-triage
+home-assistant-jk-bms-monitoring	monitoring	Use when JK-BMS HA entities vanish (404) or read unavailable.	68997	7	4	/home/astroboy/.hermes/skills/monitoring/home-assistant-jk-bms-monitoring
+home-assistant-state-diagnostics	productivity	Use when Home Assistant events or entity states look wrong.	126469	8	7	/home/astroboy/.hermes/skills/productivity/home-assistant-state-diagnostics
+homeassistant-event-channel	home-automation	Use when Home Assistant events arrive in chat.	26133	3	0	/home/astroboy/.hermes/skills/home-automation/homeassistant-event-channel
+humanizer	creative	Humanize text: strip AI-isms and add real voice.	35529	2	0	/home/astroboy/.hermes/skills/creative/humanizer
+humanizer	skills	Humanize text: strip AI-isms and add real voice	1630	1	0	/home/astroboy/.hermes/skills/skills/humanizer
+imessage	apple	Send and receive iMessages/SMS via the imsg CLI on macOS.	2442	1	0	/home/astroboy/.hermes/skills/apple/imessage
+inspecting-hermes-desktop-dom	software-development	Read the live Hermes desktop DOM/CSS over CDP.	6250	1	3	/home/astroboy/.hermes/skills/software-development/inspecting-hermes-desktop-dom
+kicad-mcp-server	software-development	Use when wiring the KiCad MCP server into Hermes.	24055	2	6	/home/astroboy/.hermes/skills/software-development/kicad-mcp-server
+living-frame-discard-flow	firmware	Keep-or-discard confirm flow for n16r8 photo frames.	17861	7	2	/home/astroboy/.hermes/skills/firmware/living-frame-discard-flow
+living-frame-portrait	devops	Portrait-text and canvas→raster transform for n16r8 frame.	20243	6	1	/home/astroboy/.hermes/skills/devops/living-frame-portrait
+llm-wiki	research	Karpathy's LLM Wiki: build/query interlinked markdown KB.	20121	1	0	/home/astroboy/.hermes/skills/research/llm-wiki
+manim-video	creative	Manim CE animations: 3Blue1Brown math/algo videos.	100553	17	0	/home/astroboy/.hermes/skills/creative/manim-video
+maps	productivity	Geocode, POIs, routes, timezones via OpenStreetMap/OSRM.	53383	2	0	/home/astroboy/.hermes/skills/productivity/maps
+meeting-action-items	productivity	Turn meeting notes into cited decisions, owners, tickets.	3780	1	0	/home/astroboy/.hermes/skills/productivity/meeting-action-items
+microsoft-office	productivity	Create, read, and edit Word, PowerPoint, and Excel files.	250049	30	0	/home/astroboy/.hermes/skills/productivity/microsoft-office
+model-verification	software-development	Verify model names against live /v1/models.	4276	4	1	/home/astroboy/.hermes/skills/software-development/model-verification
+mqtt-gas-sensor	mqtt-gas-sensor	mqtt.	5460	1	2	/home/astroboy/.hermes/skills/mqtt-gas-sensor
+n8n-ai-model-integration	n8n-ai-model-integration	n8n AI model integration skill	4971	1	2	/home/astroboy/.hermes/skills/n8n-ai-model-integration
+node-inspect-debugger	software-development	Debug Node.js via --inspect + Chrome DevTools Protocol CLI.	11065	1	0	/home/astroboy/.hermes/skills/software-development/node-inspect-debugger
+notion	productivity	Notion API + ntn CLI: pages, databases, markdown, Workers.	17642	2	0	/home/astroboy/.hermes/skills/productivity/notion
+obsidian	note-taking	Read, search, create, and edit notes in the Obsidian vault.	3092	1	1	/home/astroboy/.hermes/skills/note-taking/obsidian
+opencode	autonomous-ai-agents	Delegate coding to OpenCode CLI (features, PR review).	7297	1	2	/home/astroboy/.hermes/skills/autonomous-ai-agents/opencode
+p5js	creative	p5.js sketches: gen art, shaders, interactive, 3D.	171007	17	0	/home/astroboy/.hermes/skills/creative/p5js
+pdf	productivity	PDF files: create, read, merge, fill, OCR, edit text.	111294	21	0	/home/astroboy/.hermes/skills/productivity/pdf
+photo-display	photo-display	Convert & deploy photos for n16r8 64-colour VGA frame.	13488	5	2	/home/astroboy/.hermes/skills/photo-display
+pocket_conquest_fog_reach_gate	game-development	Fog reach gate PlatformIO clean workflow.	2091	1	0	/home/astroboy/.hermes/skills/game-development/pocket_conquest_fog_reach_gate
+pocket_conquest_forest_terrain_generation	game-development	Forest 200-map audit density PlatformIO clean workflow.	2553	1	0	/home/astroboy/.hermes/skills/game-development/pocket_conquest_forest_terrain_generation
+popular-web-designs	creative	54 real design systems (Stripe, Linear, Vercel) as HTML/CSS.	875735	55	0	/home/astroboy/.hermes/skills/creative/popular-web-designs
+powerpoint	productivity	Create, read, edit .pptx decks with python-pptx.	68964	8	0	/home/astroboy/.hermes/skills/productivity/powerpoint
+product-price-monitor	productivity	Watch product, flight, or listing prices; alert on target.	4396	1	0	/home/astroboy/.hermes/skills/productivity/product-price-monitor
+python-debugpy	software-development	Debug Python: pdb REPL + debugpy remote (DAP).	14984	1	0	/home/astroboy/.hermes/skills/software-development/python-debugpy
+requesting-code-review	software-development	Pre-commit review: security scan, quality gates, auto-fix.	8781	1	0	/home/astroboy/.hermes/skills/software-development/requesting-code-review
+research	skills	Literature and knowledge research skill	3972	1	12	/home/astroboy/.hermes/skills/skills/research
+sd-card-diagnostics	embedded	SD card diagnostics for living frame.	10554	4	2	/home/astroboy/.hermes/skills/embedded/sd-card-diagnostics
+sdlc-review	devops	Review Kanban handoffs and route verified outcomes.	9073	1	0	/home/astroboy/.hermes/skills/devops/sdlc-review
+secret-handoff	software-development	Use when a task needs a secret the user holds.	11631	1	6	/home/astroboy/.hermes/skills/software-development/secret-handoff
+see-user-screen-kde-wayland	desktop	Use when you must see the user's screen on Wayland/KDE.	4909	1	6	/home/astroboy/.hermes/skills/desktop/see-user-screen-kde-wayland
+setup-matt-pocock-skills	skills	Setup and configuration skills for mattpocock's skill collection	1238	1	1	/home/astroboy/.hermes/skills/skills/setup-matt-pocock-skills
+simplify-code	software-development	Parallel 4-agent cleanup of recent code changes.	14694	1	0	/home/astroboy/.hermes/skills/software-development/simplify-code
+songsee	media	Audio spectrograms/features (mel, chroma, MFCC) via CLI.	2336	1	0	/home/astroboy/.hermes/skills/media/songsee
+songwriting-and-ai-music	creative	Songwriting craft and Suno AI music prompts.	10963	1	0	/home/astroboy/.hermes/skills/creative/songwriting-and-ai-music
+spike	software-development	Throwaway experiments to validate an idea before build.	8723	1	0	/home/astroboy/.hermes/skills/software-development/spike
+ssh-termux-key-management	devops	SSH key generation and management for Termux phones.	4484	2	2	/home/astroboy/.hermes/skills/devops/ssh-termux-key-management
+stremio-lan-access	stremio-lan-access	Set up Stremio LAN access for Quest 3.	1947	1	0	/home/astroboy/.hermes/skills/stremio-lan-access
+systematic-debugging	software-development	4-phase root cause debugging: understand bugs before fixing.	15388	1	0	/home/astroboy/.hermes/skills/software-development/systematic-debugging
+tdd	skills	Test-driven development workflow skill	1995	1	0	/home/astroboy/.hermes/skills/skills/tdd
+teams-meeting-pipeline	productivity	Teams meeting summaries, job replay, Graph subscriptions.	7668	1	0	/home/astroboy/.hermes/skills/productivity/teams-meeting-pipeline
+test-driven-development	software-development	TDD: enforce RED-GREEN-REFACTOR, tests before code.	10300	1	0	/home/astroboy/.hermes/skills/software-development/test-driven-development
+test-skill	monitoring	A test skill	86	1	0	/home/astroboy/.hermes/skills/monitoring/home-assistant-c4002-presence-minimal
+test-skill	test-skill	A test skill	126	1	0	/home/astroboy/.hermes/skills/test-skill
+usb-native-board-flashing	usb-native-board-flashing	Use when a USB-native dev board won't flash or enumerate.	13259	2	3	/home/astroboy/.hermes/skills/usb-native-board-flashing
+weekly-review-planning	productivity	Weekly reset: commitments, stalled work, next-week plan.	3917	1	0	/home/astroboy/.hermes/skills/productivity/weekly-review-planning
+xlsx	productivity	Create, read, edit Excel .xlsx workbooks and CSVs.	86517	11	0	/home/astroboy/.hermes/skills/productivity/xlsx
+xurl	social-media	X/Twitter via xurl CLI: raw post search, posting, DM, media.	16345	1	0	/home/astroboy/.hermes/skills/social-media/xurl
+youtube-content	media	YouTube transcripts to summaries, threads, blogs.	9729	3	0	/home/astroboy/.hermes/skills/media/youtube-content

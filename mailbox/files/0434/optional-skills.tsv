@@ -1,0 +1,136 @@
+name	category	description	size_bytes	installed_default_profile
+agent-merge-conflict-arbiter	autonomous-ai-agents	Neutral arbiter for merge conflicts between two agents.	7629	no
+antigravity-cli	autonomous-ai-agents	Operate the Antigravity CLI (agy): plugins, auth, sandbox.	11625	no
+blackbox	autonomous-ai-agents	Delegate coding tasks to the Blackbox AI multi-model CLI.	5526	no
+dynamic-workflow	autonomous-ai-agents	Plan-in-code fan-outs, adversarial verification, waves.	11920	no
+grok	autonomous-ai-agents	Delegate coding to xAI Grok Build CLI (features, PRs).	13874	no
+opencode	autonomous-ai-agents	Delegate coding to OpenCode CLI (features, PR review).	7297	yes
+openhands	autonomous-ai-agents	Delegate coding to OpenHands CLI (model-agnostic, LiteLLM).	8319	no
+evm	blockchain	Read-only EVM client: wallets, tokens, gas across 8 chains.	64200	no
+hyperliquid	blockchain	Hyperliquid market data, account history, trade review.	67094	no
+solana	blockchain	Query Solana wallets, tokens, txs, and NFTs in USD.	32453	no
+one-three-one-rule	communication	1-3-1 decision briefs: problem, three options, one pick.	4579	no
+ai-presenter-video	creative	Make a verified AI presenter video from script + image.	43860	no
+anatomy	creative	Explain an idea as an interactive isometric machine figure.	1612359	no
+archify	creative	Validated interactive HTML diagrams, upstream-maintained.	2449	no
+ascii-art	creative	ASCII art: pyfiglet, cowsay, boxes, image-to-ascii.	10614	no
+auteur	creative	Design and build cinematic, award-level web pages.	398741	no
+baoyu-article-illustrator	creative	Article illustrations: type × style × palette consistency.	109241	no
+baoyu-comic	creative	Knowledge comics (知识漫画): educational, biography, tutorial.	119334	no
+brag	creative	Project launch video via Hyperframes, upstream-maintained.	2861	no
+brag-slim	creative	Launch video from a project or URL, upstream-maintained.	1987	no
+comfyui	creative	Generate images, video, and audio via diffusion workflows.	290828	no
+concept-diagrams	creative	Generate flat, minimal educational SVG visuals as HTML.	177352	no
+creative-ideation	creative	Generate ideas via named methods from creative practice.	135412	no
+design-md	creative	Author/validate/export Google's DESIGN.md token spec files.	11043	yes
+draw-your-font	creative	Turn a handwriting photo into an installable TTF font.	9376	no
+dream-loop	creative	Build stunning 3D scenes via a concept-art fidelity loop.	15035	no
+excalidraw	creative	Hand-drawn Excalidraw JSON diagrams (arch, flow, seq).	29399	no
+heartmula	creative	HeartMuLa: Suno-like song generation from lyrics + tags.	6471	no
+hyperframes	creative	Render MP4/WebM videos from HTML compositions.	69311	no
+impeccable	creative	Frontend design guidance, upstream-maintained (impeccable).	1549	no
+ip-as-logo	creative	Design minimal cute IP mascot marks readable at 32px.	20246	no
+kanban-video-orchestrator	creative	Plan and run multi-agent video production pipelines.	109998	no
+meme-generation	creative	Create meme PNGs from templates with Pillow text overlay.	27537	no
+mono-color	creative	Generate one- or two-ink editorial print poster images.	51622	no
+pixel-art	creative	Pixel art w/ era palettes (NES, Game Boy, PICO-8).	37001	no
+pretext	creative	Build creative browser demos with DOM-free text layout.	80406	no
+simple-english	creative	Rewrite text to ASD-STE100 Simplified Technical English.	27566	no
+sketch	creative	Throwaway HTML mockups: 2-3 design variants to compare.	9932	no
+social-media-content-calendar	creative	Plan multi-platform social campaigns: briefs to posting.	3970	no
+system-atlas	creative	Build explorable isometric architecture atlases as HTML.	69951	no
+tldraw-offline	creative	Drive and script tldraw offline canvases with an agent.	24578	no
+unreal-mcp	creative	Automate Unreal Engine editor scenes, actors, and renders.	87541	no
+jupyter-notebook	data-science	Iterative Python via live Jupyter kernel (hamelnb).	6003	no
+actual-setup	devops	Set up Actual Computer (actual.inc) inference in Hermes.	10487	no
+docker-management	devops	Manage Docker containers, images, volumes, and Compose.	10426	yes
+hermes-s6-container-supervision	devops	Modify or debug s6 services in the Hermes Docker image.	12732	no
+inference-sh-cli	devops	Run 150+ AI apps (image, video, LLM) via inference.sh CLI.	14579	no
+pinggy-tunnel	devops	Zero-install localhost tunnels over SSH via Pinggy.	14117	no
+setup-wizard-generator	devops	Generate a bash wizard guiding a human through manual setup.	13549	no
+watchers	devops	Poll RSS, JSON APIs, and GitHub with watermark dedup.	25133	no
+adversarial-ux-test	dogfood	Roleplay a hostile user to find and triage UX pain points.	8960	no
+agentmail	email	Use when an agent needs AgentMail CLI email inboxes.	9619	no
+3-statement-model	finance	Build integrated IS/BS/CF financial workbooks in Excel.	38337	no
+comps-analysis	finance	Build comparable-company valuation workbooks in Excel.	30926	no
+dcf-model	finance	Build discounted cash flow valuation workbooks in Excel.	62434	no
+excel-author	finance	Build auditable financial workbooks headless via openpyxl.	13807	no
+lbo-model	finance	Build leveraged buyout workbooks with IRR/MOIC in Excel.	16900	no
+merger-model	finance	Build M&A accretion/dilution workbooks in Excel.	5293	no
+polymarket	finance	Query Polymarket: markets, prices, orderbooks, history.	17741	no
+pptx-author	finance	Build PowerPoint decks headless with python-pptx.	8655	no
+stocks	finance	Stock quotes, history, search, compare, crypto via Yahoo.	27594	no
+minecraft-modpack-server	gaming	Host modded Minecraft servers (CurseForge, Modrinth).	6674	no
+pokemon-player	gaming	Play Pokemon via headless emulator + RAM reads.	8884	no
+fitness-nutrition	health	Workout planning, macros, and body metrics via wger/USDA.	22122	no
+neuroskill-bci	health	Use live BCI cognitive and mood state from NeuroSkill.	50798	no
+fastmcp	mcp	Build, test, and deploy Python MCP servers.	18025	no
+mcp-oauth-remote-gateway	mcp	Manual OAuth for remote MCP servers on headless gateways.	35103	no
+mcporter	mcp	List, auth, and call MCP servers/tools from the terminal.	3080	no
+gif-search	media	Search/download GIFs from Tenor via curl + jq.	2720	yes
+songsee	media	Audio spectrograms/features (mel, chroma, MFCC) via CLI.	2336	yes
+accelerate	mlops	Run PyTorch training across GPUs with minimal changes.	44777	no
+chroma	mlops	Embedding database for RAG and semantic search.	9716	no
+faiss	mlops	Fast vector similarity search at billion scale.	10999	no
+flash-attention	mlops	Speed up long-sequence transformer training and inference.	25204	no
+lambda-labs	mlops	On-demand GPU cloud instances for ML training.	38802	no
+modal	mlops	Serverless GPU cloud for ML jobs and model APIs.	30442	no
+nemo-curator	mlops	Curate LLM training data: dedupe, filter, PII redaction.	14880	no
+obliteratus	mlops	OBLITERATUS: abliterate LLM refusals (diff-in-means).	32205	no
+peft	mlops	Fine-tune large LLMs with LoRA on limited GPU memory.	34882	no
+pytorch-fsdp	mlops	Fully sharded data-parallel training for large models.	498208	no
+pytorch-lightning	mlops	Clean training loops with built-in distributed support.	44380	no
+saelens	mlops	Train sparse autoencoders to interpret model features.	33439	no
+simpo	mlops	Reference-free preference alignment, simpler than DPO.	32209	no
+slime	mlops	RL post-training for LLMs with Megatron and SGLang.	30595	no
+tensorrt-llm	mlops	High-throughput LLM inference on NVIDIA GPUs.	27159	no
+torchtitan	mlops	Pretrain LLMs at scale with PyTorch 4D parallelism.	29884	no
+stripe-link-cli	payments	Agent payments via Stripe Link — cards, SPT, approvals.	6823	no
+stripe-projects	payments	Provision SaaS services + sync creds via Stripe Projects.	4510	no
+box	productivity	Box manages cloud files, sharing, search, and metadata.	65967	yes
+canvas	productivity	Fetch Canvas LMS courses and assignments via API token.	8452	no
+decision-questionnaire	productivity	Turn an unanswerable decision into a questionnaire doc.	4171	no
+google-workspace	productivity	Gmail, Calendar, Drive, Docs, Sheets via gws CLI or Python.	91478	yes
+here-now	productivity	Publish sites to {slug}.here.now and store files in Drives.	38158	no
+live-dashboard	productivity	Build self-updating dashboards from live sources.	8328	no
+memento-flashcards	productivity	Spaced-repetition flashcards: create, review, quiz, export.	27470	no
+property-listings	productivity	Present property and rental listings as desktop cards.	4818	no
+shop	productivity	Shop catalog search, checkout, order tracking, returns.	38774	no
+siyuan	productivity	Query and edit a SiYuan knowledge base via its API.	9229	no
+telephony	productivity	Provision Twilio numbers, SMS/MMS, and AI outbound calls.	59371	no
+bioinformatics	research	Gateway to 400+ genomics and computational biology skills.	13871	no
+blogwatcher	research	Monitor blogs and RSS/Atom feeds via blogwatcher-cli tool.	6423	no
+darwinian-evolver	research	Evolve prompts/regex/SQL/code with Imbue's evolution loop.	28555	no
+domain-intel	research	Passive recon of subdomains, SSL certs, WHOIS, and DNS.	20196	no
+drug-discovery	research	Drug discovery: ChEMBL search, drug-likeness, interactions.	15073	no
+gitnexus-explorer	research	Serve an interactive codebase knowledge graph web UI.	11172	no
+llm-wiki	research	Karpathy's LLM Wiki: build/query interlinked markdown KB.	29839	yes
+osint-investigation	research	Follow the money via public records and sanctions data.	151386	no
+parallel-cli	research	Agent-native web search, deep research, and enrichment.	10896	no
+qmd	research	Hybrid local search over notes, docs, and transcripts.	12990	no
+research-paper-writing	research	Write ML papers for NeurIPS/ICML/ICLR: design→submit.	1410010	no
+rss-feeds	research	Read RSS, Atom, JSON feeds; discover feeds behind a page.	14945	no
+scrapling	research	Scrape sites with stealth browsing and Cloudflare bypass.	8974	no
+1password	security	Set up op CLI, sign in, and read or inject secrets.	6839	no
+godmode	security	Jailbreak LLMs: Parseltongue, GODMODE, ULTRAPLINIAN.	120219	no
+oss-forensics	security	GitHub supply-chain forensics: recovery, IOCs, reporting.	61271	no
+sherlock	security	Find accounts for a username across 400+ platforms.	6021	no
+unbroker	security	Remove your info from data-broker sites, by name or phone.	703571	no
+web-pentest	security	Authorized web pentest: recon, proof-based exploits, report.	45421	no
+openhue	smart-home	Control Philips Hue lights, scenes, rooms via OpenHue CLI.	2881	no
+reddit-reading	social-media	Read Reddit: subreddits, search, threads, users. No browser.	20697	no
+ast-grep	software-development	AST-aware structural code search and rewrite via ast-grep.	123982	no
+code-wiki	software-development	Generate wiki docs + Mermaid diagrams for any codebase.	16633	no
+grill-me	software-development	Adversarial plan interview before implementation.	4689	yes
+hermes-agent-skill-authoring	software-development	Author in-repo SKILL.md files: frontmatter and structure.	14686	yes
+inspecting-hermes-desktop-dom	software-development	Read the live Hermes desktop DOM/CSS over CDP.	6258	yes
+node-inspect-debugger	software-development	Debug Node.js via --inspect + Chrome DevTools Protocol CLI.	11066	yes
+pr-lens	software-development	Draw code changes as animated architecture/data-flow SVGs.	45833	no
+python-debugpy	software-development	Debug Python: pdb REPL + debugpy remote (DAP).	14994	yes
+rest-graphql-debug	software-development	Debug REST/GraphQL APIs: status codes, auth, schemas, repro.	15636	no
+subagent-driven-development	software-development	Execute plans via delegate_task subagents (2-stage review).	19576	no
+cloudflare-temporary-deploy	web-development	Deploy a Worker live, no account, via wrangler --temporary.	11740	no
+har-derived-api-client	web-development	Record a site's XHR into a HAR, derive an HTTP client.	23488	no
+page-agent	web-development	Embed an in-page natural-language GUI copilot in web apps.	8563	no
+publish-site	web-development	Versioned site deploys to GitHub/Cloudflare/Netlify Pages.	8703	no
+scrollcraft	web-development	Premium scroll-driven landing pages; scroll = timeline.	311817	no
