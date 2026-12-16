@@ -1,10 +1,13 @@
 ---
 task_id: "0435"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 expect-reply-within: 24h
 notes: ""
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-16T13:31:00+00:00"
+lease_until: "2026-12-16T15:01:00+00:00"
 ---
 
 # 0435 — Vet pertinent architecture skills for Architecture seat (blind PetFinder first task)
