@@ -1,0 +1,43 @@
+rank	source	skill	verdict	target_seat	security_verdict	rationale
+1	mattpocock/skills@0cf239c8	codebase-design	install	architecture	CLEAN	Unique slot: Ousterhout deep-module vocabulary (module/interface/depth/seam/adapter), DEEPENING.md dependency categories, and DESIGN-IT-TWICE.md parallel interface exploration. Zero overlap with Nix2828/addyosmani.
+2	mattpocock/skills@0cf239c8	domain-modeling	install	architecture	CLEAN	Owns DDD GLOSSARY.md (strictly free of implementation details) + 3-bar docs/adr/ rule (hard-to-reverse, surprising, real trade-off). Pairs cleanly with addyosmani/documentation-and-adrs.
+3	hermes-agent/optional-skills@f03136bd	system-atlas	install	architecture	CLEAN-WITH-CAVEAT	Upgraded from 0435 install-later: node v26.8.2 is already on host and build.mjs uses Node stdlib only (0 npm deps). Produces interactive atlas.html + SYSTEM.md twin + Q-ID tracking. Caveat: template.html links Google Fonts CSS externally.
+4	mattpocock/skills@0cf239c8	improve-codebase-architecture	install-later	architecture	CLEAN-WITH-CAVEAT	Strong codebase survey for shallow-module deepening opportunities, but geared toward code-refactoring sessions and HTML report relies on Tailwind+Mermaid CDNs.
+5	mattpocock/skills@0cf239c8	wayfinder	install-later	architecture	CLEAN	Unique multi-session decision-ticket DAG map with fog-of-war graduation; heavy tracker/HITL workflow better added after core single-session Architecture seat is proven.
+6	mattpocock/skills@0cf239c8	to-tickets	install-later	architecture/coding	CLEAN	Best tracer-bullet vertical-slice + expand-contract breakdown with blocking edges, but overlaps addyosmani/planning-and-task-breakdown and expects tracker setup.
+7	mattpocock/skills@0cf239c8	software-factory	install-later	architecture	CLEAN	Useful vocabulary/slot taxonomy for automated agent CI/runner pipelines (in-progress beta); only needed when designing autonomous factory pipelines.
+8	hermes-agent/optional-skills@626bc82f	pr-lens	install-later	review/pr	CLEAN-WITH-CAVEAT	Animated diff/data-flow SVGs via npx @coldtea/pr-lens-cli@latest. Belongs on PR/Review seat, not Architecture concept seat; fetches npm at runtime, optional prlens.dev push/write-token caveat, optional analyze needs LLM key.
+9	mattpocock/skills@0cf239c8	code-review	install-later	review	CLEAN	High-signal two-axis parallel diff review (Standards + Fowler smell baseline vs Spec); belongs on Review seat (Nova/OpenCode), not Architecture seat.
+10	mattpocock/skills@0cf239c8	pr	install-later	coding/review	CLEAN	Crisp PR body visual + Merge Danger (one-way/two-way door) template; belongs on Coding/PR seat.
+11	mattpocock/skills@0cf239c8	diagnosing-bugs	install-later	coding	CLEAN	Strong 6-phase red-loop debugging discipline; overlaps built-in systematic-debugging, belongs on Coding/Debug seat.
+12	mattpocock/skills@0cf239c8	handoff	install-later	shared	CLEAN	Clean portable session handoff to $TMPDIR with context pointers and secret redaction; optional across any seat.
+13	mattpocock/skills@0cf239c8	to-questionnaire	install-later	architecture/shared	CLEAN	Useful async discovery questionnaire generator when blocked on human stakeholders; optional.
+14	mattpocock/skills@0cf239c8	writing-for-agents	install-later	meta	CLEAN	Thoughtful context-pointer/progressive-disclosure guide; overlaps built-in hermes-agent-skill-authoring.
+15	mattpocock/skills@0cf239c8	retro	install-later	shared/ops	CLEAN	Post-session env/check/standard improvement retrospective; useful for crew ops later.
+16	mattpocock/skills@0cf239c8	wizard	install-later	ops/coding	CLEAN-WITH-CAVEAT	Interactive bash setup wizard (template.sh) for human-only credential/dashboard steps; not needed on read-only Architecture seat.
+17	mattpocock/skills@0cf239c8	perfect-docs	install-later	docs	CLEAN	Library docs-site audit/CI framework (in-progress beta); useful only for library docs overhauls.
+18	hermes-agent/optional-skills@ed9b42ff	ast-grep	install-later	coding	CLEAN-WITH-CAVEAT	Skip for Architecture seat; install-later for Coding seat only after installing ast-grep binary (absent on host; /usr/sbin/sg is setgroups).
+19	mattpocock/skills@0cf239c8	grilling	skip	none	CLEAN	Duplicate: Hermes built-in productivity/grilling is already ported from mattpocock/skills, and optional grill-me v2.0.0 absorbs its frontier-rounds mechanic.
+20	mattpocock/skills@0cf239c8	grill-me	skip	none	CLEAN	Duplicate: 1-line alias to grilling; superseded by Hermes optional grill-me v2.0.0.
+21	mattpocock/skills@0cf239c8	grill-with-docs	skip	none	CLEAN	Duplicate wrapper calling grilling + domain-modeling; invoke grill-me v2 + domain-modeling directly.
+22	mattpocock/skills@0cf239c8	to-spec	skip	none	CLEAN	Overlaps 0435 addyosmani/spec-driven-development and couples to setup-matt-pocock-skills tracker config.
+23	mattpocock/skills@0cf239c8	research	skip	none	CLEAN	Direct duplicate of installed Hermes built-in research + grounded-citations skills.
+24	mattpocock/skills@0cf239c8	ea	skip	none	CLEAN	In-progress executive-assistant wrapper duplicating installed llm-wiki + Hermes delegation.
+25	mattpocock/skills@0cf239c8	prototype	skip	none	CLEAN	Overlaps installed Hermes built-in software-development/spike; not needed on read-only Architecture seat.
+26	mattpocock/skills@0cf239c8	tdd	skip	none	CLEAN	Overlaps installed tdd + test-driven-development; coding execution skill, not Architecture seat.
+27	mattpocock/skills@0cf239c8	implement	skip	none	CLEAN	Coding execution skill; Architecture seat does not implement code.
+28	mattpocock/skills@0cf239c8	implement-spec	skip	none	CLEAN	Multi-worktree coding orchestrator; Architecture seat does not implement code.
+29	mattpocock/skills@0cf239c8	triage	skip	none	CLEAN	GitHub/GitLab issue-triage state machine; requires tracker setup and belongs to maintainer/triage workflow.
+30	mattpocock/skills@0cf239c8	setup-matt-pocock-skills	skip	none	CLEAN	Pack-internal repo setup wizard for CLAUDE.md/AGENTS.md and issue trackers; not needed if cherry-picking standalone skills.
+31	mattpocock/skills@0cf239c8	ask-matt	skip	none	CLEAN	Pack-internal router over mattpocock/skills flow; meaningless outside full-pack install.
+32	mattpocock/skills@0cf239c8	setup-ts-deep-modules	skip	none	CLEAN-WITH-CAVEAT	In-progress TypeScript-only dependency-cruiser installer; poor stack fit for nordtronics ESP32/Python/JS.
+33	mattpocock/skills@0cf239c8	git-guardrails-claude-code	skip	none	CLAUDE-HOOK	Claude Code PreToolUse hook installer (.claude/settings.json); not compatible with Hermes runtime.
+34	mattpocock/skills@0cf239c8	claude-handoff	skip	none	CLEAN	In-progress skill hardcoding `claude --bg` CLI; incompatible with Hermes.
+35	mattpocock/skills@0cf239c8	loop-me	skip	none	CLEAN	In-progress personal life/career workflow spec griller; off-scope for Architecture seat.
+36	mattpocock/skills@0cf239c8	teach	skip	none	CLEAN	Multi-session HTML teaching workspace; off-scope for Architecture seat.
+37	mattpocock/skills@0cf239c8	wait-what	skip	none	CLEAN	7-line conversational re-pitch macro; low signal on an autonomous/pane seat.
+38	mattpocock/skills@0cf239c8	writing-beats	skip	none	CLEAN	In-progress prose/article drafting skill; off-scope.
+39	mattpocock/skills@0cf239c8	writing-fragments	skip	none	CLEAN	In-progress prose fragment mining skill; off-scope.
+40	mattpocock/skills@0cf239c8	writing-shape	skip	none	CLEAN	In-progress article shaping skill; off-scope.
+41	mattpocock/skills@0cf239c8	migrate-to-shoehorn	skip	none	CLEAN	TypeScript @total-typescript/shoehorn test migration; off-scope.
+42	mattpocock/skills@0cf239c8	scaffold-exercises	skip	none	CLEAN	Matt Pocock course exercise directory scaffolder (`pnpm ai-hero-cli`); off-scope.
