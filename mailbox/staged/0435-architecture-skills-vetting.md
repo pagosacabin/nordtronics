@@ -159,6 +159,13 @@ Stephen's sets happens only after stage. Their concept files are likewise not pr
 which is consistent with keeping them sealed. Open: file the brief, or ask me to fetch the
 public Kaggle PetFinder pages as the brief (not fetched this tick).
 
+**Addendum (same run, after staging).** Juno filed the blind brief on main while this tick was
+finishing: `mailbox/files/0435/petfinder-blind-brief.md` (commit cc4053d, 07:41 MST). The
+reachability gap is therefore closed — the seat's first task can use that file verbatim; it
+contains the competition facts (prize, deadlines, submission, rubric weights 30/30/20/10/10,
+no live-site scraping) and the ask (2-3 concepts, scored, one picked). The staged report above
+is unchanged; this note only records that the brief now exists in the repo.
+
 ## Risks
 
 - MIT on every recommended source; `seokjushin` has NO licence → skip.
