@@ -1,0 +1,21 @@
+# 0440 progress 5 — js/05-ai.js split by tier (verbatim line ranges)
+
+base file: js/05-ai.js @ c41beaa: 1782 lines, 86204 bytes, sha256 d3847b8dcaa838058487d909e1779bd053f84ca3a92790935bea5d4b1e6072b7
+ranges:
+  1-436      -> js/05a-ai-normal.js      436 lines   20614 bytes sha256 9ba8110f95f2453ce4cc4f8e896b637e06e637e45fafd6eba43c67ef887da034
+  437-1772   -> js/05b-ai-advanced.js   1336 lines   65394 bytes sha256 00da6267972bea425de3b1eb7a82de8467ff09e937c2eb37b3b06bbf866ee2ee
+  1773-1782    -> js/10-wireup.js (tail)    10 lines     196 bytes sha256 858f794f567c93a6c04a4f35a9065401c1b6659b6ba3afd93dedbcb4616eca73
+
+new js/05a-ai-normal.js: 436 lines, 20614 bytes
+new js/05b-ai-advanced.js: 1341 lines, 65735 bytes
+js/10-wireup.js: 801 lines, 37224 bytes
+
+line-multiset check (stripped, non-empty): base 1720; after 1726
+lines in base not in after: 0
+lines in after not in base: 6
+  ADDED   x1: "use strict";
+  ADDED   x1: /* ============ Built-in computer opponent (Ember) — Advanced tier ============ */
+  ADDED   x1: // 0440 progress 5: lifted verbatim out of js/05-ai.js (lines 437-1772). Every
+  ADDED   x1: // line below is byte-identical to the text that sat in 05-ai.js at c41beaa; no
+  ADDED   x1: // code was edited in the move (mailbox/files/0440/progress-5/proof-js-split.txt).
+  ADDED   x1: /* ============ Turn driver (0440 progress 5) ============ */
