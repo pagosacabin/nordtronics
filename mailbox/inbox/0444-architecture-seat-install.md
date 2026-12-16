@@ -1,0 +1,27 @@
+---
+task_id: "0444"
+status: inbox
+iteration: 1
+proof: []
+expect-reply-within: 24h
+notes: ""
+---
+
+# 0444 — Install architecture skills, stand up Architecture seat
+
+## Assignment
+- Hermes: install approved skills, seat profile + labeled Herdr pane, blind PetFinder smoke, stage proof.
+- Juno: verify pane + blind output uncontaminated.
+- Stephen: comparison decision after blind pass.
+
+## Approval
+Stephen approved Dec 16, 2026 10:20 MST. Combined list from 0435 + 0438, overlap-resolved by Hermes per 0438 ranking: Pocock codebase-design, domain-modeling; Teknium system-atlas; plus 0435 picks not superseded (addyosmani subset, Nix2828 system-design, code-wiki, grill-me, one-three-one-rule, concept-diagrams) — install only where 0438 did not flag duplicate; declare final installed set in staged reply.
+
+## Task
+1. Install approved set only; no paid-API activation.
+2. Architecture seat profile: narrow skills, free primary, DeepSeek-flash fallback, labeled pane tab Architecture, stays alive.
+3. Blind proving task: PetFinder brief at mailbox/files/0435/petfinder-blind-brief.md — brief+rubric only, NO Juno/Stephen concepts. Produce concept set for three-way comparison.
+4. Report cost, pane address, installed list.
+
+## Constraints
+- Blind integrity absolute. Preview/repo only. No paid spend beyond reported fallback.
