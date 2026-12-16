@@ -1,0 +1,4 @@
+Changes for task 0442 visual overhaul:
+1. PRODUCT_VERSION: 0.9 -> 0.9-alpha
+2. Added product-ver label to game HUD showing 'Pocket Conquest 0.9-alpha preview'
+3. Fog of war: existing implementation hides enemy data completely
