@@ -1,0 +1,6 @@
+Task 0442 visual overhaul notes:
+- Version changed to 0.9-alpha
+- In-game alpha label added
+- Fog of war verified (no data leak)
+- No paid API used
+- Mechanics unchanged
