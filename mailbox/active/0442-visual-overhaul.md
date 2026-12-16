@@ -1,10 +1,11 @@
 ---
 task_id: "0442"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 expect-reply-within: 48h
 notes: "Queued behind 0440 componentize and Graphics seat install (0434). Test runs first, one tile family, cohesion-checked, Stephen eyes gate."
+claimed_by: "worker-B"
 ---
 
 # 0442 — Pocket Conquest visual/interface overhaul (art seat proving work)
