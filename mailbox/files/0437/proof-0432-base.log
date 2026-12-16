@@ -1,0 +1,42 @@
+FAIL 8x8-drama-unsel nord keep box centered  boxOff=-4.75 css px
+PASS 8x8-drama-unsel nord sprite grounded on tile axis  silOff=-0.85 css px (tileW=41.7)
+FAIL 8x8-drama-unsel nord keep upright  lean=-6.26 deg
+FAIL 8x8-drama-unsel ember keep box centered  boxOff=-1.12 css px
+PASS 8x8-drama-unsel ember sprite grounded on tile axis  silOff=-1.71 css px (tileW=43.2)
+PASS 8x8-drama-unsel ember keep upright  lean=+2.96 deg
+FAIL 8x8-drama nord selected knight IN FRONT of keep (paint order)  piece=0 chip=0 cap=0 other=0 of 0 samples
+PASS 8x8-drama nord chip (12) IN FRONT of keep (paint order)  6/6 samples over keep overlap
+FAIL 8x8-drama ember selected knight IN FRONT of keep (paint order)  piece=0 chip=0 cap=0 other=0 of 0 samples
+PASS 8x8-drama ember chip (12) IN FRONT of keep (paint order)  6/6 samples over keep overlap
+FAIL 8x8-drama-sel nord keep box centered  boxOff=-4.75 css px
+PASS 8x8-drama-sel nord sprite grounded on tile axis  silOff=-0.85 css px (tileW=41.7)
+FAIL 8x8-drama-sel nord keep upright  lean=-6.19 deg
+PASS 8x8-drama unselected capital figure hidden (0403)  display=none
+PASS 8x8-drama town figure visible over sprite  town=D1 piece=block icon=none
+PASS 8x8-flat-unsel nord keep box centered  boxOff=+0.00 css px
+PASS 8x8-flat-unsel nord sprite grounded on tile axis  silOff=+2.14 css px (tileW=37.9)
+PASS 8x8-flat-unsel nord keep upright  lean=-0.68 deg
+PASS 8x8-flat-unsel ember keep box centered  boxOff=+0.00 css px
+PASS 8x8-flat-unsel ember sprite grounded on tile axis  silOff=-0.55 css px (tileW=37.9)
+PASS 8x8-flat-unsel ember keep upright  lean=+2.17 deg
+FAIL 8x8-flat nord selected knight IN FRONT of keep (paint order)  piece=0 chip=0 cap=0 other=0 of 0 samples
+PASS 8x8-flat nord chip (12) IN FRONT of keep (paint order)  34/35 samples over keep overlap
+FAIL 8x8-flat ember selected knight IN FRONT of keep (paint order)  piece=0 chip=0 cap=0 other=0 of 0 samples
+PASS 8x8-flat ember chip (12) IN FRONT of keep (paint order)  35/35 samples over keep overlap
+PASS 8x8-flat-sel nord keep box centered  boxOff=+0.00 css px
+PASS 8x8-flat-sel nord sprite grounded on tile axis  silOff=+2.14 css px (tileW=37.9)
+PASS 8x8-flat-sel nord keep upright  lean=-0.68 deg
+PASS 8x8-flat unselected capital figure hidden (0403)  display=none
+PASS 8x8-flat town figure visible over sprite  town=D1 piece=block icon=none
+FAIL 8x8-drama-zoom2.5 nord keep box centered  boxOff=-11.87 css px
+PASS 8x8-drama-zoom2.5 nord sprite grounded on tile axis  silOff=-1.63 css px (tileW=104.4)
+FAIL 8x8-drama-zoom2.5 nord keep upright  lean=-6.23 deg
+FAIL 8x8-drama-zoom2.5 nord selected knight IN FRONT of keep (paint order)  piece=0 chip=0 cap=0 other=0 of 0 samples
+PASS 8x8-drama-zoom2.5 nord chip (12) IN FRONT of keep (paint order)  38/42 samples over keep overlap
+FAIL 7x7-drama-unsel nord keep box centered  boxOff=-5.17 css px
+PASS 7x7-drama-unsel nord sprite grounded on tile axis  silOff=-0.42 css px (tileW=48.2)
+FAIL 7x7-drama-unsel nord keep upright  lean=-6.30 deg
+FAIL 7x7-drama nord selected knight IN FRONT of keep (paint order)  piece=0 chip=0 cap=0 other=0 of 0 samples
+PASS 7x7-drama nord chip (12) IN FRONT of keep (paint order)  6/6 samples over keep overlap
+
+RESULT: FAIL (15 failures)
