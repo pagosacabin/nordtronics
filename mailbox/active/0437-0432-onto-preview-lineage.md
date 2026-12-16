@@ -1,10 +1,13 @@
 ---
 task_id: "0437"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 expect-reply-within: 24h
 notes: ""
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-16T14:08:57+00:00"
+lease_until: "2026-12-16T15:38:57+00:00"
 ---
 
 # 0437 — Integrate 0432 layering onto current preview lineage, deploy to preview
