@@ -1,0 +1,18 @@
+# 0440 progress 4 - js/01-board.js -> js/01b-mapgen.js verbatim-range split
+
+base: js/01-board.js @ 679f95d: 938 lines, 41537 bytes, sha256 97cbc75074565e5e3f9c743cb5b92251046568907f7b33f24527c28480c5b11f
+moved ranges (1-indexed inclusive):
+  43-64  22 lines  848 bytes  sha256 465fd9ebfc125d7f9f1d25cc49ffdaaa4c58f1319e2a2a5de4879e9142edef58
+  80-200  121 lines  4502 bytes  sha256 5c283dec380c3ff69e057616436fa2e484887aa66e9a3ffe6042a8556c9b4f28
+  257-357  101 lines  3641 bytes  sha256 6f4aa82d5eebf26244d7431db8dc601d6d6a08728c58945cb206648ec7d5e6ed
+  493-521  29 lines  1250 bytes  sha256 2201f1f2c68f87cc2c3ec552ddd723146846e3b98e5df2825b51e3d47deea91c
+  687-713  27 lines  1022 bytes  sha256 0f8d3dbf9242cf4a08f89d42ffa9e3770a9f9ca4fdbfe35ed0c9fa3084512aa7
+
+line multiset (stripped non-empty): base 913, after 918 (01-board 625 + 01b 293)
+lines present in base but missing after: 0
+lines added after: 5
+  added x1: "use strict";
+  added x1: /* ============ Map generation ============ */
+  added x1: // 0440 progress 4: lifted verbatim out of js/01-board.js. Every line below is
+  added x1: // byte-identical to the text that sat in 01-board.js at 679f95d; no code was
+  added x1: // edited in the move (see mailbox/files/0440/progress-4/proof-js-split.txt).

@@ -1,0 +1,12 @@
+7x7 maps 200 throws 0 isolated 0 walled 0 badTerrain 0
+   forest {'mean': 6.785, 'min': 6, 'max': 7, 'p50': 7} density% {'mean': 13.849, 'min': 12.2, 'max': 14.3, 'p50': 14.3}
+   clusters {'mean': 3.488, 'min': 2, 'max': 7, 'p50': 3} count 389 capFreeNb {'mean': 2.68, 'min': 1, 'max': 4, 'p50': 3}
+   FIXED  forest 6 density% 12.2 clusters [3, 3] isolated 0 walled 0 badTerrain 0
+8x8 maps 200 throws 0 isolated 0 walled 0 badTerrain 0
+   forest {'mean': 8.715, 'min': 8, 'max': 9, 'p50': 9} density% {'mean': 13.644, 'min': 12.5, 'max': 14.1, 'p50': 14.1}
+   clusters {'mean': 3.848, 'min': 2, 'max': 9, 'p50': 4} count 453 capFreeNb {'mean': 2.878, 'min': 1, 'max': 4, 'p50': 3}
+   FIXED  forest 8 density% 12.5 clusters [3, 2, 3] isolated 0 walled 0 badTerrain 0
+6x5 maps 200 throws 0 isolated 0 walled 0 badTerrain 0
+   forest {'mean': 0, 'min': 0, 'max': 0, 'p50': 0} density% {'mean': 0, 'min': 0, 'max': 0, 'p50': 0}
+   clusters None count 0 capFreeNb {'mean': 3.088, 'min': 2, 'max': 4, 'p50': 3}
+   FIXED  forest 0 density% 0 clusters [] isolated 0 walled 0 badTerrain 0

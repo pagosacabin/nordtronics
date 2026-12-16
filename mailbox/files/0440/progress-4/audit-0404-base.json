@@ -1,0 +1,127 @@
+[
+ {
+  "size": "7x7",
+  "maps": 200,
+  "throws": 0,
+  "isolated": 0,
+  "capitalsWithNoFreeNeighbour": 0,
+  "badTerrain": 0,
+  "forestTiles": {
+   "mean": 6.785,
+   "min": 6,
+   "max": 7,
+   "p50": 7
+  },
+  "densityPct": {
+   "mean": 13.849,
+   "min": 12.2,
+   "max": 14.3,
+   "p50": 14.3
+  },
+  "clusterSize": {
+   "mean": 3.488,
+   "min": 2,
+   "max": 7,
+   "p50": 3
+  },
+  "clusterCount": 389,
+  "minFreeNeighbours": {
+   "mean": 2.68,
+   "min": 1,
+   "max": 4,
+   "p50": 3
+  },
+  "fixed": {
+   "isolated": 0,
+   "walled": 0,
+   "badTerrain": 0,
+   "clusters": [
+    3,
+    3
+   ],
+   "forestTiles": 6,
+   "densityPct": 12.2
+  }
+ },
+ {
+  "size": "8x8",
+  "maps": 200,
+  "throws": 0,
+  "isolated": 0,
+  "capitalsWithNoFreeNeighbour": 0,
+  "badTerrain": 0,
+  "forestTiles": {
+   "mean": 8.715,
+   "min": 8,
+   "max": 9,
+   "p50": 9
+  },
+  "densityPct": {
+   "mean": 13.644,
+   "min": 12.5,
+   "max": 14.1,
+   "p50": 14.1
+  },
+  "clusterSize": {
+   "mean": 3.848,
+   "min": 2,
+   "max": 9,
+   "p50": 4
+  },
+  "clusterCount": 453,
+  "minFreeNeighbours": {
+   "mean": 2.878,
+   "min": 1,
+   "max": 4,
+   "p50": 3
+  },
+  "fixed": {
+   "isolated": 0,
+   "walled": 0,
+   "badTerrain": 0,
+   "clusters": [
+    3,
+    2,
+    3
+   ],
+   "forestTiles": 8,
+   "densityPct": 12.5
+  }
+ },
+ {
+  "size": "6x5",
+  "maps": 200,
+  "throws": 0,
+  "isolated": 0,
+  "capitalsWithNoFreeNeighbour": 0,
+  "badTerrain": 0,
+  "forestTiles": {
+   "mean": 0,
+   "min": 0,
+   "max": 0,
+   "p50": 0
+  },
+  "densityPct": {
+   "mean": 0,
+   "min": 0,
+   "max": 0,
+   "p50": 0
+  },
+  "clusterSize": null,
+  "clusterCount": 0,
+  "minFreeNeighbours": {
+   "mean": 3.088,
+   "min": 2,
+   "max": 4,
+   "p50": 3
+  },
+  "fixed": {
+   "isolated": 0,
+   "walled": 0,
+   "badTerrain": 0,
+   "clusters": [],
+   "forestTiles": 0,
+   "densityPct": 0
+  }
+ }
+]
