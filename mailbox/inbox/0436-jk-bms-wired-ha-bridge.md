@@ -35,3 +35,6 @@ Stephen Dec 15, 2026: current JK BMS telemetry via Bluetooth-to-WiFi is unreliab
 
 ## Reply format
 Staged reply: design summary, open questions for Stephen (model/connector), proof pointers.
+
+## Addendum Dec 15, 2026 (Stephen) — evaluate Solar Assistant direct plug-in
+Solar Assistant supports JK BMS over USB-RS485 (FTDI adapter); newer JK inverter/PB BMS guide exists, left port needs UART1 protocol "000 - 4G-GPS" set in JK app; Solar Assistant publishes MQTT to Home Assistant. Compare in design package: (a) ESPHome ESP32 bridge, (b) Solar Assistant + USB-RS485 cable (license/Pi cost, EG4 inverter support check), (c) hybrid. Stephen decides; no purchases without approval.
