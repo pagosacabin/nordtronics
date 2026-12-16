@@ -4,7 +4,7 @@ status: in_progress
 iteration: 2
 proof: []
 expect-reply-within: 24h
-notes: ""
+notes: "PROGRESS 1 (2026-12-16 09:05 MST, cronrunner/c0be50a686c6): resumed after staging 0434; empty-runtime stop. Inventory started: preview lineage = hermes/0437-0432-preview-lineage @ 1477a4b1c96b5fafb3e2d75be60eb68cc1b9114f (base 1eed768 = 0433 split-attack tip); pocket-conquest-page has 126 files / 12,082,415 B: root index.html 54,040 + README 5,499 + .gitignore 9; css/app.css 159,682 (1 file); js/ 10 files 371,038 (01-board 41,537; 02-engine 22,806; 03-view 116,968; 04-interaction 5,765; 05-ai 86,204; 06-agent 9,905; 07-juno 37,862; 08-friend 11,731; 09-turn 1,293; 10-wireup 36,967); art/ 26 webp 3,519,230; tests/ 66 files 7,909,168; tools/ 9 files 33,705; run_regressions_*.sh 11 files 30,044. Full map: mailbox/files/0440/file-map-before.tsv. No refactor started; no branch created yet. Next tick: coupling analysis + graphics layer break-out on a new branch off 1477a4b, gates before/after, deploy preview."
 claimed_by: "cronrunner/c0be50a686c6"
 claimed_at: "2026-12-16T16:01:46+00:00"
 lease_until: "2026-12-16T17:31:46+00:00"
