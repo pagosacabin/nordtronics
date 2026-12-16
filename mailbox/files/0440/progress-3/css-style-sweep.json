@@ -1,0 +1,608 @@
+[
+ {
+  "state": "intro",
+  "elements": 788,
+  "differing": 1,
+  "diffs": [
+   {
+    "key": "LINK:3",
+    "changed": [
+     "--art-board_backdrop: None -> url(\"../art/board-backdrop.3b9f30b331.webp\")",
+     "--art-fall_emberhold: None -> url(\"../art/fall-emberhold.ebea9f697a.webp\")",
+     "--art-fall_frosthold: None -> url(\"../art/fall-frosthold.f718071072.webp\")",
+     "--art-splash_alt: None -> url(\"../art/splash-alt.016c1e4c8f.webp\")",
+     "--art-tile_camp: None -> url(\"../art/tile-camp.df5df89c79.webp\")",
+     "--art-tile_capital_ember: None -> url(\"../art/tile-capital-ember.1a88238c47.webp\")",
+     "--art-tile_capital_nord: None -> url(\"../art/tile-capital-nord.d8700be020.webp\")",
+     "--art-tile_fog: None -> url(\"../art/tile-fog.ff8a6d9d77.webp\")",
+     "--art-tile_forest: None -> url(\"../art/tile-forest.6f7876af74.webp\")",
+     "--art-tile_hills: None -> url(\"../art/tile-hills.f3288bd1b9.webp\")",
+     "--art-tile_plains: None -> url(\"../art/tile-plains.7627fa3720.webp\")",
+     "--art-tile_town: None -> url(\"../art/tile-town.8299293d08.webp\")",
+     "--art-tile_treasure: None -> url(\"../art/tile-treasure.0842226c26.webp\")",
+     "--barb-brown: None -> #7d5f3f",
+     "--barb-deep: None -> #3d2b19",
+     "--bg: None -> #e6d5b2",
+     "--bg-deep: None -> #d5bd93",
+     "--btn: None -> #3f4b35",
+     "--btn-ink: None -> #faf4e2",
+     "--card-shadow: None -> 0 2px 0 rgba(255, 253, 244, .7) inset, 0 3px 8px rgba(70, 48, 20, .22)",
+     "--danger: None -> #b23a26",
+     "--danger-ink: None -> #962c1c",
+     "--ember: None -> #b23a26",
+     "--ember-dark: None -> #8c2b1b",
+     "--ember-deep: None -> #140b09",
+     "--ember-glow: None -> #ff8a45",
+     "--ember-ink: None -> #f7e3d4",
+     "--frame-dark: None -> #1b1913",
+     "--frame-gilt: None -> #c8a45a",
+     "--gold: None -> #a97b12",
+     "--gold-hi: None -> #e8c37a",
+     "--gold-ink: None -> #7d5a0c",
+     "--ice: None -> #cfe3f5",
+     "--ink: None -> #33261a",
+     "--ink-soft: None -> #6b5436",
+     "--line: None -> #c9ae84",
+     "--neutral: None -> #6d6a5e",
+     "--nord: None -> #2b5ea7",
+     "--nord-dark: None -> #1d4479",
+     "--nord-deep: None -> #16314f"
+    ]
+   }
+  ]
+ },
+ {
+  "state": "play",
+  "elements": 788,
+  "differing": 26,
+  "diffs": [
+   {
+    "key": "BUTTON#introContinueBtn.splash-btn.hidden:1",
+    "changed": [
+     "pointer-events: auto -> none"
+    ]
+   },
+   {
+    "key": "BUTTON#introDocsBtn.splash-btn:1",
+    "changed": [
+     "pointer-events: auto -> none"
+    ]
+   },
+   {
+    "key": "BUTTON#introPlayBtn.splash-btn.primary:1",
+    "changed": [
+     "pointer-events: auto -> none"
+    ]
+   },
+   {
+    "key": "BUTTON#introSettingsBtn.splash-btn:1",
+    "changed": [
+     "pointer-events: auto -> none"
+    ]
+   },
+   {
+    "key": "BUTTON#introShelfBtn.splash-btn.hidden:1",
+    "changed": [
+     "pointer-events: auto -> none"
+    ]
+   },
+   {
+    "key": "BUTTON#muteBtn.mute:1",
+    "changed": [
+     "pointer-events: auto -> none"
+    ]
+   },
+   {
+    "key": "DIV#splash.splash.seq.seq-ui.seq-done:1",
+    "changed": [
+     "--art-board_backdrop: url(\"../art/board-backdrop.3b9f30b331.webp\") -> None",
+     "--art-fall_emberhold: url(\"../art/fall-emberhold.ebea9f697a.webp\") -> None",
+     "--art-fall_frosthold: url(\"../art/fall-frosthold.f718071072.webp\") -> None",
+     "--art-splash_alt: url(\"../art/splash-alt.016c1e4c8f.webp\") -> None",
+     "--art-tile_camp: url(\"../art/tile-camp.df5df89c79.webp\") -> None",
+     "--art-tile_capital_ember: url(\"../art/tile-capital-ember.1a88238c47.webp\") -> None",
+     "--art-tile_capital_nord: url(\"../art/tile-capital-nord.d8700be020.webp\") -> None",
+     "--art-tile_fog: url(\"../art/tile-fog.ff8a6d9d77.webp\") -> None",
+     "--art-tile_forest: url(\"../art/tile-forest.6f7876af74.webp\") -> None",
+     "--art-tile_hills: url(\"../art/tile-hills.f3288bd1b9.webp\") -> None",
+     "--art-tile_plains: url(\"../art/tile-plains.7627fa3720.webp\") -> None",
+     "--art-tile_town: url(\"../art/tile-town.8299293d08.webp\") -> None",
+     "--art-tile_treasure: url(\"../art/tile-treasure.0842226c26.webp\") -> None",
+     "--barb-brown: #7d5f3f -> None",
+     "--barb-deep: #3d2b19 -> None",
+     "--bg: #e6d5b2 -> None",
+     "--bg-deep: #d5bd93 -> None",
+     "--btn: #3f4b35 -> None",
+     "--btn-ink: #faf4e2 -> None",
+     "--card-shadow: 0 2px 0 rgba(255, 253, 244, .7) inset, 0 3px 8px rgba(70, 48, 20, .22) -> None",
+     "--danger: #b23a26 -> None",
+     "--danger-ink: #962c1c -> None",
+     "--ember: #b23a26 -> None",
+     "--ember-dark: #8c2b1b -> None",
+     "--ember-deep: #140b09 -> None",
+     "--ember-glow: #ff8a45 -> None",
+     "--ember-ink: #f7e3d4 -> None",
+     "--frame-dark: #1b1913 -> None",
+     "--frame-gilt: #c8a45a -> None",
+     "--gold: #a97b12 -> None",
+     "--gold-hi: #e8c37a -> None",
+     "--gold-ink: #7d5a0c -> None",
+     "--ice: #cfe3f5 -> None",
+     "--ink: #33261a -> None",
+     "--ink-soft: #6b5436 -> None",
+     "--line: #c9ae84 -> None",
+     "--neutral: #6d6a5e -> None",
+     "--nord: #2b5ea7 -> None",
+     "--nord-dark: #1d4479 -> None",
+     "--nord-deep: #16314f -> None"
+    ]
+   },
+   {
+    "key": "DIV#splash.splash.seq.seq-ui:1",
+    "changed": [
+     "--art-board_backdrop: None -> url(\"../art/board-backdrop.3b9f30b331.webp\")",
+     "--art-fall_emberhold: None -> url(\"../art/fall-emberhold.ebea9f697a.webp\")",
+     "--art-fall_frosthold: None -> url(\"../art/fall-frosthold.f718071072.webp\")",
+     "--art-splash_alt: None -> url(\"../art/splash-alt.016c1e4c8f.webp\")",
+     "--art-tile_camp: None -> url(\"../art/tile-camp.df5df89c79.webp\")",
+     "--art-tile_capital_ember: None -> url(\"../art/tile-capital-ember.1a88238c47.webp\")",
+     "--art-tile_capital_nord: None -> url(\"../art/tile-capital-nord.d8700be020.webp\")",
+     "--art-tile_fog: None -> url(\"../art/tile-fog.ff8a6d9d77.webp\")",
+     "--art-tile_forest: None -> url(\"../art/tile-forest.6f7876af74.webp\")",
+     "--art-tile_hills: None -> url(\"../art/tile-hills.f3288bd1b9.webp\")",
+     "--art-tile_plains: None -> url(\"../art/tile-plains.7627fa3720.webp\")",
+     "--art-tile_town: None -> url(\"../art/tile-town.8299293d08.webp\")",
+     "--art-tile_treasure: None -> url(\"../art/tile-treasure.0842226c26.webp\")",
+     "--barb-brown: None -> #7d5f3f",
+     "--barb-deep: None -> #3d2b19",
+     "--bg: None -> #e6d5b2",
+     "--bg-deep: None -> #d5bd93",
+     "--btn: None -> #3f4b35",
+     "--btn-ink: None -> #faf4e2",
+     "--card-shadow: None -> 0 2px 0 rgba(255, 253, 244, .7) inset, 0 3px 8px rgba(70, 48, 20, .22)",
+     "--danger: None -> #b23a26",
+     "--danger-ink: None -> #962c1c",
+     "--ember: None -> #b23a26",
+     "--ember-dark: None -> #8c2b1b",
+     "--ember-deep: None -> #140b09",
+     "--ember-glow: None -> #ff8a45",
+     "--ember-ink: None -> #f7e3d4",
+     "--frame-dark: None -> #1b1913",
+     "--frame-gilt: None -> #c8a45a",
+     "--gold: None -> #a97b12",
+     "--gold-hi: None -> #e8c37a",
+     "--gold-ink: None -> #7d5a0c",
+     "--ice: None -> #cfe3f5",
+     "--ink: None -> #33261a",
+     "--ink-soft: None -> #6b5436",
+     "--line: None -> #c9ae84",
+     "--neutral: None -> #6d6a5e",
+     "--nord: None -> #2b5ea7",
+     "--nord-dark: None -> #1d4479",
+     "--nord-deep: None -> #16314f"
+    ]
+   },
+   {
+    "key": "DIV.splash-banners:1",
+    "changed": [
+     "animation-duration: 0s -> 0.85s",
+     "animation-fill-mode: none -> both",
+     "animation-name: none -> splash-ui-in",
+     "animation-timing-function: ease -> cubic-bezier(0.22, 0.61, 0.36, 1)",
+     "opacity: 1 -> 0"
+    ]
+   },
+   {
+    "key": "DIV.splash-crest:1",
+    "changed": [
+     "animation-duration: 0s -> 0.85s",
+     "animation-fill-mode: none -> both",
+     "animation-name: none -> splash-ui-in",
+     "animation-timing-function: ease -> cubic-bezier(0.22, 0.61, 0.36, 1)",
+     "opacity: 1 -> 0",
+     "pointer-events: auto -> none"
+    ]
+   },
+   {
+    "key": "DIV.splash-foot:1",
+    "changed": [
+     "animation-duration: 0s -> 0.85s",
+     "animation-fill-mode: none -> both",
+     "animation-name: none -> splash-ui-in",
+     "animation-timing-function: ease -> cubic-bezier(0.22, 0.61, 0.36, 1)",
+     "opacity: 1 -> 0",
+     "pointer-events: auto -> none"
+    ]
+   },
+   {
+    "key": "DIV.splash-ui:1",
+    "changed": [
+     "pointer-events: auto -> none"
+    ]
+   },
+   {
+    "key": "H1.splash-title:1",
+    "changed": [
+     "animation-duration: 0s -> 0.85s",
+     "animation-fill-mode: none -> both",
+     "animation-name: none -> splash-ui-in",
+     "animation-timing-function: ease -> cubic-bezier(0.22, 0.61, 0.36, 1)",
+     "opacity: 1 -> 0",
+     "pointer-events: auto -> none"
+    ]
+   },
+   {
+    "key": "IMG.splash-art-img:1",
+    "changed": [
+     "animation-duration: 0s -> 0.9s",
+     "animation-fill-mode: none -> both",
+     "animation-name: none -> splash-art-in",
+     "animation-timing-function: ease -> ease-out",
+     "opacity: 1 -> 0"
+    ]
+   },
+   {
+    "key": "LINK:3",
+    "changed": [
+     "--art-board_backdrop: None -> url(\"../art/board-backdrop.3b9f30b331.webp\")",
+     "--art-fall_emberhold: None -> url(\"../art/fall-emberhold.ebea9f697a.webp\")",
+     "--art-fall_frosthold: None -> url(\"../art/fall-frosthold.f718071072.webp\")",
+     "--art-splash_alt: None -> url(\"../art/splash-alt.016c1e4c8f.webp\")",
+     "--art-tile_camp: None -> url(\"../art/tile-camp.df5df89c79.webp\")",
+     "--art-tile_capital_ember: None -> url(\"../art/tile-capital-ember.1a88238c47.webp\")",
+     "--art-tile_capital_nord: None -> url(\"../art/tile-capital-nord.d8700be020.webp\")",
+     "--art-tile_fog: None -> url(\"../art/tile-fog.ff8a6d9d77.webp\")",
+     "--art-tile_forest: None -> url(\"../art/tile-forest.6f7876af74.webp\")",
+     "--art-tile_hills: None -> url(\"../art/tile-hills.f3288bd1b9.webp\")",
+     "--art-tile_plains: None -> url(\"../art/tile-plains.7627fa3720.webp\")",
+     "--art-tile_town: None -> url(\"../art/tile-town.8299293d08.webp\")",
+     "--art-tile_treasure: None -> url(\"../art/tile-treasure.0842226c26.webp\")",
+     "--barb-brown: None -> #7d5f3f",
+     "--barb-deep: None -> #3d2b19",
+     "--bg: None -> #e6d5b2",
+     "--bg-deep: None -> #d5bd93",
+     "--btn: None -> #3f4b35",
+     "--btn-ink: None -> #faf4e2",
+     "--card-shadow: None -> 0 2px 0 rgba(255, 253, 244, .7) inset, 0 3px 8px rgba(70, 48, 20, .22)",
+     "--danger: None -> #b23a26",
+     "--danger-ink: None -> #962c1c",
+     "--ember: None -> #b23a26",
+     "--ember-dark: None -> #8c2b1b",
+     "--ember-deep: None -> #140b09",
+     "--ember-glow: None -> #ff8a45",
+     "--ember-ink: None -> #f7e3d4",
+     "--frame-dark: None -> #1b1913",
+     "--frame-gilt: None -> #c8a45a",
+     "--gold: None -> #a97b12",
+     "--gold-hi: None -> #e8c37a",
+     "--gold-ink: None -> #7d5a0c",
+     "--ice: None -> #cfe3f5",
+     "--ink: None -> #33261a",
+     "--ink-soft: None -> #6b5436",
+     "--line: None -> #c9ae84",
+     "--neutral: None -> #6d6a5e",
+     "--nord: None -> #2b5ea7",
+     "--nord-dark: None -> #1d4479",
+     "--nord-deep: None -> #16314f"
+    ]
+   },
+   {
+    "key": "NAV.splash-menu:1",
+    "changed": [
+     "animation-duration: 0s -> 0.85s",
+     "animation-fill-mode: none -> both",
+     "animation-name: none -> splash-ui-in",
+     "animation-timing-function: ease -> cubic-bezier(0.22, 0.61, 0.36, 1)",
+     "opacity: 1 -> 0",
+     "pointer-events: auto -> none"
+    ]
+   },
+   {
+    "key": "P.menu-tagline:1",
+    "changed": [
+     "animation-duration: 0s -> 0.85s",
+     "animation-fill-mode: none -> both",
+     "animation-name: none -> splash-ui-in",
+     "animation-timing-function: ease -> cubic-bezier(0.22, 0.61, 0.36, 1)",
+     "opacity: 1 -> 0",
+     "pointer-events: auto -> none"
+    ]
+   },
+   {
+    "key": "P.splash-studio:1",
+    "changed": [
+     "animation-duration: 0s -> 0.85s",
+     "animation-fill-mode: none -> both",
+     "animation-name: none -> splash-ui-in",
+     "animation-timing-function: ease -> cubic-bezier(0.22, 0.61, 0.36, 1)",
+     "opacity: 1 -> 0",
+     "pointer-events: auto -> none"
+    ]
+   },
+   {
+    "key": "P.splash-tagline:1",
+    "changed": [
+     "animation-duration: 0s -> 0.85s",
+     "animation-fill-mode: none -> both",
+     "animation-name: none -> splash-ui-in",
+     "animation-timing-function: ease -> cubic-bezier(0.22, 0.61, 0.36, 1)",
+     "opacity: 1 -> 0",
+     "pointer-events: auto -> none"
+    ]
+   },
+   {
+    "key": "SPAN:1",
+    "changed": [
+     "pointer-events: auto -> none"
+    ]
+   }
+  ]
+ },
+ {
+  "state": "docs",
+  "elements": 788,
+  "differing": 1,
+  "diffs": [
+   {
+    "key": "LINK:3",
+    "changed": [
+     "--art-board_backdrop: None -> url(\"../art/board-backdrop.3b9f30b331.webp\")",
+     "--art-fall_emberhold: None -> url(\"../art/fall-emberhold.ebea9f697a.webp\")",
+     "--art-fall_frosthold: None -> url(\"../art/fall-frosthold.f718071072.webp\")",
+     "--art-splash_alt: None -> url(\"../art/splash-alt.016c1e4c8f.webp\")",
+     "--art-tile_camp: None -> url(\"../art/tile-camp.df5df89c79.webp\")",
+     "--art-tile_capital_ember: None -> url(\"../art/tile-capital-ember.1a88238c47.webp\")",
+     "--art-tile_capital_nord: None -> url(\"../art/tile-capital-nord.d8700be020.webp\")",
+     "--art-tile_fog: None -> url(\"../art/tile-fog.ff8a6d9d77.webp\")",
+     "--art-tile_forest: None -> url(\"../art/tile-forest.6f7876af74.webp\")",
+     "--art-tile_hills: None -> url(\"../art/tile-hills.f3288bd1b9.webp\")",
+     "--art-tile_plains: None -> url(\"../art/tile-plains.7627fa3720.webp\")",
+     "--art-tile_town: None -> url(\"../art/tile-town.8299293d08.webp\")",
+     "--art-tile_treasure: None -> url(\"../art/tile-treasure.0842226c26.webp\")",
+     "--barb-brown: None -> #7d5f3f",
+     "--barb-deep: None -> #3d2b19",
+     "--bg: None -> #e6d5b2",
+     "--bg-deep: None -> #d5bd93",
+     "--btn: None -> #3f4b35",
+     "--btn-ink: None -> #faf4e2",
+     "--card-shadow: None -> 0 2px 0 rgba(255, 253, 244, .7) inset, 0 3px 8px rgba(70, 48, 20, .22)",
+     "--danger: None -> #b23a26",
+     "--danger-ink: None -> #962c1c",
+     "--ember: None -> #b23a26",
+     "--ember-dark: None -> #8c2b1b",
+     "--ember-deep: None -> #140b09",
+     "--ember-glow: None -> #ff8a45",
+     "--ember-ink: None -> #f7e3d4",
+     "--frame-dark: None -> #1b1913",
+     "--frame-gilt: None -> #c8a45a",
+     "--gold: None -> #a97b12",
+     "--gold-hi: None -> #e8c37a",
+     "--gold-ink: None -> #7d5a0c",
+     "--ice: None -> #cfe3f5",
+     "--ink: None -> #33261a",
+     "--ink-soft: None -> #6b5436",
+     "--line: None -> #c9ae84",
+     "--neutral: None -> #6d6a5e",
+     "--nord: None -> #2b5ea7",
+     "--nord-dark: None -> #1d4479",
+     "--nord-deep: None -> #16314f"
+    ]
+   }
+  ]
+ },
+ {
+  "state": "settings",
+  "elements": 788,
+  "differing": 1,
+  "diffs": [
+   {
+    "key": "LINK:3",
+    "changed": [
+     "--art-board_backdrop: None -> url(\"../art/board-backdrop.3b9f30b331.webp\")",
+     "--art-fall_emberhold: None -> url(\"../art/fall-emberhold.ebea9f697a.webp\")",
+     "--art-fall_frosthold: None -> url(\"../art/fall-frosthold.f718071072.webp\")",
+     "--art-splash_alt: None -> url(\"../art/splash-alt.016c1e4c8f.webp\")",
+     "--art-tile_camp: None -> url(\"../art/tile-camp.df5df89c79.webp\")",
+     "--art-tile_capital_ember: None -> url(\"../art/tile-capital-ember.1a88238c47.webp\")",
+     "--art-tile_capital_nord: None -> url(\"../art/tile-capital-nord.d8700be020.webp\")",
+     "--art-tile_fog: None -> url(\"../art/tile-fog.ff8a6d9d77.webp\")",
+     "--art-tile_forest: None -> url(\"../art/tile-forest.6f7876af74.webp\")",
+     "--art-tile_hills: None -> url(\"../art/tile-hills.f3288bd1b9.webp\")",
+     "--art-tile_plains: None -> url(\"../art/tile-plains.7627fa3720.webp\")",
+     "--art-tile_town: None -> url(\"../art/tile-town.8299293d08.webp\")",
+     "--art-tile_treasure: None -> url(\"../art/tile-treasure.0842226c26.webp\")",
+     "--barb-brown: None -> #7d5f3f",
+     "--barb-deep: None -> #3d2b19",
+     "--bg: None -> #e6d5b2",
+     "--bg-deep: None -> #d5bd93",
+     "--btn: None -> #3f4b35",
+     "--btn-ink: None -> #faf4e2",
+     "--card-shadow: None -> 0 2px 0 rgba(255, 253, 244, .7) inset, 0 3px 8px rgba(70, 48, 20, .22)",
+     "--danger: None -> #b23a26",
+     "--danger-ink: None -> #962c1c",
+     "--ember: None -> #b23a26",
+     "--ember-dark: None -> #8c2b1b",
+     "--ember-deep: None -> #140b09",
+     "--ember-glow: None -> #ff8a45",
+     "--ember-ink: None -> #f7e3d4",
+     "--frame-dark: None -> #1b1913",
+     "--frame-gilt: None -> #c8a45a",
+     "--gold: None -> #a97b12",
+     "--gold-hi: None -> #e8c37a",
+     "--gold-ink: None -> #7d5a0c",
+     "--ice: None -> #cfe3f5",
+     "--ink: None -> #33261a",
+     "--ink-soft: None -> #6b5436",
+     "--line: None -> #c9ae84",
+     "--neutral: None -> #6d6a5e",
+     "--nord: None -> #2b5ea7",
+     "--nord-dark: None -> #1d4479",
+     "--nord-deep: None -> #16314f"
+    ]
+   }
+  ]
+ },
+ {
+  "state": "game-flat",
+  "elements": 789,
+  "differing": 1,
+  "diffs": [
+   {
+    "key": "LINK:3",
+    "changed": [
+     "--art-board_backdrop: None -> url(\"../art/board-backdrop.3b9f30b331.webp\")",
+     "--art-fall_emberhold: None -> url(\"../art/fall-emberhold.ebea9f697a.webp\")",
+     "--art-fall_frosthold: None -> url(\"../art/fall-frosthold.f718071072.webp\")",
+     "--art-splash_alt: None -> url(\"../art/splash-alt.016c1e4c8f.webp\")",
+     "--art-tile_camp: None -> url(\"../art/tile-camp.df5df89c79.webp\")",
+     "--art-tile_capital_ember: None -> url(\"../art/tile-capital-ember.1a88238c47.webp\")",
+     "--art-tile_capital_nord: None -> url(\"../art/tile-capital-nord.d8700be020.webp\")",
+     "--art-tile_fog: None -> url(\"../art/tile-fog.ff8a6d9d77.webp\")",
+     "--art-tile_forest: None -> url(\"../art/tile-forest.6f7876af74.webp\")",
+     "--art-tile_hills: None -> url(\"../art/tile-hills.f3288bd1b9.webp\")",
+     "--art-tile_plains: None -> url(\"../art/tile-plains.7627fa3720.webp\")",
+     "--art-tile_town: None -> url(\"../art/tile-town.8299293d08.webp\")",
+     "--art-tile_treasure: None -> url(\"../art/tile-treasure.0842226c26.webp\")",
+     "--barb-brown: None -> #7d5f3f",
+     "--barb-deep: None -> #3d2b19",
+     "--bg: None -> #e6d5b2",
+     "--bg-deep: None -> #d5bd93",
+     "--btn: None -> #3f4b35",
+     "--btn-ink: None -> #faf4e2",
+     "--card-shadow: None -> 0 2px 0 rgba(255, 253, 244, .7) inset, 0 3px 8px rgba(70, 48, 20, .22)",
+     "--danger: None -> #b23a26",
+     "--danger-ink: None -> #962c1c",
+     "--ember: None -> #b23a26",
+     "--ember-dark: None -> #8c2b1b",
+     "--ember-deep: None -> #140b09",
+     "--ember-glow: None -> #ff8a45",
+     "--ember-ink: None -> #f7e3d4",
+     "--frame-dark: None -> #1b1913",
+     "--frame-gilt: None -> #c8a45a",
+     "--gold: None -> #a97b12",
+     "--gold-hi: None -> #e8c37a",
+     "--gold-ink: None -> #7d5a0c",
+     "--ice: None -> #cfe3f5",
+     "--ink: None -> #33261a",
+     "--ink-soft: None -> #6b5436",
+     "--line: None -> #c9ae84",
+     "--neutral: None -> #6d6a5e",
+     "--nord: None -> #2b5ea7",
+     "--nord-dark: None -> #1d4479",
+     "--nord-deep: None -> #16314f"
+    ]
+   }
+  ]
+ },
+ {
+  "state": "game-drama",
+  "elements": 789,
+  "differing": 1,
+  "diffs": [
+   {
+    "key": "LINK:3",
+    "changed": [
+     "--art-board_backdrop: None -> url(\"../art/board-backdrop.3b9f30b331.webp\")",
+     "--art-fall_emberhold: None -> url(\"../art/fall-emberhold.ebea9f697a.webp\")",
+     "--art-fall_frosthold: None -> url(\"../art/fall-frosthold.f718071072.webp\")",
+     "--art-splash_alt: None -> url(\"../art/splash-alt.016c1e4c8f.webp\")",
+     "--art-tile_camp: None -> url(\"../art/tile-camp.df5df89c79.webp\")",
+     "--art-tile_capital_ember: None -> url(\"../art/tile-capital-ember.1a88238c47.webp\")",
+     "--art-tile_capital_nord: None -> url(\"../art/tile-capital-nord.d8700be020.webp\")",
+     "--art-tile_fog: None -> url(\"../art/tile-fog.ff8a6d9d77.webp\")",
+     "--art-tile_forest: None -> url(\"../art/tile-forest.6f7876af74.webp\")",
+     "--art-tile_hills: None -> url(\"../art/tile-hills.f3288bd1b9.webp\")",
+     "--art-tile_plains: None -> url(\"../art/tile-plains.7627fa3720.webp\")",
+     "--art-tile_town: None -> url(\"../art/tile-town.8299293d08.webp\")",
+     "--art-tile_treasure: None -> url(\"../art/tile-treasure.0842226c26.webp\")",
+     "--barb-brown: None -> #7d5f3f",
+     "--barb-deep: None -> #3d2b19",
+     "--bg: None -> #e6d5b2",
+     "--bg-deep: None -> #d5bd93",
+     "--btn: None -> #3f4b35",
+     "--btn-ink: None -> #faf4e2",
+     "--card-shadow: None -> 0 2px 0 rgba(255, 253, 244, .7) inset, 0 3px 8px rgba(70, 48, 20, .22)",
+     "--danger: None -> #b23a26",
+     "--danger-ink: None -> #962c1c",
+     "--ember: None -> #b23a26",
+     "--ember-dark: None -> #8c2b1b",
+     "--ember-deep: None -> #140b09",
+     "--ember-glow: None -> #ff8a45",
+     "--ember-ink: None -> #f7e3d4",
+     "--frame-dark: None -> #1b1913",
+     "--frame-gilt: None -> #c8a45a",
+     "--gold: None -> #a97b12",
+     "--gold-hi: None -> #e8c37a",
+     "--gold-ink: None -> #7d5a0c",
+     "--ice: None -> #cfe3f5",
+     "--ink: None -> #33261a",
+     "--ink-soft: None -> #6b5436",
+     "--line: None -> #c9ae84",
+     "--neutral: None -> #6d6a5e",
+     "--nord: None -> #2b5ea7",
+     "--nord-dark: None -> #1d4479",
+     "--nord-deep: None -> #16314f"
+    ]
+   }
+  ]
+ },
+ {
+  "state": "game-sheet",
+  "elements": 945,
+  "differing": 2,
+  "diffs": [
+   {
+    "key": "DIV.fx.fx-pulse-barb:3",
+    "changed": [
+     "opacity: 0.238456 -> 0.238214",
+     "transform: matrix(0.913512, 0, 0, 0.913512, 0, 0) -> matrix(0.913498, 0, 0, 0.913498, 0, 0)"
+    ]
+   },
+   {
+    "key": "LINK:3",
+    "changed": [
+     "--art-board_backdrop: None -> url(\"../art/board-backdrop.3b9f30b331.webp\")",
+     "--art-fall_emberhold: None -> url(\"../art/fall-emberhold.ebea9f697a.webp\")",
+     "--art-fall_frosthold: None -> url(\"../art/fall-frosthold.f718071072.webp\")",
+     "--art-splash_alt: None -> url(\"../art/splash-alt.016c1e4c8f.webp\")",
+     "--art-tile_camp: None -> url(\"../art/tile-camp.df5df89c79.webp\")",
+     "--art-tile_capital_ember: None -> url(\"../art/tile-capital-ember.1a88238c47.webp\")",
+     "--art-tile_capital_nord: None -> url(\"../art/tile-capital-nord.d8700be020.webp\")",
+     "--art-tile_fog: None -> url(\"../art/tile-fog.ff8a6d9d77.webp\")",
+     "--art-tile_forest: None -> url(\"../art/tile-forest.6f7876af74.webp\")",
+     "--art-tile_hills: None -> url(\"../art/tile-hills.f3288bd1b9.webp\")",
+     "--art-tile_plains: None -> url(\"../art/tile-plains.7627fa3720.webp\")",
+     "--art-tile_town: None -> url(\"../art/tile-town.8299293d08.webp\")",
+     "--art-tile_treasure: None -> url(\"../art/tile-treasure.0842226c26.webp\")",
+     "--barb-brown: None -> #7d5f3f",
+     "--barb-deep: None -> #3d2b19",
+     "--bg: None -> #e6d5b2",
+     "--bg-deep: None -> #d5bd93",
+     "--btn: None -> #3f4b35",
+     "--btn-ink: None -> #faf4e2",
+     "--card-shadow: None -> 0 2px 0 rgba(255, 253, 244, .7) inset, 0 3px 8px rgba(70, 48, 20, .22)",
+     "--danger: None -> #b23a26",
+     "--danger-ink: None -> #962c1c",
+     "--ember: None -> #b23a26",
+     "--ember-dark: None -> #8c2b1b",
+     "--ember-deep: None -> #140b09",
+     "--ember-glow: None -> #ff8a45",
+     "--ember-ink: None -> #f7e3d4",
+     "--frame-dark: None -> #1b1913",
+     "--frame-gilt: None -> #c8a45a",
+     "--gold: None -> #a97b12",
+     "--gold-hi: None -> #e8c37a",
+     "--gold-ink: None -> #7d5a0c",
+     "--ice: None -> #cfe3f5",
+     "--ink: None -> #33261a",
+     "--ink-soft: None -> #6b5436",
+     "--line: None -> #c9ae84",
+     "--neutral: None -> #6d6a5e",
+     "--nord: None -> #2b5ea7",
+     "--nord-dark: None -> #1d4479",
+     "--nord-deep: None -> #16314f"
+    ]
+   }
+  ]
+ }
+]
