@@ -1,0 +1,37 @@
+{
+  "estimated_cost_usd": 0.0,
+  "cost_status": "unknown",
+  "cost_source": "provider_models_api",
+  "input_tokens": 10218,
+  "output_tokens": 342,
+  "cache_read_tokens": 8448,
+  "cache_write_tokens": 0,
+  "reasoning_tokens": 300,
+  "total_tokens": 10560,
+  "api_calls": 1,
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "provider": "openrouter",
+  "session_id": "local-fcf87fd49e1d40ec4c06644cb3432250b9ab29f9388f4bda3f6df8d7a4bfd12a",
+  "completed": true,
+  "partial": false,
+  "interrupted": false,
+  "turn_exit_reason": "text_response(finish_reason=stop)",
+  "failed": false,
+  "service_tier": null,
+  "auxiliary": {
+    "api_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 0,
+    "estimated_cost_usd": 0,
+    "total_tokens": 0,
+    "by_task": {}
+  },
+  "total_including_auxiliary": {
+    "estimated_cost_usd": 0.0,
+    "total_tokens": 10560,
+    "api_calls": 1
+  }
+}
