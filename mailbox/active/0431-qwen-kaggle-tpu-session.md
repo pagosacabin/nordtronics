@@ -8,6 +8,7 @@ notes: "Parked pending Kaggle queue (worker-B resume 2026-12-15 14:15 MST): kern
   This tick (2026-12-15 ~21:30-22:30 UTC): re-polled kaggle kernels status ~8x over ~8 min — still KernelWorkerStatus.QUEUED; kaggle kernels output - no output files generated; task unchanged, nothing staged.
   Ticks 22:00-22:07 UTC: polled kaggle kernels status stephennordlund/qwen-tpu-0431 again — still KernelWorkerStatus.QUEUED, no output/log. Committed the pending poll note left uncommitted by the prior tick (it had edited this file on branch hermes/0431 without committing; leftover working-tree edit on main). Nothing staged; still blocked on the external Kaggle queue.
   Tick 2026-12-16 19:50-19:53 UTC: polled kaggle kernels status stephennordlund/qwen-tpu-0431 twice plus three 60s-apart polls (19:50:33, 19:51:34, 19:52:35 UTC) - still KernelWorkerStatus.QUEUED, kaggle kernels output empty, no log. Task unchanged; nothing staged; external queue only.
+  Tick 2026-12-16 22:30-22:32 UTC: polled kaggle kernels status stephennordlund/qwen-tpu-0431 - still KernelWorkerStatus.QUEUED, kaggle kernels output empty, no log. Task unchanged; nothing staged; external queue only. (0446/0440/0445 claimed elsewhere this run; see report.)
 "
 claimed_by: "worker-B"
 ---
