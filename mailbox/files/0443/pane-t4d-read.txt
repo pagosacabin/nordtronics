@@ -1,0 +1,50 @@
+ reads as one visual system. Every terrain / art change has to sit cohesively with
+ its neighbours; proof screenshots at phone, small phone and desktop." So to prove cohesion
+ vs hills, you take a side-by-side screenshot of the new tile family next to existing
+ hills, showing they read as one visual system, at phone, small phone, desktop. Provide
+ screenshot diffs.
+
+Now craft 120 words exactly? The user said "Reply in 120 words". That likely means
+ approximately 120 words, not exactly. But we should aim close. Let's produce about
+ 120 words. Count approximate.
+
+Let's draft:
+
+"Phase order (per Juno swap): board geometry/camera (Phase 2) first, then visual identity (Phase
+ 1). First tile family to test: Plains/grassland, the initial terrain family listed in the
+ design principles. To prove cohesion versus hills, take a side‑by‑side screenshot of the
+ new grass tile adjacent to an existing hill, at phone, small‑phone and desktop view
+ports; the two terrains must read as one unified visual system with consistent lighting
+, border treatment and isometric alignment. Export PNG diffs and verify that no colour or
+ border clash appears across all three scales. This pixel‑level comparison, not prose
+, is the required proof."
+
+Now count words.
+
+Count manually:
+
+Phase(1) order(2) (per3 Juno4 swap:)5 board6 geometry/camera7 (Phase8 2)9 first10 tile
+11 family12 to13 test:14 Plains/grassland,15 the16 initial17 terrain18 family19 listed20
+ in21 the22 design23 principles.24 To25 prove26 cohesion27 versus28 hills,29 take
+30 a31 side‑by‑side32 screenshot33 of34 the35 new36 grass37 tile38 adjacent39 to40
+ an41 existing42 hill,43 at44 phone,45 small‑phone46 and47 desktop48 viewports;49
+ the50 two51 terrains52 must53 read54 as55 one56 unified57 visual58 system59 with60
+ consistent61 lighting,62 border63 treatment64 and65 isometric66 alignment.67 Export6
+8 PNG69 diffs70 and71 verify72 that73 no74 colour75 or76 border77 clash78 appears
+79 across80 all81 three82 scales.83 This84 pixel‑level85 comparison,86 not87 prose,
+88 is89 the90 required91 proof92.
+
+92 words. Need 120 words, so add about 28 more words. Let's add a sentence about screenshot
+ delivery: "Upload the three screenshots to the shared build folder and link them
+ in the phase‑review ticket for Stephen's sign‑off."
+
+Add those words.
+
+Add: Upload the three screenshots to the shared build folder and link them in the
+ phase‑review ticket for Stephen's sign‑off.
+
+Count added words: Upload(1) the2 three3 screenshots4 to5 the6 shared7 build8 folder9 and
+── ⠼ ⏳ waiting on nvidia/nemotron-3.5-lightning:free — 63s waiting for the first stream chunk (auto-reconnect: stream stale watchdog in 237s) · 7m · ↓ 510 tok ────────────────────── Load skill and overhaul brief 0442 ─
+☤ ❯ type to redirect this turn · Tab queues it for after
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☤ nemotron-3.5-lightning:... · 12.5K/1M · [░░░░░░░░░░] 1% · ◎ 44.3% · ● live 22m · ◷ 5.3s · ↑ 48 t/s · 8m · ⏱ 7m 13s · ~ (fix-shell-env)                                        enter interrupt · tab queue · ctrl+c stop

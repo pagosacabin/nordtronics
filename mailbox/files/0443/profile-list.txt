@@ -1,0 +1,10 @@
+
+ Profile          Model                        Gateway      Alias        Distribution
+ ───────────────    ───────────────────────────    ───────────    ───────────    ────────────────────
+  default         openrouter/nvidia/nemotron   running      —            —
+ ◆cronrunner      nvidia/nemotron-3.5-lightn   running      cronrunner   —
+  graphics        nvidia/nemotron-3.5-lightn   running      graphics     —
+  jobsearch       deepseek-flash               running      jobsearch    —
+  security-officer deepseek-flash               running      security-officer —
+  tim             nvidia/nemotron-3.5-lightn   running      tim          —
+

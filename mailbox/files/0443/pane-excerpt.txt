@@ -1,0 +1,2 @@
+── ⠋ ⏳ waiting on nvidia/nemotron-3.5-lightning:free — 63s waiting for the first stream chunk (auto-reconnect: stream stale watchdog in 237s) · 7m · ↓ 510 tok ────────────────────── Load skill and overhaul brief 0442 ─
+ ☤ nemotron-3.5-lightning:... · 12.5K/1M · [░░░░░░░░░░] 1% · ◎ 44.3% · ● live 22m · ◷ 5.3s · ↑ 48 t/s · 8m · ⏱ 7m 17s · ~ (fix-shell-env)                                        enter interrupt · tab queue · ctrl+c stop

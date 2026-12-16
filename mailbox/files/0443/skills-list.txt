@@ -1,0 +1,15 @@
+                               Installed Skills                               
+┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━┓
+┃ Name                ┃ Category             ┃ Source   ┃ Trust    ┃ Status  ┃
+┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━┩
+│ hermes-agent        │ autonomous-ai-agents │ builtin  │ builtin  │ enabled │
+│ design-md           │ creative             │ official │ official │ enabled │
+│ p5js                │ creative             │ local    │ local    │ enabled │
+│ pixel-art           │ creative             │ official │ official │ enabled │
+│ popular-web-designs │ creative             │ local    │ local    │ enabled │
+│ drawio-skill        │ graphics             │ local    │ local    │ enabled │
+│ graphics-seat-brief │ graphics             │ local    │ local    │ enabled │
+│ ui-ux-pro-max       │ graphics             │ local    │ local    │ enabled │
+└─────────────────────┴──────────────────────┴──────────┴──────────┴─────────┘
+2 hub-installed, 1 builtin, 5 local — 8 enabled, 0 disabled
+

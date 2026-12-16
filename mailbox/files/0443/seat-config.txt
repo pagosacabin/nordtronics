@@ -1,0 +1,35 @@
+model:
+  default: nvidia/nemotron-3.5-lightning:free
+  provider: openrouter
+voice:
+  voice_chat_mode: chained
+_config_version: 59
+plugins:
+  enabled:
+    - google
+    - hermes-mobile-app-connector
+    - weixin
+  disabled: []
+_default_plugins_installed:
+  - google
+  - hermes-mobile-app-connector
+  - qqbot
+  - weixin
+stt:
+  enabled: false
+tts:
+  provider: piper
+  piper:
+    voice: en_US-amy-medium
+approvals:
+  mode: smart
+fallback_providers:
+  - provider: deepseek
+    model: deepseek-flash
+telemetry:
+  shared_metrics:
+26:fallback_providers:
+27-  - provider: deepseek
+28-    model: deepseek-flash
+29-telemetry:
+30-  shared_metrics:

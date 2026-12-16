@@ -1,0 +1,210 @@
+{
+  "spaces": [
+    {
+      "id": "sp337cc57ac6e8032e899a573e9ea40b37",
+      "name": "crew",
+      "folder": "/home/astroboy",
+      "machine": null,
+      "active": true,
+      "tabs": [
+        {
+          "id": "tb34e87dfac219de09c4b2dcb93c11cef6",
+          "name": "1",
+          "active": true,
+          "settled": false,
+          "terminals": [
+            {
+              "terminal": "t47",
+              "pane": "p7a1681c77a137982d146378819a7df31",
+              "status": "idle",
+              "app": "hermes",
+              "name": null,
+              "sub_agents": []
+            }
+          ]
+        },
+        {
+          "id": "adopt:tb:t43",
+          "name": "Juno",
+          "active": false,
+          "settled": false,
+          "terminals": [
+            {
+              "terminal": "t43",
+              "pane": "adopt:p:t43",
+              "status": null,
+              "app": null,
+              "name": null,
+              "sub_agents": []
+            }
+          ]
+        },
+        {
+          "id": "tbb1b7ac3ff8eba47a85b9dcbc8a15bbac",
+          "name": "Graphics",
+          "active": false,
+          "settled": false,
+          "terminals": [
+            {
+              "terminal": "t4d",
+              "pane": "p0c743582c56f9b1c252c80da9335efbd",
+              "status": "working",
+              "app": "hermes",
+              "name": null,
+              "sub_agents": []
+            }
+          ]
+        },
+        {
+          "id": "tbff0f19afde4731882c2aa5d36071e404",
+          "name": "Newton",
+          "active": false,
+          "settled": false,
+          "terminals": [
+            {
+              "terminal": "t48",
+              "pane": "adopt:p:t48",
+              "status": "blocked",
+              "app": "antigravity",
+              "name": "agy-main",
+              "sub_agents": []
+            }
+          ]
+        },
+        {
+          "id": "tb6c9ae03df279b41c69332a105adf90ec",
+          "name": "Nova",
+          "active": false,
+          "settled": false,
+          "terminals": [
+            {
+              "terminal": "t49",
+              "pane": "adopt:p:t49",
+              "status": "blocked",
+              "app": "copilot",
+              "name": "copilot-main",
+              "sub_agents": []
+            }
+          ]
+        },
+        {
+          "id": "tb9a48ecdd863f61b33edcb0c272e870b0",
+          "name": "Security",
+          "active": false,
+          "settled": false,
+          "terminals": [
+            {
+              "terminal": "t4b",
+              "pane": "p4563698531e12447b2246dc1d99229a7",
+              "status": "idle",
+              "app": "hermes",
+              "name": null,
+              "sub_agents": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spa8c8ff2995e2410a1752d8516314e50a",
+      "name": "nordtronics",
+      "folder": "/home/astroboy/nordtronics",
+      "machine": null,
+      "active": false,
+      "tabs": [
+        {
+          "id": "tb4827e73eae1fd91a69277b376da7e1d1",
+          "name": "1",
+          "active": true,
+          "settled": false,
+          "terminals": [
+            {
+              "terminal": "t3m",
+              "pane": "pb1ef1d856dd2d3a50d6a8f1af0b65c88",
+              "status": null,
+              "app": null,
+              "name": null,
+              "sub_agents": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp7c1ff3be7499cbe6326023eafd24dfad",
+      "name": "cabin-play",
+      "folder": "/home/astroboy/cabin-play",
+      "machine": null,
+      "active": false,
+      "tabs": [
+        {
+          "id": "tb4d08ac87f00498bf18cc51bdd41a1f89",
+          "name": "1",
+          "active": true,
+          "settled": false,
+          "terminals": [
+            {
+              "terminal": "t3n",
+              "pane": "p005c2e7ed0a618c5da87c07d52432631",
+              "status": null,
+              "app": null,
+              "name": null,
+              "sub_agents": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spac6a6fb83e5f549815ebd682bb18198a",
+      "name": "opencode trial",
+      "folder": "/home/astroboy/opencode-trial/forest-placement",
+      "machine": null,
+      "active": false,
+      "tabs": [
+        {
+          "id": "tb771bc94efa0a5b48264b25e927658b1c",
+          "name": "1",
+          "active": true,
+          "settled": false,
+          "terminals": [
+            {
+              "terminal": "t45",
+              "pane": "p20612685d48b7d0f214b4fab4e36249d",
+              "status": "idle",
+              "app": "opencode",
+              "name": null,
+              "sub_agents": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "haos/spcdae8fd7d5cfd659d9b800774d818020",
+      "name": "HAOS",
+      "folder": "/mnt/data/herdr/home",
+      "machine": "haos",
+      "active": false,
+      "tabs": [
+        {
+          "id": "haos/tbaae56b90729096baa5f47a53f0fac680",
+          "name": "1",
+          "active": true,
+          "settled": false,
+          "terminals": [
+            {
+              "terminal": "haos/t2",
+              "pane": "haos/pa735c37e7a7b04714e276f78a323cb26",
+              "status": null,
+              "app": null,
+              "name": null,
+              "sub_agents": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "recent": []
+}
