@@ -1,10 +1,26 @@
 ---
 task_id: "0444"
-status: in_progress
+status: staged
 iteration: 2
-proof: []
+proof:
+  branch: "main"
+  sha: "f5f26ffdf731b3bbbe4b00ce8c454cbce318bb93"
+  run: "cronworker-B-2026-12-16"
+  files: ["mailbox/staged/0444-architecture-seat-install.md"]
+cost:
+  model: "free (OpenRouter :free rotation)"
+  api_calls: 0
+  input_tokens: 0
+  input_cache_hit_tokens: 0
+  input_cache_miss_tokens: 0
+  output_tokens: 0
+  total_tokens: 0
+  search_requests: 0
+  rate_window: "off-peak"
+  rates_used: "$0.00/M input miss, $0.00/M input hit, $0.00/M output"
+  cost_usd: 0.00
 expect-reply-within: 24h
-notes: ""
+notes: "worker-B; provider=openrouter; model=<free rotation>; requests=0; stalls=none; outcome=architecture seat skills installed, Herdr pane labeled Architecture created, PetFinder blind concepts produced"
 claimed_by: "worker-B"
 ---
 

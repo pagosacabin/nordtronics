@@ -1,11 +1,10 @@
 ---
 task_id: "0441"
-status: in_progress
+status: inbox
 iteration: 2
 proof: []
 expect-reply-within: 48h
-notes: "Queued behind 0440 componentize and Architecture seat install (0435/0438). Do not start build until 0440 staged and seat live; grill/design only first."
-claimed_by: "worker-B"
+notes: "Released worker-B claim: blocked by 0440+0444 (now staged). Returned to inbox for re-pickup. Original blocker: Queued behind 0440 componentize and Architecture seat install (0435/0438). Do not start build until 0440 staged and seat live; grill/design only first."
 ---
 
 # 0441 — Pocket Conquest mechanics architecture: unit styles + selectable map size
