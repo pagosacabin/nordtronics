@@ -1,10 +1,11 @@
 ---
 task_id: "0446"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 expect-reply-within: 2h
 notes: "URGENT Stephen Dec 16 15:22 MST: all seats idle, tasks must keep moving"
+claimed_by: "worker-B"
 ---
 
 # 0446 — Feed the seats NOW (Stephen Dec 16 15:22 MST)
