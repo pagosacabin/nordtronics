@@ -1,8 +1,12 @@
 ---
 task_id: "0450"
-status: inbox
+status: in_progress
 expect-reply-within: 6h
 depends-on: []
+iteration: 1
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-17T16:17:20+00:00"
+lease_until: "2026-12-17T17:47:20+00:00"
 ---
 
 # 0450 — 0449 rework: honest proof for protocol 1.7.0 adoption
