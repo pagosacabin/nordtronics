@@ -1,0 +1,23 @@
+Finding 3 walkthrough notes — Health check and API docs are open without a key
+Severity: MINOR
+Where: backend/api/api/app.py:67-71 (app setup), 92-107 (/healthz)
+
+Plain summary:
+The four /v1 routes are gated by X-API-Key, but two other kinds of endpoints
+stay open. First, /healthz needs no key and returns database status plus
+schema_version. Second, the app uses FastAPI defaults, so /docs, /redoc, and
+/openapi.json are publicly served and reveal the full API schema and route
+list. Probes confirmed /healthz, /docs, /openapi.json, and /redoc all return
+200 with no key.
+
+Why it matters:
+No telemetry data or state change is exposed here, so this is lower severity.
+It still gives an anonymous visitor internal detail (database availability,
+schema version) and a complete map of the API. The checklist asks for auth on
+every endpoint and nothing that reads state without a key.
+
+Suggested fix:
+Disable the automatic docs routes in production (set docs_url=None,
+redoc_url=None, openapi_url=None), or put them behind the key. Keep /healthz
+if ops needs it, but remove schema_version from the public body and/or restrict
+it to localhost or monitoring addresses at nginx.

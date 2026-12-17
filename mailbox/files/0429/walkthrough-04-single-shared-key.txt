@@ -1,0 +1,23 @@
+Finding 4 walkthrough notes — One shared key grants all access and is hard to revoke
+Severity: MINOR
+Where: backend/api/api/app.py:35-44; backend/api/api/config.py:34-35,65
+
+Plain summary:
+The gate checks one static shared secret loaded from the environment. Anyone
+holding that key can read every /v1 endpoint: all nodes, alerts, and readings.
+There are no per-client keys, no scopes, and no revocation list. To revoke
+access you must change WILDFIRE_API_KEY and restart the service, which cuts
+off every client at once — and that rotation procedure is not documented
+(see finding 2).
+
+Why it matters:
+The API is read-only, so the blast radius is limited to reading telemetry.
+Still, a leaked key cannot be revoked for just one client, and there is no way
+to audit which client used the key. The checklist asks for least privilege and
+revocable keys.
+
+Suggested fix:
+For a small v1 deployment this can be accepted with a documented rotation
+runbook. If more than one client will use the API, support a list of named
+keys (with enable/disable or expiry) so one client can be revoked without
+rotating everyone, and log a key identifier (not the key) per request.

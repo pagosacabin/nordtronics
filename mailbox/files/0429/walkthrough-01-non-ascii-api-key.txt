@@ -1,0 +1,27 @@
+Finding 1 walkthrough notes — Non-ASCII API key causes a server error
+Severity: MAJOR
+Where: backend/api/api/app.py:42
+
+Plain summary:
+The new API key check compares the key the caller sent with the server's key
+using Python's constant-time string comparison. That comparison does not accept
+non-ASCII characters. If someone sends an X-API-Key header containing a raw
+byte above 127 (for example 0xE4), the comparison raises a TypeError instead of
+returning "wrong key". The request fails with a generic HTTP 500 "internal
+error" and the server logs a full exception for every such request.
+
+Why it matters:
+Access is still denied, so this is not an auth bypass. But any anonymous caller
+can trigger server errors and fill the logs with stack traces by sending a
+malformed header. It is an input-validation bug in the new gate.
+
+What was verified:
+- TestClient request with header byte b"\xe4" returned 500
+  {"detail":"internal error"}.
+- secrets.compare_digest("ä", "test-key") raised TypeError in a direct probe.
+- Missing, wrong, and unconfigured keys correctly returned 401.
+
+Suggested fix:
+Compare bytes instead of text, for example
+secrets.compare_digest(key.encode("utf-8"), expected.encode("utf-8")), or reject
+non-ASCII key headers up front with a 401. Add one test for a non-ASCII header.

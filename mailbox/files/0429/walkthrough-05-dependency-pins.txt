@@ -1,0 +1,21 @@
+Finding 5 walkthrough notes — Dependencies are range-limited, not pinned
+Severity: MINOR
+Where: backend/api/requirements.txt:1-2
+
+Plain summary:
+The commit adds no new third-party package; the only new import is Python's
+standard-library secrets module (app.py:6). However, the API's requirement file
+lists fastapi>=0.110,<1.0 and uvicorn>=0.29,<1.0. Those are upper-bounded
+ranges, not exact versions, and there is no lock file or hash check. A fresh
+install can therefore pull a different patch or minor release than the one
+that was reviewed and tested.
+
+Why it matters:
+Range pins reduce the chance of a breaking major upgrade, but they do not make
+installs reproducible or protect against a compromised or changed package
+release. The checklist item is "dependencies pinned".
+
+Suggested fix:
+Pin exact versions in requirements.txt (for example fastapi==<reviewed
+version>, uvicorn==<reviewed version>), or add a lock file with hashes and
+install from it in DEPLOY.md. Re-check the pins when upgrading.

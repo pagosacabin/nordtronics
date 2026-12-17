@@ -1,0 +1,30 @@
+Finding 2 walkthrough notes — API key setup and rotation are not documented
+Severity: MAJOR
+Where: backend/api/wildfire-api.service:18-19; backend/DEPLOY.md at commit 9dfc091
+
+Plain summary:
+The new gate reads the shared key from the WILDFIRE_API_KEY environment
+variable and denies all /v1 requests when it is empty (fail closed). But the
+deployment files were not updated with the code change. The systemd unit still
+says "no secrets are required for the API" and its EnvironmentFile is marked
+optional, while DEPLOY.md never creates /etc/nordtronics/api.env, never tells
+the operator to set WILDFIRE_API_KEY, and its verification commands (lines 338
+and 340) call /v1/nodes without an X-API-Key header.
+
+The result: following the runbook as written leaves every /v1 endpoint
+returning 401. There is also no written procedure for rotating or revoking the
+key, and only one shared key exists for all clients.
+
+Why it matters:
+Fail closed is good, but the deployment path is broken and the secret has no
+documented provisioning, permissions, or rotation process. A rushed operator
+might work around it with a weak key or put the key somewhere unsafe.
+
+Suggested fix:
+Document creating a root-owned /etc/nordtronics/api.env with WILDFIRE_API_KEY,
+update the unit comment, update DEPLOY.md verification curls to send
+X-API-Key, and document a rotation/revocation procedure. Consider allowing two
+valid keys briefly during rotation.
+
+Evidence: backend/api/api/config.py:34-35,65; backend/api/api/app.py:41-43;
+backend/api/wildfire-api.service:18-19; DEPLOY.md (9dfc091):318-340.
