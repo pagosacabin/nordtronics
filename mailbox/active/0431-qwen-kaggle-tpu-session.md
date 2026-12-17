@@ -35,3 +35,13 @@ Stephen completed Kaggle Persona identity verification Dec 15, 2026 (screenshot 
 
 ## Reply format
 Staged reply: model, measurements, verdict.
+
+## Work update (2026-12-17 11:36 MST)
+
+- Fixed kernel metadata: `kernel_type` changed from `script` to `notebook` and `code_file` changed from `qwen_tpu_0431.py` to `qwen_tpu_0431.ipynb` in `mailbox/files/0431/kernel-metadata.json`. The notebook JSON validated (1 cell).
+- Added `KAGGLE_API_TOKEN` to `/home/astroboy/.hermes/profiles/cronrunner/.env` so cronrunner can authenticate without exposing the value.
+- Deleted the old ERROR kernel and pushed fresh notebook kernel version 1 with accelerator `TpuV5E8`: `kaggle kernels push -p mailbox/files/0431 --accelerator TpuV5E8`.
+- Verified in `kaggle kernels list --user stephennordlund`: `stephennordlund/qwen-tpu-0431` present (lastRunTime 2026-12-17 18:29:05.907000 UTC). `kaggle kernels status` reports `KernelWorkerStatus.QUEUED`.
+- Raw proof: `mailbox/files/0431/fix-proof-dec17.txt`.
+- Timing metric: filed 2026-12-15 13:27:14 -0700 (commit 5abf608); pickup 2026-12-15 14:00:21 -0700 (commit 863b0b0); pickup latency 0:33:07; work duration 1 day 21:35:27 (as of 2026-12-17 11:35:48 -0700); stall time 1 day 19:35:15 total (stall1 1 day 7:42:37, stall2 11:52:38); provider/model Hermes deepseek/deepseek-flash, kernel Qwen/Qwen2.5-32B-Instruct on Kaggle TPU v5e-8; requests not visible; outcome metadata fixed, kernel queued, no tok/s yet.
+- Blocker: kernel still `KernelWorkerStatus.QUEUED`; tok/s and quality vs 0425 (1.5B FAIL) not yet measured.

@@ -1,9 +1,9 @@
 {
   "id": "stephennordlund/qwen-tpu-0431",
   "title": "qwen-tpu-0431",
-  "code_file": "qwen_tpu_0431.py",
+  "code_file": "qwen_tpu_0431.ipynb",
   "language": "python",
-  "kernel_type": "script",
+  "kernel_type": "notebook",
   "is_private": true,
   "enable_gpu": false,
   "enable_tpu": true,

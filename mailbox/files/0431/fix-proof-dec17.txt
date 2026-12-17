@@ -1,0 +1,39 @@
+0431 fix proof — generated 2026-12-17T11:36:24-07:00
+
+=== kernel-metadata.json (post-fix) ===
+{
+  "id": "stephennordlund/qwen-tpu-0431",
+  "title": "qwen-tpu-0431",
+  "code_file": "qwen_tpu_0431.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": true,
+  "enable_internet": true,
+  "accelerator": "TPU v5e-8",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}
+
+=== kaggle kernels list --user stephennordlund ===
+ref                                 title               author            lastRunTime                 totalVotes  
+----------------------------------  ------------------  ----------------  --------------------------  ----------  
+stephennordlund/qwen-gpu-0425       qwen-gpu-0425       Stephen Nordlund  2026-12-15 19:56:29.017000           0  
+stephennordlund/pc-mirror-sim-0415  PC Mirror Sim 0415  Stephen Nordlund  2026-12-14 16:37:13.877000           0  
+stephennordlund/qwen-tpu-0431       qwen-tpu-0431       Stephen Nordlund  2026-12-17 18:29:05.907000           0  
+                                    [Private Notebook]                    2010-04-01 00:00:00                  0  
+
+=== kaggle kernels status stephennordlund/qwen-tpu-0431 ===
+stephennordlund/qwen-tpu-0431 has status "KernelWorkerStatus.QUEUED"
+
+=== timing metrics ===
+filed: 2026-12-15 13:27:14 -0700 (commit 5abf608)
+pickup: 2026-12-15 14:00:21 -0700 (commit 863b0b0)
+pickup_latency: 0:33:07
+work_duration: 1 day, 21:35:27 (as of 2026-12-17 11:35:48 -0700)
+stall: 1 day, 19:35:15 total (stall1 1 day 7:42:37, stall2 11:52:38)
+provider_model: Hermes deepseek/deepseek-flash; kernel Qwen/Qwen2.5-32B-Instruct on Kaggle TPU v5e-8
+requests: not visible
+outcome: metadata fixed (notebook), credentials added to cronrunner .env, kernel pushed, status QUEUED; no tok/s yet
