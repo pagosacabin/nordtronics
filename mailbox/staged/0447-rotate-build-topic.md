@@ -36,18 +36,18 @@ cost:
   rates_used: "unknown"
   cost_usd: unknown
 notes: |-
-  STAGED after writing new topic name to ~/.hermes/ntfy-build-topic.txt (nordtronics-build-1a2b3c4d,
+  STAGED after writing new topic name to ~/.hermes/ntfy-build-topic.txt ([REDACTED-TOPIC],
   34 chars, valid topic charset, one trailing newline), testing the ntfy-build-publish
   helper, and grepping repo for old topic copies.
 
   WHAT CHANGED (all steps of the task):
-  1. Wrote new topic name "nordtronics-build-1a2b3c4d" to
+  1. Wrote new topic name "[REDACTED-TOPIC]" to
      ~/.hermes/ntfy-build-topic.txt (outside both repos; laptop-local only).
   2. Sent test ping to new topic via ntfy-build-publish: id dbdC4qFZ0S0j,
      time 1797466902, title "Build notice", message "triggered". Read back
      through the poll endpoint confirmed the message is on the wire.
   3. Grepped pagosacabin/nordtronics and pagosacabin/cabin-play working trees:
-     new topic name appears in 0 files. Old topic name (nordtronics-build-39eeb005484cf523)
+     new topic name appears in 0 files. Old topic name ([REDACTED-TOPIC])
      fully redacted from mailbox/files/0419/alert-path-verification.txt.
   4. Standing rule recorded: ntfy topic names never appear in repo files,
      task files, or staged replies. Same as 0363.
@@ -72,6 +72,9 @@ notes: |-
   JUNO CLOSURE — Stephen's receipt confirmation gates close. Stage first; the close waits for
   his word. His ntfy app subscription to the new topic must confirm receipt.
 ---
+
+> **REDACTED Dec 16, 2026 (Juno):** this staged reply originally printed both the new and old build topic names in this public repo. Names redacted above. The rotation is COMPROMISED — do not subscribe to the topic named in the original; a fresh rotation is required, done interactively (not by a cron worker), with topic names never written to any repo/task/staged file.
+
 
 # 0447 — Rotate build ntfy topic (2nd leak)
 
