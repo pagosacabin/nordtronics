@@ -1,0 +1,20 @@
+--- a/skills/skills/handoff-mailbox/SKILL.md
++++ b/skills/skills/handoff-mailbox/SKILL.md
+@@ -474,6 +474,17 @@
+ second profile". Read a pane's recorded work with `hc read <t>`; that scrollback is better evidence
+ than a screenshot because it carries its own timestamps.
+ 
++⛔ **`hc exec` takes ONE shell command, not a terminal address — it is not how you talk to a pane.**
++`hc exec 't4f' 'echo hello'` tries to run a program named `t4f` on the herdr-core server and fails
++with `cannot start t4f: No such file or directory (os error 2)` (the same for `t4d`). Use the pane
++commands instead: `hc ls` (discover addresses), `hc get <t>` (foreground/status), `hc read <t>`
++(terminal screen), `hc send <t> '<text>'` (`--wait` waits for the turn to finish), `hc wait <t>`,
++`hc keys <t> enter|esc|ctrl+c`. The cronrunner's environment checks: `hc` is
++`/home/astroboy/.local/bin/hc` (herdr-core); the socket is `/run/user/1000/herdr-core/default.sock`
++(owner `astroboy`, mode 700 dir); the crontab PATH includes `~/.local/bin`; `cronrunner` has the
++`terminal` toolset and HOME resolves to `/home/astroboy`. `hc ls` and `hc send` work from
++`hermes -p cronrunner -z` — verify first, then drive the seat.
++
+ ✅ **Read the verdict by structure, not by substring, and never trust a match that could be your own prompt.** Two traps bite together: the pane renders every line inside a box, so `^\s*Verdict: (SHIP|FIX)\s*$` never matches (`... Verdict: SHIP   ┃`) and a naive loop runs to its iteration cap; and the replayed scrollback still holds the *previous* pass's verdict, plus the review request you typed quoted the words "Verdict: SHIP" itself. Extract it as: take everything after the last occurrence of a unique marker from your prompt, strip `┃`/`│` from each line, and accept only a line whose stripped text **starts with** `Verdict:`. Same rule for the findings — read the numbered block above the verdict line rather than grepping for a keyword.
+ 
+ ✅ **A prompt that asks for `hc keys t17 enter` approvals must re-read the pane before each key press.** The approval dialog reappears once per tool call (a review pass took three), and the sequence is: `hc read` → if `Do you want to run this command` / `❯ 1. Yes` then `hc keys t17 enter` → `hc wait` → repeat. Sending several Enters blind approves the wrong thing or none, and `hc wait` returns immediately on every status flip, so a loop keyed on `wait` alone spins without progress.
