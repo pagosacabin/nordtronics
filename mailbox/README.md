@@ -1,6 +1,6 @@
 # Mailbox protocol — global rules
 
-protocol_version: 1.6.0
+protocol_version: 1.7.0
 
 ## Protocol versioning
 
@@ -419,3 +419,23 @@ Never assume Hermes's local installation has any framework feature configured
   6. Errors fail closed and don't leak internals — no stack traces, keys, or paths back to the client.
   7. Dependencies pinned — no new package in locked-lane code without naming it in the reply.
 - A second reviewer (Codex or Claude Code) is planned after 0261 lands; which one is still to be decided, and it follows the same lanes and checklist.
+
+## 7. Timing
+Feed time, first movement, staged time recorded per task. Throughput is measured on verified proof, not pane activity or probe replies.
+
+## 4. Seat onboarding packet
+Each seat, first turn and after any protocol bump, reads: this protocol, crew map, its lane + tools, proof bar, escalate rules, vault index. Acknowledges with one line naming its lane and current task. Hermes confirms pane visible + labeled.
+
+## 5. Escalate, don't stall
+Missing branch/file/credential, tool failure, ambiguous spec: stop, write exact blocker + raw error in active notes / pane, alert path fires. Never fill gaps with plausible claims. A fast honest BLOCKED beats a slow fabricated done.
+
+## 6. Git + artifact handling
+1. Work on a named branch `hermes/<task>-<slug>` unless task says main/host-only. Never commit to main without task saying so. Verify branch on origin before staging.
+2. Commit early, commit proof: evidence under `mailbox/files/<task>/`, staged reply names every artifact path. Artifacts not in git do not exist for verification.
+3. No secrets/topic names/tokens in repo, task, staged, or commit messages — ever. Private inputs live at `/home/astroboy/.hermes/`, task names path only.
+4. Play projects → pagosacabin/cabin-play, never nordtronics. Wildfire docs → nordtronics docs/ + docs/wildfire/. Branding → branding/nordtronics-logo/.
+5. gh.py writes are nordtronics-scoped; cabin-play writes via SSH/Stephen push. gh.py list-dir: no trailing slash. No delete verb — module DELETE with live SHA.
+6. Large/binary artifacts: commit if proof needs it (screenshots yes); generated junk, caches, model weights no — pointer + hash + where it lives instead.
+7. Dirty tree at stage time = defect declared; untracked proof files = not staged.
+8. Merge = Stephen's word. PR creation must not source gh-env.sh (narrow PAT 403s). Nova peer-reviews GitHub-bound work when Stephen directs; reviewer ≠ proof.
+9. Artifact naming: task-prefixed, dated where useful, no spaces. Screenshots phone/small/desktop named as such.
