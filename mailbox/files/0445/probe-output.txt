@@ -1,0 +1,31 @@
+warning: You appear to have cloned an empty repository.
+=== fixture: 9001 depends-on [9998, 9999]; 9998 staged, 9999 missing ===
+
+=== C) mailbox-changed.sh with ONLY the blocked task in inbox ===
+ACTION: complete the protocol-update task in mailbox/inbox/ before any other task, then run: mailbox-protocol-check.py --record
+GATE: unchanged (main == origin/main, HEAD on main, mailbox clean) [2026-12-17T10:54:41Z]
+{"wakeAgent": false}
+
+=== C2) control: add the unblocked task back -> must wake ===
+ACTION: complete the protocol-update task in mailbox/inbox/ before any other task, then run: mailbox-protocol-check.py --record
+GATE: mailbox changed -> inbox-non-empty [2026-12-17T10:54:42Z]
+{"wakeAgent": true, "context": {"mailbox_changed": true, "reasons": "inbox-non-empty"}}
+
+=== A) claim_task.sh: must skip 9001 and claim 9002 ===
+[claim_task] depends-on unmet; skipping 9001-blocked.md (needs: 9998 9999 )
+mailbox/active/9002-free.md
+exit=0  claimed=c952854 Claim 9002-free -> mailbox/active/ (probe)
+active/: 9002-free.md 
+inbox/ left: 9001-blocked.md 
+
+=== B) mailbox-transition.py --mode claim 9001 (depends-on unmet) ===
+blocked: 9001 depends-on unmet: 9999 (not in mailbox/staged/ or mailbox/archive/) — leaving in inbox
+exit=5
+9001 still in inbox: yes
+
+=== D) control: 9999 lands in staged/ -> 9001 claim allowed ===
+claim 9001: mailbox/inbox/9001-blocked.md -> mailbox/active/9001-blocked.md
+  status=in_progress iteration=1 worker=probe
+  claimed_at=2026-12-17T10:54:42+00:00 lease_until=2026-12-17T12:24:42+00:00
+  sentinel: mailbox/active/.resume-needed
+exit=0

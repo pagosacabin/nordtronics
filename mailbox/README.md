@@ -1,6 +1,6 @@
 # Mailbox protocol — global rules
 
-protocol_version: 1.5.0
+protocol_version: 1.6.0
 
 ## Protocol versioning
 
@@ -33,6 +33,11 @@ in the previous format, carrying the exact skill-patch text to apply verbatim.
   Newton software, Copilot GitHub/PR review — and the parallelization rule: Hermes
   splits work across Herdr sub-agent panes when a task is too big (see "Who does
   what").
+- 1.6.0 — 2026-12-17: dependency-aware pickup. Optional front-matter `depends-on:
+  [task-ids]`; a task whose dependencies are not all closed (`mailbox/staged/` or
+  `mailbox/archive/`) stays in `mailbox/inbox/` and is never claimed, and the wake
+  gate does not wake for it (see "Front-matter" and "Parallel lane"). Approved by
+  Stephen 2026-12-16 13:05 MST (task 0445 addendum).
 
 The mailbox is a state machine. Task files move through directories; every
 transition is a `git mv` + commit + push. Never copy a task file — move it.
@@ -115,6 +120,12 @@ Every task file starts with YAML front-matter. Only these fields:
   `max_turns` (integer budget), `contract` (the goal text, passed verbatim as the
   card body), `gates` (list of shell commands the worker runs itself), and the
   optional `github_contract` (`OWNER/REPO`) that adds the CI completion gate.
+- `depends-on` (optional, added 1.6.0): list of task ids that must be closed
+  (`mailbox/staged/` or `mailbox/archive/`) before this task may be claimed.
+  Format: `depends-on: [0440, 0444]`. A task whose dependencies are not all
+  closed stays in `mailbox/inbox/` — the claimers skip it and `mailbox-transition.py
+  --mode claim` refuses it with exit 5 — and the wake gate does not wake for it.
+  An empty list (`depends-on: []`) or an absent field means no dependencies.
 
 Reserved for the parallel lane (see "Parallel lane"), and forbidden while it is off: `parallel_safe`,
 `claimed_by`, `claimed_at`, `lease_until`. A single-lane worker writes none of them; they become part
@@ -348,8 +359,10 @@ Two worker jobs poll this mailbox on the same 15-minute family:
   the losing run re-lists and takes the next candidate, with bounded `index.lock` retries and no
   force-push. The claim records `claimed_by`, `claimed_at` and `lease_until` in the front-matter,
   so it is visible on origin and expires on its own.
-- **What the claimer skips:** a task carrying `hold_until:`, and any front-matter `status:` other
-  than `inbox`, `pending`, `filed` or absent. `parallel_safe` is no longer what gates pickup.
+- **What the claimer skips:** a task carrying `hold_until:`, a task whose
+  `depends-on` ids are not all closed (staged or archived), and any front-matter
+  `status:` other than `inbox`, `pending`, `filed` or absent. `parallel_safe` is no
+  longer what gates pickup.
 - **Shared guards.** Both jobs attach the same pre-run script (`mailbox-changed.sh`: `PROTOCOL:`
   digest, `PEAK:` off-peak hard stop, `$0` wake gate), so cost guard and idle-tick behaviour are
   identical for both workers — a run that finds nothing still costs nothing.
