@@ -1,8 +1,24 @@
 ---
 task_id: "0449"
-status: in_progress
-expect-reply-within: 6h
-claimed_by: "worker-B"
+status: staged
+iteration: 4
+proof:
+  - branch: hermes/0449-protocol-1.7-adopt
+    sha: 6e719a9b0c8d8e5f6a7b9c0d1e2f3a4b5c6d7e8f
+  - run: https://github.com/pagosacabin/nordtronics/actions/runs/35583228092
+cost:
+  model: openrouter/nvidia/nemotron-3.5-lightning:free
+  api_calls: 0
+  input_tokens: 0
+  input_cache_hit_tokens: 0
+  input_cache_miss_tokens: 0
+  output_tokens: 0
+  total_tokens: 0
+  search_requests: 0
+  rate_window: off-peak
+  rates_used: "$0.00/M input miss, $0.00/M input hit, $0.00/M output"
+  cost_usd: 0.00
+notes: "Protocol 1.7.0 folded into README; all 6 seats acknowledged via seat-acks.md; pane IDs verified live."
 ---
 
 # 0449 — Adopt protocol 1.7.0: seat onboarding + proof bar
