@@ -1,0 +1,58 @@
+[{"stream_name":"stderr","time":5.753170995,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5.753271503,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":6.230355899,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":6.230404967,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":8.185877569,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":8.19617756,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":8.197312377,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbformat/reader.py\", line 19, in parse_json\n"}
+,{"stream_name":"stderr","time":8.19753457,"data":"    nb_dict = json.loads(s, **kwargs)\n"}
+,{"stream_name":"stderr","time":8.197665388,"data":"  File \"/usr/lib/python3.13/json/__init__.py\", line 352, in loads\n"}
+,{"stream_name":"stderr","time":8.197678435,"data":"    return _default_decoder.decode(s)\n"}
+,{"stream_name":"stderr","time":8.197682953,"data":"           ~~~~~~~~~~~~~~~~~~~~~~~^^^\n"}
+,{"stream_name":"stderr","time":8.197687406,"data":"  File \"/usr/lib/python3.13/json/decoder.py\", line 345, in decode\n"}
+,{"stream_name":"stderr","time":8.197692194,"data":"    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n"}
+,{"stream_name":"stderr","time":8.19769703,"data":"               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":8.197832273,"data":"  File \"/usr/lib/python3.13/json/decoder.py\", line 363, in raw_decode\n"}
+,{"stream_name":"stderr","time":8.197840796,"data":"    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\n"}
+,{"stream_name":"stderr","time":8.197883155,"data":"json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"}
+,{"stream_name":"stderr","time":8.198040218,"data":"\n"}
+,{"stream_name":"stderr","time":8.198048117,"data":"The above exception was the direct cause of the following exception:\n"}
+,{"stream_name":"stderr","time":8.19805304,"data":"\n"}
+,{"stream_name":"stderr","time":8.198057481,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":8.200304152,"data":"  File \"/usr/local/bin/jupyter-nbconvert\", line 10, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":8.200401576,"data":"    sys.exit(main())\n"}
+,{"stream_name":"stderr","time":8.200438073,"data":"             ~~~~^^\n"}
+,{"stream_name":"stderr","time":8.200444179,"data":"  File \"/usr/local/lib/python3.13/dist-packages/jupyter_core/application.py\", line 284, in launch_instance\n"}
+,{"stream_name":"stderr","time":8.200449614,"data":"    super().launch_instance(argv=argv, **kwargs)\n"}
+,{"stream_name":"stderr","time":8.200454453,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":8.200536167,"data":"  File \"/usr/local/lib/python3.13/dist-packages/traitlets/config/application.py\", line 1080, in launch_instance\n"}
+,{"stream_name":"stderr","time":8.200544164,"data":"    app.start()\n"}
+,{"stream_name":"stderr","time":8.200629689,"data":"    ~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":8.200637017,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbconvert/nbconvertapp.py\", line 369, in start\n"}
+,{"stream_name":"stderr","time":8.200641897,"data":"    self.convert_notebooks()\n"}
+,{"stream_name":"stderr","time":8.200647362,"data":"    ~~~~~~~~~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":8.200736653,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbconvert/nbconvertapp.py\", line 541, in convert_notebooks\n"}
+,{"stream_name":"stderr","time":8.200746211,"data":"    self.convert_single_notebook(notebook_filename)\n"}
+,{"stream_name":"stderr","time":8.20075126,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":8.200973359,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbconvert/nbconvertapp.py\", line 506, in convert_single_notebook\n"}
+,{"stream_name":"stderr","time":8.200982607,"data":"    output, resources = self.export_single_notebook(notebook_filename, resources, input_buffer=input_buffer)\n"}
+,{"stream_name":"stderr","time":8.200988235,"data":"                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":8.200993372,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbconvert/nbconvertapp.py\", line 435, in export_single_notebook\n"}
+,{"stream_name":"stderr","time":8.200998586,"data":"    output, resources = self.exporter.from_filename(notebook_filename, resources=resources)\n"}
+,{"stream_name":"stderr","time":8.201003619,"data":"                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":8.201008586,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbconvert/exporters/exporter.py\", line 190, in from_filename\n"}
+,{"stream_name":"stderr","time":8.20101369,"data":"    return self.from_file(f, resources=resources, **kw)\n"}
+,{"stream_name":"stderr","time":8.201018529,"data":"           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":8.201337607,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbconvert/exporters/exporter.py\", line 208, in from_file\n"}
+,{"stream_name":"stderr","time":8.201427682,"data":"    return self.from_notebook_node(nbformat.read(file_stream, as_version=4), resources=resources, **kw)\n"}
+,{"stream_name":"stderr","time":8.201435202,"data":"                                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":8.201440282,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbformat/__init__.py\", line 174, in read\n"}
+,{"stream_name":"stderr","time":8.201445475,"data":"    return reads(buf, as_version, capture_validation_error, **kwargs)\n"}
+,{"stream_name":"stderr","time":8.201450323,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbformat/__init__.py\", line 92, in reads\n"}
+,{"stream_name":"stderr","time":8.201455356,"data":"    nb = reader.reads(s, **kwargs)\n"}
+,{"stream_name":"stderr","time":8.201460056,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbformat/reader.py\", line 75, in reads\n"}
+,{"stream_name":"stderr","time":8.201465157,"data":"    nb_dict = parse_json(s, **kwargs)\n"}
+,{"stream_name":"stderr","time":8.201469818,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbformat/reader.py\", line 25, in parse_json\n"}
+,{"stream_name":"stderr","time":8.201474822,"data":"    raise NotJSONError(message) from e\n"}
+,{"stream_name":"stderr","time":8.20174528,"data":"nbformat.reader.NotJSONError: Notebook does not appear to be JSON: 'import time, json, traceback\\nprint(\"pr...\n"}
+]
