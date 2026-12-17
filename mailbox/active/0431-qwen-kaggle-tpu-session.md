@@ -10,6 +10,7 @@ notes: "Parked pending Kaggle queue (worker-B resume 2026-12-15 14:15 MST): kern
   Tick 2026-12-16 19:50-19:53 UTC: polled kaggle kernels status stephennordlund/qwen-tpu-0431 twice plus three 60s-apart polls (19:50:33, 19:51:34, 19:52:35 UTC) - still KernelWorkerStatus.QUEUED, kaggle kernels output empty, no log. Task unchanged; nothing staged; external queue only.
   Tick 2026-12-16 22:30-22:32 UTC: polled kaggle kernels status stephennordlund/qwen-tpu-0431 - still KernelWorkerStatus.QUEUED, kaggle kernels output empty, no log. Task unchanged; nothing staged; external queue only. (0446/0440/0445 claimed elsewhere this run; see report.)
   Tick 2026-12-16 17:45 MST (00:45 UTC): polled kaggle kernels status stephennordlund/qwen-tpu-0431 3x 55s apart - still KernelWorkerStatus.QUEUED, kaggle kernels output empty, no log. Kernel queued since 2026-12-15 21:01 UTC (~27h): external TPU queue, no measured numbers possible. Task unchanged; nothing staged.
+  Tick 2026-12-16 22:10 MST (05:10 UTC): kernel status changed from QUEUED to KernelWorkerStatus.CANCEL_ACKNOWLEDGED (cancelled while queued; kaggle kernels output still empty, no log). Re-pushed mailbox/files/0431 as kernel version 2 (kaggle kernels push ok, private, TPU v5e-8) and status is KernelWorkerStatus.QUEUED again. No measured numbers yet; nothing staged; still external queue only.
 "
 claimed_by: "worker-B"
 ---
