@@ -1,7 +1,8 @@
 ---
 task_id: "0449"
-status: inbox
+status: in_progress
 expect-reply-within: 6h
+claimed_by: "worker-B"
 ---
 
 # 0449 — Adopt protocol 1.7.0: seat onboarding + proof bar
