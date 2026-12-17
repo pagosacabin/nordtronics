@@ -1,10 +1,11 @@
 ---
 task_id: "0447"
-status: inbox
-iteration: 1
+status: in_progress
+iteration: 2
 proof: []
 expect-reply-within: 6h
 notes: "Stephen Dec 16 17:12 MST rotate build topic again"
+claimed_by: "worker-B"
 ---
 
 # 0447 — Rotate build ntfy topic (2nd leak)
