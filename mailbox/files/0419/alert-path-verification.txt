@@ -4,7 +4,7 @@
 Amendment Requirement:
 ----------------------
 "when a cron run surfaces a question/blocker in its Inbox thread, also fire an
-ntfy ping (existing task topic via VPS script) naming the job and thread, so
+ntfy ping (existing task topic [REDACTED] VPS script) naming the job and thread, so
 Stephen knows to go answer it. Verify with one test question end to end:
 thread appears, phone pings, reply continues session.
 Either alert path satisfies Stephen (Dec 14): ntfy phone ping, or a mailbox
@@ -14,7 +14,7 @@ prove end to end; both is fine."
 Path 1: Ntfy Phone Ping (VERIFIED)
 -----------------------------------
 Script: mailbox/files/0363/ntfy-build-publish
-Topic file: ~/.hermes/ntfy-build-topic.txt (exists, 35 bytes)
+Topic [REDACTED]: ~/.hermes/ntfy-build-topic.txt (exists, 35 bytes)
 
 Test execution:
 $ bash /home/astroboy/nordtronics/mailbox/files/0363/ntfy-build-publish \
