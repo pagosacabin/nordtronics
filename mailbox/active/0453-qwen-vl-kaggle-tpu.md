@@ -2,6 +2,7 @@
 status: in_progress
 expect-reply-within: 8h
 claimed_by: "worker-B"
+iteration: 1
 ---
 # 0453 — Qwen3-VL graphics spike on Kaggle GPU/TPU + TPU status
 
