@@ -176,16 +176,19 @@ opacity: 0; pointer-events: none; z-index: 1;
 .tile[data-terrain="castle-red"]  { background-image: url("wow-tiles/castle-red.webp");  }
 .tile[data-terrain="fog"]         { background-image: url("wow-tiles/fog.webp");         }
 
-/* Fog overlay - 50% opacity, covers entire board */
+/* Fog overlay — real texture at 50% opacity */
 .fog-overlay {
-position: absolute; inset: 0;
-background: var(--fog-color);
-pointer-events: none;
-z-index: 5;
-opacity: 0;
-transition: opacity 0.3s ease;
+  position: absolute; inset: 0;
+  background-image: url("wow-tiles/fog.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+  transition: opacity 0.3s ease;
 }
-.fog-overlay.active { opacity: 1; }
+.fog-overlay.active { opacity: 0.5 !important; }
 
 /* Tile highlight */
 .tile-highlight {
