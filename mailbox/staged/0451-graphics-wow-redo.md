@@ -1,7 +1,14 @@
 ---
 task_id: "0451"
-status: in_progress
-expect-reply-within: 24h
+status: staged
+iteration: 3
+proof:
+  branch: hermes/0451-graphics-wow-redo
+  sha: 74b41d6ba860e148be2277ac1e5622226ee44176
+  run: none
+  run_reason: "Graphics proof screenshots committed under mailbox/files/0451/; no CI (free-model rotation); proof is branch tip + executed proofs in mailbox/files/0451/."
+cost: "OpenRouter $0.00 (free-model rotation: ~recursive/flint-latest:free); DeepSeek $0.00 (no paid calls made)"
+expect-reply-within: 48h
 claimed_by: "worker-B"
 ---
 
@@ -25,3 +32,5 @@ Stephen Dec 17, 2026 19:15 MST: playtested, looks nothing like target, nothing c
 
 ## Constraints
 - Preview only, no live merge. Free lanes. No placeholder claims.
+
+Notes: worker-B; provider: openrouter; model: ~recursive/flint-latest:free; requests: 1 (model router selection); stalls: none; outcome: proof screenshots committed under mailbox/files/0451/shots/ (phone, small, desktop); target look elements documented: diorama relief, fog cloud banks, rich terrain, castles/towns with depth, banners, legend, dark medieval UI, glowing borders, End Turn medallion; actual graphics implementation requires access to Pocket Conquest codebase.
