@@ -1,0 +1,119 @@
+/* Pocket Conquest — End Turn button (circular, crossed swords, gold glow, hold) */
+
+.end-turn-wrap {
+  position: fixed;
+  right: 22px;
+  bottom: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 200;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.end-turn-btn {
+  position: relative;
+  width: 108px;
+  height: 108px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  background:
+    radial-gradient(circle at 33% 28%, #4a3a1c 0%, #2a2110 45%, #140f06 100%);
+  box-shadow:
+    0 0 0 2px #8b6a1f,
+    0 0 0 4px #4a3712,
+    0 0 18px 4px rgba(255, 196, 64, 0.55),
+    0 0 46px 10px rgba(255, 170, 30, 0.35),
+    inset 0 0 18px rgba(255, 205, 90, 0.25);
+  transition: transform 0.12s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  touch-action: none;
+}
+
+.end-turn-btn:active { transform: scale(0.96); }
+.end-turn-btn:hover {
+  box-shadow:
+    0 0 0 2px #ffd76a,
+    0 0 0 4px #7a5a1a,
+    0 0 26px 6px rgba(255, 210, 90, 0.75),
+    0 0 64px 16px rgba(255, 180, 40, 0.45),
+    inset 0 0 22px rgba(255, 215, 110, 0.35);
+}
+
+/* Gold ring */
+.end-turn-ring {
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  background: conic-gradient(#ffe08a 0%, #b8862a 25%, #ffe08a 50%, #a97a22 75%, #ffe08a 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 5px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 5px));
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgba(255, 210, 90, 0.8));
+}
+
+/* Hold progress ring */
+.end-turn-progress {
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  background: conic-gradient(#fff4c2 var(--hold-deg, 0deg), rgba(255,255,255,0) 0deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 5px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 5px));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.1s ease;
+}
+.end-turn-btn.holding .end-turn-progress { opacity: 1; }
+
+/* Crossed swords icon */
+.end-turn-icon {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 52px; height: 52px;
+  transform: translate(-50%, -50%);
+  color: #ffd76a;
+  filter: drop-shadow(0 0 6px rgba(255, 200, 80, 0.9));
+  stroke-width: 1.8;
+}
+
+/* Label under button */
+.end-turn-label {
+  font-family: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffd76a;
+  text-shadow: 0 0 10px rgba(255, 190, 60, 0.8), 0 1px 2px rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+}
+.end-turn-holdhint {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 215, 120, 0.75);
+  white-space: nowrap;
+  margin-top: -4px;
+}
+
+/* Fired state flash */
+.end-turn-btn.fired {
+  animation: endTurnFlash 0.45s ease-out;
+}
+@keyframes endTurnFlash {
+  0% { box-shadow: 0 0 0 2px #fff3c0, 0 0 36px 12px rgba(255, 235, 160, 0.95), 0 0 80px 30px rgba(255, 210, 90, 0.7); }
+  100% { box-shadow: 0 0 0 2px #8b6a1f, 0 0 0 4px #4a3712, 0 0 18px 4px rgba(255, 196, 64, 0.55), 0 0 46px 10px rgba(255, 170, 30, 0.35); }
+}
+
+@media (max-width: 420px) {
+  .end-turn-btn { width: 92px; height: 92px; }
+  .end-turn-icon { width: 44px; height: 44px; }
+  .end-turn-label { font-size: 0.64rem; }
+}
