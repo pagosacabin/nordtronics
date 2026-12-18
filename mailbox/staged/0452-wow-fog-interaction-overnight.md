@@ -1,6 +1,6 @@
 ---
 task_id: "0452"
-status: in_progress
+status: staged
 filed_by: Juno
 filed_at: "2026-12-17T22:00-07:00"
 priority: urgent-overnight
