@@ -94,21 +94,31 @@ function applyTransform(animate = false) {
 
 function constrainTransform() {
   const vRect = viewport.getBoundingClientRect();
-  const sRect = stage.getBoundingClientRect();
+  const grid = document.getElementById('boardGrid');
+  const gRect = grid.getBoundingClientRect();
 
-  const boardW = sRect.width * scale;
-  const boardH = sRect.height * scale;
+  // Board dimensions are the grid size * scale
+  const boardW = gRect.width * scale;
+  const boardH = gRect.height * scale;
 
-  if (scale <= 1) {
-    const maxTx = (vRect.width - boardW) / 2;
-    const maxTy = (vRect.height - boardH) / 2;
-    tx = clamp(tx, maxTx, -maxTx);
-    ty = clamp(ty, maxTy, -maxTy);
-  } else {
+  // Allow panning if board is larger than viewport in either dimension
+  const canPanX = boardW > vRect.width;
+  const canPanY = boardH > vRect.height;
+
+  if (canPanX) {
     const maxTx = (boardW - vRect.width) / 2;
-    const maxTy = (boardH - vRect.height) / 2;
     tx = clamp(tx, -maxTx, maxTx);
+  } else {
+    const maxTx = (vRect.width - boardW) / 2;
+    tx = clamp(tx, maxTx, -maxTx);
+  }
+
+  if (canPanY) {
+    const maxTy = (boardH - vRect.height) / 2;
     ty = clamp(ty, -maxTy, maxTy);
+  } else {
+    const maxTy = (vRect.height - boardH) / 2;
+    ty = clamp(ty, maxTy, -maxTy);
   }
 }
 
