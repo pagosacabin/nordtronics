@@ -1,4 +1,4 @@
-/* Pocket Conquest Wow Board — Tile Grid, 50% Fog Overlay, Board-Only Pinch Zoom + Drag Pan + Tap Select */
+/* Pocket Conquest Wow Board — Isometric Tile Grid, 50% Fog Overlay, Board-Only Pinch Zoom + Drag Pan + Tap Select */
 
 // ===== CONFIG =====
 const BOARD_SIZE = 8;
@@ -14,6 +14,27 @@ const TILE_WEIGHTS = {
   "farm-blue": 15, "farm-red": 15, "forest": 15, "mountain": 10,
   "river": 8, "village": 5, "castle-blue": 2, "castle-red": 2, "fog": 8
 };
+
+// ===== ISOMETRIC GEOMETRY =====
+// Tile visual: width=96px, height=48px (diamond)
+// Grid stagger: even rows offset by half tile width
+function getTilePosition(col, row) {
+  const tileW = 96;  // CSS var --tile-size
+  const tileH = 48;  // CSS var --tile-height
+  const staggerX = (row % 2 === 0) ? 0 : tileW / 2;
+  const x = col * tileW + staggerX;
+  const y = row * tileH / 2;  // vertical stagger for isometric
+  return { x, y };
+}
+
+function getTileCenter(col, row) {
+  const tileW = 96;
+  const tileH = 48;
+  const staggerX = (row % 2 === 0) ? 0 : tileW / 2;
+  const x = col * tileW + staggerX + tileW / 2;
+  const y = row * tileH / 2 + tileH / 2;
+  return { x, y };
+}
 
 // ===== STATE =====
 let scale = 1;
@@ -31,6 +52,7 @@ let lastTapX = 0, lastTapY = 0;
 
 let selectedTile = null;
 let fogEnabled = true;
+let fogMode = 'per-tile'; // 'global' | 'per-tile' | 'off'
 
 // DOM elements
 const viewport = document.getElementById('boardViewport');
@@ -54,23 +76,76 @@ function weightedRandom(weights) {
   return Object.keys(weights)[0];
 }
 
+function getTileSize() {
+  const cs = getComputedStyle(document.documentElement);
+  const w = parseFloat(cs.getPropertyValue('--tile-size')) || 96;
+  const h = parseFloat(cs.getPropertyValue('--tile-height')) || 48;
+  return { w, h };
+}
+
+function getTilePosition(col, row) {
+  // Standard isometric tessellation: (col-row)*w/2, (col+row)*h/2
+  const { w: tileW, h: tileH } = getTileSize();
+  const halfW = tileW / 2;
+  const halfH = tileH / 2;
+  const maxShift = (BOARD_SIZE - 1) * halfW;
+  const x = maxShift + (col - row) * halfW;
+  const y = (col + row) * halfH;
+  return { x, y };
+}
+
+function getTileCenter(col, row) {
+  const { w, h } = getTileSize();
+  const p = getTilePosition(col, row);
+  return { x: p.x + w / 2, y: p.y + h / 2 };
+}
+
+function getGridDimensions() {
+  // 8x8 isometric grid dimensions
+  const tileW = 96;
+  const tileH = 48;
+  const w = BOARD_SIZE * tileW + tileW / 2;  // max stagger adds half tile
+  const h = BOARD_SIZE * tileH / 2 + tileH;
+  return { w, h };
+}
+
 // ===== BOARD GENERATION =====
 function generateBoard() {
   grid.innerHTML = "";
-  grid.style.gridTemplateColumns = `repeat(${BOARD_SIZE}, var(--tile-size))`;
-  grid.style.gridTemplateRows = `repeat(${BOARD_SIZE}, var(--tile-size))`;
+  // Set grid container dimensions for absolute-positioned isometric tiles
+  const { w: tileW, h: tileH } = getTileSize();
+  grid.style.width = `${BOARD_SIZE * tileW}px`;
+  grid.style.height = `${BOARD_SIZE * tileH}px`;
+
+  // Per-tile fog: fog bands on left/right edges based on col index
+  const fogCols = new Set();
+  const fogRows = new Set();
+  const fogProbability = 0.3;
+  for (let col = 0; col < BOARD_SIZE; col++) {
+    for (let row = 0; row < BOARD_SIZE; row++) {
+      if (Math.random() < fogProbability) fogCols.add(col);
+      if (Math.random() < fogProbability) fogRows.add(row);
+    }
+  }
 
   for (let row = 0; row < BOARD_SIZE; row++) {
     for (let col = 0; col < BOARD_SIZE; col++) {
       const tile = document.createElement('div');
       const terrain = weightedRandom(TILE_WEIGHTS);
       const id = String.fromCharCode(65 + col) + (row + 1);
+      const pos = getTilePosition(col, row);
 
       tile.className = 'tile';
+      // Per-tile fog: mark tiles on edge columns/rows as fog-covered
+      if (fogCols.has(col) || fogRows.has(row) || Math.random() < fogProbability) {
+        tile.classList.add('fog-covered');
+      }
       tile.dataset.terrain = terrain;
       tile.dataset.col = col;
       tile.dataset.row = row;
       tile.dataset.id = id;
+      tile.style.left = `${pos.x}px`;
+      tile.style.top = `${pos.y}px`;
       tile.setAttribute('role', 'button');
       tile.setAttribute('tabindex', '0');
       tile.setAttribute('aria-label', `${id}, ${terrain}`);
@@ -132,22 +207,19 @@ function showTileHighlight(col, row, id) {
   }
   selectedTile = { col, row, id };
 
-  const sRect = stage.getBoundingClientRect();
-  const tileW = sRect.width / BOARD_SIZE;
-  const tileH = sRect.height / BOARD_SIZE;
+  const center = getTileCenter(col, row);
 
-  const centerX = (col + 0.5) * tileW - sRect.width / 2;
-  const centerY = (row + 0.5) * tileH - sRect.height / 2;
-
-  tileHighlight.style.left = `${centerX - tileW / 2}px`;
-  tileHighlight.style.top = `${centerY - tileH / 2}px`;
-  tileHighlight.style.width = `${tileW}px`;
-  tileHighlight.style.height = `${tileH}px`;
+  const { w: hlW, h: hlH } = getTileSize();
+  tileHighlight.style.left = `${center.x - hlW / 2}px`;
+  tileHighlight.style.top = `${center.y - hlH / 2}px`;
+  tileHighlight.style.width = `${hlW}px`;
+  tileHighlight.style.height = `${hlH}px`;
   tileHighlight.classList.add('active');
 
+  const { h: lblH } = getTileSize();
   tileLabel.textContent = id;
-  tileLabel.style.left = `${centerX}px`;
-  tileLabel.style.top = `${centerY + tileH / 2 + 4}px`;
+  tileLabel.style.left = `${center.x}px`;
+  tileLabel.style.top = `${center.y + lblH / 2 + 4}px`;
   tileLabel.classList.add('active');
 }
 
@@ -202,16 +274,23 @@ function getTouchDist(touches) {
   return Math.hypot(dx, dy);
 }
 
+// Touch handling state for tap detection
+let touchStartX = 0, touchStartY = 0;
+let touchMoved = false;
+let touchStartTime = 0;
+
 function onTouchStart(e) {
   if (e.target.closest('.hud-btn, header, footer, .version-stamp')) return;
   e.preventDefault();
 
   const touches = e.touches;
   if (touches.length === 1) {
-    isPanning = true;
+    touchStartX = touches[0].clientX;
+    touchStartY = touches[0].clientY;
+    touchMoved = false;
+    touchStartTime = Date.now();
+    isPanning = false;
     isPinching = false;
-    lastTouchX = touches[0].clientX;
-    lastTouchY = touches[0].clientY;
 
     const now = Date.now();
     const dx = Math.abs(touches[0].clientX - lastTapX);
@@ -226,33 +305,35 @@ function onTouchStart(e) {
     lastTapX = touches[0].clientX;
     lastTapY = touches[0].clientY;
 
-    setTimeout(() => {
-      if (isPanning && !isPinching && Date.now() - lastTap > 250) {
-        const tile = document.elementFromPoint(lastTouchX, lastTouchY);
-        if (tile && tile.classList.contains('tile')) {
-          onTileTap(
-            parseInt(tile.dataset.col),
-            parseInt(tile.dataset.row),
-            tile.dataset.id,
-            tile.dataset.terrain
-          );
-        }
-      }
-    }, 300);
-
   } else if (touches.length === 2) {
     isPanning = false;
     isPinching = true;
+    touchMoved = true;
     lastPinchDist = getTouchDist(touches);
     lastPinchCenter = getTouchCenter(touches);
   }
 }
 
 function onTouchMove(e) {
+  const touches = e.touches;
+
+  // If not yet panning, check movement threshold
+  if (!isPanning && !isPinching && touches.length === 1) {
+    const dx = touches[0].clientX - touchStartX;
+    const dy = touches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 8 || Math.abs(dy) > 8) {
+      isPanning = true;
+      touchMoved = true;
+      lastTouchX = touches[0].clientX;
+      lastTouchY = touches[0].clientY;
+    } else {
+      return;
+    }
+  }
+
   if (!isPanning && !isPinching) return;
   e.preventDefault();
 
-  const touches = e.touches;
   if (touches.length === 1 && isPanning && !isPinching) {
     const dx = touches[0].clientX - lastTouchX;
     const dy = touches[0].clientY - lastTouchY;
@@ -271,13 +352,35 @@ function onTouchMove(e) {
 
 function onTouchEnd(e) {
   const remainingTouches = e.touches.length;
+
   if (remainingTouches === 0) {
+    // Tap detection: single touch, no movement, quick release (< 400ms)
+    if (!touchMoved && !isPinching && Date.now() - touchStartTime < 400) {
+      // Find the tile whose center is closest to the touch point
+      let bestMatch = null;
+      let bestDist = Infinity;
+      for (let row = 0; row < BOARD_SIZE; row++) {
+        for (let col = 0; col < BOARD_SIZE; col++) {
+          const id = String.fromCharCode(65 + col) + (row + 1);
+          const center = getTileCenter(col, row);
+          const dist = Math.hypot(touchStartX - center.x, touchStartY - center.y);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestMatch = { col, row, id };
+          }
+        }
+      }
+      if (bestMatch) {
+        onTileTap(bestMatch.col, bestMatch.row, bestMatch.id, bestMatch.dataset.terrain);
+      }
+    }
     isPanning = false;
     isPinching = false;
     lastPinchDist = 0;
   } else if (remainingTouches === 1 && isPinching) {
     isPinching = false;
     isPanning = true;
+    touchMoved = true;
     lastTouchX = e.touches[0].clientX;
     lastTouchY = e.touches[0].clientY;
   }
@@ -348,9 +451,20 @@ btnEndTurn.addEventListener('click', () => {
 btnUndo.addEventListener('click', () => { /* future */ });
 
 // ===== INIT =====
+function fitBoard() {
+  // Fit board to viewport initially
+  const vRect = viewport.getBoundingClientRect();
+  const gRect = grid.getBoundingClientRect();
+  if (!gRect.width || !gRect.height) return;
+  const fit = Math.min(vRect.width / gRect.width, vRect.height / gRect.height) * 0.92;
+  scale = clamp(fit, MIN_SCALE, 1);
+  tx = 0; ty = 0;
+}
+
 function init() {
   stage.style.cursor = 'grab';
   generateBoard();
+  fitBoard();
 
   fogOverlay.classList.add('active');
 
