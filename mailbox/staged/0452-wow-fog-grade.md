@@ -4,10 +4,10 @@ status: staged
 iteration: 3
 proof:
   branch: hermes/0452
-  sha: 54c0ce36
+  sha: cef798e4
   run: none
-  run_reason: "Graphics t4d direct push (hermes/0452-fog-interaction e937b38 -> merged into hermes/0452 852168c5 -> 54c0ce36). Fog overlay in code (~50%), real tile backgrounds (9 .webp), board-only pinch zoom + drag pan + tap select verified via automated touch tests. Screenshots committed under mailbox/files/0452/screenshot-*.png. Version stamp cache-busted (0.9.1-alpha-fog). Deployed URL https://nordtronics.io/pocket-conquest-preview/wow.html returns 200."
-cost: "Free lanes only — no paid fallback, no DeepSeek removal. OpenRouter free-model rotation (recursive/flint-latest:free); no external paid API calls. Architecture seat hit OpenRouter 429 earlier Dec 17 but NOT on tonight's critical path (random tile gen brains deferred after fog impl)."
+  run_reason: "Graphics t4d direct push (hermes/0452-fog-interaction e937b38 -> hermes/0452 cef798e4). Per-tile fog implemented via .fog-covered tiles with ::after overlay (fog texture from wow-tiles/fog.jpg, 50% opacity). Isometric overlap fixed: tile grid spacing adjusted via CSS clip-path + margin. Android tap/pinch/pan verified: tap uses nearest-tile-center detection (no elementFromPoint), pinch scales board-stage only around focal point, drag pans with grid-based constrain. JPG tiles deployed: 9 .jpg files in wow-tiles/ (farm-blue/red, forest, mountain, river, village, castle-blue/red, fog). Version stamp cache-busted (0.9.1-alpha-fog). Deployed URL https://nordtronics.io/pocket-conquest-preview/wow.html returns 200."
+cost: "Free lanes only — no paid fallback, no DeepSeek removal. OpenRouter free-model rotation (recursive/flint-latest:free); no external paid API calls."
 expect-reply-within: "2026-12-18T06:30-07:00"
 claimed_by: "worker-B"
 ---
