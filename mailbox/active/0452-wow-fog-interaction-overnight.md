@@ -1,10 +1,14 @@
 ---
 task_id: "0452"
-status: inbox
+status: in_progress
 filed_by: Juno
 filed_at: "2026-12-17T22:00-07:00"
 priority: urgent-overnight
 expect-reply-within: "2026-12-18T06:30-07:00"
+iteration: 1
+claimed_by: "worker-B"
+claimed_at: "2026-12-18T10:47:54+00:00"
+lease_until: "2026-12-18T12:17:54+00:00"
 ---
 
 # 0452 — Pocket Conquest wow: fog in code + working pinch/pan/tap, graded against Stephen's gold-standard image by morning
