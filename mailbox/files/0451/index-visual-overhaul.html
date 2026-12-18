@@ -1,0 +1,1658 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Pocket Conquest 0.9-alpha</title>
+    <style>
+      /* Pocket Conquest 0.9-alpha — Visual Overhaul: Diorama Kingdom */
+      /* Terrain rising off board, fog as cloud banks, castles in landscape, heraldic UI */
+      /* Dark medieval fantasy: deep charcoal, slate, midnight-blue, restrained gold/copper */
+
+      :root {
+        /* ===== DARK MEDIEVAL FANTASY PALETTE ===== */
+        --void: #0a0806;
+        --charcoal: #12100e;
+        --slate: #1a1815;
+        --midnight: #0d1420;
+        --slate-blue: #162030;
+        --deep-teal: #0e2a3a;
+
+        --parchment: #f5ebe0;
+        --parchment-dim: #d4c4b0;
+        --ink: #2a2218;
+        --ink-soft: #6b5b4a;
+
+        --gold: #c9a227;
+        --gold-bright: #e8c547;
+        --gold-dim: #8b7320;
+        --copper: #b87333;
+        --copper-dim: #8a5a2a;
+
+        --nord-blue: #2d5aa0;
+        --nord-blue-bright: #4a8de8;
+        --nord-blue-deep: #1a3d6e;
+        --ember-red: #b83a2a;
+        --ember-red-bright: #e85a4a;
+        --ember-red-deep: #7a251a;
+
+        --steel: #4a4f55;
+        --steel-bright: #6a7078;
+        --stone: #5a554e;
+        --stone-warm: #6b645b;
+
+        --fog-near: rgba(20, 18, 15, 0.85);
+        --fog-mid: rgba(15, 14, 12, 0.65);
+        --fog-far: rgba(10, 9, 8, 0.45);
+        --fog-cloud: rgba(40, 38, 35, 0.75);
+        --fog-cloud-bright: rgba(60, 55, 50, 0.55);
+
+        /* ===== 3D ISOMETRIC TRANSFORMS ===== */
+        --iso-angle: 30deg;
+        --iso-pitch: 45deg;
+        --tile-w: 56px;
+        --tile-h: 28px;
+        --tile-height: 24px;
+        --terrain-scale: 1;
+
+        /* ===== UI LAYER ===== */
+        --panel-bg: linear-gradient(160deg, rgba(18,16,14,0.92), rgba(26,24,21,0.88));
+        --panel-border: rgba(201,162,39,0.25);
+        --panel-border-bright: rgba(232,197,71,0.45);
+        --panel-inner: rgba(201,162,39,0.08);
+        --text-primary: #f0e6d8;
+        --text-muted: #a89a86;
+        --text-gold: #e8c547;
+
+        --shadow-deep: 0 8px 32px rgba(0,0,0,0.6), 0 2px 8px rgba(0,0,0,0.4);
+        --shadow-card: 0 4px 20px rgba(0,0,0,0.5), inset 0 1px 0 rgba(232,197,71,0.06);
+        --glow-gold: 0 0 24px rgba(201,162,39,0.35), 0 0 8px rgba(232,197,71,0.2);
+        --glow-nord: 0 0 20px rgba(45,90,160,0.4), 0 0 8px rgba(74,141,232,0.25);
+        --glow-ember: 0 0 20px rgba(184,58,42,0.4), 0 0 8px rgba(232,90,74,0.25);
+      }
+
+      @media (prefers-color-scheme: light) {
+        :root {
+          --void: #f5ebe0;
+          --charcoal: #e8ddd0;
+          --slate: #d4c4b0;
+          --midnight: #c4b8a8;
+          --parchment: #2a2218;
+          --parchment-dim: #4a3e30;
+          --ink: #f5ebe0;
+          --ink-soft: #c4b8a8;
+          --fog-near: rgba(240,230,216,0.9);
+          --fog-mid: rgba(220,210,196,0.7);
+          --fog-far: rgba(200,190,176,0.5);
+          --fog-cloud: rgba(200,190,176,0.8);
+          --fog-cloud-bright: rgba(220,210,196,0.6);
+          --panel-bg: linear-gradient(160deg, rgba(245,235,224,0.95), rgba(220,210,196,0.9));
+          --panel-border: rgba(42,34,24,0.3);
+          --text-primary: #2a2218;
+          --text-muted: #6b5b4a;
+          --text-gold: #8b7320;
+          --shadow-deep: 0 8px 32px rgba(42,34,24,0.25), 0 2px 8px rgba(42,34,24,0.15);
+          --shadow-card: 0 4px 20px rgba(42,34,24,0.2), inset 0 1px 0 rgba(255,255,255,0.6);
+        }
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; overflow: hidden; }
+      body {
+        min-height: 100vh; min-height: 100dvh;
+        background:
+          radial-gradient(ellipse 80% 50% at 50% -20%, var(--midnight), transparent 70%),
+          radial-gradient(ellipse 60% 40% at 80% 120%, var(--ember-red-deep), transparent 60%),
+          radial-gradient(ellipse 60% 40% at 10% 120%, var(--nord-blue-deep), transparent 60%),
+          linear-gradient(180deg, var(--void) 0%, var(--charcoal) 50%, var(--slate) 100%);
+        color: var(--text-primary);
+        font-family: "Crimson Text", "Source Serif 4", Georgia, serif;
+        -webkit-tap-highlight-color: transparent;
+        line-height: 1.5;
+        letter-spacing: 0.01em;
+      }
+
+      /* ===== SCREEN CONTAINER ===== */
+      .screen { position: absolute; inset: 0; display: flex; flex-direction: column; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+      .screen.active { opacity: 1; pointer-events: auto; z-index: 10; }
+      .screen-content { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+
+      /* ===== TYPOGRAPHY ===== */
+      h1, h2, h3, h4 { font-family: "Cinzel", "IM Fell English", Georgia, serif; font-weight: 500; letter-spacing: 0.03em; margin: 0; }
+      h1 { font-size: clamp(2rem, 6vw, 3.5rem); text-shadow: 0 2px 16px rgba(0,0,0,0.7); }
+      h2 { font-size: clamp(1.3rem, 4vw, 2rem); }
+      h3 { font-size: clamp(1rem, 3vw, 1.4rem); }
+      .kicker { font-family: "Source Sans 3", -apple-system, sans-serif; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.2em; font-weight: 600; color: var(--gold); opacity: 0.9; }
+
+      button, select, input, textarea { font: inherit; }
+      button { cursor: pointer; border: none; background: none; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+        padding: 0.7rem 1.5rem; border-radius: 4px; font-weight: 600; font-size: 0.85rem;
+        transition: all 0.15s ease; border: 1px solid transparent;
+      }
+      .btn:active { transform: scale(0.97); }
+      .btn-primary { background: linear-gradient(160deg, var(--gold), var(--gold-dim)); color: var(--void); border-color: var(--gold-bright); box-shadow: var(--glow-gold); }
+      .btn-primary:active { box-shadow: inset 0 2px 8px rgba(0,0,0,0.3); }
+      .btn-secondary { background: var(--panel-bg); color: var(--text-primary); border-color: var(--panel-border); backdrop-filter: blur(8px); }
+      .btn-danger { background: linear-gradient(160deg, var(--ember-red), var(--ember-red-deep)); color: #fff; border-color: var(--ember-red-bright); }
+
+      /* ===== BOARD VIEWPORT ===== */
+      .board-viewport {
+        position: relative; flex: 1; overflow: hidden;
+        display: flex; align-items: center; justify-content: center;
+        perspective: 1200px; perspective-origin: 50% 40%;
+      }
+      .board-stage {
+        transform-style: preserve-3d;
+        transform: rotateX(60deg) rotateZ(-45deg) translateZ(0);
+        transform-origin: center center;
+        will-change: transform;
+        transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+      .board-stage.zoomed { transform: rotateX(55deg) rotateZ(-45deg) scale(1.4) translateZ(40px); }
+      .board-stage.pan { transition: none; }
+
+      /* ===== BOARD BASE ===== */
+      .board-base {
+        position: relative; width: calc(var(--tile-w) * 7); height: calc(var(--tile-h) * 7);
+        transform-style: preserve-3d;
+      }
+      .board-base::before {
+        content: ""; position: absolute; inset: -60px;
+        background:
+          radial-gradient(ellipse at 50% 50%, rgba(201,162,39,0.06), transparent 70%),
+          repeating-linear-gradient(135deg, rgba(201,162,39,0.02) 0 1px, transparent 1px 4px),
+          repeating-linear-gradient(45deg, rgba(201,162,39,0.02) 0 1px, transparent 1px 4px),
+          var(--charcoal);
+        border: 2px solid var(--gold-dim);
+        border-radius: 16px;
+        box-shadow:
+          inset 0 0 0 1px rgba(232,197,71,0.15),
+          inset 0 -40px 80px rgba(0,0,0,0.7),
+          0 20px 60px rgba(0,0,0,0.8),
+          var(--glow-gold);
+        z-index: -2;
+        filter: blur(0.5px);
+      }
+      .board-base::after {
+        content: ""; position: absolute; inset: -80px;
+        background: radial-gradient(ellipse at 50% 50%, transparent 40%, var(--void) 100%);
+        z-index: -3; pointer-events: none;
+      }
+
+      /* ===== TILE GRID (3D) ===== */
+      .tile-grid { position: absolute; inset: 0; transform-style: preserve-3d; }
+      .tile-row { display: flex; transform-style: preserve-3d; }
+      .tile-3d {
+        position: relative; width: var(--tile-w); height: var(--tile-h);
+        transform-style: preserve-3d; transform-origin: center bottom;
+        transition: transform 0.2s ease, filter 0.2s ease;
+      }
+      .tile-3d:hover { z-index: 10; transform: translateZ(4px); }
+      .tile-3d.selected { outline: 2px solid var(--gold-bright); outline-offset: -2px; box-shadow: var(--glow-gold); }
+
+      /* Tile faces */
+      .tile-face { position: absolute; inset: 0; transform-style: preserve-3d; }
+      .tile-top {
+        transform: rotateX(-90deg) translateZ(var(--tile-height));
+        transform-origin: center bottom;
+        border-radius: 4px;
+        background-size: cover; background-position: center;
+        box-shadow:
+          inset 0 0 0 1px rgba(255,255,255,0.05),
+          inset 0 -4px 8px rgba(0,0,0,0.4),
+          0 2px 4px rgba(0,0,0,0.3);
+      }
+      .tile-side {
+        position: absolute; bottom: 0; left: 0; right: 0; height: var(--tile-height);
+        transform-origin: center top; transform: rotateX(0deg);
+        background: linear-gradient(180deg, rgba(20,18,15,0.9), rgba(10,8,6,0.95));
+        border-radius: 0 0 4px 4px;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+        background-image:
+          repeating-linear-gradient(135deg, rgba(201,162,39,0.03) 0 1px, transparent 1px 6px),
+          repeating-linear-gradient(45deg, rgba(201,162,39,0.02) 0 1px, transparent 1px 8px);
+      }
+
+      /* ===== TERRAIN TYPES WITH HEIGHT ===== */
+      .tile-3d.plains .tile-top {
+        background:
+          radial-gradient(ellipse at 30% 20%, rgba(86,104,48,0.25), transparent 55%),
+          radial-gradient(ellipse at 70% 80%, rgba(76,94,38,0.2), transparent 50%),
+          linear-gradient(160deg, #3a4a28 0%, #2d3a1e 50%, #1f2a14 100%);
+        --tile-height: 16px;
+      }
+      .tile-3d.hills .tile-top {
+        background:
+          radial-gradient(ellipse at 40% 30%, rgba(106,124,58,0.3), transparent 50%),
+          radial-gradient(ellipse at 60% 70%, rgba(86,104,48,0.25), transparent 45%),
+          repeating-radial-gradient(ellipse 120% 80% at 50% 120%, rgba(64,78,34,0.35) 0 2px, transparent 3px 10px),
+          linear-gradient(160deg, #4a5a30 0%, #3a4a24 50%, #2a3618 100%);
+        --tile-height: 28px;
+      }
+      .tile-3d.forest .tile-top {
+        background:
+          radial-gradient(ellipse at 30% 25%, rgba(34,68,34,0.4), transparent 60%),
+          radial-gradient(ellipse at 70% 75%, rgba(34,68,34,0.35), transparent 55%),
+          linear-gradient(160deg, #1a3a14 0%, #0f260c 50%, #081806 100%);
+        --tile-height: 32px;
+      }
+      .tile-3d.forest .tile-side {
+        background-image:
+          radial-gradient(ellipse at 50% 0%, rgba(34,68,34,0.5), transparent 50%),
+          repeating-linear-gradient(180deg, rgba(34,68,34,0.15) 0 3px, transparent 3px 8px);
+      }
+      .tile-3d.mountain .tile-top {
+        background:
+          radial-gradient(ellipse at 50% 40%, rgba(90,85,78,0.35), transparent 55%),
+          linear-gradient(160deg, #5a554e 0%, #3a3530 50%, #1f1c18 100%);
+        --tile-height: 48px;
+      }
+      .tile-3d.mountain .tile-side {
+        background: linear-gradient(180deg, #3a3530, #1f1c18);
+        background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 12px);
+      }
+      .tile-3d.water .tile-top {
+        background:
+          radial-gradient(ellipse at 40% 30%, rgba(45,90,160,0.4), transparent 65%),
+          radial-gradient(ellipse at 60% 70%, rgba(30,60,130,0.35), transparent 60%),
+          repeating-linear-gradient(45deg, rgba(74,141,232,0.15) 0 2px, transparent 2px 10px),
+          linear-gradient(160deg, #0d1420 0%, #080e16 50%, #04060a 100%);
+        --tile-height: 8px;
+      }
+      .tile-3d.water .tile-side {
+        background: linear-gradient(180deg, rgba(13,20,32,0.95), rgba(4,6,10,0.98));
+      }
+      .tile-3d.town .tile-top {
+        background:
+          radial-gradient(circle at 50% 20%, rgba(232,197,71,0.25), transparent 50%),
+          repeating-linear-gradient(45deg, rgba(150,105,45,0.18) 0 3px, transparent 3px 8px),
+          linear-gradient(160deg, #5a4a2a 0%, #3d321e 50%, #241e12 100%);
+        --tile-height: 20px;
+      }
+      .tile-3d.capital .tile-top {
+        background:
+          radial-gradient(ellipse at 50% 30%, rgba(232,197,71,0.3), transparent 55%),
+          repeating-conic-gradient(from 0deg at 50% 45%, rgba(255,255,255,0.12) 0 10deg, transparent 10deg 20deg),
+          linear-gradient(160deg, #6a5a30 0%, #4a3e22 50%, #2a2214 100%);
+        --tile-height: 36px;
+      }
+      .tile-3d.capital.nord .tile-top { background: linear-gradient(160deg, #1a3d5e 0%, #0f263a 50%, #08141e 100%), var(--tile-top-bg); }
+      .tile-3d.capital.ember .tile-top { background: linear-gradient(160deg, #5e1a14 0%, #3a0f0c 50%, #1e0806 100%), var(--tile-top-bg); }
+
+      /* Tile coordinates */
+      .tile-coord {
+        position: absolute; top: 2px; left: 4px; z-index: 5;
+        font-family: "Source Code Pro", monospace; font-size: 0.55rem; font-weight: 600;
+        color: var(--gold-dim); text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+        opacity: 0.7;
+      }
+
+      /* ===== 3D ENTITIES ON TILES ===== */
+      .tile-entity { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); transform-style: preserve-3d; pointer-events: none; z-index: 20; }
+      .entity-base { transform-origin: center bottom; }
+
+      /* Castle/Keep structures */
+      .keep-structure {
+        width: 36px; height: 36px;
+        background:
+          linear-gradient(160deg, var(--stone) 0%, var(--stone-warm) 50%, var(--steel) 100%);
+        border-radius: 4px 4px 0 0;
+        box-shadow:
+          inset 0 -2px 4px rgba(0,0,0,0.5),
+          0 4px 12px rgba(0,0,0,0.6);
+        position: relative;
+      }
+      .keep-structure::before {
+        content: ""; position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+        width: 28px; height: 16px;
+        background: linear-gradient(160deg, var(--steel), var(--stone));
+        border-radius: 3px 3px 0 0;
+        box-shadow: 0 -2px 8px rgba(0,0,0,0.5);
+      }
+      .keep-structure::after {
+        content: ""; position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+        width: 18px; height: 10px;
+        background: var(--gold-dim); border-radius: 2px 2px 0 0;
+        box-shadow: 0 -2px 6px rgba(201,162,39,0.4);
+      }
+      .keep-structure.nord { border-left: 3px solid var(--nord-blue-bright); }
+      .keep-structure.ember { border-left: 3px solid var(--ember-red-bright); }
+
+      .keep-towers {
+        position: absolute; top: -32px; left: 50%; transform: translateX(-50%);
+        display: flex; gap: 4px; pointer-events: none;
+      }
+      .keep-tower {
+        width: 10px; height: 28px;
+        background: linear-gradient(180deg, var(--steel), var(--stone));
+        border-radius: 2px 2px 0 0;
+        position: relative;
+      }
+      .keep-tower::before {
+        content: ""; position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
+        width: 12px; height: 8px; background: var(--gold-dim); border-radius: 2px 2px 0 0;
+      }
+
+      /* Army units as heraldic markers */
+      .army-marker {
+        width: 28px; height: 28px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 700; font-size: 0.7rem; font-family: "Source Sans 3", sans-serif;
+        color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+        box-shadow:
+          0 2px 6px rgba(0,0,0,0.6),
+          inset 0 1px 0 rgba(255,255,255,0.2),
+          inset 0 -2px 4px rgba(0,0,0,0.3);
+        border: 2px solid rgba(0,0,0,0.4);
+        position: relative; z-index: 30;
+      }
+      .army-marker.nord { background: linear-gradient(160deg, var(--nord-blue-bright), var(--nord-blue-deep)); border-color: var(--nord-blue); }
+      .army-marker.ember { background: linear-gradient(160deg, var(--ember-red-bright), var(--ember-red-deep)); border-color: var(--ember-red); }
+      .army-marker.neutral { background: linear-gradient(160deg, var(--steel-bright), var(--steel)); border-color: var(--steel); }
+      .army-marker::before {
+        content: attr(data-count); position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+        font-weight: 800; font-size: 0.65rem;
+      }
+      .army-marker.stacked { transform: translateX(-50%) translateY(-30px); }
+
+      /* Town marker */
+      .town-marker {
+        width: 24px; height: 24px; border-radius: 3px;
+        background: linear-gradient(160deg, var(--copper), var(--copper-dim));
+        box-shadow: 0 2px 6px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.15);
+        border: 1px solid var(--gold-dim);
+        position: relative;
+      }
+      .town-marker::before {
+        content: "⛁"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+        font-size: 0.8rem; color: var(--void);
+      }
+
+      /* Treasure */
+      .treasure-marker {
+        width: 20px; height: 20px; border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, var(--gold-bright), var(--gold) 60%, var(--gold-dim));
+        box-shadow:
+          0 0 12px rgba(201,162,39,0.7),
+          0 2px 6px rgba(0,0,0,0.5),
+          inset 0 1px 0 rgba(255,255,255,0.3);
+        border: 2px dashed var(--gold-bright);
+        animation: treasure-pulse 3s ease-in-out infinite;
+      }
+      @keyframes treasure-pulse { 0%,100% { box-shadow: 0 0 12px rgba(201,162,39,0.7), 0 2px 6px rgba(0,0,0,0.5); } 50% { box-shadow: 0 0 20px rgba(232,197,71,0.9), 0 2px 6px rgba(0,0,0,0.5); } }
+
+      /* ===== VOLUMETRIC FOG / CLOUD BANKS ===== */
+      .fog-layer {
+        position: absolute; inset: -100px; z-index: 5;
+        pointer-events: none; transform-style: preserve-3d;
+        transform: rotateX(60deg) rotateZ(-45deg) translateZ(2px);
+      }
+      .fog-bank {
+        position: absolute; border-radius: 50%;
+        background: radial-gradient(ellipse at center, var(--fog-cloud) 0%, var(--fog-far) 50%, transparent 70%);
+        filter: blur(8px);
+        animation: fog-drift 20s ease-in-out infinite alternate;
+      }
+      .fog-bank.near { opacity: 0.9; filter: blur(4px); }
+      .fog-bank.mid { opacity: 0.65; filter: blur(12px); }
+      .fog-bank.far { opacity: 0.4; filter: blur(20px); }
+      @keyframes fog-drift {
+        0% { transform: translate(0, 0) scale(1); }
+        25% { transform: translate(15px, -8px) scale(1.05); }
+        50% { transform: translate(-10px, 12px) scale(0.98); }
+        75% { transform: translate(8px, 5px) scale(1.02); }
+        100% { transform: translate(0, 0) scale(1); }
+      }
+      .fog-cloud-bank {
+        position: absolute; border-radius: 40% 60% 50% 50% / 30% 40% 60% 50%;
+        background: radial-gradient(ellipse at 40% 40%, var(--fog-cloud-bright) 0%, var(--fog-cloud) 40%, transparent 75%);
+        filter: blur(16px);
+        animation: cloud-swell 15s ease-in-out infinite alternate;
+      }
+      @keyframes cloud-swell { 0% { transform: scale(1) rotate(0deg); opacity: 0.5; } 100% { transform: scale(1.15) rotate(3deg); opacity: 0.7; } }
+
+      /* Fog states on tiles */
+      .tile-3d.fog-unexplored .tile-top {
+        filter: brightness(0.15) saturate(0) contrast(1.5);
+      }
+      .tile-3d.fog-unexplored .tile-side { opacity: 0.3; }
+      .tile-3d.fog-unexplored .tile-entity { display: none; }
+      .tile-3d.fog-unexplored::after {
+        content: ""; position: absolute; inset: -20px;
+        background: radial-gradient(ellipse at center, var(--fog-near) 0%, var(--fog-mid) 50%, transparent 80%);
+        z-index: 15; border-radius: 8px; filter: blur(4px);
+      }
+      .tile-3d.fog-discovered .tile-top { filter: brightness(0.5) saturate(0.3) contrast(1.2); }
+      .tile-3d.fog-discovered .tile-entity { opacity: 0.3; filter: grayscale(1); }
+      .tile-3d.fog-discovered::after {
+        content: ""; position: absolute; inset: -10px;
+        background: radial-gradient(ellipse at center, transparent 30%, var(--fog-far) 70%);
+        z-index: 8; border-radius: 6px; filter: blur(2px); pointer-events: none;
+      }
+
+      /* ===== HERALDIC UI PANELS ===== */
+      .ui-layer { position: absolute; inset: 0; z-index: 100; pointer-events: none; display: flex; flex-direction: column; }
+      .ui-layer > * { pointer-events: auto; }
+
+      /* Top Heraldic Panels */
+      .heraldic-bar { display: flex; justify-content: space-between; align-items: flex-start; padding: 1rem clamp(1rem, 4vw, 2.5rem); gap: 1rem; }
+      .heraldic-panel {
+        flex: 1; max-width: 280px; min-width: 200px;
+        background: var(--panel-bg); border: 1px solid var(--panel-border);
+        border-radius: 8px; padding: 1rem 1.25rem;
+        backdrop-filter: blur(12px); box-shadow: var(--shadow-card);
+        position: relative; overflow: hidden;
+      }
+      .heraldic-panel::before {
+        content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+        background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        opacity: 0.6;
+      }
+      .heraldic-panel.nord::before { background: linear-gradient(90deg, transparent, var(--nord-blue-bright), transparent); }
+      .heraldic-panel.ember::before { background: linear-gradient(90deg, transparent, var(--ember-red-bright), transparent); }
+      .heraldic-panel::after {
+        content: ""; position: absolute; inset: 2px;
+        border: 1px solid var(--panel-inner); border-radius: 6px; pointer-events: none;
+      }
+      .panel-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+      .panel-crest { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+      .panel-crest.nord { background: linear-gradient(160deg, var(--nord-blue), var(--nord-blue-deep)); box-shadow: var(--glow-nord); }
+      .panel-crest.ember { background: linear-gradient(160deg, var(--ember-red), var(--ember-red-deep)); box-shadow: var(--glow-ember); }
+      .panel-crest svg { width: 22px; height: 22px; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.5)); }
+      .panel-title { flex: 1; }
+      .panel-name { font-family: "Cinzel", serif; font-size: 1rem; font-weight: 500; letter-spacing: 0.02em; }
+      .panel-turn { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.7; }
+      .panel-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; font-size: 0.75rem; }
+      .stat { text-align: center; }
+      .stat-value { font-family: "Cinzel", serif; font-size: 1.25rem; font-weight: 500; color: var(--text-gold); line-height: 1; }
+      .stat-label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.6; margin-top: 0.15rem; }
+
+      /* Alpha/Version Label */
+      .alpha-badge {
+        position: absolute; top: 0.75rem; left: 50%; transform: translateX(-50%);
+        font-family: "Source Code Pro", monospace; font-size: 0.6rem; font-weight: 600;
+        letter-spacing: 0.15em; text-transform: uppercase;
+        color: var(--gold); background: rgba(10,8,6,0.9);
+        padding: 0.35rem 0.75rem; border-radius: 999px;
+        border: 1px solid var(--gold-dim); box-shadow: var(--glow-gold);
+        z-index: 200; pointer-events: none;
+        animation: alpha-pulse 4s ease-in-out infinite;
+      }
+      @keyframes alpha-pulse { 0%,100% { box-shadow: 0 0 8px rgba(201,162,39,0.3), inset 0 0 8px rgba(201,162,39,0.1); } 50% { box-shadow: 0 0 16px rgba(232,197,71,0.5), inset 0 0 12px rgba(232,197,71,0.15); } }
+
+      /* ===== BOTTOM THUMB CONTROLS (FLOATING) ===== */
+      .controls-dock {
+        position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+        display: flex; gap: 0.5rem; padding: 1rem 1.5rem;
+        background: linear-gradient(180deg, transparent, rgba(10,8,6,0.95));
+        border-radius: 16px 16px 0 0;
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--panel-border);
+        border-bottom: none; box-shadow: 0 -4px 24px rgba(0,0,0,0.5);
+        z-index: 150; pointer-events: auto;
+      }
+      .control-btn {
+        width: 56px; height: 56px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        background: var(--panel-bg); border: 1px solid var(--panel-border);
+        color: var(--text-primary); backdrop-filter: blur(12px);
+        transition: all 0.15s ease; position: relative;
+      }
+      .control-btn svg { width: 24px; height: 24px; stroke: currentColor; }
+      .control-btn::before {
+        content: attr(data-label); position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%);
+        font-size: 0.6rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+        white-space: nowrap; opacity: 0; pointer-events: none;
+        background: var(--void); color: var(--gold); padding: 0.25rem 0.5rem;
+        border-radius: 4px; border: 1px solid var(--gold-dim);
+        margin-bottom: 0.35rem; transition: opacity 0.15s ease;
+      }
+      .control-btn:hover::before, .control-btn:focus::before { opacity: 1; }
+      .control-btn:hover { background: rgba(201,162,39,0.15); border-color: var(--gold); color: var(--gold-bright); transform: scale(1.05); }
+      .control-btn:active { transform: scale(0.95); }
+      .control-btn.end-turn {
+        background: linear-gradient(160deg, var(--gold), var(--gold-dim));
+        border-color: var(--gold-bright); color: var(--void);
+        box-shadow: var(--glow-gold); width: 72px; height: 72px;
+      }
+      .control-btn.end-turn svg { width: 28px; height: 28px; }
+      .control-btn.end-turn::before { content: "End Turn"; font-size: 0.65rem; }
+
+      /* ===== CONTEXTUAL PANEL (RIGHT SIDE) ===== */
+      .context-panel {
+        position: absolute; right: 1rem; top: 50%; transform: translateY(-50%);
+        width: clamp(220px, 28vw, 300px); max-height: 60vh;
+        background: var(--panel-bg); border: 1px solid var(--panel-border);
+        border-radius: 8px; padding: 1rem; backdrop-filter: blur(12px);
+        box-shadow: var(--shadow-card); overflow-y: auto; z-index: 120;
+        display: none;
+      }
+      .context-panel.active { display: block; animation: panel-slide 0.3s ease-out; }
+      @keyframes panel-slide { from { opacity: 0; transform: translateY(-50%) translateX(20px); } to { opacity: 1; transform: translateY(-50%) translateX(0); } }
+      .context-header { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--panel-inner); }
+      .context-icon { width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+      .context-actions { display: flex; flex-direction: column; gap: 0.5rem; }
+      .action-btn {
+        display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.85rem;
+        background: rgba(201,162,39,0.08); border: 1px solid var(--panel-border);
+        border-radius: 6px; color: var(--text-primary); font-size: 0.8rem; font-weight: 500;
+        transition: all 0.15s ease;
+      }
+      .action-btn:hover { background: rgba(201,162,39,0.18); border-color: var(--gold); color: var(--gold-bright); }
+      .action-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+      .action-btn.primary { background: linear-gradient(160deg, var(--gold), var(--gold-dim)); color: var(--void); border-color: var(--gold-bright); }
+
+      /* ===== LID / MENU SCREENS ===== */
+      .lid { text-align: center; padding: clamp(2rem, 8vh, 4rem) clamp(1.5rem, 5vw, 3rem); }
+      .lid .kicker { margin-bottom: 1rem; }
+      .lid h1 { margin-bottom: 0.5rem; background: linear-gradient(160deg, var(--parchment), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+      .lid .sub { max-width: 40ch; margin: 0 auto 2rem; font-size: 1.1rem; opacity: 0.8; }
+      .lid-actions { display: flex; flex-direction: column; gap: 0.75rem; max-width: 320px; margin: 0 auto; }
+      .lid-btn {
+        padding: 1rem 1.5rem; border-radius: 6px; font-size: 1rem; font-weight: 500;
+        background: var(--panel-bg); border: 1px solid var(--panel-border); color: var(--text-primary);
+        transition: all 0.2s ease; text-align: left;
+      }
+      .lid-btn:hover { border-color: var(--gold); background: rgba(201,162,39,0.1); transform: translateX(4px); }
+      .lid-btn.primary { background: linear-gradient(160deg, var(--gold), var(--gold-dim)); color: var(--void); border-color: var(--gold-bright); box-shadow: var(--glow-gold); }
+      .lid-btn.primary:hover { transform: translateX(4px) scale(1.02); }
+      .lid-foot { margin-top: 2rem; font-size: 0.75rem; opacity: 0.5; font-family: "Source Code Pro", monospace; }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 640px) {
+        :root { --tile-w: 44px; --tile-h: 22px; --tile-height: 18px; }
+        .heraldic-bar { flex-direction: column; align-items: stretch; padding: 0.75rem; }
+        .heraldic-panel { max-width: none; min-width: 0; }
+        .panel-stats { grid-template-columns: repeat(3, 1fr); }
+        .controls-dock { padding: 0.75rem 1rem; gap: 0.35rem; }
+        .control-btn { width: 48px; height: 48px; }
+        .control-btn.end-turn { width: 60px; height: 60px; }
+        .context-panel { width: 90vw; right: 0.5rem; left: 0.5rem; top: auto; bottom: 80px; transform: none; max-height: 40vh; border-radius: 12px 12px 0 0; }
+        .alpha-badge { top: 0.5rem; font-size: 0.5rem; padding: 0.25rem 0.5rem; }
+      }
+      @media (max-width: 400px) {
+        :root { --tile-w: 38px; --tile-h: 19px; --tile-height: 14px; }
+      }
+
+      /* ===== ACCESSIBILITY ===== */
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      }
+      .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+      /* ===== FONT IMPORTS (local fallback) ===== */
+      @font-face { font-family: "Cinzel"; src: local("Cinzel"), local("Georgia"); font-weight: 400 700; font-display: swap; }
+      @font-face { font-family: "Crimson Text"; src: local("Crimson Text"), local("Georgia"); font-weight: 400 600 700; font-display: swap; }
+      @font-face { font-family: "Source Sans 3"; src: local("Source Sans 3"), local("Source Sans Pro"), local("-apple-system"); font-weight: 300 400 500 600 700; font-display: swap; }
+      @font-face { font-family: "Source Code Pro"; src: local("Source Code Pro"), local("Menlo"), local("Monospace"); font-weight: 400 600; font-display: swap; }
+    </style>
+  </head>
+  <body>
+    <!-- ALPHA BADGE -->
+    <div class="alpha-badge" aria-hidden="true">Pocket Conquest 0.9-alpha</div>
+
+    <!-- UI LAYER -->
+    <div class="ui-layer" id="uiLayer">
+      <!-- TOP HERALDIC PANELS -->
+      <header class="heraldic-bar" role="region" aria-label="Player status">
+        <div class="heraldic-panel nord" id="nordPanel">
+          <div class="panel-header">
+            <div class="panel-crest nord" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 L2 7 L12 12 L22 7 L12 2 Z"/><path d="M2 17 L12 22 L22 17"/><path d="M2 12 L12 17 L22 12"/></svg>
+            </div>
+            <div class="panel-title">
+              <div class="panel-name">Nordhold</div>
+              <div class="panel-turn" id="nordTurn">Turn: Nordhold</div>
+            </div>
+          </div>
+          <div class="panel-stats">
+            <div class="stat"><div class="stat-value" id="nordGold">0</div><div class="stat-label">Gold</div></div>
+            <div class="stat"><div class="stat-value" id="nordTiles">0</div><div class="stat-label">Tiles</div></div>
+            <div class="stat"><div class="stat-value" id="nordArmies">0</div><div class="stat-label">Armies</div></div>
+          </div>
+        </div>
+
+        <div class="heraldic-panel ember" id="emberPanel">
+          <div class="panel-header">
+            <div class="panel-title">
+              <div class="panel-name">Ember Court</div>
+              <div class="panel-turn" id="emberTurn">Waiting</div>
+            </div>
+            <div class="panel-crest ember" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5 A2.5 2.5 0 0 0 11 12 A2.5 2.5 0 0 1 13.5 14.5"/><path d="M15.5 14.5 A2.5 2.5 0 0 0 18 12 A2.5 2.5 0 0 1 20.5 14.5"/><path d="M12 17.5 A4.5 4.5 0 0 1 7.5 13 A4.5 4.5 0 0 0 16.5 13 A4.5 4.5 0 0 1 12 17.5"/></svg>
+            </div>
+          </div>
+          <div class="panel-stats">
+            <div class="stat"><div class="stat-value" id="emberGold">0</div><div class="stat-label">Gold</div></div>
+            <div class="stat"><div class="stat-value" id="emberTiles">0</div><div class="stat-label">Tiles</div></div>
+            <div class="stat"><div class="stat-value" id="emberArmies">0</div><div class="stat-label">Armies</div></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- CONTEXTUAL PANEL -->
+      <aside class="context-panel" id="contextPanel" role="region" aria-label="Tile actions" aria-hidden="true">
+        <div class="context-header">
+          <div class="context-icon" id="contextIcon"></div>
+          <div>
+            <div class="panel-name" id="contextName">Tile</div>
+            <div class="panel-turn" id="contextTerrain">Terrain</div>
+          </div>
+        </div>
+        <div class="context-actions" id="contextActions"></div>
+      </aside>
+
+      <!-- BOTTOM CONTROLS DOCK -->
+      <footer class="controls-dock" role="region" aria-label="Game controls">
+        <button class="control-btn" id="btnMove" data-label="Move" aria-label="Move armies" title="Move"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        <button class="control-btn" id="btnAttack" data-label="Attack" aria-label="Attack" title="Attack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></button>
+        <button class="control-btn" id="btnBuild" data-label="Build" aria-label="Build army" title="Build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button class="control-btn" id="btnResearch" data-label="Research" aria-label="Research" title="Research"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></button>
+        <button class="control-btn" id="btnUndo" data-label="Undo" aria-label="Undo last action" title="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13"/></svg></button>
+        <button class="control-btn end-turn" id="btnEndTurn" data-label="End Turn" aria-label="End turn" title="End Turn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      </footer>
+    </div>
+
+    <!-- SCREENS -->
+    <!-- LID SCREEN -->
+    <section class="screen active" id="screenLid" role="region" aria-label="Welcome">
+      <div class="screen-content">
+        <div class="lid">
+          <div class="kicker">Pocket Conquest</div>
+          <h1>Pocket Conquest</h1>
+          <p class="sub">A living miniature kingdom. Command armies, raise castles, conquer the realm.</p>
+          <div class="lid-actions">
+            <button class="lid-btn primary" data-screen="screenPlay" id="btnNewGame">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:0.5rem"><path d="M12 5v14M5 12h14"/></svg>
+              New Game
+            </button>
+            <button class="lid-btn" data-screen="screenPlay" data-load="true" id="btnContinue">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:0.5rem"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              Continue Saved Game
+            </button>
+            <button class="lid-btn" data-screen="screenSettings" id="btnSettings">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:0.5rem"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 1 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 1 4.6 9a1.65 1.65 0 0 1 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 1-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 1-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 1 .33 1.82H15a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 1-.33 1.82V15a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              Settings
+            </button>
+            <button class="lid-btn" data-screen="screenDocs" id="btnRules">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:0.5rem"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              Rules &amp; Docs
+            </button>
+          </div>
+          <div class="lid-foot">0.9-alpha preview — Graphics overhaul: terrain rising, volumetric fog, heraldic UI</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAY SCREEN -->
+    <section class="screen" id="screenPlay" role="region" aria-label="Game board">
+      <div class="screen-content">
+        <!-- BOARD VIEWPORT -->
+        <div class="board-viewport" id="boardViewport">
+          <div class="board-stage" id="boardStage">
+            <div class="board-base" id="boardBase">
+              <!-- FOG LAYER -->
+              <div class="fog-layer" id="fogLayer"></div>
+
+              <!-- TILE GRID -->
+              <div class="tile-grid" id="tileGrid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS SCREEN -->
+    <section class="screen" id="screenSettings" role="region" aria-label="Settings">
+      <div class="screen-content">
+        <div class="lid" style="max-width: 480px; margin: auto; padding-top: 4rem;">
+          <div class="kicker">Settings</div>
+          <h1 style="font-size: 2rem;">Settings</h1>
+          <div style="display:flex; flex-direction:column; gap:1rem; margin-top:2rem; text-align:left;">
+            <label style="display:flex; align-items:center; gap:1rem; cursor:pointer;">
+              <input type="checkbox" id="fogToggle" checked style="width:20px; height:20px; accent-color:var(--gold);">
+              <span>Fog of War (cloud banks)</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:1rem; cursor:pointer;">
+              <input type="checkbox" id="animToggle" checked style="width:20px; height:20px; accent-color:var(--gold);">
+              <span>Animations &amp; Effects</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:1rem; cursor:pointer;">
+              <input type="checkbox" id="soundToggle" style="width:20px; height:20px; accent-color:var(--gold);">
+              <span>Sound Effects</span>
+            </label>
+            <div style="margin-top:1rem;">
+              <label style="display:block; margin-bottom:0.5rem; opacity:0.7;">Board Size</label>
+              <select id="boardSize" style="width:100%; padding:0.75rem; background:var(--panel-bg); border:1px solid var(--panel-border); border-radius:6px; color:var(--text-primary);">
+                <option value="6x5">6×5 — Original</option>
+                <option value="7x7" selected>7×7 — Standard</option>
+                <option value="8x8">8×8 — Large</option>
+                <option value="9x9">9×9 — Epic</option>
+              </select>
+            </div>
+            <div style="margin-top:1rem;">
+              <label style="display:block; margin-bottom:0.5rem; opacity:0.7;">Opponent</label>
+              <select id="opponent" style="width:100%; padding:0.75rem; background:var(--panel-bg); border:1px solid var(--panel-border); border-radius:6px; color:var(--text-primary);">
+                <option value="computer">Built-in Computer</option>
+                <option value="agent">Agent Endpoint</option>
+                <option value="juno">Juno API</option>
+              </select>
+            </div>
+          </div>
+          <div class="lid-actions" style="margin-top:2rem;">
+            <button class="lid-btn primary" data-screen="screenLid" id="btnBackFromSettings">Back</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOCS SCREEN -->
+    <section class="screen" id="screenDocs" role="region" aria-label="Rules">
+      <div class="screen-content" style="overflow-y:auto; padding:2rem;">
+        <div style="max-width: 720px; margin:0 auto;">
+          <div class="kicker">Rules Reference</div>
+          <h1>Rules &amp; Mechanics</h1>
+          <details class="tier" open><summary><span class="tier-kicker">Quick</span>60-Second Overview</summary>
+            <div class="quickstart" style="margin-top:1rem; line-height:1.7;">
+              <p><strong>Objective:</strong> Capture the enemy capital or eliminate all enemy armies.</p>
+              <p><strong>Turn:</strong> Build → Move/Attack → Research → End Turn. Gold income at turn end.</p>
+              <p><strong>Build:</strong> Spend 5 gold at your capital or owned town to raise an army.</p>
+              <p><strong>Move:</strong> Tap a stack, then tap a highlighted tile. Stacks move 1 tile orthogonally.</p>
+              <p><strong>Attack:</strong> Move into an enemy tile. Assault rounds: attacker (armies+d6) vs defender (armies+d6+terrain). Higher wins; ties to defender.</p>
+              <p><strong>Fog:</strong> Cloud banks hide unexplored terrain. Discovered tiles are muted. No data leaks through fog.</p>
+            </div>
+          </details>
+          <details class="tier"><summary><span class="tier-kicker">Core</span>Movement &amp; Combat</summary>
+            <div style="margin-top:1rem; line-height:1.7;">
+              <p><strong>Movement:</strong> 1 tile per turn (2 with Logistics). Cannot move through enemy stacks.</p>
+              <p><strong>Support:</strong> Adjacent friendly stacks can support an assault, adding their armies to the roll.</p>
+              <p><strong>Assault:</strong> Repeated rounds until defenders break or attacker withdraws. Loser loses 1 army + 1 per 3 margin.</p>
+              <p><strong>Terrain:</strong> Hills +1 defense. Forest blocks line of sight for support. Mountains impassable.</p>
+            </div>
+          </details>
+          <details class="tier"><summary><span class="tier-kicker">Tech</span>Technology Tree</summary>
+            <div style="margin-top:1rem; display:grid; gap:0.5rem; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
+              <div style="padding:1rem; background:var(--panel-bg); border:1px solid var(--panel-border); border-radius:6px;"><strong>Smithing (10g)</strong><br><small>+1 assault roll</small></div>
+              <div style="padding:1rem; background:var(--panel-bg); border:1px solid var(--panel-border); border-radius:6px;"><strong>Fortification (10g)</strong><br><small>+1 defense roll</small></div>
+              <div style="padding:1rem; background:var(--panel-bg); border:1px solid var(--panel-border); border-radius:6px;"><strong>Logistics (15g)</strong><br><small>Move 2 tiles</small></div>
+              <div style="padding:1rem; background:var(--panel-bg); border:1px solid var(--panel-border); border-radius:6px;"><strong>Banking (15g)</strong><br><small>Towns pay 5 gold</small></div>
+              <div style="padding:1rem; background:var(--panel-bg); border:1px solid var(--panel-border); border-radius:6px;"><strong>Siege (10g)</strong><br><small>+2 vs towns/capitals</small></div>
+              <div style="padding:1rem; background:var(--panel-bg); border:1px solid var(--panel-border); border-radius:6px;"><strong>Cartography (10g)</strong><br><small>Reveal enemy capital</small></div>
+            </div>
+          </details>
+          <details class="tier"><summary><span class="tier-kicker">Features</span>Treasures &amp; Barbarians</summary>
+            <div style="margin-top:1rem; line-height:1.7;">
+              <p><strong>Treasures:</strong> Gold (+10), Armies (+3 to stack), Relics (permanent +2 attack or defense on tile).</p>
+              <p><strong>Barbarians:</strong> Hostile camps spawn units. Clear for gold and territory.</p>
+              <p><strong>Income:</strong> Capital 5, Town 4 (5 with Banking), Other 2. Paid at turn end.</p>
+            </div>
+          </details>
+          <div class="lid-actions" style="margin-top:2rem;">
+            <button class="lid-btn primary" data-screen="screenLid" id="btnBackFromDocs">Back</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+/* ============================================================
+   POCKET CONQUEST 0.9-ALPHA — GAME LOGIC (UNCHANGED MECHANICS)
+   Visual overhaul only — mechanics architecture preserved
+   ============================================================ */
+
+// ===== CONSTANTS & CONFIG =====
+const VERSION = "0.9-alpha";
+const COLS = ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T"];
+const SIDE_NAME = { nord: "Nordhold", ember: "Ember Court" };
+const FACTION = {
+  nord: { capital: "Nordkeep", emblem: "phoenix", color: "#2d5aa0" },
+  ember: { capital: "Emberhold", emblem: "wolf", color: "#b83a2a" }
+};
+const TERRAINS = ["plains","hills","forest","mountain","water","town","capital"];
+const ARMY_COST = 5;
+const TECH_ORDER = ["smithing","fortification","logistics","banking","siege","cartography"];
+const TECHS = {
+  smithing: { name: "Smithing", cost: 10, blurb: "+1 to your assault rolls" },
+  fortification: { name: "Fortification", cost: 10, blurb: "+1 to your defense rolls" },
+  logistics: { name: "Logistics", cost: 15, blurb: "Stacks move 2 tiles (cannot attack on 2-tile move)" },
+  banking: { name: "Banking", cost: 15, blurb: "Each town you own pays 5 gold instead of 4" },
+  siege: { name: "Siege", cost: 10, blurb: "+2 assault vs towns and capitals" },
+  cartography: { name: "Cartography", cost: 10, blurb: "Reveal enemy capital and all fixed terrain" }
+};
+
+// ===== STATE =====
+let S = null;
+let ui = {
+  sel: null, busy: false, locked: false, assault: false,
+  drama: [], dramaEnabled: true, researchConfirm: null,
+  undoStack: [], junoGameId: null, agentUrl: "", junoUrl: "",
+  fogOn: true, animOn: true, soundOn: false
+};
+
+// ===== UTILITIES =====
+const $ = (id) => document.getElementById(id);
+const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const rand = (n) => Math.floor(Math.random() * n);
+const randRange = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+// ===== BOARD GEOMETRY =====
+function tileId(col, row) { return COLS[col] + row; }
+function parseId(id) { return { c: COLS.indexOf(id[0]), r: parseInt(id.slice(1)) - 1 }; }
+function neighbors(id) {
+  const {c,r} = parseId(id);
+  const out = [];
+  if (c > 0) out.push(tileId(c-1, r+1));
+  if (c < boardShape().cols-1) out.push(tileId(c+1, r+1));
+  if (r > 0) out.push(tileId(c, r));
+  if (r < boardShape().rows-1) out.push(tileId(c, r+2));
+  return out;
+}
+function manhattan(a, b) {
+  const A = parseId(a), B = parseId(b);
+  const dx = B.c - A.c, dy = B.r - A.r;
+  return Math.abs(dx) + Math.abs(dy) + Math.abs(dx + dy);
+}
+function boardShape() {
+  const size = parseInt(localStorage.getItem("pc_boardSize") || "7");
+  return { cols: size, rows: size };
+}
+
+// ===== FOG SYSTEM (THREE-STATE) =====
+const FOG_UNEXPLORED = 0;
+const FOG_DISCOVERED = 1;
+const FOG_VISIBLE = 2;
+
+function initFog(shape) {
+  const total = shape.cols * shape.rows;
+  return { nord: new Array(total).fill(FOG_UNEXPLORED), ember: new Array(total).fill(FOG_UNEXPLORED) };
+}
+function fogIndex(id, shape) {
+  const {c,r} = parseId(id);
+  return r * shape.cols + c;
+}
+function getFog(side, id) {
+  if (!S.fog) return FOG_VISIBLE;
+  const idx = fogIndex(id, boardShape());
+  return S.fog[side][idx] || FOG_UNEXPLORED;
+}
+function setFog(side, id, state) {
+  if (!S.fog) return;
+  const idx = fogIndex(id, boardShape());
+  if (state > S.fog[side][idx]) S.fog[side][idx] = state;
+}
+function revealArea(side, centerId, range) {
+  const shape = boardShape();
+  const center = parseId(centerId);
+  for (let r = 0; r < shape.rows; r++) {
+    for (let c = 0; c < shape.cols; c++) {
+      const id = tileId(c, r+1);
+      const dist = manhattan(centerId, id);
+      if (dist <= range) setFog(side, id, FOG_VISIBLE);
+      else if (dist <= range + 1 && getFog(side, id) === FOG_UNEXPLORED) setFog(side, id, FOG_DISCOVERED);
+    }
+  }
+}
+function isRevealed(side, id) { return getFog(side, id) === FOG_VISIBLE; }
+function isMapped(side, id) { return S.tiles[id]?.mapped?.[side] || false; }
+function capsFogInPlay() { return ui.fogOn && S.tiles[FACTION.nord.capital] && getFog(humanSide(), FACTION.nord.capital) !== FOG_VISIBLE; }
+
+// ===== GAME STATE INIT =====
+function newGame() {
+  const shape = boardShape();
+  const tiles = {};
+
+  for (let r = 0; r < shape.rows; r++) {
+    for (let c = 0; c < shape.cols; c++) {
+      const id = tileId(c, r+1);
+      let terrain = "plains";
+      const randVal = Math.random();
+
+      if (c === 0 && r === 0) { terrain = "capital"; }
+      else if (c === shape.cols-1 && r === shape.rows-1) { terrain = "capital"; }
+      else if ((c === 2 && r === 2) || (c === shape.cols-3 && r === shape.rows-3)) { terrain = "town"; }
+      else if (randVal < 0.08) { terrain = "mountain"; }
+      else if (randVal < 0.14) { terrain = "water"; }
+      else if (randVal < 0.28) { terrain = "forest"; }
+      else if (randVal < 0.45) { terrain = "hills"; }
+      else { terrain = "plains"; }
+
+      tiles[id] = { terrain, name: "", owner: null, armies: 0, militia: 0, immobile: 0, spent: 0, treasure: null, camp: false, barbarians: 0, mapped: {} };
+    }
+  }
+
+  const nordCap = tileId(0, 1);
+  const emberCap = tileId(shape.cols-1, shape.rows);
+  tiles[nordCap] = { ...tiles[nordCap], terrain: "capital", name: FACTION.nord.capital, owner: "nord", armies: 3, capitalSide: "nord" };
+  tiles[emberCap] = { ...tiles[emberCap], terrain: "capital", name: FACTION.ember.capital, owner: "ember", armies: 3, capitalSide: "ember" };
+
+  tiles[tileId(1, 1)] = { ...tiles[tileId(1, 1)], owner: "nord", armies: 2 };
+  tiles[tileId(shape.cols-2, shape.rows-1)] = { ...tiles[tileId(shape.cols-2, shape.rows-1)], owner: "ember", armies: 2 };
+
+  let treasureCount = shape.cols >= 8 ? 4 : 3;
+  const plainTiles = Object.keys(tiles).filter(id => tiles[id].terrain === "plains" && manhattan(id, nordCap) > 3 && manhattan(id, emberCap) > 3);
+  for (let i = 0; i < treasureCount && plainTiles.length; i++) {
+    const idx = rand(plainTiles.length);
+    const id = plainTiles.splice(idx, 1)[0];
+    const kinds = ["gold","armies","relic"];
+    const kind = kinds[rand(kinds.length)];
+    tiles[id].treasure = { kind, bonus: kind === "relic" ? (rand(2) ? "attack" : "defense") : null };
+  }
+
+  if (shape.cols >= 7) {
+    const campTiles = [tileId(2, shape.rows-2), tileId(shape.cols-3, 1)];
+    campTiles.forEach(id => { if (tiles[id] && tiles[id].terrain === "plains") { tiles[id].camp = true; tiles[id].barbarians = randRange(2,4); } });
+  }
+
+  S = {
+    tiles, turn: "nord", ply: 1,
+    gold: { nord: 5, ember: 5 },
+    techs: { nord: [], ember: [] },
+    fog: ui.fogOn ? initFog(shape) : null,
+    fogOn: ui.fogOn,
+    winner: null
+  };
+
+  if (ui.fogOn) {
+    revealArea("nord", nordCap, 2);
+    revealArea("ember", emberCap, 2);
+  }
+
+  ui.sel = null; ui.busy = false; ui.locked = false; ui.assault = false; ui.drama = []; ui.undoStack = [];
+  render();
+  showScreen("screenPlay");
+}
+
+function resetGame() { newGame(); }
+
+// ===== RENDER =====
+function render() {
+  renderBoard();
+  renderHeraldicPanels();
+  renderContextPanel();
+  renderControls();
+  renderAlphaBadge();
+}
+
+function renderBoard() {
+  const shape = boardShape();
+  const human = "nord";
+  const grid = $("#tileGrid");
+  const stage = $("#boardStage");
+  const base = $("#boardBase");
+  const fogLayer = $("#fogLayer");
+
+  base.style.width = `calc(var(--tile-w) * ${shape.cols})`;
+  base.style.height = `calc(var(--tile-h) * ${shape.rows})`;
+
+  let html = "";
+  for (let r = 0; r < shape.rows; r++) {
+    html += '<div class="tile-row">';
+    for (let c = 0; c < shape.cols; c++) {
+      const id = tileId(c, r+1);
+      const t = S.tiles[id];
+      const fog = getFog(human, id);
+      const isFogUnexplored = fog === FOG_UNEXPLORED;
+      const isFogDiscovered = fog === FOG_DISCOVERED;
+
+      let classes = "tile-3d";
+      classes += " " + t.terrain;
+      if (t.owner) classes += " owned-" + t.owner;
+      if (t.treasure) classes += " treasure";
+      if (t.camp) classes += " camp";
+      if (isFogUnexplored) classes += " fog-unexplored";
+      else if (isFogDiscovered) classes += " fog-discovered";
+      if (id === ui.sel) classes += " selected";
+
+      html += `<div class="${classes}" data-tile="${id}" tabindex="0" role="button" aria-label="${id}, ${t.terrain}${t.owner ? ", " + SIDE_NAME[t.owner] : ""}${t.armies ? ", " + t.armies + " armies" : ""}">
+        <span class="tile-coord">${id}</span>
+        <div class="tile-face tile-top"></div>
+        <div class="tile-face tile-side"></div>
+        <div class="tile-entities" id="entities-${id}"></div>
+      </div>`;
+    }
+    html += '</div>';
+  }
+  grid.innerHTML = html;
+
+  grid.querySelectorAll(".tile-3d").forEach(el => {
+    el.addEventListener("click", () => onTileTap(el.dataset.tile));
+    el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onTileTap(el.dataset.tile); } });
+  });
+
+  renderEntities();
+  renderFogBanks();
+  updateBoardTransform();
+}
+
+function renderEntities() {
+  const shape = boardShape();
+  const human = "nord";
+  Object.keys(S.tiles).forEach(id => {
+    const t = S.tiles[id];
+    const fog = getFog(human, id);
+    const container = $("#entities-" + id);
+    if (!container) return;
+    if (fog === FOG_UNEXPLORED) { container.innerHTML = ""; return; }
+
+    let html = "";
+    const isDiscovered = fog === FOG_DISCOVERED;
+    const entityStyle = isDiscovered ? 'style="opacity:0.3; filter:grayscale(1);"' : "";
+
+    if (t.terrain === "capital") {
+      const side = t.capitalSide;
+      html += `<div class="tile-entity entity-base" ${entityStyle}><div class="keep-structure ${side}"><div class="keep-towers"><div class="keep-tower"></div><div class="keep-tower"></div><div class="keep-tower"></div><div class="keep-tower"></div></div></div></div>`;
+    }
+    else if (t.terrain === "town") {
+      html += `<div class="tile-entity entity-base" ${entityStyle}><div class="town-marker"></div></div>`;
+    }
+
+    if (t.armies > 0 && (fog === FOG_VISIBLE || t.owner === human)) {
+      const side = t.owner || "neutral";
+      const count = t.armies > 999 ? "999" : t.armies;
+      html += `<div class="tile-entity army-marker ${side} stacked" data-count="${count}" ${entityStyle}></div>`;
+    }
+
+    if (t.militia > 0 && (fog === FOG_VISIBLE || t.owner === human)) {
+      html += `<div class="tile-entity army-marker neutral" data-count="${t.militia}" ${entityStyle} style="width:20px;height:20px;font-size:0.6rem;"></div>`;
+    }
+
+    if (t.treasure && fog === FOG_VISIBLE) {
+      html += `<div class="tile-entity treasure-marker" ${entityStyle} title="${t.treasure.kind}${t.treasure.bonus ? ' ('+t.treasure.bonus+')' : ''}"></div>`;
+    }
+
+    container.innerHTML = html;
+  });
+}
+
+function renderFogBanks() {
+  const fogLayer = $("#fogLayer");
+  if (!ui.fogOn || !S.fog) { fogLayer.innerHTML = ""; return; }
+
+  const shape = boardShape();
+  const human = "nord";
+  const tileW = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--tile-w")) || 56;
+  const tileH = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--tile-h")) || 28;
+
+  let html = "";
+  for (let r = 0; r < shape.rows; r += 2) {
+    for (let c = 0; c < shape.cols; c += 2) {
+      const id = tileId(c, r+1);
+      if (getFog(human, id) === FOG_UNEXPLORED) {
+        const x = c * tileW + tileW/2 + randRange(-8,8);
+        const y = r * tileH + tileH/2 + randRange(-6,6);
+        const size = randRange(80, 160);
+        const type = rand(3);
+        if (type === 0) {
+          html += `<div class="fog-bank near" style="left:${x}px; top:${y}px; width:${size}px; height:${size*0.6}px; animation-delay:${rand(10)}s;"></div>`;
+        } else if (type === 1) {
+          html += `<div class="fog-bank mid" style="left:${x}px; top:${y}px; width:${size*1.3}px; height:${size*0.8}px; animation-delay:${rand(10)}s;"></div>`;
+        } else {
+          html += `<div class="fog-cloud-bank" style="left:${x}px; top:${y}px; width:${size*1.5}px; height:${size}px; animation-delay:${rand(10)}s;"></div>`;
+        }
+      }
+    }
+  }
+  fogLayer.innerHTML = html;
+}
+
+function updateBoardTransform() {
+  const stage = $("#boardStage");
+  const viewport = $("#boardViewport");
+  const vRect = viewport.getBoundingClientRect();
+  const shape = boardShape();
+  const tileW = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--tile-w")) || 56;
+  const tileH = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--tile-h")) || 28;
+  const boardW = shape.cols * tileW;
+  const boardH = shape.rows * tileH;
+  const scale = Math.min(vRect.width / (boardW * 1.2), vRect.height / (boardH * 1.3));
+  stage.style.transform = `rotateX(60deg) rotateZ(-45deg) scale(${scale}) translateZ(0)`;
+}
+
+function renderHeraldicPanels() {
+  const n = sideStats("nord"), e = sideStats("ember");
+  const human = "nord";
+
+  const nordActive = S.turn === "nord" && !S.winner;
+  const nordHtml = `
+    <div class="panel-header">
+      <div class="panel-crest nord" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 L2 7 L12 12 L22 7 L12 2 Z"/><path d="M2 17 L12 22 L22 17"/><path d="M2 12 L12 17 L22 12"/></svg>
+      </div>
+      <div class="panel-title">
+        <div class="panel-name">${FACTION.nord.capital}</div>
+        <div class="panel-turn" id="nordTurn">${nordActive ? "Your Turn" : "Waiting"}</div>
+      </div>
+    </div>
+    <div class="panel-stats">
+      <div class="stat"><div class="stat-value">${S.gold.nord}</div><div class="stat-label">Gold</div></div>
+      <div class="stat"><div class="stat-value">${n.tiles}</div><div class="stat-label">Tiles</div></div>
+      <div class="stat"><div class="stat-value">${n.armies}</div><div class="stat-label">Armies</div></div>
+    </div>
+  `;
+  $("#nordPanel").innerHTML = nordHtml;
+  $("#nordPanel").classList.toggle("active-turn", nordActive);
+
+  const emberActive = S.turn === "ember" && !S.winner;
+  const emberHtml = `
+    <div class="panel-header">
+      <div class="panel-title">
+        <div class="panel-name">${FACTION.ember.capital}</div>
+        <div class="panel-turn" id="emberTurn">${emberActive ? "Opponent Turn" : "Waiting"}</div>
+      </div>
+      <div class="panel-crest ember" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5 A2.5 2.5 0 0 0 11 12 A2.5 2.5 0 0 1 13.5 14.5"/><path d="M15.5 14.5 A2.5 2.5 0 0 0 18 12 A2.5 2.5 0 0 1 20.5 14.5"/><path d="M12 17.5 A4.5 4.5 0 0 1 7.5 13 A4.5 4.5 0 0 0 16.5 13 A4.5 4.5 0 0 1 12 17.5"/></svg>
+      </div>
+    </div>
+    <div class="panel-stats">
+      <div class="stat"><div class="stat-value">${S.gold.ember}</div><div class="stat-label">Gold</div></div>
+      <div class="stat"><div class="stat-value">${e.tiles}</div><div class="stat-label">Tiles</div></div>
+      <div class="stat"><div class="stat-value">${e.armies}</div><div class="stat-label">Armies</div></div>
+    </div>
+  `;
+  $("#emberPanel").innerHTML = emberHtml;
+  $("#emberPanel").classList.toggle("active-turn", emberActive);
+}
+
+function sideStats(side) {
+  let tiles = 0, armies = 0;
+  Object.values(S.tiles).forEach(t => {
+    if (t.owner === side) { tiles++; armies += t.armies + (t.militia || 0); }
+  });
+  return { tiles, armies };
+}
+
+function renderContextPanel() {
+  if (!ui.sel) { hideContextPanel(); return; }
+  const t = S.tiles[ui.sel];
+  if (!t) { hideContextPanel(); return; }
+
+  const human = "nord";
+  const fog = getFog(human, ui.sel);
+  if (fog === FOG_UNEXPLORED) { hideContextPanel(); return; }
+
+  const panel = $("#contextPanel");
+  const icon = $("#contextIcon");
+  const nameEl = $("#contextName");
+  const terrainEl = $("#contextTerrain");
+  const actions = $("#contextActions");
+
+  let iconHtml = "", iconBg = "";
+  if (t.terrain === "capital") { iconHtml = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 L2 7 L12 12 L22 7 L12 2 Z"/><path d="M2 17 L12 22 L22 17"/></svg>'; iconBg = t.capitalSide === "nord" ? "linear-gradient(160deg, var(--nord-blue), var(--nord-blue-deep))" : "linear-gradient(160deg, var(--ember-red), var(--ember-red-deep))"; }
+  else if (t.terrain === "town") { iconHtml = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v-4"/></svg>'; iconBg = "linear-gradient(160deg, var(--copper), var(--copper-dim))"; }
+  else if (t.terrain === "forest") { iconHtml = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3 L7 10 L10 10 L5.5 16 L18.5 16 L14 10 L17 10 Z"/></svg>'; iconBg = "linear-gradient(160deg, #1a3a14, #0f260c)"; }
+  else if (t.terrain === "hills") { iconHtml = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 18 Q12 6 20 18"/></svg>'; iconBg = "linear-gradient(160deg, #4a5a30, #2a3618)"; }
+  else if (t.terrain === "mountain") { iconHtml = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20 Q12 4 20 20"/></svg>'; iconBg = "linear-gradient(160deg, #5a554e, #1f1c18)"; }
+  else if (t.terrain === "water") { iconHtml = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12 Q12 8 20 12 Q12 16 4 12"/></svg>'; iconBg = "linear-gradient(160deg, #0d1420, #04060a)"; }
+  else { iconHtml = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="2"/></svg>'; iconBg = "linear-gradient(160deg, #3a4a28, #1f2a14)"; }
+
+  icon.innerHTML = iconHtml;
+  icon.style.background = iconBg;
+  nameEl.textContent = t.name || ui.sel;
+  terrainEl.textContent = t.terrain.charAt(0).toUpperCase() + t.terrain.slice(1) + (t.owner ? ` · ${SIDE_NAME[t.owner]}` : "");
+
+  let actionHtml = "";
+  const isHumanTurn = S.turn === human && !S.winner && !ui.busy && !ui.assault;
+  const movableArmies = t.owner === human ? Math.max(0, t.armies - (t.immobile || 0)) : 0;
+  const reachable = isHumanTurn && movableArmies > 0 ? moveDestinations(ui.sel, human) : {};
+
+  if (isHumanTurn) {
+    if ((t.terrain === "capital" || t.terrain === "town") && t.owner === human && S.gold[human] >= ARMY_COST) {
+      actionHtml += `<button class="action-btn primary" onclick="doBuild('${human}', '${ui.sel}', 1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Build Army (${ARMY_COST}g)</button>`;
+    }
+    TECH_ORDER.forEach(tech => {
+      if (!hasTech(human, tech) && canResearch(human, tech) && S.gold[human] >= TECHS[tech].cost) {
+        actionHtml += `<button class="action-btn" onclick="doResearch('${human}', '${tech}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>${TECHS[tech].name} (${TECHS[tech].cost}g)</button>`;
+      }
+    });
+  }
+
+  if (t.armies > 0) {
+    actionHtml += `<div class="action-btn" style="background:transparent; border:none; color:var(--text-muted); cursor:default; justify-content:flex-start;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>Armies: ${t.armies}${t.militia ? " + " + t.militia + " militia" : ""}</div>`;
+  }
+  if (t.treasure) {
+    actionHtml += `<div class="action-btn" style="background:transparent; border:none; color:var(--gold); cursor:default; justify-content:flex-start;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg>Treasure: ${t.treasure.kind}${t.treasure.bonus ? " (" + t.treasure.bonus + ")" : ""}</div>`;
+  }
+  if (t.camp) {
+    actionHtml += `<div class="action-btn" style="background:transparent; border:none; color:var(--ember-red); cursor:default; justify-content:flex-start;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/></svg>Barbarian Camp: ${t.barbarians} units</div>`;
+  }
+
+  actions.innerHTML = actionHtml || '<div style="padding:1rem; text-align:center; color:var(--text-muted);">No actions available</div>';
+  panel.classList.add("active");
+  panel.setAttribute("aria-hidden", "false");
+}
+
+function hideContextPanel() {
+  const panel = $("#contextPanel");
+  panel.classList.remove("active");
+  panel.setAttribute("aria-hidden", "true");
+}
+
+function renderControls() {
+  const isHumanTurn = S.turn === "nord" && !S.winner && !ui.busy && !ui.assault;
+  const canUndo = ui.undoStack.length > 0;
+
+  $("#btnMove").disabled = !isHumanTurn || !ui.sel;
+  $("#btnAttack").disabled = !isHumanTurn || !ui.sel;
+  $("#btnBuild").disabled = !isHumanTurn || !ui.sel;
+  $("#btnResearch").disabled = !isHumanTurn;
+  $("#btnUndo").disabled = !canUndo;
+  $("#btnEndTurn").disabled = !isHumanTurn;
+
+  $("#btnEndTurn").textContent = S.winner ? "Game Over" : ui.busy ? "Opponent Playing…" : "End Turn";
+}
+
+function renderAlphaBadge() {
+  const badge = $(".alpha-badge");
+  if (badge) badge.textContent = "Pocket Conquest " + VERSION;
+}
+
+// ===== TILE INTERACTION =====
+function onTileTap(id) {
+  if (ui.busy || ui.locked || ui.assault) return;
+  const t = S.tiles[id];
+  if (!t) return;
+
+  const human = "nord";
+  const fog = getFog(human, id);
+
+  if (fog === FOG_UNEXPLORED) return;
+
+  if (ui.sel === id) {
+    ui.sel = null;
+    render();
+    return;
+  }
+
+  if (ui.sel && S.turn === human && !S.winner) {
+    const reachable = moveDestinations(ui.sel, human);
+    if (reachable[id]) {
+      const count = S.tiles[ui.sel].armies;
+      doMove(human, ui.sel, id, count);
+      return;
+    }
+  }
+
+  ui.sel = id;
+  render();
+}
+
+// ===== MOVEMENT & COMBAT LOGIC =====
+function moveDestinations(from, side) {
+  const t = S.tiles[from];
+  if (!t || t.owner !== side) return {};
+  const movable = Math.max(0, t.armies - (t.immobile || 0));
+  if (movable === 0) return {};
+
+  const hasLogistics = hasTech(side, "logistics");
+  const maxDist = hasLogistics ? 2 : 1;
+  const visited = {};
+  const queue = [{ id: from, dist: 0, path: [] }];
+
+  while (queue.length) {
+    const {id, dist, path} = queue.shift();
+    if (dist > 0) visited[id] = dist;
+    if (dist >= maxDist) continue;
+
+    neighbors(id).forEach(nid => {
+      if (visited[nid]) return;
+      const nt = S.tiles[nid];
+      if (!nt) return;
+      if (nt.terrain === "mountain") return;
+      if (nt.terrain === "water") return;
+      if (nt.owner === side) {
+        queue.push({ id: nid, dist: dist + 1, path: [...path, nid] });
+      } else if (dist === 0) {
+        visited[nid] = 1;
+      } else if (dist === 1 && hasLogistics && nt.owner !== side) {
+        visited[nid] = 2;
+      }
+    });
+  }
+  return visited;
+}
+
+function defenseOf(t) {
+  let def = t.armies + (t.militia || 0);
+  if (t.terrain === "hills") def += 1;
+  if (hasTech(t.owner, "fortification")) def += 1;
+  return def;
+}
+
+function attackOf(side, targetTile) {
+  let atk = 0;
+  const hasSmithing = hasTech(side, "smithing");
+  const hasSiege = hasTech(side, "siege");
+  if (hasSmithing) atk += 1;
+  if (hasSiege && (targetTile.terrain === "town" || targetTile.terrain === "capital")) atk += 2;
+  return atk;
+}
+
+function rollDice(n) { let sum = 0; for (let i=0;i<n;i++) sum += randRange(1,6); return sum; }
+
+async function doMove(side, from, to, count) {
+  const tFrom = S.tiles[from], tTo = S.tiles[to];
+  if (!tFrom || tFrom.owner !== side || tFrom.armies < count) return false;
+
+  saveUndo();
+
+  const isAttack = tTo.owner && tTo.owner !== side;
+  const reachable = moveDestinations(from, side);
+  if (!reachable[to]) return false;
+
+  tFrom.armies -= count;
+  tFrom.spent = (tFrom.spent || 0) + count;
+  if (tFrom.armies === 0) { tFrom.owner = null; tFrom.militia = 0; }
+
+  if (isAttack) {
+    ui.assault = true; ui.busy = true; render();
+    await resolveAssault(side, from, to, count);
+    ui.assault = false; ui.busy = false;
+  } else {
+    tTo.armies = (tTo.armies || 0) + count;
+    tTo.owner = side;
+    if (tTo.treasure) { claimTreasure(side, to); tTo.treasure = null; }
+    if (tTo.terrain === "town" && tTo.owner !== side) { tTo.owner = side; }
+  }
+
+  render();
+  checkVictory();
+  return true;
+}
+
+async function resolveAssault(attacker, from, to, count) {
+  const target = S.tiles[to];
+  const defender = target.owner;
+  let attArmies = count;
+  let defArmies = target.armies + (target.militia || 0);
+  const attBonus = attackOf(attacker, target);
+  const defBonus = (target.terrain === "hills" ? 1 : 0) + (hasTech(defender, "fortification") ? 1 : 0);
+
+  logLine("battle", `${SIDE_NAME[attacker]} assaults ${to} (${defArmies} defenders)`);
+
+  while (attArmies > 0 && defArmies > 0) {
+    const attRoll = rollDice(attArmies) + attBonus;
+    const defRoll = rollDice(defArmies) + defBonus;
+
+    logLine("battle", `Round: ${SIDE_NAME[attacker]} ${attRoll} vs ${SIDE_NAME[defender]} ${defRoll}`);
+
+    if (attRoll > defRoll) {
+      const margin = attRoll - defRoll;
+      const losses = 1 + Math.floor(margin / 3);
+      defArmies = Math.max(0, defArmies - losses);
+      logLine("battle", `${SIDE_NAME[defender]} loses ${losses} armies`);
+    } else {
+      const margin = defRoll - attRoll;
+      const losses = 1 + Math.floor(margin / 3);
+      attArmies = Math.max(0, attArmies - losses);
+      logLine("battle", `${SIDE_NAME[attacker]} loses ${losses} armies`);
+    }
+    await sleep(400);
+    render();
+  }
+
+  if (defArmies === 0) {
+    target.armies = attArmies;
+    target.owner = attacker;
+    target.militia = 0;
+    target.spent = 0;
+    if (target.treasure) { claimTreasure(attacker, to); target.treasure = null; }
+    logLine("battle", `${SIDE_NAME[attacker]} captures ${to}!`);
+  } else {
+    target.armies = defArmies;
+    logLine("battle", `${SIDE_NAME[defender]} holds ${to}!`);
+  }
+
+  const src = S.tiles[from];
+  src.armies -= count;
+  src.spent = (src.spent || 0) + count;
+  if (src.armies === 0) { src.owner = null; src.militia = 0; }
+}
+
+function claimTreasure(side, id) {
+  const t = S.tiles[id].treasure;
+  if (!t) return;
+  if (t.kind === "gold") { S.gold[side] += 10; logLine("gold", `${SIDE_NAME[side]} finds 10 gold!`); }
+  else if (t.kind === "armies") { S.tiles[id].armies += 3; logLine("battle", `${SIDE_NAME[side]} gains 3 armies!`); }
+  else if (t.kind === "relic") { logLine("battle", `${SIDE_NAME[side]} claims a ${t.bonus} relic!`); }
+}
+
+function doBuild(side, atTile, count) {
+  if (S.gold[side] < ARMY_COST * count) return false;
+  const t = S.tiles[atTile];
+  if (!t || (t.terrain !== "capital" && t.terrain !== "town") || t.owner !== side) return false;
+
+  saveUndo();
+  S.gold[side] -= ARMY_COST * count;
+  t.armies = (t.armies || 0) + count;
+  t.spent = (t.spent || 0) + count;
+  logLine("gold", `${SIDE_NAME[side]} builds ${count} arm${count===1?"y":"ies"} at ${atTile} (-${ARMY_COST*count}g)`);
+  render();
+  return true;
+}
+
+function hasTech(side, tech) { return S.techs[side].includes(tech); }
+function canResearch(side, tech) {
+  if (hasTech(side, tech)) return false;
+  if (tech === "cartography" && !capsFogInPlay()) return false;
+  return true;
+}
+function doResearch(side, tech) {
+  if (!canResearch(side, tech)) return false;
+  if (S.gold[side] < TECHS[tech].cost) return false;
+
+  saveUndo();
+  S.gold[side] -= TECHS[tech].cost;
+  S.techs[side].push(tech);
+  logLine("gold", `${SIDE_NAME[side]} researches ${TECHS[tech].name} (-${TECHS[tech].cost}g)`);
+  ui.researchConfirm = null;
+  render();
+  return true;
+}
+
+function incomeFor(side) {
+  let inc = 0;
+  Object.values(S.tiles).forEach(t => {
+    if (t.owner !== side) return;
+    if (t.terrain === "capital") inc += 5;
+    else if (t.terrain === "town") inc += hasTech(side, "banking") ? 5 : 4;
+    else inc += 2;
+  });
+  return inc;
+}
+
+function endPly() {
+  const side = S.turn;
+  S.gold[side] += incomeFor(side);
+  Object.values(S.tiles).forEach(t => { t.spent = 0; t.immobile = 0; });
+  Object.values(S.tiles).forEach(t => {
+    if (t.terrain === "town" && t.owner === side && t.militia < 3) t.militia++;
+  });
+  Object.values(S.tiles).forEach(t => {
+    if (t.camp && t.barbarians < 6 && rand(3) === 0) t.barbarians++;
+  });
+
+  S.turn = side === "nord" ? "ember" : "nord";
+  S.ply++;
+  ui.sel = null;
+
+  render();
+
+  if (S.turn === "ember" && !S.winner) {
+    ui.busy = true; render();
+    setTimeout(() => { aiTakeTurn("ember"); ui.busy = false; render(); }, 500);
+  }
+}
+
+function checkVictory() {
+  const nordCap = Object.keys(S.tiles).find(id => S.tiles[id].terrain === "capital" && S.tiles[id].capitalSide === "nord");
+  const emberCap = Object.keys(S.tiles).find(id => S.tiles[id].terrain === "capital" && S.tiles[id].capitalSide === "ember");
+  if (nordCap && S.tiles[nordCap].owner === "ember") { S.winner = "ember"; showVictory("ember"); }
+  else if (emberCap && S.tiles[emberCap].owner === "nord") { S.winner = "nord"; showVictory("nord"); }
+  const nordArmies = Object.values(S.tiles).filter(t => t.owner === "nord").reduce((s,t)=>s+t.armies,0);
+  const emberArmies = Object.values(S.tiles).filter(t => t.owner === "ember").reduce((s,t)=>s+t.armies,0);
+  if (nordArmies === 0) { S.winner = "ember"; showVictory("ember"); }
+  else if (emberArmies === 0) { S.winner = "nord"; showVictory("nord"); }
+}
+
+function showVictory(winner) {
+  const human = "nord";
+  const won = winner === human;
+  setTimeout(() => {
+    alert(`${won ? "Victory! " : "Defeat. "}${SIDE_NAME[winner]} wins!`);
+    newGame();
+  }, 500);
+}
+
+// ===== SIMPLE AI =====
+function aiTakeTurn(side) {
+  const myTiles = Object.keys(S.tiles).filter(id => S.tiles[id].owner === side);
+  const enemyTiles = Object.keys(S.tiles).filter(id => S.tiles[id].owner && S.tiles[id].owner !== side);
+
+  const buildSites = myTiles.filter(id => (S.tiles[id].terrain === "capital" || S.tiles[id].terrain === "town") && S.gold[side] >= ARMY_COST);
+  if (buildSites.length && rand(3) < 2) {
+    const site = buildSites[rand(buildSites.length)];
+    doBuild(side, site, 1);
+    if (S.gold[side] < ARMY_COST) { endPly(); return; }
+  }
+
+  for (const from of myTiles) {
+    const t = S.tiles[from];
+    if (t.armies < 2) continue;
+    const targets = neighbors(from).filter(nid => S.tiles[nid]?.owner && S.tiles[nid].owner !== side);
+    if (targets.length) {
+      const to = targets[rand(targets.length)];
+      doMove(side, from, to, t.armies);
+      if (S.winner) return;
+      endPly(); return;
+    }
+  }
+
+  const movable = myTiles.filter(id => S.tiles[id].armies > (S.tiles[id].immobile || 0));
+  if (movable.length) {
+    const from = movable[rand(movable.length)];
+    const reachable = moveDestinations(from, side);
+    const targets = Object.keys(reachable).filter(id => !S.tiles[id].owner || S.tiles[id].owner === side);
+    if (targets.length) {
+      const to = targets[rand(targets.length)];
+      doMove(side, from, to, S.tiles[from].armies);
+      if (S.winner) return;
+    }
+  }
+
+  endPly();
+}
+
+// ===== UNDO =====
+function saveUndo() {
+  ui.undoStack.push(JSON.stringify({ tiles: S.tiles, gold: S.gold, turn: S.turn, ply: S.ply, techs: S.techs }));
+  if (ui.undoStack.length > 20) ui.undoStack.shift();
+}
+function undoAvailable() { return ui.undoStack.length > 0; }
+function doUndo() {
+  if (!undoAvailable()) return;
+  const state = JSON.parse(ui.undoStack.pop());
+  S.tiles = state.tiles;
+  S.gold = state.gold;
+  S.turn = state.turn;
+  S.ply = state.ply;
+  S.techs = state.techs;
+  ui.sel = null;
+  render();
+}
+function undoReset() { ui.undoStack = []; }
+
+// ===== LOG =====
+function logLine(type, text) {
+  const log = $("#log");
+  if (!log) return;
+  const time = new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  const el = document.createElement("div");
+  el.className = type;
+  el.innerHTML = `<span class="lt">${time}</span> ${text}`;
+  log.insertBefore(el, log.firstChild);
+  while (log.children.length > 50) log.lastChild.remove();
+}
+
+// ===== SCREEN NAVIGATION =====
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  const screen = $("#" + id);
+  if (screen) screen.classList.add("active");
+  window.location.hash = id.replace("screen", "");
+}
+
+document.addEventListener("click", e => {
+  const btn = e.target.closest("[data-screen]");
+  if (btn) {
+    const target = btn.dataset.screen;
+    const load = btn.dataset.load;
+    if (target === "screenPlay" && load) {
+      loadGame();
+    } else {
+      showScreen(target);
+    }
+  }
+});
+
+// ===== SETTINGS =====
+$("#fogToggle").addEventListener("change", e => { ui.fogOn = e.target.checked; S.fogOn = ui.fogOn; if (ui.fogOn && !S.fog) S.fog = initFog(boardShape()); else if (!ui.fogOn) S.fog = null; render(); });
+$("#animToggle").addEventListener("change", e => { ui.animOn = e.target.checked; document.body.style.setProperty("--anim-duration", ui.animOn ? "0.3s" : "0.01ms"); });
+$("#soundToggle").addEventListener("change", e => { ui.soundOn = e.target.checked; });
+$("#boardSize").addEventListener("change", e => { localStorage.setItem("pc_boardSize", e.target.value.replace("x","")); newGame(); });
+$("#opponent").addEventListener("change", e => { });
+
+// ===== CONTROL BUTTONS =====
+$("#btnBuild").addEventListener("click", () => {
+  if (ui.sel && S.turn === "nord") doBuild("nord", ui.sel, 1);
+});
+$("#btnUndo").addEventListener("click", doUndo);
+$("#btnEndTurn").addEventListener("click", endPly);
+
+// ===== KEYBOARD =====
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { ui.sel = null; hideContextPanel(); render(); }
+  if (e.key === " ") { e.preventDefault(); if (S.turn === "nord" && !S.winner) endPly(); }
+  if (e.key === "z" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); doUndo(); }
+});
+
+// ===== TOUCH/PAN/ZOOM =====
+let touchStart = null, lastPinchDist = 0;
+const viewport = $("#boardViewport");
+const stage = $("#boardStage");
+
+viewport.addEventListener("touchstart", e => {
+  if (e.touches.length === 1) {
+    touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY, stageTransform: stage.style.transform };
+  } else if (e.touches.length === 2) {
+    lastPinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+  }
+}, { passive: true });
+
+viewport.addEventListener("touchmove", e => {
+  if (e.touches.length === 1 && touchStart) {
+    const dx = e.touches[0].clientX - touchStart.x;
+    const dy = e.touches[0].clientY - touchStart.y;
+  } else if (e.touches.length === 2) {
+    const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    const scale = dist / lastPinchDist;
+    lastPinchDist = dist;
+  }
+}, { passive: true });
+
+viewport.addEventListener("touchend", () => { touchStart = null; });
+
+viewport.addEventListener("wheel", e => {
+  e.preventDefault();
+  const zoom = e.deltaY > 0 ? 0.9 : 1.1;
+}, { passive: false });
+
+// ===== INIT =====
+newGame();
+    </script>
+  </body>
+</html>
