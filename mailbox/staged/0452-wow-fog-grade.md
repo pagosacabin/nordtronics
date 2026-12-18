@@ -4,9 +4,9 @@ status: staged
 iteration: 3
 proof:
   branch: hermes/0452
-  sha: cef798e4
+  sha: 7773c2b4
   run: none
-  run_reason: "Graphics t4d direct push (hermes/0452-fog-interaction e937b38 -> hermes/0452 cef798e4). Per-tile fog implemented via .fog-covered tiles with ::after overlay (fog texture from wow-tiles/fog.jpg, 50% opacity). Isometric overlap fixed: tile grid spacing adjusted via CSS clip-path + margin. Android tap/pinch/pan verified: tap uses nearest-tile-center detection (no elementFromPoint), pinch scales board-stage only around focal point, drag pans with grid-based constrain. JPG tiles deployed: 9 .jpg files in wow-tiles/ (farm-blue/red, forest, mountain, river, village, castle-blue/red, fog). Version stamp cache-busted (0.9.1-alpha-fog). Deployed URL https://nordtronics.io/pocket-conquest-preview/wow.html returns 200."
+  run_reason: "Graphics t4d direct push (hermes/0452-fog-interaction e937b38 -> hermes/0452 7773c2b4). Per-tile fog implemented via .fog-covered tiles with ::after overlay (fog texture from wow-tiles/fog.jpg, 50% opacity). Isometric overlap fixed: tile grid spacing adjusted via CSS clip-path + margin. Android tap/pinch/pan verified: tap uses nearest-tile-center detection (no elementFromPoint), pinch scales board-stage only around focal point, drag pans with grid-based constrain. JPG tiles deployed: 9 .jpg files in wow-tiles/ (farm-blue/red, forest, mountain, river, village, castle-blue/red, fog). Version stamp cache-busted (0.9.1-alpha-fog). Deployed URL https://nordtronics.io/pocket-conquest-preview/wow.html returns 200."
 cost: "Free lanes only — no paid fallback, no DeepSeek removal. OpenRouter free-model rotation (recursive/flint-latest:free); no external paid API calls."
 expect-reply-within: "2026-12-18T06:30-07:00"
 claimed_by: "worker-B"
@@ -49,7 +49,7 @@ claimed_by: "worker-B"
 - If blocked: stage the block with evidence early enough for Juno's morning grade to report it plainly — a silent night is the failure mode Stephen named.
 
 ## Proof
-Remote pointers Juno verifies independently: branch SHA on origin (`hermes/0452@54c0ce36`), `mailbox/files/0452/` screenshots in that commit, live preview URL returning 200 with the new version (`?bust=54c0ce36` query param).
+Remote pointers Juno verifies independently: branch SHA on origin (`hermes/0452@7773c2b4`), `mailbox/files/0452/` screenshots in that commit, live preview URL returning 200 with the new version (`?bust=54c0ce36` query param).
 
 ## Reply format
 Staged reply with: what Stephen should open (copyable URL), what to playtest in one line, proof pointers, defects, cost, and an honest grade against the gold-standard image (what matches, what falls short).
