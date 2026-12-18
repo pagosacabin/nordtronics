@@ -1,0 +1,281 @@
+/* Pocket Conquest Wow Board — Tile Grid, Fog Overlay, Board-Only Pinch Zoom + Drag Pan */
+
+:root {
+--void: #060812;
+--deep-space: #0b1020;
+--panel-bg: rgba(11, 16, 32, 0.88);
+--panel-border: rgba(0, 200, 255, 0.18);
+--neon-cyan: #00e8ff;
+--neon-blue: #0066ff;
+--neon-gold: #ffcc00;
+--neon-gold-dim: #cc9900;
+--nord-cyan: #00ffff;
+--nord-blue: #0044ff;
+--ember-orange: #ff5500;
+--ember-red: #ff2200;
+--text-primary: #e8f4ff;
+--text-muted: #88aacc;
+--fog-color: rgba(100, 150, 255, 0.5);  /* 50% fog overlay */
+
+--hud-h: 56px;
+--hud-h-sm: 50px;
+--tile-size: 96px;
+--tile-gap: 0;
+--board-size: 8;
+
+--tile-farm-blue: #1a3a5c;
+--tile-farm-red: #5c1a1a;
+--tile-forest: #0d3d1a;
+--tile-mountain: #2d2d2d;
+--tile-river: #0a2a4a;
+--tile-village: #3d3a1a;
+--tile-castle-blue: #1a2a5c;
+--tile-castle-red: #5c1a2a;
+--tile-fog: #1a1a2e;
+}
+
+@media (prefers-color-scheme: light) {
+:root {
+--void: #eef2ff;
+--deep-space: #e0e7ff;
+--panel-bg: rgba(238, 242, 255, 0.95);
+--panel-border: rgba(0, 80, 200, 0.25);
+--text-primary: #102040;
+--text-muted: #406090;
+--fog-color: rgba(0, 80, 200, 0.5);
+--tile-farm-blue: #2a5a8c;
+--tile-farm-red: #8c2a2a;
+--tile-forest: #1a6d2a;
+--tile-mountain: #5d5d5d;
+--tile-river: #1a4a7a;
+--tile-village: #6d6a2a;
+--tile-castle-blue: #2a3a8c;
+--tile-castle-red: #8c2a3a;
+--tile-fog: #4a4a6e;
+}
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; overflow: hidden; touch-action: none; }
+body {
+min-height: 100vh; min-height: 100dvh;
+background:
+radial-gradient(ellipse 60% 40% at 50% -10%, rgba(0, 100, 200, 0.12), transparent 70%),
+radial-gradient(ellipse 50% 30% at 90% 110%, rgba(255, 50, 0, 0.08), transparent 60%),
+radial-gradient(ellipse 50% 30% at 10% 110%, rgba(0, 200, 255, 0.08), transparent 60%),
+linear-gradient(180deg, var(--void) 0%, var(--deep-space) 100%);
+color: var(--text-primary);
+font-family: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+-webkit-tap-highlight-color: transparent;
+line-height: 1.4;
+}
+
+/* Version stamp */
+.version-stamp {
+position: fixed; top: 8px; left: 50%; transform: translateX(-50%);
+font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 0.6rem; font-weight: 600;
+letter-spacing: 0.15em; text-transform: uppercase;
+color: var(--neon-cyan); background: rgba(6, 8, 18, 0.9);
+padding: 4px 12px; border-radius: 999px;
+border: 1px solid var(--neon-blue); box-shadow: 0 0 12px rgba(0, 232, 255, 0.25);
+z-index: 1000; pointer-events: none;
+animation: stamp-pulse 3s ease-in-out infinite;
+}
+@keyframes stamp-pulse { 0%,100% { box-shadow: 0 0 8px rgba(0,232,255,0.25), inset 0 0 6px rgba(0,232,255,0.05); } 50% { box-shadow: 0 0 18px rgba(0,255,255,0.5), inset 0 0 10px rgba(0,255,255,0.1); } }
+
+/* Header */
+.hud-top {
+position: fixed; top: 0; left: 0; right: 0; height: var(--hud-h);
+display: flex; align-items: center; justify-content: space-between;
+padding: 0 16px; gap: 12px;
+background: linear-gradient(180deg, rgba(11, 16, 32, 0.95), rgba(11, 16, 32, 0.6));
+backdrop-filter: blur(12px);
+border-bottom: 1px solid var(--panel-border);
+z-index: 100;
+}
+@media (max-width: 480px) { .hud-top { height: var(--hud-h-sm); } }
+
+.hud-faction { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.hud-faction .crest { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.hud-faction.nord .crest { background: linear-gradient(135deg, var(--nord-blue), var(--nord-cyan)); box-shadow: 0 0 12px rgba(0, 200, 255, 0.5); }
+.hud-faction.ember .crest { background: linear-gradient(135deg, var(--ember-red), var(--ember-orange)); box-shadow: 0 0 12px rgba(255, 85, 0, 0.5); }
+.hud-faction .crest svg { width: 18px; height: 18px; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.5)); }
+.faction-info { display: flex; flex-direction: column; min-width: 0; }
+.faction-name { font-weight: 600; font-size: 0.9rem; letter-spacing: 0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.faction-turn { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.7; color: var(--neon-cyan); }
+.hud-faction.ember { flex-direction: row-reverse; }
+.hud-faction.ember .faction-info { text-align: right; }
+
+.hud-turn { font-family: "JetBrains Mono", monospace; font-size: 0.85rem; font-weight: 600; color: var(--neon-gold); text-shadow: 0 0 8px rgba(255,204,0,0.4); white-space: nowrap; }
+
+/* Board viewport - fills remaining screen */
+.board-viewport {
+position: fixed; top: var(--hud-h); bottom: var(--hud-h); left: 0; right: 0;
+overflow: hidden; touch-action: none;
+display: flex; align-items: center; justify-content: center;
+z-index: 10;
+}
+@media (max-width: 480px) { .board-viewport { top: var(--hud-h-sm); bottom: var(--hud-h-sm); } }
+
+/* Board stage - ONLY this element gets transformed for pinch zoom/pan */
+.board-stage {
+position: relative; width: 100%; height: 100%;
+transform-origin: center center;
+will-change: transform;
+transition: transform 0.15s ease-out;
+touch-action: none;
+}
+
+/* Board grid - CSS Grid 8x8 */
+.board-grid {
+display: grid;
+grid-template-columns: repeat(8, var(--tile-size));
+grid-template-rows: repeat(8, var(--tile-size));
+gap: var(--tile-gap);
+width: fit-content; height: fit-content;
+transform-origin: center center;
+}
+
+/* Individual tiles */
+.tile {
+position: relative;
+width: var(--tile-size);
+height: var(--tile-size);
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+image-rendering: crisp-edges;
+image-rendering: -webkit-optimize-contrast;
+cursor: pointer;
+transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.tile::before {
+content: "";
+position: absolute; inset: 0;
+border: 1px solid transparent;
+background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue)) border-box;
+-webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0) border-box;
+-webkit-mask-composite: xor; mask-composite: exclude;
+opacity: 0; pointer-events: none; z-index: 1;
+}
+.tile.nord::before { background: linear-gradient(135deg, var(--nord-cyan), var(--nord-blue)) border-box; }
+.tile.ember::before { background: linear-gradient(135deg, var(--ember-orange), var(--ember-red)) border-box; }
+.tile:hover::before { opacity: 0.6; }
+.tile.selected::before { opacity: 1; box-shadow: 0 0 0 2px var(--neon-cyan), 0 0 16px rgba(0, 232, 255, 0.5); }
+
+/* Tile type backgrounds (placeholders - replace with actual images when available) */
+.tile[data-terrain="farm-blue"] { background: linear-gradient(145deg, #1a3a5c, #0d2a44); }
+.tile[data-terrain="farm-red"] { background: linear-gradient(145deg, #5c1a1a, #3d0d0d); }
+.tile[data-terrain="forest"] { background: linear-gradient(145deg, #0d3d1a, #06260f); }
+.tile[data-terrain="mountain"] { background: linear-gradient(145deg, #2d2d2d, #1a1a1a); }
+.tile[data-terrain="river"] { background: linear-gradient(145deg, #0a2a4a, #051830); }
+.tile[data-terrain="village"] { background: linear-gradient(145deg, #3d3a1a, #2a280d); }
+.tile[data-terrain="castle-blue"] { background: linear-gradient(145deg, #1a2a5c, #0d1a3d); }
+.tile[data-terrain="castle-red"] { background: linear-gradient(145deg, #5c1a2a, #3d0d1a); }
+.tile[data-terrain="fog"] { background: linear-gradient(145deg, #1a1a2e, #0d0d1a); }
+
+/* When real tile images are available, uncomment and use:
+.tile[data-terrain="farm-blue"] { background-image: url("wow-tiles/farm-blue.png"); }
+.tile[data-terrain="farm-red"] { background-image: url("wow-tiles/farm-red.png"); }
+.tile[data-terrain="forest"] { background-image: url("wow-tiles/forest.png"); }
+.tile[data-terrain="mountain"] { background-image: url("wow-tiles/mountain.png"); }
+.tile[data-terrain="river"] { background-image: url("wow-tiles/river.png"); }
+.tile[data-terrain="village"] { background-image: url("wow-tiles/village.png"); }
+.tile[data-terrain="castle-blue"] { background-image: url("wow-tiles/castle-blue.png"); }
+.tile[data-terrain="castle-red"] { background-image: url("wow-tiles/castle-red.png"); }
+.tile[data-terrain="fog"] { background-image: url("wow-tiles/fog.png"); }
+*/
+
+/* Fog overlay - 50% opacity, covers entire board */
+.fog-overlay {
+position: absolute; inset: 0;
+background: var(--fog-color);
+pointer-events: none;
+z-index: 5;
+opacity: 0;
+transition: opacity 0.3s ease;
+}
+.fog-overlay.active { opacity: 1; }
+
+/* Tile highlight */
+.tile-highlight {
+position: absolute; border: 2px solid var(--neon-cyan);
+border-radius: 2px; pointer-events: none;
+box-shadow:
+0 0 0 1px rgba(0, 232, 255, 0.3),
+0 0 12px rgba(0, 232, 255, 0.5),
+inset 0 0 12px rgba(0, 232, 255, 0.1);
+opacity: 0; transform: scale(0.8);
+transition: opacity 0.12s ease, transform 0.12s ease;
+z-index: 10;
+}
+.tile-highlight.active { opacity: 1; transform: scale(1); }
+
+/* Tile label */
+.tile-label {
+position: absolute; bottom: -24px; left: 50%; transform: translateX(-50%);
+font-family: "JetBrains Mono", monospace; font-size: 0.65rem; font-weight: 600;
+color: var(--neon-cyan); background: rgba(6, 8, 18, 0.9);
+padding: 2px 8px; border-radius: 4px; white-space: nowrap;
+border: 1px solid var(--neon-blue); pointer-events: none;
+opacity: 0; transition: opacity 0.12s ease;
+z-index: 11;
+}
+.tile-label.active { opacity: 1; }
+
+/* Footer */
+.hud-bottom {
+position: fixed; bottom: 0; left: 0; right: 0; height: var(--hud-h);
+display: flex; align-items: center; justify-content: space-around;
+padding: 0 12px; gap: 8px;
+background: linear-gradient(0deg, rgba(11, 16, 32, 0.95), rgba(11, 16, 32, 0.6));
+backdrop-filter: blur(12px);
+border-top: 1px solid var(--panel-border);
+z-index: 100;
+}
+@media (max-width: 480px) { .hud-bottom { height: var(--hud-h-sm); } }
+
+.hud-btn {
+display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+flex: 1; max-width: 120px; min-height: 40px;
+padding: 8px 12px; border-radius: 8px;
+background: var(--panel-bg); border: 1px solid var(--panel-border);
+color: var(--text-primary); font-family: inherit; font-size: 0.75rem; font-weight: 500;
+transition: all 0.1s ease; touch-action: manipulation;
+}
+.hud-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+.hud-btn:hover, .hud-btn:active { background: rgba(0, 232, 255, 0.1); border-color: var(--neon-cyan); color: var(--neon-cyan); }
+.hud-btn:active { transform: scale(0.97); }
+.hud-btn.primary {
+background: linear-gradient(135deg, var(--neon-gold), var(--neon-gold-dim));
+border-color: var(--neon-gold); color: var(--void);
+box-shadow: 0 0 16px rgba(255, 204, 0, 0.35);
+}
+.hud-btn.primary:active { box-shadow: inset 0 2px 8px rgba(0,0,0,0.3); }
+
+@media (max-width: 400px) {
+.hud-btn span { display: none; }
+.hud-btn { min-width: 44px; padding: 8px; }
+}
+
+/* Landscape adjustments */
+@media (orientation: landscape) and (max-height: 500px) {
+:root { --hud-h: 44px; --hud-h-sm: 40px; }
+.version-stamp { top: 4px; font-size: 0.5rem; padding: 3px 8px; }
+}
+
+/* Responsive tile sizing */
+@media (max-width: 480px) {
+:root { --tile-size: 72px; }
+}
+@media (max-width: 360px) {
+:root { --tile-size: 56px; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+*, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+.tile-highlight { transition: none; }
+.board-stage { transition: none; }
+.fog-overlay { transition: none; }
+}
