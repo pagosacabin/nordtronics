@@ -164,27 +164,17 @@ opacity: 0; pointer-events: none; z-index: 1;
 .tile.selected::before { opacity: 1; box-shadow: 0 0 0 2px var(--neon-cyan), 0 0 16px rgba(0, 232, 255, 0.5); }
 
 /* Tile type backgrounds (placeholders - replace with actual images when available) */
-.tile[data-terrain="farm-blue"] { background: linear-gradient(145deg, #1a3a5c, #0d2a44); }
-.tile[data-terrain="farm-red"] { background: linear-gradient(145deg, #5c1a1a, #3d0d0d); }
-.tile[data-terrain="forest"] { background: linear-gradient(145deg, #0d3d1a, #06260f); }
-.tile[data-terrain="mountain"] { background: linear-gradient(145deg, #2d2d2d, #1a1a1a); }
-.tile[data-terrain="river"] { background: linear-gradient(145deg, #0a2a4a, #051830); }
-.tile[data-terrain="village"] { background: linear-gradient(145deg, #3d3a1a, #2a280d); }
-.tile[data-terrain="castle-blue"] { background: linear-gradient(145deg, #1a2a5c, #0d1a3d); }
-.tile[data-terrain="castle-red"] { background: linear-gradient(145deg, #5c1a2a, #3d0d1a); }
-.tile[data-terrain="fog"] { background: linear-gradient(145deg, #1a1a2e, #0d0d1a); }
 
-/* When real tile images are available, uncomment and use:
-.tile[data-terrain="farm-blue"] { background-image: url("wow-tiles/farm-blue.png"); }
-.tile[data-terrain="farm-red"] { background-image: url("wow-tiles/farm-red.png"); }
-.tile[data-terrain="forest"] { background-image: url("wow-tiles/forest.png"); }
-.tile[data-terrain="mountain"] { background-image: url("wow-tiles/mountain.png"); }
-.tile[data-terrain="river"] { background-image: url("wow-tiles/river.png"); }
-.tile[data-terrain="village"] { background-image: url("wow-tiles/village.png"); }
-.tile[data-terrain="castle-blue"] { background-image: url("wow-tiles/castle-blue.png"); }
-.tile[data-terrain="castle-red"] { background-image: url("wow-tiles/castle-red.png"); }
-.tile[data-terrain="fog"] { background-image: url("wow-tiles/fog.png"); }
-*/
+/* Real tile images as backgrounds */
+.tile[data-terrain="farm-blue"]   { background-image: url("wow-tiles/farm-blue.webp");   }
+.tile[data-terrain="farm-red"]    { background-image: url("wow-tiles/farm-red.webp");    }
+.tile[data-terrain="forest"]      { background-image: url("wow-tiles/forest.webp");      }
+.tile[data-terrain="mountain"]    { background-image: url("wow-tiles/mountain.webp");    }
+.tile[data-terrain="river"]       { background-image: url("wow-tiles/river.webp");       }
+.tile[data-terrain="village"]     { background-image: url("wow-tiles/village.webp");     }
+.tile[data-terrain="castle-blue"] { background-image: url("wow-tiles/castle-blue.webp"); }
+.tile[data-terrain="castle-red"]  { background-image: url("wow-tiles/castle-red.webp");  }
+.tile[data-terrain="fog"]         { background-image: url("wow-tiles/fog.webp");         }
 
 /* Fog overlay - 50% opacity, covers entire board */
 .fog-overlay {
