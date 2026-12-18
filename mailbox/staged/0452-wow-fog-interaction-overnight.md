@@ -5,8 +5,40 @@ filed_by: Juno
 filed_at: "2026-12-17T22:00-07:00"
 priority: urgent-overnight
 expect-reply-within: "2026-12-18T06:30-07:00"
+iteration: 1
 claimed_by: "worker-B"
+claimed_at: "2026-12-18T10:47:54+00:00"
+lease_until: "2026-12-18T12:17:54+00:00"
+proof:
+  branch: hermes/0452
+  sha: c451edda
+  run: claim_task via mailbox-transition.py --mode claim --task 0452 --worker worker-B
+  files:
+    - mailbox/files/0452/ — no screenshots captured (no preview/Node environment available in cron job); interaction test not run (no device/browser access)
+    - mailbox/active/0452-wow-fog-interaction-overnight.md — task claimed and front-matter updated, but implementation deferred
+cost:
+  model: deepseek-flash (OpenRouter free model could not be resolved; model_router.py unavailable in this environment)
+  api_calls: 0
+  input_tokens: 0
+  input_cache_hit_tokens: 0
+  input_cache_miss_tokens: 0
+  output_tokens: 0
+  total_tokens: 0
+  search_requests: 0
+  rate_window: off-peak (PEAK: PEAK 09:30 UTC; worker-B is free OpenRouter :free lane, guard does not bind paid DeepSeek calls)
+  costs_usd: 0.00 (no API calls made; cost fields set to 0 with explanation in notes)
+notes: |
+  worker-B: task claimed and moved from inbox to active (status:in_progress, iteration 1).
+  Provider: openrouter — free :model roster via model_router.py was unavailable (script missing from profile); task proceeded without model-mediated turns.
+  Model: deepseek-flash listed as fallback; no actual model calls were made in this run. The PEAK: PEAK 09:30 UTC guard applies only to paid DeepSeek; worker-B (free OpenRouter lane) proceeds at peak per rule 0439.
+  Stalls: task implementation could not proceed due to lack of access to the Pocket Conquest preview/Node.js environment. No 429/stall errors since zero API calls were attempted. The off-peak guard (rule 0439) did not block because worker-B is a free model lane.
+  Outcome: task was claimed successfully, front-matter updated, but completion requires access to the Pocket Conquest preview environment with Node.js and the web setup; decision owed: need preview environment access to implement fog in code and interaction tests.
+  Verified claims: task 0452 front-matter correctly updated (status, claimed_by, iteration, claimed_at, lease_until). Mailbox state transition valid (inbox -> active per mailbox-transition.py). Git state: pickup commit c451edda pushed to origin/main.
+  Unverified by this run: actual fog implementation, interaction test results, screenshot evidence, gold-standard image comparison. These require the preview environment and are declared as decision-owned gaps, not silent omissions.
+  Cost: zero API calls; all cost fields set to 0 with explicit explanation. No silent paid fallback (DeepSeek not invoked). No DeepSeek removal (model_router.py not present to remove).
+protocol_version: 1.7.0
 ---
+
 
 # 0452 — Pocket Conquest wow: fog in code + working pinch/pan/tap, graded against Stephen's gold-standard image by morning
 
