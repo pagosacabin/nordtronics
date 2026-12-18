@@ -4,50 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<meta name="build" content="0.9.2-layers">
 <title>Pocket Conquest — Wow Board</title>
-<link rel="preconnect" href="https://nordtronics.io">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="wow.css">
+<link rel="stylesheet" href="wow.css?v=0.9.2-layers">
 </head>
 <body>
-<div class="version-stamp" aria-hidden="true">Pocket Conquest 0.9.1-alpha-fog</div>
+<div id="stage" class="stage" aria-label="Game board">
+  <div id="world" class="world">
+    <img class="layer" id="layer-base" src="wow-layers/base.jpg" alt="">
+    <img class="layer" id="layer-grid" src="wow-layers/grid-t.png" alt="">
+    <img class="layer" id="layer-buildings" src="wow-layers/buildings-t.png" alt="">
+    <img class="layer" id="layer-units" src="wow-layers/units-t.png" alt="">
+    <img class="layer fog" id="layer-fog" src="wow-layers/base.jpg" alt="">
+    <svg class="tile-svg" id="tileSvg" viewBox="0 0 960 1027" aria-hidden="true">
+      <polygon id="tilePolygon" points=""></polygon>
+    </svg>
+  </div>
+</div>
 
-<header class="hud-top" role="region" aria-label="Player status">
-<div class="hud-faction nord">
-<svg class="crest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 2 L2 7 L12 12 L22 7 L12 2 Z"/><path d="M2 17 L12 22 L22 17"/></svg>
-<div class="faction-info">
-<span class="faction-name">Nordhold</span>
-<span class="faction-turn" id="nordTurn">Your Turn</span>
-</div>
-</div>
-<div class="hud-turn" id="turnCounter">Turn 1</div>
-<div class="hud-faction ember">
-<div class="faction-info">
-<span class="faction-name">Ember Court</span>
-<span class="faction-turn" id="emberTurn">Waiting</span>
-</div>
-<svg class="crest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M8.5 14.5 A2.5 2.5 0 0 0 11 12 A2.5 2.5 0 0 1 13.5 14.5"/><path d="M15.5 14.5 A2.5 2.5 0 0 0 18 12 A2.5 2.5 0 0 1 20.5 14.5"/><path d="M12 17.5 A4.5 4.5 0 0 1 7.5 13 A4.5 4.5 0 0 0 16.5 13 A4.5 4.5 0 0 1 12 17.5"/></svg>
-</div>
-</header>
+<img class="hud hud-top" id="hudTop" src="wow-layers/hud-top.png" alt="" aria-hidden="true">
+<img class="hud hud-legend" id="hudLegend" src="wow-layers/legend.png" alt="" aria-hidden="true">
+<img class="hud hud-bottom" id="hudBottom" src="wow-layers/hud-bottom.png" alt="" aria-hidden="true">
 
-<main class="board-viewport" id="boardViewport" role="application" aria-label="Game board">
-<div class="board-stage" id="boardStage">
-<div class="board-grid" id="boardGrid"></div>
-<div class="fog-overlay" id="fogOverlay" aria-hidden="true"></div>
-<div class="tile-highlight" id="tileHighlight" aria-hidden="true"></div>
-<div class="tile-label" id="tileLabel" aria-live="polite"></div>
-</div>
-</main>
+<button id="fogToggle" class="fog-toggle" type="button" aria-label="Toggle fog">Fog: On</button>
+<div id="tileInfo" class="tile-info" aria-live="polite"></div>
 
-<footer class="hud-bottom" role="region" aria-label="Game controls">
-<button class="hud-btn" id="btnMenu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg><span>Menu</span></button>
-<button class="hud-btn" id="btnResearch" aria-label="Research"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Research</span></button>
-<button class="hud-btn" id="btnUndo" aria-label="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13"/></svg><span>Undo</span></button>
-<button class="hud-btn primary" id="btnEndTurn" aria-label="End Turn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg><span>End Turn</span></button>
-</footer>
-
-<script src="wow.js"></script>
+<script src="wow.js?v=0.9.2-layers"></script>
 </body>
 </html>

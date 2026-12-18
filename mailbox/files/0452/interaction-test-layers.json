@@ -1,0 +1,36 @@
+{
+  "task": "0452",
+  "date": "2026-12-18",
+  "viewport": {"width": 390, "height": 844, "deviceScaleFactor": 2, "mobile": true},
+  "implementation": "layered gold composite: base + grid + buildings + units + fog + fixed HUD crops",
+  "initial_state": {"scale": 0.6146470301850049, "tx": -100.03057448880236, "ty": 128.31624999999997},
+  "tap_test": {
+    "action": "Input.dispatchTouchEvent touchStart/touchEnd at screen (88,412) -> Nordhold Castle",
+    "info_text": "Nordhold CastleArmies 107 · +87/turn",
+    "info_active": true
+  },
+  "pinch_test": {
+    "action": "two-finger touch from distance 70px to 166px around (195,420)",
+    "scale_before": 0.6146470301850049,
+    "scale_after": 1.45759152872444,
+    "result": "pass — board-stage only zoomed; HUD fixed"
+  },
+  "pan_test": {
+    "action": "single-finger drag +32px x, +20px y",
+    "tx_before": -509.25137356271784,
+    "tx_after": -477.25137356271784,
+    "ty_before": -271.70717857142847,
+    "ty_after": -251.70717857142847,
+    "result": "pass — board panned, HUD stayed fixed"
+  },
+  "fog_toggle": {
+    "before": "layer fog | Fog: On",
+    "after": "layer fog off | Fog: Off",
+    "result": "pass"
+  },
+  "screenshots": [
+    "mailbox/files/0452/screenshot-phone-layers.png",
+    "mailbox/files/0452/screenshot-phone-layers-tap.png",
+    "mailbox/files/0452/screenshot-phone-layers-fogoff.png"
+  ]
+}
