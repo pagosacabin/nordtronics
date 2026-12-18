@@ -75,6 +75,11 @@ function generateBoard() {
       tile.setAttribute('tabindex', '0');
       tile.setAttribute('aria-label', `${id}, ${terrain}`);
 
+      // Add fog hint span for honest hiding (no silhouettes through fog)
+      const fogHint = document.createElement('span');
+      fogHint.className = 'fog-hint';
+      tile.appendChild(fogHint);
+
       tile.addEventListener('click', () => onTileTap(col, row, id, terrain));
       tile.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onTileTap(col, row, id, terrain); }
@@ -180,6 +185,8 @@ function panBy(dx, dy, animate = false) {
 }
 
 // ===== TOUCH HANDLERS (Android-compatible) =====
+let tapTimeout = null;
+
 function getTouchCenter(touches) {
   let x = 0, y = 0;
   for (let i = 0; i < touches.length; i++) { x += touches[i].clientX; y += touches[i].clientY; }
@@ -198,26 +205,22 @@ function onTouchStart(e) {
 
   const touches = e.touches;
   if (touches.length === 1) {
-    isPanning = true;
+    // Single-finger: start panning after a short delay to allow tap detection
+    isPanning = false;
     isPinching = false;
     lastTouchX = touches[0].clientX;
     lastTouchY = touches[0].clientY;
-
-    const now = Date.now();
-    const dx = Math.abs(touches[0].clientX - lastTapX);
-    const dy = Math.abs(touches[0].clientY - lastTapY);
-    if (now - lastTap < 300 && dx < 20 && dy < 20) {
-      if (scale < 2) { zoomIn(touches[0].clientX, touches[0].clientY); }
-      else { resetZoom(); }
-      lastTap = 0;
-      return;
-    }
-    lastTap = now;
+    lastTap = Date.now();
     lastTapX = touches[0].clientX;
     lastTapY = touches[0].clientY;
 
-    setTimeout(() => {
-      if (isPanning && !isPinching && Date.now() - lastTap > 250) {
+    // 300ms tap window — if the user lifts within this time with minimal movement, it's a tap
+    tapTimeout = setTimeout(() => {
+      // After 300ms, check if we're still panning (user dragged) or tapped (user lifted quickly)
+      if (isPanning) {
+        // User dragged — tile detection happens during drag if needed
+      } else {
+        // User likely tapped — find the tile under the touch point
         const tile = document.elementFromPoint(lastTouchX, lastTouchY);
         if (tile && tile.classList.contains('tile')) {
           onTileTap(
@@ -229,47 +232,54 @@ function onTouchStart(e) {
         }
       }
     }, 300);
-
-  } else if (touches.length === 2) {
+  } else if (touches.length >= 2) {
+    // Two-finger: start pinch zoom immediately
     isPanning = false;
     isPinching = true;
     lastPinchDist = getTouchDist(touches);
     lastPinchCenter = getTouchCenter(touches);
+    // Clear any pending tap timeout
+    if (tapTimeout) { clearTimeout(tapTimeout); tapTimeout = null; }
   }
 }
 
 function onTouchMove(e) {
-  if (!isPanning && !isPinching) return;
   e.preventDefault();
 
-  const touches = e.touches;
-  if (touches.length === 1 && isPanning && !isPinching) {
-    const dx = touches[0].clientX - lastTouchX;
-    const dy = touches[0].clientY - lastTouchY;
-    panBy(dx, dy);
-    lastTouchX = touches[0].clientX;
-    lastTouchY = touches[0].clientY;
-  } else if (touches.length >= 2 && isPinching) {
-    const dist = getTouchDist(touches);
-    const center = getTouchCenter(touches);
+  if (isPinching && touches.length >= 2) {
+    // Handle pinch zoom
+    const dist = getTouchDist(e.touches);
+    const center = getTouchCenter(e.touches);
     const scaleFactor = dist / lastPinchDist;
     zoomTo(scale * scaleFactor, center.x, center.y);
     lastPinchDist = dist;
     lastPinchCenter = center;
+  } else if (isPanning && touches.length === 1) {
+    // Handle pan
+    const dx = e.touches[0].clientX - lastTouchX;
+    const dy = e.touches[0].clientY - lastTouchY;
+    panBy(dx, dy);
+    lastTouchX = e.touches[0].clientX;
+    lastTouchY = e.touches[0].clientY;
   }
 }
 
 function onTouchEnd(e) {
+  // Clean up tap timeout if touches ended before 300ms
+  if (tapTimeout) { clearTimeout(tapTimeout); tapTimeout = null; }
+
   const remainingTouches = e.touches.length;
   if (remainingTouches === 0) {
+    // All touches ended — reset states
     isPanning = false;
     isPinching = false;
-    lastPinchDist = 0;
   } else if (remainingTouches === 1 && isPinching) {
-    isPinching = false;
+    // One touch left from a pinch — switch to panning
     isPanning = true;
-    lastTouchX = e.touches[0].clientX;
-    lastTouchY = e.touches[0].clientY;
+    isPinching = false;
+    const touch = e.touches[0];
+    lastTouchX = touch.clientX;
+    lastTouchY = touch.clientY;
   }
 }
 

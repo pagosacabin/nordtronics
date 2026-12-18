@@ -153,6 +153,21 @@ body {
 .tile[data-terrain="castle-red"]  { background-image: url("wow-tiles/castle-red.webp");  }
 .tile[data-terrain="fog"]         { background-image: url("wow-tiles/fog.webp");         }
 
+/* Per-tile fog hint: each tile gets a subtle fog top layer
+   that honors the fog texture without silhouettes. The fog
+   png is placed above the tile image at low opacity; because
+   it covers the full tile edge-to-edge there are no revealing
+   outlines, making it "honest hiding". */
+.tile .fog-hint {
+  position: absolute; inset: 0;
+  background-image: url("wow-tiles/fog.webp");
+  background-size: 200% 200%;
+  background-position: 0 0;
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 2;
+}
+
 /* Fog overlay — real texture at 50% opacity */
 .fog-overlay {
   position: absolute; inset: 0;
