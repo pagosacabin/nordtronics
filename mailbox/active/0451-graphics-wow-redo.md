@@ -1,7 +1,8 @@
 ---
 task_id: "0451"
-status: inbox
+status: in_progress
 expect-reply-within: 24h
+claimed_by: "worker-B"
 ---
 
 # 0451 — Graphics redo to target look: Stephen wants wow, nothing has changed
