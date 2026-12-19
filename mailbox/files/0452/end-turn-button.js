@@ -59,7 +59,6 @@
     release(false);
   });
   btn.addEventListener('pointercancel', function () { release(false); });
-  btn.addEventListener('pointerleave', function () { release(false); });
   btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
   // Keyboard accessibility: Enter/Space = hold via keydown/keyup

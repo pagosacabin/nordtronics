@@ -1,0 +1,51 @@
+{
+  "task": "0452",
+  "build": "0.9.3-fog-interactive",
+  "device": {
+    "viewport_css": "390x844",
+    "device_scale_factor": 2,
+    "mobile": true,
+    "input": "CDP touch events (touchStart/touchMove/touchEnd) on Android-style mobile emulation"
+  },
+  "pan": {
+    "gesture": "single-finger drag up-left (240,440) -> (140,380)",
+    "before": {"scale": 0.7025, "tx": -142.2, "ty": 83.2},
+    "after": {"scale": 0.7025, "tx": -242.2, "ty": 44.6},
+    "delta_css_px": {"dx": -100.0, "dy": -38.6},
+    "screenshots": ["screenshot-phone-fix-initial.png", "screenshot-phone-fix-pan-after.png"],
+    "pass": true
+  },
+  "pinch": {
+    "gesture": "two-finger pinch out (distance 50px -> 90px) around board",
+    "before": {"scale": 0.7025, "tx": -142.2, "ty": 83.2},
+    "after": {"scale": 1.09, "tx": -328.8, "ty": -108.1},
+    "scale_factor": 1.552,
+    "screenshots": ["screenshot-phone-fix-pinch-after.png"],
+    "pass": true
+  },
+  "fog": {
+    "gesture": "touch tap Fog toggle",
+    "on": {"fogOn": true, "fogged_tiles": 13, "label": "Fog: On"},
+    "off": {"fogOn": false, "fogged_tiles": 13, "label": "Fog: Off"},
+    "screenshots": ["screenshot-phone-fix-fog-on.png", "screenshot-phone-fix-fog-off.png"],
+    "pass": true
+  },
+  "tap_select": {
+    "touch_tap": {"at_image": [306, 462], "selected": "C6", "info": "Nordhold Castle — Armies 107 · +87/turn", "pass": true},
+    "fogged_tile": {"at_image": [466, 242], "selected": "A1", "info": "Fog of War — Unexplored tile A1 — turn Fog off to reveal", "pass": true}
+  },
+  "end_turn": {
+    "gesture": "touch press-and-hold on End Turn button (700ms threshold)",
+    "mid_hold": {"holding": true, "progress_deg": 179.4},
+    "turn_before": 18,
+    "turn_after": 19,
+    "live_banner_text": "19",
+    "screenshots": ["screenshot-phone-fix-endturn-holding.png", "screenshot-phone-fix-endturn-fired.png"],
+    "pass": true
+  },
+  "notes": [
+    "Pan test drags up-left: both x and y move (vertical travel is 38.6px because board is 1.12x overscan between fixed HUD crops).",
+    "End Turn button is real DOM button (end-turn-button.css/js from b54ac349) overlaid on cleaned hud-bottom; hold fires endturnconfirm and updates the live turn number in the top HUD banner from 18 to 19.",
+    "Per-tile fog is a clipped cloud texture (wow-layers/fog-tile.png) over 13 north-west frontier tiles; Fog toggle hides/shows it; tapping fogged tiles reports Fog of War."
+  ]
+}

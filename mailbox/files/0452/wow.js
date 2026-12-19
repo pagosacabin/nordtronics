@@ -27,6 +27,16 @@ const TERRAINS = [
   ['Village', 'Town · +1 recruit per turn']
 ];
 
+// Unexplored tiles hidden under per-tile Fog of War [row, col] in the 8x8 iso grid.
+// North-west frontier block; named places (castle/cavalry/Ember) stay clear.
+const FOGGED_CELLS = [
+  [0, 0], [0, 1], [0, 2], [0, 3],
+  [1, 0], [1, 1], [1, 2], [1, 3],
+  [2, 0], [2, 1], [2, 3],
+  [3, 0], [3, 1]
+];
+const FOGGED_SET = new Set(FOGGED_CELLS.map(([r, c]) => `${r},${c}`));
+
 // ===== HOMOGRAPHY HELPERS =====
 function solveLinear(A, b) {
   const n = b.length;
@@ -72,10 +82,12 @@ const H_IMG_TO_UV = computeHomography(IMG_CORNERS, UNIT_CORNERS);
 // ===== DOM =====
 const stage = document.getElementById('stage');
 const world = document.getElementById('world');
-const fogLayer = document.getElementById('layer-fog');
+const fogTiles = document.getElementById('fogTiles');
+const fogPolygons = document.getElementById('fogClip');
 const fogToggle = document.getElementById('fogToggle');
 const tileInfo = document.getElementById('tileInfo');
 const tilePolygon = document.getElementById('tilePolygon');
+const turnLive = document.getElementById('turnLive');
 
 // ===== STATE =====
 let scale = 1, tx = 0, ty = 0;
@@ -86,6 +98,8 @@ let downTime = 0;
 const activePointers = new Map();
 let lastPinchDist = 0;
 let selectedCell = null;
+let fogOn = true;
+let turnCount = 18;
 
 function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
 
@@ -108,9 +122,10 @@ function fitInitial() {
 
   if (m.wide) {
     layoutMode = 'wide';
-    const s = Math.min(m.vw / IMG_W, m.vh / IMG_H);
+    const fit = Math.min(m.vw / IMG_W, m.vh / IMG_H);
+    const s = fit * 1.04;
     baseScale = s;
-    minScale = s * 0.7;
+    minScale = fit * 0.78;
     maxScale = s * 6;
     scale = s;
     tx = (m.vw - IMG_W * scale) / 2;
@@ -120,8 +135,9 @@ function fitInitial() {
     const availTop = m.topH;
     const availBottom = m.vh - m.botH;
     const availH = Math.max(120, availBottom - availTop);
-    // Fill the available screen area between the HUD crops (cover-style).
-    baseScale = Math.max(m.vw / IMG_W, availH / IMG_H) * 0.98;
+    // Fill the available screen area between the HUD crops (cover-style) with a
+    // small overscan so drag-pan works in BOTH axes on phones.
+    baseScale = Math.max(m.vw / IMG_W, availH / IMG_H) * 1.12;
     minScale = Math.min(m.vw / IMG_W, availH / IMG_H) * 0.85;
     maxScale = baseScale * 6;
     scale = baseScale;
@@ -181,7 +197,7 @@ function pointerCenter() {
 
 function onPointerDown(e) {
   if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
-  if (e.target.closest('.fog-toggle')) return;
+  if (e.target.closest('.fog-toggle, .end-turn-wrap, .turn-live')) return;
   e.preventDefault();
   activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
   if (activePointers.size === 1) {
@@ -266,6 +282,12 @@ function selectAtScreen(clientX, clientY) {
   tilePolygon.setAttribute('points', pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' '));
   tilePolygon.style.display = 'block';
 
+  if (fogOn && FOGGED_SET.has(`${row},${col}`)) {
+    tileInfo.innerHTML = `<b>Fog of War</b><small>Unexplored tile ${id} — turn Fog off to reveal</small>`;
+    tileInfo.classList.add('active');
+    return;
+  }
+
   // Named place by distance in image space
   let best = null, bestDist = Infinity;
   for (const p of NAMED_PLACES) {
@@ -289,10 +311,28 @@ function hideTile() {
 }
 
 // ===== FOG TOGGLE =====
+function buildFogTiles() {
+  if (!fogPolygons) return;
+  fogPolygons.innerHTML = '';
+  for (const [row, col] of FOGGED_CELLS) {
+    const pts = [
+      [col / GRID, row / GRID],
+      [(col + 1) / GRID, row / GRID],
+      [(col + 1) / GRID, (row + 1) / GRID],
+      [col / GRID, (row + 1) / GRID]
+    ].map(([u, v]) => applyH(H_UV_TO_IMG, u, v));
+    const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+    poly.setAttribute('points', pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' '));
+    poly.dataset.tile = String.fromCharCode(65 + col) + (row + 1);
+    fogPolygons.appendChild(poly);
+  }
+}
+
 function setFog(on) {
-  fogLayer.classList.toggle('off', !on);
-  fogToggle.textContent = on ? 'Fog: On' : 'Fog: Off';
-  fogToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+  fogOn = !!on;
+  fogTiles.classList.toggle('off', !fogOn);
+  fogToggle.textContent = fogOn ? 'Fog: On' : 'Fog: Off';
+  fogToggle.setAttribute('aria-pressed', fogOn ? 'true' : 'false');
 }
 
 // ===== WHEEL / KEYBOARD =====
@@ -311,27 +351,37 @@ function onWheel(e) {
 
 function onKeyDown(e) {
   if (e.key === 'f' || e.key === 'F') {
-    setFog(fogLayer.classList.contains('off'));
+    setFog(!fogOn);
   }
   if (e.key === '0') fitInitial();
 }
 
 // ===== INIT =====
 function init() {
+  buildFogTiles();
   fitInitial();
   setFog(true);
 
   stage.addEventListener('pointerdown', onPointerDown);
-  stage.addEventListener('pointermove', onPointerMove);
-  stage.addEventListener('pointerup', finishPointer);
-  stage.addEventListener('pointercancel', finishPointer);
-  stage.addEventListener('pointerleave', finishPointer);
+  window.addEventListener('pointermove', onPointerMove, { passive: false });
+  window.addEventListener('pointerup', finishPointer);
+  window.addEventListener('pointercancel', finishPointer);
   stage.addEventListener('wheel', onWheel, { passive: false });
   stage.addEventListener('contextmenu', e => e.preventDefault());
   window.addEventListener('keydown', onKeyDown);
 
   fogToggle.addEventListener('click', () => {
-    setFog(fogLayer.classList.contains('off'));
+    setFog(!fogOn);
+  });
+
+  document.addEventListener('endturnconfirm', () => {
+    turnCount += 1;
+    if (turnLive) {
+      turnLive.textContent = String(turnCount);
+      turnLive.setAttribute('aria-label', `Turn ${turnCount}`);
+      turnLive.classList.add('pulse');
+      setTimeout(() => turnLive.classList.remove('pulse'), 450);
+    }
   });
 
   let resizeTimer = 0;
@@ -340,6 +390,16 @@ function init() {
     resizeTimer = setTimeout(fitInitial, 80);
   });
   window.addEventListener('load', fitInitial);
+
+  window.__wow = {
+    getState: () => ({
+      scale: +scale.toFixed(4), tx: +tx.toFixed(1), ty: +ty.toFixed(1),
+      fogOn, turn: turnCount, fogTiles: FOGGED_CELLS.length,
+      selected: selectedCell
+    }),
+    setFog,
+    fitInitial
+  };
 }
 
 document.addEventListener('DOMContentLoaded', init);

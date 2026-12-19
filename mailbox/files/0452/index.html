@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="build" content="0.9.2-layers">
+<meta name="build" content="0.9.3-fog-interactive">
 <title>Pocket Conquest — Wow Board</title>
-<link rel="stylesheet" href="wow.css?v=0.9.2-layers">
+<link rel="stylesheet" href="wow.css?v=0.9.3-fog-interactive">
+<link rel="stylesheet" href="end-turn-button.css?v=0.9.3-fog-interactive">
 </head>
 <body>
 <div id="stage" class="stage" aria-label="Game board">
@@ -15,20 +16,52 @@
     <img class="layer" id="layer-grid" src="wow-layers/grid-t.png" alt="">
     <img class="layer" id="layer-buildings" src="wow-layers/buildings-t.png" alt="">
     <img class="layer" id="layer-units" src="wow-layers/units-t.png" alt="">
-    <img class="layer fog" id="layer-fog" src="wow-layers/base.jpg" alt="">
+    <svg class="fog-tiles" id="fogTiles" viewBox="0 0 960 1027" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <clipPath id="fogClip"></clipPath>
+      </defs>
+      <g class="fog-fill" clip-path="url(#fogClip)">
+        <image href="wow-layers/fog-tile.png?v=0.9.3-fog-interactive" x="0" y="0" width="512" height="512"></image>
+        <image href="wow-layers/fog-tile.png?v=0.9.3-fog-interactive" x="512" y="0" width="512" height="512"></image>
+        <image href="wow-layers/fog-tile.png?v=0.9.3-fog-interactive" x="0" y="512" width="512" height="512"></image>
+        <image href="wow-layers/fog-tile.png?v=0.9.3-fog-interactive" x="512" y="512" width="512" height="512"></image>
+      </g>
+    </svg>
     <svg class="tile-svg" id="tileSvg" viewBox="0 0 960 1027" aria-hidden="true">
       <polygon id="tilePolygon" points=""></polygon>
     </svg>
   </div>
 </div>
 
-<img class="hud hud-top" id="hudTop" src="wow-layers/hud-top.png" alt="" aria-hidden="true">
+<img class="hud hud-top" id="hudTop" src="wow-layers/hud-top-clean.png" alt="" aria-hidden="true">
 <img class="hud hud-legend" id="hudLegend" src="wow-layers/legend.png" alt="" aria-hidden="true">
-<img class="hud hud-bottom" id="hudBottom" src="wow-layers/hud-bottom.png" alt="" aria-hidden="true">
+<img class="hud hud-bottom" id="hudBottom" src="wow-layers/hud-bottom-clean.png" alt="" aria-hidden="true">
 
-<button id="fogToggle" class="fog-toggle" type="button" aria-label="Toggle fog">Fog: On</button>
+<div id="turnLive" class="turn-live" aria-live="polite" aria-label="Turn 18">18</div>
+<button id="fogToggle" class="fog-toggle" type="button" aria-label="Toggle fog" aria-pressed="true">Fog: On</button>
 <div id="tileInfo" class="tile-info" aria-live="polite"></div>
 
-<script src="wow.js?v=0.9.2-layers"></script>
+<div class="end-turn-wrap">
+  <button class="end-turn-btn" id="endTurnBtn" type="button" aria-label="End Turn — hold to confirm">
+    <span class="end-turn-ring" aria-hidden="true"></span>
+    <span class="end-turn-progress" aria-hidden="true"></span>
+    <svg class="end-turn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"></polyline>
+      <line x1="13" x2="19" y1="19" y2="13"></line>
+      <line x1="16" x2="20" y1="16" y2="20"></line>
+      <line x1="19" x2="21" y1="21" y2="19"></line>
+      <polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"></polyline>
+      <line x1="5" x2="9" y1="14" y2="18"></line>
+      <line x1="7" x2="4" y1="17" y2="20"></line>
+      <line x1="3" x2="5" y1="19" y2="21"></line>
+    </svg>
+    <span class="end-turn-label">End Turn</span>
+    <span class="end-turn-holdhint">(hold)</span>
+  </button>
+</div>
+
+<script src="wow.js?v=0.9.3-fog-interactive"></script>
+<script src="end-turn-button.js?v=0.9.3-fog-interactive"></script>
 </body>
 </html>
