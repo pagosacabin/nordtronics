@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="build" content="0.9.3-fog-interactive">
+<meta name="build" content="0.9.4-fog-wispy">
 <title>Pocket Conquest — Wow Board</title>
-<link rel="stylesheet" href="wow.css?v=0.9.3-fog-interactive">
-<link rel="stylesheet" href="end-turn-button.css?v=0.9.3-fog-interactive">
+<link rel="stylesheet" href="wow.css?v=0.9.4-fog-wispy">
+<link rel="stylesheet" href="end-turn-button.css?v=0.9.4-fog-wispy">
 </head>
 <body>
 <div id="stage" class="stage" aria-label="Game board">
@@ -18,13 +18,15 @@
     <img class="layer" id="layer-units" src="wow-layers/units-t.png" alt="">
     <svg class="fog-tiles" id="fogTiles" viewBox="0 0 960 1027" preserveAspectRatio="none" aria-hidden="true">
       <defs>
-        <clipPath id="fogClip"></clipPath>
+        <filter id="fogFeather" filterUnits="userSpaceOnUse" x="-80" y="-80" width="1120" height="1187" color-interpolation-filters="sRGB">
+          <feGaussianBlur stdDeviation="9"/>
+        </filter>
+        <mask id="fogMask" maskUnits="userSpaceOnUse" x="0" y="0" width="960" height="1027">
+          <g id="fogClip" fill="#ffffff" filter="url(#fogFeather)"></g>
+        </mask>
       </defs>
-      <g class="fog-fill" clip-path="url(#fogClip)">
-        <image href="wow-layers/fog-tile.png?v=0.9.3-fog-interactive" x="0" y="0" width="512" height="512"></image>
-        <image href="wow-layers/fog-tile.png?v=0.9.3-fog-interactive" x="512" y="0" width="512" height="512"></image>
-        <image href="wow-layers/fog-tile.png?v=0.9.3-fog-interactive" x="0" y="512" width="512" height="512"></image>
-        <image href="wow-layers/fog-tile.png?v=0.9.3-fog-interactive" x="512" y="512" width="512" height="512"></image>
+      <g class="fog-fill" mask="url(#fogMask)">
+        <image href="wow-layers/fog-tile.png?v=0.9.4-fog-wispy" x="240" y="190" width="470" height="260" preserveAspectRatio="none"></image>
       </g>
     </svg>
     <svg class="tile-svg" id="tileSvg" viewBox="0 0 960 1027" aria-hidden="true">
@@ -33,11 +35,13 @@
   </div>
 </div>
 
-<img class="hud hud-top" id="hudTop" src="wow-layers/hud-top-clean.png" alt="" aria-hidden="true">
+<img class="hud hud-top" id="hudTop" src="wow-layers/hud-top-clean.png?v=0.9.4-fog-wispy" alt="" aria-hidden="true">
+<div id="hudSubtitle" class="hud-subtitle" aria-hidden="true">Taverns, towns and treasures</div>
 <img class="hud hud-legend" id="hudLegend" src="wow-layers/legend.png" alt="" aria-hidden="true">
-<img class="hud hud-bottom" id="hudBottom" src="wow-layers/hud-bottom-clean.png" alt="" aria-hidden="true">
+<img class="hud hud-bottom" id="hudBottom" src="wow-layers/hud-bottom-clean.png?v=0.9.4-fog-wispy" alt="" aria-hidden="true">
 
 <div id="turnLive" class="turn-live" aria-live="polite" aria-label="Turn 18">18</div>
+<div id="gameTurnLive" class="game-turn-live" aria-live="polite" aria-label="Turn 18">18</div>
 <button id="fogToggle" class="fog-toggle" type="button" aria-label="Toggle fog" aria-pressed="true">Fog: On</button>
 <div id="tileInfo" class="tile-info" aria-live="polite"></div>
 
@@ -61,7 +65,7 @@
   </button>
 </div>
 
-<script src="wow.js?v=0.9.3-fog-interactive"></script>
-<script src="end-turn-button.js?v=0.9.3-fog-interactive"></script>
+<script src="wow.js?v=0.9.4-fog-wispy"></script>
+<script src="end-turn-button.js?v=0.9.4-fog-wispy"></script>
 </body>
 </html>

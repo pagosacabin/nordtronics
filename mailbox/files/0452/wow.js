@@ -88,6 +88,7 @@ const fogToggle = document.getElementById('fogToggle');
 const tileInfo = document.getElementById('tileInfo');
 const tilePolygon = document.getElementById('tilePolygon');
 const turnLive = document.getElementById('turnLive');
+const gameTurnLive = document.getElementById('gameTurnLive');
 
 // ===== STATE =====
 let scale = 1, tx = 0, ty = 0;
@@ -156,14 +157,16 @@ function constrain() {
   if (w >= m.vw) {
     tx = clamp(tx, m.vw - w, 0);
   } else {
-    tx = (m.vw - w) / 2;
+    // Board fits horizontally: keep it fully visible but allow panning within
+    // the side slack so drag still responds at the initial wide fit.
+    tx = clamp(tx, 0, m.vw - w);
   }
 
   if (layoutMode === 'wide') {
     if (h >= m.vh) {
       ty = clamp(ty, m.vh - h, 0);
     } else {
-      ty = (m.vh - h) / 2;
+      ty = clamp(ty, 0, m.vh - h);
     }
   } else {
     const availTop = m.topH;
@@ -172,7 +175,7 @@ function constrain() {
     if (h >= availH) {
       ty = clamp(ty, availBottom - h, availTop);
     } else {
-      ty = availTop + (availH - h) / 2;
+      ty = clamp(ty, availTop, availBottom - h);
     }
   }
 }
@@ -381,6 +384,10 @@ function init() {
       turnLive.setAttribute('aria-label', `Turn ${turnCount}`);
       turnLive.classList.add('pulse');
       setTimeout(() => turnLive.classList.remove('pulse'), 450);
+    }
+    if (gameTurnLive) {
+      gameTurnLive.textContent = String(turnCount);
+      gameTurnLive.setAttribute('aria-label', `Turn ${turnCount}`);
     }
   });
 

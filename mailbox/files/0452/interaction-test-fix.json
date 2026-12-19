@@ -1,51 +1,66 @@
 {
   "task": "0452",
-  "build": "0.9.3-fog-interactive",
+  "build": "0.9.4-fog-wispy",
   "device": {
-    "viewport_css": "390x844",
-    "device_scale_factor": 2,
-    "mobile": true,
-    "input": "CDP touch events (touchStart/touchMove/touchEnd) on Android-style mobile emulation"
+    "phone_viewport_css": "390x844",
+    "phone_dpr": 2,
+    "phone_mobile": true,
+    "desktop_viewport_css": "1280x800",
+    "desktop_dpr": 1,
+    "input": "CDP touch events (touchStart/touchMove/touchEnd) for phone; CDP mouse events for desktop"
   },
-  "pan": {
-    "gesture": "single-finger drag up-left (240,440) -> (140,380)",
+  "phone_pan_initial_fit": {
+    "gesture": "single-finger drag up-left (240,430) -> (140,390)",
     "before": {"scale": 0.7025, "tx": -142.2, "ty": 83.2},
     "after": {"scale": 0.7025, "tx": -242.2, "ty": 44.6},
     "delta_css_px": {"dx": -100.0, "dy": -38.6},
-    "screenshots": ["screenshot-phone-fix-initial.png", "screenshot-phone-fix-pan-after.png"],
+    "screenshots": ["screenshot-phone-094-initial.png", "screenshot-phone-094-pan-initial-fit.png"],
     "pass": true
   },
-  "pinch": {
-    "gesture": "two-finger pinch out (distance 50px -> 90px) around board",
+  "phone_pinch": {
+    "gesture": "two-finger pinch out (distance 70 -> 150 px) around board",
     "before": {"scale": 0.7025, "tx": -142.2, "ty": 83.2},
-    "after": {"scale": 1.09, "tx": -328.8, "ty": -108.1},
-    "scale_factor": 1.552,
-    "screenshots": ["screenshot-phone-fix-pinch-after.png"],
+    "after": {"scale": 1.5053, "tx": -530.0, "ty": -255.9},
+    "scale_factor": 2.143,
+    "screenshots": ["screenshot-phone-094-pinch.png"],
+    "pass": true
+  },
+  "desktop_pan_initial_fit": {
+    "gesture": "mouse drag (640,400) -> (760,430)",
+    "before": {"scale": 0.8101, "tx": 251.1, "ty": -16.0},
+    "after": {"scale": 0.8101, "tx": 371.1, "ty": 0.0},
+    "delta_css_px": {"dx": 120.0, "dy": 16.0},
+    "clamp_change": "When world is smaller than viewport in an axis, constrain() now clamps within visible slack (0 .. vw-w / 0 .. vh-h) instead of hard-centering, so drag works at initial wide fit.",
+    "screenshots": ["screenshot-desktop-094-initial.png", "screenshot-desktop-094-pan-initial-fit.png"],
     "pass": true
   },
   "fog": {
     "gesture": "touch tap Fog toggle",
-    "on": {"fogOn": true, "fogged_tiles": 13, "label": "Fog: On"},
-    "off": {"fogOn": false, "fogged_tiles": 13, "label": "Fog: Off"},
-    "screenshots": ["screenshot-phone-fix-fog-on.png", "screenshot-phone-fix-fog-off.png"],
+    "on": {"fogOn": true, "label": "Fog: On", "opacity": 0.55, "texture": "wow-layers/fog-tile.png?v=0.9.4-fog-wispy", "mask": "SVG mask from 13 fogged tile polygons with feGaussianBlur stdDeviation=9"},
+    "off": {"fogOn": false, "label": "Fog: Off", "class_off": true},
+    "screenshots": ["screenshot-phone-094-fog-on.png", "screenshot-phone-094-fog-off.png"],
     "pass": true
   },
   "tap_select": {
-    "touch_tap": {"at_image": [306, 462], "selected": "C6", "info": "Nordhold Castle — Armies 107 · +87/turn", "pass": true},
-    "fogged_tile": {"at_image": [466, 242], "selected": "A1", "info": "Fog of War — Unexplored tile A1 — turn Fog off to reveal", "pass": true}
+    "fogged_tile_touch": {"at_image": [466, 242], "selected": {"col": 0, "row": 0, "id": "A1"}, "info": "Fog of War — Unexplored tile A1 — turn Fog off to reveal", "pass": true}
   },
   "end_turn": {
     "gesture": "touch press-and-hold on End Turn button (700ms threshold)",
-    "mid_hold": {"holding": true, "progress_deg": 179.4},
+    "mid_hold": {"holding": true, "progress_deg": 226.3},
     "turn_before": 18,
     "turn_after": 19,
     "live_banner_text": "19",
-    "screenshots": ["screenshot-phone-fix-endturn-holding.png", "screenshot-phone-fix-endturn-fired.png"],
+    "game_info_text": "19",
+    "screenshots": ["screenshot-phone-094-endturn-holding.png", "screenshot-phone-094-endturn-fired.png", "screenshot-desktop-094-turn19.png"],
     "pass": true
   },
+  "hud_fixes": {
+    "subtitle": "Removed clipped subtitle strip from hud-top-clean.png and rendered legible 'Taverns, towns and treasures' subtitle in CSS.",
+    "game_info_turn": "Removed painted digits 18 from Game Info panel; live #gameTurnLive overlay mirrors turnCount and updated 18 -> 19 on End Turn hold."
+  },
   "notes": [
-    "Pan test drags up-left: both x and y move (vertical travel is 38.6px because board is 1.12x overscan between fixed HUD crops).",
-    "End Turn button is real DOM button (end-turn-button.css/js from b54ac349) overlaid on cleaned hud-bottom; hold fires endturnconfirm and updates the live turn number in the top HUD banner from 18 to 19.",
-    "Per-tile fog is a clipped cloud texture (wow-layers/fog-tile.png) over 13 north-west frontier tiles; Fog toggle hides/shows it; tapping fogged tiles reports Fog of War."
+    "Fog is now an SVG-masked wispy cloud texture over the 13 north-west fogged cells, opacity 0.55, with feGaussianBlur feathering on the tile-mask edges to remove the hard slab outline.",
+    "Tap on fogged A1 still reports Fog of War; Fog toggle works by touch.",
+    "End Turn hold updates both the main turn banner and the Game Info panel digits to 19."
   ]
 }

@@ -73,7 +73,7 @@ html, body {
   transition: opacity 0.25s ease;
 }
 .fog-tiles.off { opacity: 0; }
-.fog-fill { opacity: 0.96; }
+.fog-fill { opacity: 0.55; }
 
 /* Selected-tile polygon (image-space SVG) */
 .tile-svg {
@@ -113,6 +113,40 @@ html, body {
   transform: none;
   width: calc(var(--frame-w) * 140 / 960);
   top: calc(var(--frame-w) * 530 / 960);
+}
+
+/* Legible subtitle under the painted "8x8 Game" title (replaces clipped strip text) */
+.hud-subtitle {
+  position: fixed;
+  left: calc((100vw - var(--frame-w)) / 2 + var(--frame-w) * 463 / 960);
+  top: calc(var(--frame-w) * 42 / 960);
+  z-index: 52;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: calc(var(--frame-w) * 16 / 960);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: #f0e8d8;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.95), 0 0 6px rgba(0,0,0,0.65);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Live Turn number inside the painted Game Info panel */
+.game-turn-live {
+  position: fixed;
+  left: calc((100vw - var(--frame-w)) / 2 + var(--frame-w) * 864 / 960);
+  top: calc(var(--frame-w) * 240 / 960);
+  z-index: 55;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  font-size: calc(var(--frame-w) * 16 / 960);
+  line-height: 1;
+  color: #d7d9dc;
+  text-shadow: 0 1px 1px rgba(0,0,0,0.85);
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 /* Functional fog toggle (styled to match gold UI) */
