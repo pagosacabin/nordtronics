@@ -51,6 +51,7 @@ html, body {
   touch-action: none;
 }
 
+
 .layer {
   position: absolute;
   inset: 0;
@@ -62,18 +63,17 @@ html, body {
   user-select: none;
 }
 
-/* Per-tile fog of war: cloud texture clipped to fogged board tiles */
-.fog-tiles {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 5;
-  transition: opacity 0.25s ease;
+/* Fog of war: full-board cloud overlay with a mask that hides it off fogged cells,
+   so units/buildings/treasure stay visible through non-fogged tiles while fogged
+   cells read as opaque wispy cloud. */
+.fog-layer { z-index: 5; transition: opacity 0.3s ease; pointer-events: none; }
+.fog-layer.off { opacity: 0; }
+.fog-layer.fogmask {
+  -webkit-mask-image: url(wow-layers/fog-hide-mask.png?v=0.9.6-fog-cloud);
+  mask-image: url(wow-layers/fog-hide-mask.png?v=0.9.6-fog-cloud);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
 }
-.fog-tiles.off { opacity: 0; }
-.fog-fill { opacity: 0.55; }
 
 /* Selected-tile polygon (image-space SVG) */
 .tile-svg {

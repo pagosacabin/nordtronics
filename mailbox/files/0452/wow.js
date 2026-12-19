@@ -89,6 +89,7 @@ const tileInfo = document.getElementById('tileInfo');
 const tilePolygon = document.getElementById('tilePolygon');
 const turnLive = document.getElementById('turnLive');
 const gameTurnLive = document.getElementById('gameTurnLive');
+const HIDE_UNDER_FOG = ['layer-units', 'layer-buildings'].map(id => document.getElementById(id));
 
 // ===== STATE =====
 let scale = 1, tx = 0, ty = 0;
@@ -336,6 +337,7 @@ function setFog(on) {
   fogTiles.classList.toggle('off', !fogOn);
   fogToggle.textContent = fogOn ? 'Fog: On' : 'Fog: Off';
   fogToggle.setAttribute('aria-pressed', fogOn ? 'true' : 'false');
+  for (const el of HIDE_UNDER_FOG) el.classList.toggle('fogmask', fogOn);
 }
 
 // ===== WHEEL / KEYBOARD =====
@@ -375,6 +377,14 @@ function init() {
 
   fogToggle.addEventListener('click', () => {
     setFog(!fogOn);
+  });
+
+  const legendBtn = document.getElementById('legendToggle');
+  const legendImg = document.getElementById('hudLegend');
+  legendBtn.addEventListener('click', () => {
+    const open = legendImg.classList.toggle('legend-hidden') === false;
+    legendBtn.textContent = open ? 'Legend ▾' : 'Legend ▸';
+    legendBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 
   document.addEventListener('endturnconfirm', () => {
