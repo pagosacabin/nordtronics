@@ -1,9 +1,12 @@
 ---
 task_id: "0454"
-status: inbox
-iteration: 0
+status: in_progress
+iteration: 1
 proof: []
 notes: ""
+claimed_by: "cronrunner/c0be50a686c6"
+claimed_at: "2026-12-31T19:05:23+00:00"
+lease_until: "2026-12-31T20:35:23+00:00"
 ---
 
 # 0454 — Writing app: Play area (free-flow story back-and-forth) on the story-bible memory
