@@ -114,3 +114,19 @@ novel, currency/ads, public sharing. Bethany-first, private.
 - Zero-friction bar: count taps from opening the app to first line of
   a scene; report the number in the staged reply. If it takes more
   taps than Zeta, it is not done.
+
+## Amendment 2 — cost tracking (Stephen + Bethany, Dec 31, 2026)
+Bethany is a little concerned about cost; Stephen expects it is
+minuscule but wants it measured, not assumed. The app must track
+tokens run through it and cost, with a clear unit of cost:
+- Log tokens in/out per request, tagged by mode (Review / Develop /
+  Play Arena) and project.
+- Show running totals in the app (Bethany-visible, plain language):
+  today / this month, tokens and estimated USD at the provider's
+  published rates. State the rate basis in the UI footer.
+- Report in the staged reply: measured tokens + estimated USD for a
+  realistic Play session (20 turns), a Develop thread, and a review,
+  so Stephen and Bethany see the unit cost of each. Flash rates;
+  note peak-window pricing if it applies to the app's key.
+- No silent spend: if a monthly cap setting is cheap to add, add it
+  (warn, do not hard-stop mid-scene without Stephen's word).
