@@ -1,0 +1,85 @@
+{
+  "play_20_turns": {
+    "turns": 20,
+    "calls": 20,
+    "usage": {
+      "requests": 20,
+      "prompt_tokens": 41895,
+      "cache_hit_tokens": 37504,
+      "cache_miss_tokens": 4391,
+      "completion_tokens": 2598,
+      "total_tokens": 44493,
+      "cost_usd": 0.00233
+    },
+    "all_deepseek": true,
+    "distinct_providers": [
+      "deepseek"
+    ]
+  },
+  "develop_thread": {
+    "turns": 3,
+    "usage": {
+      "requests": 3,
+      "prompt_tokens": 2549,
+      "cache_hit_tokens": 1536,
+      "cache_miss_tokens": 1013,
+      "completion_tokens": 715,
+      "total_tokens": 3264,
+      "cost_usd": 0.000585
+    }
+  },
+  "review": {
+    "usage": {
+      "requests": 1,
+      "prompt_tokens": 697,
+      "cache_hit_tokens": 512,
+      "cache_miss_tokens": 185,
+      "completion_tokens": 441,
+      "total_tokens": 1138,
+      "cost_usd": 0.000294
+    },
+    "provider": "deepseek",
+    "chars": 2061
+  },
+  "play_1_turn": {
+    "usage": {
+      "requests": 1,
+      "prompt_tokens": 723,
+      "cache_hit_tokens": 512,
+      "cache_miss_tokens": 211,
+      "completion_tokens": 113,
+      "total_tokens": 836,
+      "cost_usd": 0.000101
+    }
+  },
+  "cap_check": {
+    "monthly_cap_usd": 5.0,
+    "cap_warn": false,
+    "month_cost_usd": 0.006017
+  },
+  "summary_after": {
+    "requests": 43,
+    "prompt_tokens": 76001,
+    "cache_hit_tokens": 61824,
+    "cache_miss_tokens": 14177,
+    "completion_tokens": 6175,
+    "total_tokens": 82176,
+    "cost_usd": 0.006017
+  },
+  "rates": {
+    "model": "DeepSeek Flash (deepseek-chat)",
+    "offpeak": {
+      "cache_hit": 0.003,
+      "cache_miss": 0.15,
+      "output": 0.6
+    },
+    "peak": {
+      "cache_hit": 0.006,
+      "cache_miss": 0.3,
+      "output": 1.2
+    },
+    "peak_now": false,
+    "basis": "DeepSeek Flash rates, USD per 1M tokens: cache hit $0.003, cache miss $0.15, output $0.60 off-peak; doubled at peak (01:00-04:00 & 06:00-10:00 UTC, Mon-Fri)."
+  },
+  "cleanup": "probe piece deleted (usage rows kept: they are real spend)"
+}

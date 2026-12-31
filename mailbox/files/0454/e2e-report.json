@@ -1,0 +1,336 @@
+{
+  "checks": [
+    {
+      "check": "piece created",
+      "ok": true,
+      "detail": "id=16"
+    },
+    {
+      "check": "bible seeded via PUT bible.md (3 characters, world, timeline, decision, thread = 7)",
+      "ok": true,
+      "detail": "7"
+    },
+    {
+      "check": "bible.md GET is markdown with download disposition",
+      "ok": true,
+      "detail": "ct=text/markdown; charset=utf-8 disp=attachment; filename=\"0454PlayMemoryTest-bible.md\""
+    },
+    {
+      "check": "bible.md round-trips losslessly",
+      "ok": true,
+      "detail": "7 -> 7 entries "
+    },
+    {
+      "check": "scene start picker offers the bible cast",
+      "ok": true,
+      "detail": "['Marta', 'Elias', 'Ruth']"
+    },
+    {
+      "check": "scene started with opening line, live provider",
+      "ok": true,
+      "detail": "sid=9 provider=deepseek"
+    },
+    {
+      "check": "turn 1 live deepseek reply",
+      "ok": true,
+      "detail": "provider=deepseek speaker=Elias"
+    },
+    {
+      "check": "turn 2 live deepseek reply",
+      "ok": true,
+      "detail": "provider=deepseek speaker=Elias"
+    },
+    {
+      "check": "turn 3 live deepseek reply",
+      "ok": true,
+      "detail": "provider=deepseek speaker=Elias"
+    },
+    {
+      "check": "turn 4 live deepseek reply",
+      "ok": true,
+      "detail": "provider=deepseek speaker=Elias"
+    },
+    {
+      "check": "turn 5 live deepseek reply",
+      "ok": true,
+      "detail": "provider=deepseek speaker=Elias"
+    },
+    {
+      "check": "turn 6 live deepseek reply",
+      "ok": true,
+      "detail": "provider=deepseek speaker=Elias"
+    },
+    {
+      "check": "turn 7 live deepseek reply",
+      "ok": true,
+      "detail": "provider=deepseek speaker=Elias"
+    },
+    {
+      "check": "turn 8 live deepseek reply",
+      "ok": true,
+      "detail": "provider=deepseek speaker=Elias"
+    },
+    {
+      "check": "turn 9 live deepseek reply",
+      "ok": true,
+      "detail": "provider=deepseek speaker=Elias"
+    },
+    {
+      "check": "turn 10 live deepseek reply",
+      "ok": true,
+      "detail": "provider=deepseek speaker=Elias"
+    },
+    {
+      "check": "smart reply suggestion from live provider",
+      "ok": true,
+      "detail": "provider=deepseek suggestion=Marta: She reached past him and laid her palm flat against the door, pushing it open before he could knock. \"Ruth. We're"
+    },
+    {
+      "check": "regenerate returns a new take and keeps the old as a variant",
+      "ok": true,
+      "detail": "old='\"Together, then.\" He climbed past her without looking back, ' new='The stairs took their weight one step at a time, and the hou'"
+    },
+    {
+      "check": "pencil edit rewrites the reply and preserves the original",
+      "ok": true,
+      "detail": "edited=1"
+    },
+    {
+      "check": "Play button adds solo beats, assistant-only, live provider",
+      "ok": true,
+      "detail": "n=2 roles=['assistant', 'assistant'] provider=deepseek"
+    },
+    {
+      "check": "session persists on reload with full transcript",
+      "ok": true,
+      "detail": "messages=24"
+    },
+    {
+      "check": "fresh session holds the cast and the thread (bible memory)",
+      "ok": true,
+      "detail": "terms=['Marta', 'ledger', 'lamp', 'harbour', 'storm', 'night']"
+    },
+    {
+      "check": "merge preview proposes a passage/entries and writes nothing",
+      "ok": true,
+      "detail": "passage_chars=574 entries=2"
+    },
+    {
+      "check": "merge-apply refused without confirmed:true and wrote nothing",
+      "ok": true,
+      "detail": "http=400 detail=Confirmation required to merge into your book."
+    },
+    {
+      "check": "merge-apply with confirm writes the passage into the manuscript and the entries into the bible",
+      "ok": true,
+      "detail": "bible 7 -> 9, body 68 -> 644 chars"
+    }
+  ],
+  "turns": [
+    {
+      "turn": 0,
+      "user": "Elias: You still keep the ledger under the floorboard, Marta.",
+      "speaker": "Elias",
+      "text": "\"Under the floorboard \u2014\" He let the words sit there, then laughed, low and dry, as though she'd told him a good joke. \"You'd know better than me what's under your own floor. Though I'll say this: the boards by the window have always been loose. Ruth used to say the house was built by drunks.\" He tipped his flask, checked it, and put it away unfilled. \"I didn't come to take anything. I came to ask who wrote the last line in it. That's all. The night the lamp went out \u2014 whose hand was on the page?\"",
+      "provider": "deepseek"
+    },
+    {
+      "turn": 1,
+      "user": "Marta: Keep your voice down. Ruth is upstairs.",
+      "speaker": "Elias",
+      "text": "He glanced toward the ceiling, and his voice dropped to almost nothing. \"Ruth. Of course. The woman hears a match struck two streets over.\" He set his elbows on the table and leaned in. \"Then answer me quietly. The night the lamp died \u2014 did you write the tally, or did somebody sign it for you? Because I've been four winters gone, and the first thing I hear on the quay is my own name attached to that page.\" He watched her hands, not her face. \"That's a strange welcome, sister.\"",
+      "provider": "deepseek"
+    },
+    {
+      "turn": 2,
+      "user": "Elias: Then give me the book and I'll be gone before the storm turns.",
+      "speaker": "Elias",
+      "text": "\"Before the storm turns,\" he repeated, as if the words were a price he was still haggling over. \"You've got the weather in your pocket now, have you?\" He pulled his coat closer, and there was something tired under the pride. \"I'm not asking to keep it. I'm asking to read one line. One name. Then it goes back under your floor and I walk out into whatever's coming.\" Upstairs, a board creaked \u2014 deliberate, unhurried. Elias's eyes went to the ceiling and stayed there. \"She's listening. She always did listen.\"",
+      "provider": "deepseek"
+    },
+    {
+      "turn": 3,
+      "user": "Marta: I carried the lamp oil to the harbour that night and you know it.",
+      "speaker": "Elias",
+      "text": "\"I know it.\" He said it flatly, and for once there was no question hidden in it. \"I know you carried it out, and I know the light never took. What I don't know is who stood at the tally book while you were on the pier with your hands full of oil.\" He turned his cup a quarter turn, watching the rim. \"It wasn't me. I wasn't within a day's sail of this harbour.\" A pause. \"So if it wasn't me, and it wasn't you \u2014\" He let it hang, and the creaking upstairs had gone quiet, which was somehow worse.",
+      "provider": "deepseek"
+    },
+    {
+      "turn": 4,
+      "user": "Elias: I was on the pier. I saw who signed it.",
+      "speaker": "Elias",
+      "text": "He went very still, the cup halfway to his mouth. \"You were on the pier.\" Not a question this time \u2014 an accusation laid down quietly, like a stone. \"Then you saw more than the signing, didn't you. You saw the lamp go dark and you saw who stood under it.\" He set the cup down without a sound. \"So tell me, Marta. Was it the light that failed, or was it put out? Because there's a difference, and I've spent four winters thinking about it.\" Above them, a floorboard shifted, slow and deliberate, and Elias's jaw tightened.",
+      "provider": "deepseek"
+    },
+    {
+      "turn": 5,
+      "user": "Marta: Then say the name.",
+      "speaker": "Elias",
+      "text": "He didn't answer straight away. He looked at the window, at the dark water beyond it, and when he spoke his voice had lost its edge. \"I'm not going to say it first,\" he said. \"I've carried it four winters and I'll not set it down in your kitchen like a fish on a slab.\" He turned back to her. \"But I'll tell you what I saw. A coat, and a lamp held low, and a hand on the page that wasn't shaking.\" He paused. \"The hand wasn't shaking, Marta. Whoever it was had done it before.\"",
+      "provider": "deepseek"
+    },
+    {
+      "turn": 6,
+      "user": "Elias: Not until you tell me why you let the lamp stay dark.",
+      "speaker": "Elias",
+      "text": "\"Because the light stays dark until the ledger's accounted for.\" He said it before she could, word for word, and there was no triumph in it \u2014 only a kind of grim satisfaction. \"I heard it on the quay before I'd set my bag down. The whole town knows you won't light it. They think it's grief, or stubbornness.\" He leaned back. \"But you and I both know you don't hold a grudge against a lamp. So it's the page you're holding hostage. That's why I'm asking. Not who signed \u2014 why you'd let a ferry come in blind to prove a point.\" He nodded at the ceiling. \"And she knows too, doesn't she. She's known all along.\"",
+      "provider": "deepseek"
+    },
+    {
+      "turn": 7,
+      "user": "Marta: You know why. Ask Ruth what she remembers about that night.",
+      "speaker": "Elias",
+      "text": "He let out a short breath, almost a laugh. \"Ask Ruth.\" He said her name like a door he'd been avoiding. \"You'd have me go up those stairs and put it to the woman who taught me my letters?\" But he was already standing, chair scraping softly, and his hand found the banister. \"Fine. But I'm not going up there alone with a question that size.\" He looked back at Marta, and for a moment the pride was gone entirely. \"Come with me. If she's going to say a name, let her say it to both of us.\"",
+      "provider": "deepseek"
+    },
+    {
+      "turn": 8,
+      "user": "Elias: Ruth was my schoolteacher. She won't speak to me.",
+      "speaker": "Elias",
+      "text": "\"Four winters, and you still think that's how it works.\" He stopped on the bottom step, one hand on the rail. \"She won't speak to me because I left without a word to her either. Same as you.\" He nodded upward. \"But a schoolteacher doesn't forget a pupil who could read the tide tables before he could read a hymn. She'll speak. She'll just make me earn it first.\" From the landing above came a single word, flat and unhurried, clear as a bell through the floorboards: \"Elias.\" He went still, and looked at Marta with something close to alarm.",
+      "provider": "deepseek"
+    },
+    {
+      "turn": 9,
+      "user": "Marta: She'll speak to me. She always does.",
+      "speaker": "Elias",
+      "text": "\"Then go up.\" He stepped back from the stair and gestured her past him, and there was no mockery in it now. \"I'll wait down here, out of her sight, and you'll tell me what she says. Every word.\" He sat back down, pulled his coat around him, and added, quieter: \"And Marta \u2014 if she names it, don't soften it for me. I'd rather have the whole of it.\" He looked toward the dark window. \"The storm's not waiting on us.\"",
+      "provider": "deepseek"
+    },
+    {
+      "turn": 10,
+      "user": "Elias: Then we go up together. But the light stays dark until the ledger is accounted for.",
+      "speaker": "Elias",
+      "text": "\"Together, then.\" He climbed past her without looking back, and his steps on the old stairs were careful, as if the house might remember him. On the landing, Ruth's door stood ajar, a strip of lamplight on the floorboards. He stopped, and his voice dropped to something younger than she'd heard all night. \"I'll speak first. She's owed that much.\" He lifted his hand to knock \u2014 then paused, knuckles an inch from the wood, and glanced at Marta. \"Unless you'd rather.\"",
+      "provider": "deepseek"
+    }
+  ],
+  "evidence": {
+    "bible_markdown": "# Story Bible \u2014 0454 Play Memory Test\n\n## Characters\n\n### Marta\nRole: night-shift nurse at the harbour clinic\nPersonality: dry, watchful, keeps her hands busy\nRelationships: Elias \u2014 her estranged brother; Ruth \u2014 her landlady since childhood\nVoice: clipped, understated, never finishes a sentence she does not have to\nCurrent state: hiding Elias's ledger under the floorboard\n\n### Elias\nRole: harbour tallyman\nPersonality: proud, evasive, drinks to outlast the cold\nRelationships: Marta \u2014 estranged brother; Ruth \u2014 his old schoolteacher\nVoice: talks around things, answers questions with questions\nCurrent state: back in town after four winters, asking about the ledger\n\n### Ruth\nRole: Marta's landlady and the harbour's oldest resident\nPersonality: sharp-tongued, unsentimental, remembers everything\nRelationships: Marta \u2014 tenant and almost-family; Elias \u2014 her former pupil\nVoice: flat, exact, says the quiet part first\nCurrent state: knows who signed the ledger and has not said\n\n## World\n\n### The north storm\nThree days of weather that closed the harbour and left the lamp unlit.\n\n## Timeline\n\n### Night 3 \u2014 the lamp went out\nMarta was on call at the clinic when the harbour lamp died; the ferry came in blind.\n\n## Settled decisions\n\n### The light stays dark\nMarta has decided she will not relight the harbour lamp until the ledger is accounted for.\n\n## Open threads\n\n### The ledger\nWho signed the ledger on the night the lamp went out?\n",
+    "bible_markdown_content_disposition": "attachment; filename=\"0454PlayMemoryTest-bible.md\"",
+    "bible_markdown_content_type": "text/markdown; charset=utf-8",
+    "starter": {
+      "piece_id": 16,
+      "piece_title": "0454 Play Memory Test",
+      "characters": [
+        {
+          "name": "Marta",
+          "detail": "Role: night-shift nurse at the harbour clinic\nPersonality: dry, watchful, keeps her hands busy\nRelationships: Elias \u2014 her estranged brother; Ruth \u2014 her landlady since childhood\nVoice: clipped, understated, never finishes a sentence she does not have to\nCurrent state: hiding Elias's ledger under the floorboard"
+        },
+        {
+          "name": "Elias",
+          "detail": "Role: harbour tallyman\nPersonality: proud, evasive, drinks to outlast the cold\nRelationships: Marta \u2014 estranged brother; Ruth \u2014 his old schoolteacher\nVoice: talks around things, answers questions with questions\nCurrent state: back in town after four winters, asking about the ledger"
+        },
+        {
+          "name": "Ruth",
+          "detail": "Role: Marta's landlady and the harbour's oldest resident\nPersonality: sharp-tongued, unsentimental, remembers everything\nRelationships: Marta \u2014 tenant and almost-family; Elias \u2014 her former pupil\nVoice: flat, exact, says the quiet part first\nCurrent state: knows who signed the ledger and has not said"
+        }
+      ],
+      "situations": [
+        {
+          "kind": "world",
+          "label": "The north storm: Three days of weather that closed the harbour and left the lamp unlit."
+        },
+        {
+          "kind": "timeline",
+          "label": "Night 3 \u2014 the lamp went out: Marta was on call at the clinic when the harbour lamp died; the ferry came in blind."
+        },
+        {
+          "kind": "decision",
+          "label": "The light stays dark: Marta has decided she will not relight the harbour lamp until the ledger is accounted for."
+        },
+        {
+          "kind": "thread",
+          "label": "The ledger: Who signed the ledger on the night the lamp went out?"
+        }
+      ]
+    },
+    "all_turns_deepseek": true,
+    "smart_reply": {
+      "suggestion": "Marta: She reached past him and laid her palm flat against the door, pushing it open before he could knock. \"Ruth. We're coming in.\"",
+      "text": "Marta: She reached past him and laid her palm flat against the door, pushing it open before he could knock. \"Ruth. We're coming in.\"",
+      "provider": "deepseek"
+    },
+    "regenerate": {
+      "before": "\"Together, then.\" He climbed past her without looking back, and his steps on the old stairs were careful, as if the house might remember him. On the landing, Ruth's door stood ajar, a strip of lamplight on the floorboards. He stopped, and his voice dropped to something younger than she'd heard all night. \"I'll speak first. She's owed that much.\" He lifted his hand to knock \u2014 then paused, knuckles an inch from the wood, and glanced at Marta. \"Unless you'd rather.\"",
+      "after": "The stairs took their weight one step at a time, and the house seemed to hold its breath around them. Ruth's door stood open now \u2014 fully, not ajar \u2014 and lamplight fell across the landing in a clean yellow bar. She was sitting upright in her chair by the window, hands folded, a shawl over her shoulders, and she looked at them the way she had once looked at a whole classroom of children caught out. She did not rise.\n\nRuth: \"You've brought him to my door, then.\" Her eyes went past Marta to Elias and stayed there. \"And you've come up with your hat still on. Some things don't change.\" She turned her gaze back to Marta, flat and exact. \"Well. You'll want the name, I expect,\" she said. \"So ask me properly, girl. Not sideways.\"",
+      "variants_count": 1
+    },
+    "pencil_edit": {
+      "original_text": "The stairs took their weight one step at a time, and the house seemed to hold its breath around them. Ruth's door stood open now \u2014 fully, not ajar \u2014 and lamplight fell across the landing in a clean yellow bar. She was sitting upright in her chair by the window, hands folded, a shawl over her shoulders, and she looked at them the way she had once looked at a whole classroom of children caught out. She did not rise.\n\nRuth: \"You've brought him to my door, then.\" Her eyes went past Marta to Elias and stayed there. \"And you've come up with your hat still on. Some things don't change.\" She turned her gaze back to Marta, flat and exact. \"Well. You'll want the name, I expect,\" she said. \"So ask me properly, girl. Not sideways.\"",
+      "content": "Elias: (softly) Not until the ledger is accounted for. Then we relight it together.",
+      "edited": 1
+    },
+    "play_on": [
+      {
+        "id": 134,
+        "session_id": 9,
+        "role": "assistant",
+        "speaker": "Elias",
+        "content": "He nodded once, slow, and some of the fight went out of his shoulders. \"Together, then. Ledger first, light after.\" He climbed the stairs behind her, each board giving its small complaint, and stopped at the landing where the lamp burned low in its bracket. He didn't knock. He simply stood there, hat in his hands like a boy at the schoolroom door, and said toward the closed door, \"It's Elias, Miss Ruth. I've come to be told what I did wrong.\"",
+        "edited": 0,
+        "original_text": null,
+        "created_at": "2026-12-31T19:59:38.388068+00:00",
+        "updated_at": "2026-12-31T19:59:38.388068+00:00",
+        "variants": [],
+        "variants_count": 0
+      },
+      {
+        "id": 135,
+        "session_id": 9,
+        "role": "assistant",
+        "speaker": "Ruth",
+        "content": "The door opened before his knuckles landed. Ruth stood in her shawl with a candle in one hand, and she looked at Elias the way a person reads a bill they've already paid. \"You did plenty wrong,\" she said, flat as a table. \"But that's not the wrong you came up here for.\" Her eyes moved past him to Marta. \"I kept it in my head three days, and I'm tired of keeping it. Come in, both of you, and shut the door. I don't say this twice.\"",
+        "edited": 0,
+        "original_text": null,
+        "created_at": "2026-12-31T19:59:38.388354+00:00",
+        "updated_at": "2026-12-31T19:59:38.388354+00:00",
+        "variants": [],
+        "variants_count": 0
+      }
+    ],
+    "fresh_session": {
+      "opening_reply": "She was already at the window when Marta came in, hands folded on the sill like a woman waiting out a tide. \"The night the lamp went out,\" she said, flat as a slate. \"You'll want to know who was on the pier. I was. So was half the harbour \u2014 the storm kept nobody indoors.\" She turned, unhurried. \"Ask it proper, girl. Which thing do you want from me first?\"",
+      "second_reply": "\"I know what I saw with my own eyes, and I know what I signed my name under.\" She tapped the table twice, once for each. \"That's two different things, Marta. You've come here thinking they're one.\" The kettle clicked off behind her and she didn't move to it. \"So before I say a word more \u2014 what did your brother tell you the ledger was for?\"",
+      "providers": [
+        "deepseek",
+        "deepseek"
+      ],
+      "cast_and_thread_terms": [
+        "Marta",
+        "ledger",
+        "lamp",
+        "harbour",
+        "storm",
+        "night"
+      ]
+    },
+    "merge_preview": {
+      "bible_entries": [
+        {
+          "kind": "character",
+          "name": "Ruth",
+          "detail": "Was on the pier the night the lamp went out, along with half the harbour \u2014 the storm kept nobody indoors. She distinguishes between what she saw with her own eyes and what she signed her name under, and considers them two different things."
+        },
+        {
+          "kind": "thread",
+          "name": "The ledger \u2014 what Elias told Marta",
+          "detail": "Ruth will not say more about the ledger until Marta answers what Elias told her the ledger was for. Ruth's own signature is on it, but her knowledge of the night and her signature are separate matters."
+        }
+      ],
+      "passage": "Ruth was already at the window, hands folded on the sill like a woman waiting out a tide. \"The night the lamp went out,\" she said, flat as a slate. \"You'll want to know who was on the pier. I was. So was half the harbour \u2014 the storm kept nobody indoors.\" She turned, unhurried. \"I know what I saw with my own eyes, and I know what I signed my name under. That's two different things, Marta. You've come here thinking they're one.\" The kettle clicked off behind her and she didn't move to it. \"So before I say a word more \u2014 what did your brother tell you the ledger was for?\"",
+      "provider": "deepseek"
+    },
+    "merge_apply": {
+      "status": 200,
+      "bible_before": 7,
+      "bible_after": 9,
+      "body_before_len": 68,
+      "body_after_len": 644,
+      "passage": "Ruth was already at the window, hands folded on the sill like a woman waiting out a tide. \"The night the lamp went out,\" she said, flat as a slate. \"You'll want to know who was on the pier. I was. So was half the harbour \u2014 the storm kept nobody indoors.\" She turned, unhurried. \"I know what I saw with my own eyes, and I know what I signed my name under. That's two different things, Marta. You've come here thinking they're one.\" The kettle clicked off behind her and she didn't move to it. \"So before I say a word more \u2014 what did your brother tell you the ledger was for?\""
+    }
+  },
+  "piece_id": 16,
+  "session_id": 9,
+  "session_id_2": 10
+}

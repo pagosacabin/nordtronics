@@ -1,0 +1,111 @@
+{
+  "checks": [
+    {
+      "check": "nav is labelled Play Arena",
+      "ok": true,
+      "detail": "Play Arena"
+    },
+    {
+      "check": "zero-friction: 1 tap from app open to a live scene transcript",
+      "ok": true,
+      "detail": "transcript starts: YOU"
+    },
+    {
+      "check": "theme defaults to warm on a fresh profile",
+      "ok": true,
+      "detail": "warm"
+    },
+    {
+      "check": "Play Arena piece picker lists pieces",
+      "ok": true,
+      "detail": "['0454 Play Memory Test', '0454 Play Memory Test', 'Second piece oops', 'Example Story', 'First piece', 'The unexpected guard']"
+    },
+    {
+      "check": "scene list shows saved Play sessions",
+      "ok": true,
+      "detail": "Fresh session reopen\n4 messages\n\u00d7\nThe ledger scene\n24 messages\n\u00d7"
+    },
+    {
+      "check": "opened the ledger scene",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "transcript renders 20+ turns from the reopened session",
+      "ok": true,
+      "detail": "messages=24"
+    },
+    {
+      "check": "transcript shows the cast and the settled decision",
+      "ok": true,
+      "detail": "YOU\nElias: You still keep the ledger under the floorboard, Marta.\nELIAS\n\"Under the floorboard \u2014\" He let the words sit th"
+    },
+    {
+      "check": "control present: play-smart-btn",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "control present: play-continue-btn",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "control present: play-send-btn",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "control present: play-bible-md-btn",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no horizontal overflow at 1280",
+      "ok": true,
+      "detail": "1280 vs 1280"
+    },
+    {
+      "check": "per-reply actions (Regenerate, Edit) rendered",
+      "ok": true,
+      "detail": "['Regenerate', '\u270e Edit', 'Merge into my book']"
+    },
+    {
+      "check": "merge-into-book action rendered",
+      "ok": true,
+      "detail": "['Regenerate', '\u270e Edit', 'Merge into my book']"
+    },
+    {
+      "check": "usage footer shows today and month totals with the rate basis",
+      "ok": true,
+      "detail": "Today: 82.2k tokens \u00b7 about $0.0060\n\u00b7\nThis month: 82.2k tokens \u00b7 about $0.0060\nRates: DeepSeek Flash rates, USD per 1M tokens: cache hit $0.003, cache miss $0.15, output $0.60 off-peak; doubled at peak (01:00-04:00 & 06:"
+    },
+    {
+      "check": "bible markdown modal shows readable markdown",
+      "ok": true,
+      "detail": "1931"
+    },
+    {
+      "check": "no horizontal overflow at 380",
+      "ok": true,
+      "detail": "380 vs 380"
+    },
+    {
+      "check": "settings shows per-mode spending (Review / Develop / Play Arena)",
+      "ok": true,
+      "detail": "Review\n1.1k tokens \u00b7 $0.0003 (1 calls)\nDevelop\n3.3k tokens \u00b7 $0.0006 (3 calls)\nPlay Arena\n77.8k tokens \u00b7 $0.0051 (39 calls)\nThis month total\n82.2k tokens \u00b7 $0.0060\nToday\n82.2k tokens \u00b7 $0.0060"
+    },
+    {
+      "check": "settings has the monthly cap input",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "existing Write view still renders",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "console": [],
+  "tap_count_returning_writer": 1
+}

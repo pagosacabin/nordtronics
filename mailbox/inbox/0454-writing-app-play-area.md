@@ -1,9 +1,9 @@
 ---
 task_id: "0454"
-status: inbox
+status: superseded
 iteration: 0
 proof: []
-notes: ""
+notes: "Superseded — this amended 0454 spec was delivered while the same task was already claimed in active/; the work (including both amendments) is staged at mailbox/staged/0454-writing-app-play-area.md in the same commit as this note. Left here so no second 0454 is picked up."
 ---
 
 # 0454 — Writing app: Play area (free-flow story back-and-forth) on the story-bible memory
