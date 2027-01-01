@@ -1,0 +1,23 @@
+# 0455 Step 0 live probes — 2027-01-01T14:21:10.899856+00:00Z from home
+
+## pricing
+$ curl -sS -m 20 -w '\nHTTP %{http_code}\n' https://api.apodex.ai/v1/pricing
+{"data":[{"id":"apodex-1-1-deep-research","input_per_1m_usd":5,"output_per_1m_usd":20},{"id":"apodex-1-1-deep-solve","input_per_1m_usd":5,"output_per_1m_usd":25},{"id":"apodex-flash-1.0","input_per_1m_usd":0.15,"output_per_1m_usd":0.6,"cache_per_1m_usd":0.003}],"object":"list"}
+HTTP 200
+
+## models-noauth
+$ curl -sS -m 20 -w '\nHTTP %{http_code}\n' https://api.apodex.ai/v1/models
+{"error":{"message":"missing api key","type":"invalid_request_error","code":"missing_api_key","param":null}}
+
+HTTP 401
+
+## chat-noauth
+$ curl -sS -m 20 -w '\nHTTP %{http_code}\n' -X POST https://api.apodex.ai/v1/chat/completions -H 'Content-Type: application/json' -d '{"model":"apodex-flash-1.0","messages":[{"role":"user","content":"hi"}]}'
+{"error":{"message":"missing api key","type":"invalid_request_error","code":"missing_api_key","param":null}}
+
+HTTP 401
+
+## page reachability
+docs HTTP 200
+flash page HTTP 200
+supported-regions HTTP 200

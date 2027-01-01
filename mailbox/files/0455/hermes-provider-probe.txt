@@ -1,0 +1,8 @@
+# 0455 Hermes provider-config probe (read-only, throwaway HERMES_HOME)
+
+valid fields: ['api_key', 'api_mode', 'base_url', 'catalog_provider', 'context_length', 'extra_body', 'key_env', 'model', 'models', 'name', 'rate_limit_delay', 'ssl_ca_cert', 'ssl_verify']
+validate_config_structure: no issues
+--- hermes passes tools= to the completion API:
+3525:        temperature=temperature, max_tokens=max_tokens, tools=tools, timeout=effective_timeout,
+3903:        apply_fast_lane=True, messages=messages, tools=tools, temperature=temperature,
+3940:        apply_fast_lane=False, messages=messages, tools=tools, temperature=temperature,
