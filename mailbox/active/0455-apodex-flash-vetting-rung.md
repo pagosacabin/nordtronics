@@ -1,7 +1,8 @@
 ---
 task_id: "0455"
-status: inbox
-iteration: 0
+status: in_progress
+iteration: 1
+protocol_version: 1.7.0
 proof: []
 notes: ""
 ---
